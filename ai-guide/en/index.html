@@ -320,7 +320,7 @@
     <h3 id="principle-heading-8" tabindex="-1">Decide how to handle things that go wrong</h3>
   </div>
   <p class="principle-lead">Check what you will do when an important condition changes.</p>
-  <div class="prose"><p>For travel it may be rain or a schedule change. For an event it may be a late delivery. In research it may be a missing source, and in an app it may be failed input or saving.</p><p>Focus on problems likely to matter for this job and decide what to check in advance and how to respond.</p><p>While building a scheduler for equipment, I used a simulator with Codex to compare two sequences. We could hand off a finished job right away, or handle another job first and come back for it.</p><p>The logs showed that a job could stay within its permitted wait while the interval between finished jobs leaving the equipment grew. During the discussion, I asked what would happen if there were no other job to do first. Could we hand off the finished job right away?</p><p>If nothing else needs doing first, hand off the finished job. If another job can go first, check whether coming back afterward would meet both the wait limit and the required interval between outputs. Writing out the two cases made it clear what to compare in the simulator.</p></div>
+  <div class="prose"><p>For travel it may be rain or a schedule change. For an event it may be a late delivery. In research it may be a missing source, and in an app it may be failed input or saving.</p><p>Focus on problems likely to matter for this job and decide what to check in advance and how to respond.</p></div>
 
 
   <div class="application-example" data-writing="Decide whether to hold a quotation without a source or replace it with a supported statement." data-planning="Set a backup schedule and choose whom to contact first if it rains or supplies arrive late." data-coding="Check what the app should do for empty input, a failed save, and a double click.">
@@ -470,6 +470,8 @@ Return the final version, a short list of major edits by pass, and what remains 
       <details class="info-details" id="release-notes">
         <summary>Release notes</summary>
         <div class="details-content">
+          <p><strong>v1.1.5 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
+          <p>Restored the earlier text of principle 8 on handling exceptions in travel, events, research, and apps.</p>
           <p><strong>v1.1.4 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
           <p>Added a scheduler example to principle 8 on turning an exception discussed with Codex into a testable condition.</p>
           <p><strong>v1.1.3 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
