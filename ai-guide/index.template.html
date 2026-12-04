@@ -18,7 +18,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@loki60542">
   <link rel="icon" href="{{assetRoot}}favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{{assetRoot}}style.css?v=20261204-3">
+  <link rel="stylesheet" href="{{assetRoot}}style.css?v=20261204-4">
   <script id="guide-messages" type="application/json"><!-- MESSAGES --></script>
   <script src="{{assetRoot}}app.js?v=20261204-3" defer></script>
 </head>
@@ -61,7 +61,10 @@
 
     <section class="guide-section shell" id="guide" aria-labelledby="guide-title">
       <div class="section-intro">
-        <h2 id="guide-title">{{principles}}</h2>
+        <div class="guide-heading">
+          <h2 id="guide-title">{{principles}}</h2>
+          <!-- DIAGRAM_LINKS -->
+        </div>
         <div class="audience-switcher">
           <span id="audience-title">{{audience}}</span>
           <div class="segmented" role="group" aria-labelledby="audience-title">
@@ -86,7 +89,7 @@
     <section class="reading-section shell" id="review" aria-labelledby="review-title">
       <h2 id="review-title">{{review}}</h2>
       <!-- REVIEW_LEAD -->
-      <table class="guide-table" aria-labelledby="review-title">
+      <table class="guide-table" id="review-table" aria-labelledby="review-title" tabindex="-1">
         <thead>
           <tr><th scope="col">{{reviewStageColumn}}</th><th scope="col">{{reviewCheckColumn}}</th></tr>
         </thead>
@@ -109,6 +112,8 @@
       <details class="info-details" id="release-notes">
         <summary>{{updates}}</summary>
         <div class="details-content">
+          <p><strong>v1.1.2 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
+          <p>{{diagramsUpdate}}</p>
           <p><strong>v1.1.1 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
           <p>{{examplesUpdate}}</p>
           <p><strong>v1.1 · <time datetime="2026-12-04">2026-12-04</time></strong></p>

@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@loki60542">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=20261204-3">
+  <link rel="stylesheet" href="../style.css?v=20261204-4">
   <script id="guide-messages" type="application/json">{"audienceLabels":{"writing":"文章・コンテンツ制作での例","planning":"日常・企画での例","coding":"アプリ・バイブコーディングでの例"},"dark":"ダークテーマに切り替える","light":"ライトテーマに切り替える","openMenu":"メニューを開く","closeMenu":"メニューを閉じる","bodyCopy":"本文のコピーは制限されています。プロンプトのコピーボタンをご利用ください。","copied":"コピーしました","copySuccess":"プロンプトをコピーしました。お使いのAIに貼り付けてください。","copyError":"コピーできませんでした。ブラウザーのクリップボード権限を確認し、もう一度お試しください。"}</script>
   <script src="../app.js?v=20261204-3" defer></script>
 </head>
@@ -65,7 +65,18 @@
 
     <section class="guide-section shell" id="guide" aria-labelledby="guide-title">
       <div class="section-intro">
-        <h2 id="guide-title">10の原則</h2>
+        <div class="guide-heading">
+          <h2 id="guide-title">10の原則</h2>
+          <details class="diagram-jump">
+    <summary>図表へ移動</summary>
+    <nav aria-label="図表へ移動">
+      <a href="#project-rooms-diagram">4. プロジェクトのチャット構成</a>
+      <a href="#independent-review-diagram">5. 制作と独立したレビューの流れ</a>
+      <a href="#reusable-workflow-diagram">7. 再利用できる作業手順の作り方</a>
+      <a href="#review-table">5段階の確認表</a>
+    </nav>
+  </details>
+        </div>
         <div class="audience-switcher">
           <span id="audience-title">用途別の例</span>
           <div class="segmented" role="group" aria-labelledby="audience-title">
@@ -116,6 +127,7 @@
   <div class="prose"><p>事実確認と改善作業は分けて行います。文章が読みやすくなっても、事実が正しいとは限りません。ChatGPTは間違った内容を自信ありげに述べることもあるため、OpenAIも重要な情報を信頼できる情報源で確認するよう勧めています。</p><ul><li>事実確認 — 数字、日付、引用、機能の説明を原文や公式資料と照合します。</li><li>改善作業 — 抜けている要件を補い、構成や表現を用途に合わせます。</li></ul></div>
 
 
+
   <div class="application-example" data-writing="紹介文の数字と引用を原文で確認してから、読者に伝わるよう文章と順序を整えます。" data-planning="営業時間や予約条件を確認し、移動時間や同行者の希望を反映して旅程を調整します。" data-coding="機能の説明と実際の動きを比べ、足りない機能や使いにくい画面を具体的に直します。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">紹介文の数字と引用を原文で確認してから、読者に伝わるよう文章と順序を整えます。</p>
@@ -136,6 +148,7 @@
   </div>
   <p class="principle-lead">私がよく使うのは「100問100答」です。AIから一つずつ質問を受けて答え、ぼんやりした考えを具体的な条件に落とし込みます。</p>
   <div class="prose"><p>最初にすべての条件を説明するのは難しいものです。まず方向性が変わるような疑問点を尋ねてもらいます。旅行なら予算や交通手段、紹介文なら読者と伝えたい内容、アプリなら誰がどんな場面で使うかを確認します。</p><p>質問数は作業に応じて調整します。細かい選択まで質問すると進行が遅くなります。</p></div>
+
 
 
   <div class="application-example" data-writing="どんな人が読み、読んだあとにどう感じたり行動したりしてほしいかを最初に聞いてもらいます。" data-planning="旅行の計画前に予算、同行者、交通手段、絶対にしたいことを一つずつ質問してもらいます。" data-coding="アプリを作る前に、誰がどんな状況で使い、どんな機能が必要かを質問してもらいます。">
@@ -160,6 +173,7 @@
   <div class="prose"><p>文章なら主張と読者、イベントなら準備から当日までの流れ、アプリなら利用者の操作順を説明してもらいます。</p><p>短い要約や表で十分なこともあります。元の資料と説明を並べ、抜けたり変わったりした条件を探します。</p></div>
 
 
+
   <div class="application-example" data-writing="下書きの前に、主張、読者、話の順番を三文で説明してもらいます。" data-planning="準備、当日、後片付けを表にしてもらい、抜けている役割を見つけます。" data-coding="ユーザーがアプリを開いて目的を達成するまでの画面と操作を説明してもらいます。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">下書きの前に、主張、読者、話の順番を三文で説明してもらいます。</p>
@@ -180,7 +194,18 @@
   </div>
   <p class="principle-lead">大きな仕事は調査、企画、制作、確認などに分けて進められます。小さな作業なら一つのチャットでも十分です。</p>
   <div class="prose"><p>連載なら題材の検討、原稿執筆、内容確認に分けられます。他のチャットの変更が必要なときは最新資料と要点を渡します。同じ資料を扱う場合は担当箇所と統合する時期も決めます。</p><ul><li>目的 — このチャットで解決する問題。</li><li>参照資料 — 現時点の基準となる資料。</li><li>担当範囲 — 作成・修正する成果物。</li><li>完了条件 — 終了前に確認する項目。</li></ul></div>
-  <table class="guide-table">
+  <figure class="guide-diagram" id="project-rooms-diagram" tabindex="-1">
+    <figcaption>プロジェクトのチャット構成</figcaption>
+    <div class="diagram-body">
+    <div class="diagram-node diagram-lead">
+      <strong>プロジェクト統括チャット</strong>
+      <span>全体方針・設計・進捗を管理</span>
+    </div>
+    <span class="diagram-arrow" aria-hidden="true">↓</span>
+    <ul class="diagram-teams" role="list"><li class="diagram-node">GUI開発</li><li class="diagram-node">機能開発</li><li class="diagram-node">シーケンス設計</li><li class="diagram-node">コードレビュー</li><li class="diagram-node">デバッグ</li><li class="diagram-node">文書管理</li></ul>
+    </div>
+  </figure>
+  <table class="guide-table" id="role-split-table" tabindex="-1">
     <caption>例 · 連載記事の作業を4つのチャットに分ける</caption>
     <thead><tr><th scope="col">チャット</th><th scope="col">担当する作業</th></tr></thead>
     <tbody>
@@ -211,6 +236,19 @@
   </div>
   <p class="principle-lead">文章は読者の目線で、計画は実行する人の目線で確認します。</p>
   <div class="prose"><p>確認を頼むときは当初の要件、現在の成果物、判断に必要な根拠を渡します。別のチャットやAIを使っても、同じチャットで確認基準を指定しても構いません。</p><p>指摘そのものにも確認が必要です。複数のAIが同意しても、それだけで判断せず、事実は原文、使いやすさは実際の成果物で確認します。</p></div>
+  <figure class="guide-diagram" id="independent-review-diagram" tabindex="-1">
+    <figcaption>制作と独立したレビューの流れ</figcaption>
+    <div class="diagram-body">
+    <ol class="diagram-sequence" role="list">
+      <li class="diagram-node"><strong>AI 1</strong>制作</li>
+      <li class="diagram-node"><strong>AI 2</strong>独立したレビュー</li>
+      <li class="diagram-node"><strong>AI 3</strong>修正・改善</li>
+    </ol>
+    <div class="diagram-review-links" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span class="diagram-arrow diagram-review-arrow" aria-hidden="true">↓</span>
+    <p class="diagram-node diagram-lead"><strong>人が最終判断する</strong></p>
+    </div>
+  </figure>
 
 
   <div class="application-example" data-writing="読者と目的を伝え、事実の誤りと文体上の好みを分けてもらいます。" data-planning="初参加者の目線で計画を読み、持ち物、案内、時間に抜けがないか確認します。" data-coding="操作の流れと期待する動作を伝え、問題箇所、再現手順、根拠を求めます。">
@@ -235,6 +273,7 @@
   <div class="prose"><p>旅行なら決まった予定と未予約のもの、記事制作ならテーマと残りの調査を記録します。新しいチャットや作業ではメモと必要資料を渡し、変更があれば更新します。</p><p>Codexでは繰り返し適用するルールをAGENTS.mdにまとめ、進捗メモと使い分けられます。</p><ul><li>目的 — 解決する問題。</li><li>決定と理由 — 何を選び、なぜ選んだか。</li><li>現在の状態 — 完了、進行中、未決の項目。</li><li>次の作業 — 次に取る具体的な行動。</li><li>参照資料 — 関連ファイル、現行版、更新日。</li></ul></div>
 
 
+
   <div class="application-example" data-writing="読者、決まった主張、確認した出典、次の修正箇所を編集メモに残します。" data-planning="決定した日程や予約と、未決定の内容を分けて記録します。" data-coding="実装した機能、確認済みの動作、残っている問題、次に編集するファイルを記録します。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">読者、決まった主張、確認した出典、次の修正箇所を編集メモに残します。</p>
@@ -255,6 +294,18 @@
   </div>
   <p class="principle-lead">ここでいう「エンジン」は、繰り返し使える作業ガイドです。</p>
   <div class="prose"><p>文章の基準、調査の順序、イベントのチェックリストなどをまとめます。短い文書から始め、使いながらルールや例を見直します。Codexのスキルでは指示、参考資料、必要に応じたスクリプトをまとめられます。</p><ul><li>誰に向け、どの目的で使うか。</li><li>どんな資料や経験を入力するか。</li><li>下書きをどの基準で確認するか。</li><li>事実確認が必要な表現をどう扱うか。</li><li>良い成果物の例。</li></ul></div>
+  <figure class="guide-diagram" id="reusable-workflow-diagram" tabindex="-1">
+    <figcaption>再利用できる作業手順の作り方</figcaption>
+    <div class="diagram-body">
+    <ol class="diagram-sequence diagram-vertical" role="list">
+      <li class="diagram-node">良い成果物を集める</li>
+      <li class="diagram-node">共通パターンと成功要因を分析する</li>
+      <li class="diagram-node">作業ルールと評価基準を抽出する</li>
+      <li class="diagram-node">再利用できる作業手順にまとめる</li>
+      <li class="diagram-node">別のAIで適用し、検証する</li>
+    </ol>
+    </div>
+  </figure>
 
 
   <div class="application-example" data-writing="読者、文体、事実確認基準、良い文章の例を次回用のガイドにします。" data-planning="日程、役割、持ち物、イベント後の確認項目をチェックリストにします。" data-coding="必要な機能の説明、実装範囲、確認方法を次の開発で使えるルールにします。">
@@ -279,6 +330,7 @@
   <div class="prose"><p>旅行なら雨や日程変更、イベントなら備品の遅れ、調査なら根拠が見つからない状況、アプリなら入力や保存の失敗を想定します。</p><p>すべてを並べるより、今回起きそうな問題を具体的に選びます。</p></div>
 
 
+
   <div class="application-example" data-writing="出典が見つからない引用を保留するか、根拠のある内容に変えるかを決めます。" data-planning="雨や備品の遅れに備え、代替日程と最初の連絡先を決めます。" data-coding="空欄、保存失敗、ボタンの二度押しで必要な案内と動作を確認します。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">出典が見つからない引用を保留するか、根拠のある内容に変えるかを決めます。</p>
@@ -299,6 +351,7 @@
   </div>
   <p class="principle-lead">既存のプロジェクトを統合したとき、コードの重複や肥大化で自分では把握しづらくなるのではと心配したことがあります。</p>
   <div class="prose"><p>文書は要点を探しやすく、計画は次の行動が分かるように、アプリは必要な機能と利用手順が見えるようにします。アプリ開発では主要機能の使い方や、問題の確認・修正依頼に必要な情報もまとめます。</p><p>シンプルにしたあとも、大切な内容と機能が残っているか確認します。</p></div>
+
 
 
   <div class="application-example" data-writing="重複した説明を整理して、根拠と読者に必要な説明が残っているか確認します。" data-planning="担当者、やること、期限を中心に計画表を整理します。" data-coding="使い方、障害の確認方法、修正を依頼するのに必要な情報をまとめます。">
@@ -322,6 +375,7 @@
   <p class="principle-lead">作業前に、どうなったら完了かを決めます。私はプログラムの問題を目で見て確認するためにシミュレーターを作ったことがあります。</p>
   <div class="prose"><p>成果物に合わせて、読んだり、手順を追ったり、操作したり、再生したりします。問題があれば、どこで何をしたときにどうなり、本来どうなるはずだったかを伝えます。</p><ul><li>情報収集 — 原文が主張を裏付けるか、資料の時点が適切か。</li><li>報告書 — 読者に要点、根拠、次の行動が伝わるか。</li><li>旅行・イベント — 移動、準備、予算、予約、持ち物に漏れがないか。</li><li>アプリ・サイト — 実際の順序で操作し、入力、保存、画面移動を確認。</li><li>音声・動画 — 編集箇所の前後を再生し、流れを確認。</li></ul></div>
 
+
   <figure class="simulator-example">
     <a href="../simulator-example.png" target="_blank" rel="noopener" aria-label="シミュレーター画像を原寸で表示（新しいタブ）">
       <img src="../simulator-example.png" width="1004" height="420" loading="lazy" decoding="async" alt="装置のエリアと2台の搬送ロボットを表示したシミュレーター画面">
@@ -329,6 +383,15 @@
     </a>
     <figcaption>ロボットの待機状況とエリアごとの装置の状態を一画面で確認できるシミュレーターの例です。</figcaption>
   </figure>
+  <details class="diagram-jump">
+    <summary>図表へ移動</summary>
+    <nav aria-label="図表へ移動">
+      <a href="#project-rooms-diagram">4. プロジェクトのチャット構成</a>
+      <a href="#independent-review-diagram">5. 制作と独立したレビューの流れ</a>
+      <a href="#reusable-workflow-diagram">7. 再利用できる作業手順の作り方</a>
+      <a href="#review-table">5段階の確認表</a>
+    </nav>
+  </details>
   <div class="application-example" data-writing="初めて読む人に、要点と次に何をすべきか尋ねます。" data-planning="計画表を最初からたどり、準備・移動の時間、予約、予算、持ち物を確かめます。" data-coding="初めて使う人のように入力、保存、画面移動を試し、確認できた範囲を記録します。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">初めて読む人に、要点と次に何をすべきか尋ねます。</p>
@@ -348,7 +411,7 @@
     <section class="reading-section shell" id="review" aria-labelledby="review-title">
       <h2 id="review-title">5段階の確認</h2>
       <p>以下は、私の経験をもとにした確認方法です。</p>
-      <table class="guide-table" aria-labelledby="review-title">
+      <table class="guide-table" id="review-table" aria-labelledby="review-title" tabindex="-1">
         <thead>
           <tr><th scope="col">段階</th><th scope="col">確認すること</th></tr>
         </thead>
@@ -415,6 +478,8 @@
       <details class="info-details" id="release-notes">
         <summary>更新履歴</summary>
         <div class="details-content">
+          <p><strong>v1.1.2 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
+          <p>原則4・5・7に、チャット構成、独立したレビュー、再利用できる作業手順の図を追加しました。</p>
           <p><strong>v1.1.1 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
           <p>原則4に分担例の表、原則10にシミュレーターの画像を追加し、5段階の確認を一つの表にまとめました。</p>
           <p><strong>v1.1 · <time datetime="2026-12-04">2026-12-04</time></strong></p>

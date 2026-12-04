@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@loki60542">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=20261204-3">
+  <link rel="stylesheet" href="../style.css?v=20261204-4">
   <script id="guide-messages" type="application/json">{"audienceLabels":{"writing":"Example for writing and content","planning":"Example for everyday planning","coding":"Example for apps and vibe coding"},"dark":"Switch to dark theme","light":"Switch to light theme","openMenu":"Open menu","closeMenu":"Close menu","bodyCopy":"Copying the article is restricted. Use a prompt’s copy button.","copied":"Copied","copySuccess":"Prompt copied. Paste it into your AI tool.","copyError":"Could not copy the prompt. Check your browser’s clipboard permissions and try again."}</script>
   <script src="../app.js?v=20261204-3" defer></script>
 </head>
@@ -65,7 +65,18 @@
 
     <section class="guide-section shell" id="guide" aria-labelledby="guide-title">
       <div class="section-intro">
-        <h2 id="guide-title">10 principles</h2>
+        <div class="guide-heading">
+          <h2 id="guide-title">10 principles</h2>
+          <details class="diagram-jump">
+    <summary>Jump to diagrams</summary>
+    <nav aria-label="Jump to diagrams">
+      <a href="#project-rooms-diagram">4. Project chat structure</a>
+      <a href="#independent-review-diagram">5. Production and independent review</a>
+      <a href="#reusable-workflow-diagram">7. Building a reusable workflow</a>
+      <a href="#review-table">Five-pass review table</a>
+    </nav>
+  </details>
+        </div>
         <div class="audience-switcher">
           <span id="audience-title">Examples for</span>
           <div class="segmented" role="group" aria-labelledby="audience-title">
@@ -116,6 +127,7 @@
   <div class="prose"><p>I separate fact-checking from revision. Smoother wording does not make a claim more accurate. OpenAI also recommends checking important information against reliable sources, since ChatGPT can sound confident while being wrong.</p><ul><li>Fact-checking — compare numbers, dates, quotes, and feature descriptions with original or official sources.</li><li>Revision — fill in missing requirements and adapt the structure and wording to the intended use.</li></ul></div>
 
 
+
   <div class="application-example" data-writing="Check figures and quotations against the original sources, then edit the copy for your readers." data-planning="Confirm opening hours and booking rules, then adjust the trip for travel time and your companions’ preferences." data-coding="Test whether the feature description matches the app, then fix missing functions or awkward screens.">
     <p class="example-label">Example for writing and content</p>
     <p class="example-text">Check figures and quotations against the original sources, then edit the copy for your readers.</p>
@@ -136,6 +148,7 @@
   </div>
   <p class="principle-lead">I often use a “100 questions, 100 answers” approach. AI asks questions one at a time and I answer them, turning a vague idea into concrete requirements.</p>
   <div class="prose"><p>You rarely know all the requirements at the start. Ask AI to clarify gaps that could change the direction. For a trip that could mean budget and transport. For an introduction it could mean the audience and key message. For an app it could mean who will use it and when.</p><p>Adjust the number of questions to the job. Asking about every minor decision can slow things down.</p></div>
+
 
 
   <div class="application-example" data-writing="Ask who will read the piece and what they should feel or do afterward." data-planning="Have AI ask about budget, companions, transport, and must-do activities before planning your trip." data-coding="Start by asking who will use the app, in what situation, and which features they need.">
@@ -160,6 +173,7 @@
   <div class="prose"><p>For writing, ask for the main argument and audience. For an event, ask for the order of preparation and what happens on the day. For an app, ask AI to explain the sequence from the user’s perspective.</p><p>A short summary or table is often enough. Compare it with the original material and look for requirements that were missed or changed.</p></div>
 
 
+
   <div class="application-example" data-writing="Before drafting, ask for three sentences on the argument, audience, and order of ideas." data-planning="Ask for a table from event preparation through wrap-up, then check for missing roles." data-coding="Have AI explain each screen and action from opening the app to completing the task.">
     <p class="example-label">Example for writing and content</p>
     <p class="example-text">Before drafting, ask for three sentences on the argument, audience, and order of ideas.</p>
@@ -180,7 +194,18 @@
   </div>
   <p class="principle-lead">Large jobs can be split into research, planning, production, and review. Small jobs can stay in one chat.</p>
   <div class="prose"><p>For a recurring content project, you might keep separate chats for finding topics, drafting, and reviewing. Share current materials and summaries when another chat needs an update. If several chats edit the same material, decide who owns each part and when to merge the work.</p><ul><li>Purpose — the problem this chat should solve.</li><li>References — the documents and materials it should follow.</li><li>Scope — the deliverable it should create or edit.</li><li>Completion criteria — what to check before the work is done.</li></ul></div>
-  <table class="guide-table">
+  <figure class="guide-diagram" id="project-rooms-diagram" tabindex="-1">
+    <figcaption>Project chat structure</figcaption>
+    <div class="diagram-body">
+    <div class="diagram-node diagram-lead">
+      <strong>Project coordination chat</strong>
+      <span>Manage direction, design, and progress</span>
+    </div>
+    <span class="diagram-arrow" aria-hidden="true">↓</span>
+    <ul class="diagram-teams" role="list"><li class="diagram-node">GUI development</li><li class="diagram-node">Feature development</li><li class="diagram-node">Sequence design</li><li class="diagram-node">Code review</li><li class="diagram-node">Debugging</li><li class="diagram-node">Documentation</li></ul>
+    </div>
+  </figure>
+  <table class="guide-table" id="role-split-table" tabindex="-1">
     <caption>Example · Splitting a content series across four chats</caption>
     <thead><tr><th scope="col">Chat</th><th scope="col">Responsibility</th></tr></thead>
     <tbody>
@@ -211,6 +236,19 @@
   </div>
   <p class="principle-lead">Review writing from the reader’s point of view and plans from the perspective of the person who will carry them out.</p>
   <div class="prose"><p>Give the reviewer the original requirements, current deliverable, and evidence needed to assess it. You can use another chat or AI, or specify separate criteria in the same conversation.</p><p>A reviewer’s claims also need checking. Several AIs agreeing is insufficient by itself. Verify facts against original sources and usefulness by trying the result.</p></div>
+  <figure class="guide-diagram" id="independent-review-diagram" tabindex="-1">
+    <figcaption>Production and independent review</figcaption>
+    <div class="diagram-body">
+    <ol class="diagram-sequence" role="list">
+      <li class="diagram-node"><strong>AI 1</strong>Produce</li>
+      <li class="diagram-node"><strong>AI 2</strong>Review independently</li>
+      <li class="diagram-node"><strong>AI 3</strong>Revise and improve</li>
+    </ol>
+    <div class="diagram-review-links" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span class="diagram-arrow diagram-review-arrow" aria-hidden="true">↓</span>
+    <p class="diagram-node diagram-lead"><strong>A person makes the final decision</strong></p>
+    </div>
+  </figure>
 
 
   <div class="application-example" data-writing="Give the reviewer the intended reader and purpose, then ask it to distinguish factual errors from matters of style." data-planning="Review the event plan as a first-time attendee and look for gaps in instructions, timing, or supplies." data-coding="Provide the expected app flow and ask for the location, reproduction steps, and evidence for any issue.">
@@ -235,6 +273,7 @@
   <div class="prose"><p>A travel note could list confirmed plans and what you still need to book. A content project could record the chosen topic and research still to do. Share the note and the relevant material when starting a new chat or task, and keep the record current.</p><p>Codex users can put recurring instructions in AGENTS.md and track project progress in a separate note.</p><ul><li>Purpose — the problem this project solves.</li><li>Decisions and reasons — what you chose and why.</li><li>Status — completed, in progress, and open items.</li><li>Next steps — the next concrete actions.</li><li>References — relevant files, current versions, and update dates.</li></ul></div>
 
 
+
   <div class="application-example" data-writing="Log the audience, main claim, verified sources, and next edit in an editorial note." data-planning="Separate confirmed plans and bookings from decisions still open." data-coding="Record implemented features, checks you ran, open issues, and files to change next.">
     <p class="example-label">Example for writing and content</p>
     <p class="example-text">Log the audience, main claim, verified sources, and next edit in an editorial note.</p>
@@ -255,6 +294,18 @@
   </div>
   <p class="principle-lead">I call a reusable set of working instructions an “engine.” It can capture writing standards, research steps, or an event checklist.</p>
   <div class="prose"><p>Start with a short document. As you use it again, fix rules that do not fit and add examples where needed. Codex skills can bundle instructions, reference material, and scripts into reusable procedures.</p><ul><li>Who the work is for and what it should accomplish.</li><li>What materials and real experience to provide.</li><li>How drafts should be reviewed.</li><li>How to handle statements that need fact-checking.</li><li>Examples of a good result.</li></ul></div>
+  <figure class="guide-diagram" id="reusable-workflow-diagram" tabindex="-1">
+    <figcaption>Building a reusable workflow</figcaption>
+    <div class="diagram-body">
+    <ol class="diagram-sequence diagram-vertical" role="list">
+      <li class="diagram-node">Collect strong examples</li>
+      <li class="diagram-node">Find common patterns and factors behind their success</li>
+      <li class="diagram-node">Extract working rules and evaluation criteria</li>
+      <li class="diagram-node">Build a reusable workflow</li>
+      <li class="diagram-node">Apply and test it with another AI</li>
+    </ol>
+    </div>
+  </figure>
 
 
   <div class="application-example" data-writing="Collect audience notes, tone, fact-checking rules, and good examples into a writing guide." data-planning="Save the schedule, roles, supplies, and debrief checks for the next event." data-coding="Capture the feature brief, implementation scope, and checks you can reuse for the next app feature.">
@@ -279,6 +330,7 @@
   <div class="prose"><p>For travel it may be rain or a schedule change. For an event it may be a late delivery. In research it may be a missing source, and in an app it may be failed input or saving.</p><p>Focus on problems likely to matter for this job and decide what to check in advance and how to respond.</p></div>
 
 
+
   <div class="application-example" data-writing="Decide whether to hold a quotation without a source or replace it with a supported statement." data-planning="Set a backup schedule and choose whom to contact first if it rains or supplies arrive late." data-coding="Check what the app should do for empty input, a failed save, and a double click.">
     <p class="example-label">Example for writing and content</p>
     <p class="example-text">Decide whether to hold a quotation without a source or replace it with a supported statement.</p>
@@ -299,6 +351,7 @@
   </div>
   <p class="principle-lead">When I merged two projects, I worried that duplicate or growing code would make it hard for me to understand and edit.</p>
   <div class="prose"><p>Documents should make the essentials easy to find, plans should show the next step, and apps should make key features and their order clear. For an app built with AI, record how to use key features and what to include in a bug report.</p><p>After simplifying, verify that important information and features are still there. Revisit what to keep as the project grows.</p></div>
+
 
 
   <div class="application-example" data-writing="Remove repeated points while keeping evidence and explanations your readers need." data-planning="Organize the plan around owners, tasks, and deadlines so the next action is easy to find." data-coding="Document how to use key features, diagnose issues, and request a precise fix.">
@@ -322,6 +375,7 @@
   <p class="principle-lead">Set completion criteria before starting. I built a simulator for one software project so I could see issues firsthand.</p>
   <div class="prose"><p>Read, follow, click, or play back the result as appropriate. If you find a problem, report where it happened, what you did, what happened, and what you expected.</p><ul><li>Research — check the source supports the claim and is current enough.</li><li>Report — see whether readers understand the point, evidence, and next action.</li><li>Trip or event — verify time, budget, bookings, and supplies.</li><li>App or website — follow the real flow and check input, saving, and navigation.</li><li>Audio or video — play the material before and after the edit.</li></ul></div>
 
+
   <figure class="simulator-example">
     <a href="../simulator-example.png" target="_blank" rel="noopener" aria-label="View the simulator image full size (opens in a new tab)">
       <img src="../simulator-example.png" width="1004" height="420" loading="lazy" decoding="async" alt="Simulator screen showing equipment zones and two transfer robots">
@@ -329,6 +383,15 @@
     </a>
     <figcaption>This simulator shows the standby status of the robots and the equipment status in each zone.</figcaption>
   </figure>
+  <details class="diagram-jump">
+    <summary>Jump to diagrams</summary>
+    <nav aria-label="Jump to diagrams">
+      <a href="#project-rooms-diagram">4. Project chat structure</a>
+      <a href="#independent-review-diagram">5. Production and independent review</a>
+      <a href="#reusable-workflow-diagram">7. Building a reusable workflow</a>
+      <a href="#review-table">Five-pass review table</a>
+    </nav>
+  </details>
   <div class="application-example" data-writing="Ask a first-time reader to identify the main point and what they should do next." data-planning="Walk through the schedule from the start and check travel time, bookings, budget, and supplies." data-coding="Use the app like a first-time visitor, compare input, saving, and navigation with expectations, and record what you tested.">
     <p class="example-label">Example for writing and content</p>
     <p class="example-text">Ask a first-time reader to identify the main point and what they should do next.</p>
@@ -348,7 +411,7 @@
     <section class="reading-section shell" id="review" aria-labelledby="review-title">
       <h2 id="review-title">Five review passes</h2>
       <p>I suggest these five checks based on my own experience.</p>
-      <table class="guide-table" aria-labelledby="review-title">
+      <table class="guide-table" id="review-table" aria-labelledby="review-title" tabindex="-1">
         <thead>
           <tr><th scope="col">Pass</th><th scope="col">What to check</th></tr>
         </thead>
@@ -415,6 +478,8 @@ Return the final version, a short list of major edits by pass, and what remains 
       <details class="info-details" id="release-notes">
         <summary>Release notes</summary>
         <div class="details-content">
+          <p><strong>v1.1.2 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
+          <p>Added diagrams to principles 4, 5, and 7 for project chats, independent review, and building a reusable workflow.</p>
           <p><strong>v1.1.1 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
           <p>Added a table for splitting work across chats in principle 4, a simulator screenshot in principle 10, and a table for the five review passes.</p>
           <p><strong>v1.1 · <time datetime="2026-12-04">2026-12-04</time></strong></p>

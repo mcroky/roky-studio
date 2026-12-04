@@ -85,6 +85,16 @@ h1 { max-width: 53rem; margin: 0 0 1rem; font-size: clamp(1.9rem, 4.1vw, 2.8rem)
 .guide-section { padding-block: 1.6rem 3.5rem; }
 .section-intro { display: flex; align-items: center; justify-content: space-between; gap: .65rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); letter-spacing: -.02em; margin: 0; }
+.guide-heading { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 0 .75rem; }
+.diagram-jump { position: relative; width: max-content; max-width: 100%; font-size: .875rem; }
+.diagram-jump summary { display: flex; align-items: center; gap: .35rem; min-height: 44px; color: var(--blue); cursor: pointer; list-style: none; }
+.diagram-jump summary::-webkit-details-marker { display: none; }
+.diagram-jump summary::after { content: "▾"; }
+.diagram-jump[open] summary::after { content: "▴"; }
+.diagram-jump nav { position: absolute; z-index: 2; inset-block-start: 100%; inset-inline-start: 0; width: min(16rem, calc(100vw - 2rem)); padding: .25rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+.guide-heading .diagram-jump { position: static; }
+.diagram-jump nav a { display: flex; align-items: center; min-height: 44px; padding: .35rem .55rem; line-height: 1.4; }
+.diagram-jump nav a:hover { background: var(--blue-soft); }
 .audience-switcher { display: flex; align-items: center; flex-wrap: wrap; gap: 0 .75rem; font-size: .875rem; }
 .audience-switcher > span { color: var(--muted); }
 .segmented { display: flex; gap: .2rem; flex-wrap: wrap; }
@@ -129,6 +139,25 @@ h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); letter-spacing: -.02em; margin: 0
 .prompt-box blockquote { margin: 0; white-space: pre-line; }
 .source-inline { margin: .65rem 0 0; font-size: .875rem; color: var(--muted); }
 .source-inline a { display: inline-flex; align-items: center; min-height: 44px; margin-inline-end: .5rem; }
+.guide-diagram { margin: 1.25rem 0; }
+.guide-diagram figcaption { margin-bottom: .5rem; font-weight: 650; }
+.diagram-body { padding: 1rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); text-align: center; line-height: 1.45; }
+.diagram-node { display: grid; place-content: center; gap: .2rem; margin: 0; padding: .55rem .65rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+.diagram-node span { color: var(--muted); font-size: .875rem; }
+.diagram-lead { width: fit-content; max-width: 100%; margin-inline: auto; padding-inline: 1rem; background: var(--blue-soft); border-color: var(--blue); }
+.diagram-arrow { display: block; color: var(--blue); line-height: 1.5; font-size: 1.125rem; }
+.diagram-teams, .diagram-sequence { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; text-align: center; }
+.diagram-teams { gap: .5rem; }
+.diagram-sequence { gap: 1.5rem; }
+.diagram-sequence li { position: relative; }
+.diagram-sequence li:not(:last-child)::after { content: "→"; position: absolute; inset-inline-end: -1.3rem; inset-block-start: 50%; transform: translateY(-50%); color: var(--blue); }
+.diagram-vertical { grid-template-columns: 1fr; }
+.diagram-vertical li:not(:last-child)::after { content: "↓"; inset: auto 0 -1.5rem; transform: none; }
+.diagram-review-links { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; height: 1.25rem; }
+.diagram-review-links::after { content: ""; position: absolute; inset-inline: calc((100% - 3rem) / 6); inset-block-start: .625rem; border-block-start: 1px solid var(--blue); }
+.diagram-review-links span { justify-self: center; width: 1px; height: .625rem; background: var(--blue); }
+.diagram-review-links span:nth-child(2) { height: 100%; }
+.diagram-review-arrow { display: none; }
 .reading-section { max-width: 47rem; border-top: 1px solid var(--line); padding-block: 2rem; }
 .reading-section h2 { margin: 0 0 .7rem; }
 .reading-section > p { color: var(--muted); margin: 0 0 .8rem; }
@@ -182,9 +211,22 @@ h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); letter-spacing: -.02em; margin: 0
   .document-intro { padding-block: 1.4rem 1.15rem; }
   .guide-section { padding-top: 1.2rem; }
   .section-intro { margin-bottom: .85rem; }
+  .guide-heading { column-gap: .5rem; }
+  .guide-heading h2 { font-size: 1.25rem; }
   .audience-switcher { align-items: flex-start; flex-direction: column; }
   .segmented button { padding-inline: .5rem; }
   .guide-table th, .guide-table td { padding: .65rem .45rem; }
   .guide-table th:first-child { width: 36%; }
+  .diagram-body { padding: .75rem; }
+  .diagram-teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .diagram-sequence { grid-template-columns: 1fr; }
+  .diagram-sequence li:not(:last-child)::after { content: "↓"; inset: auto 0 -1.5rem; transform: none; }
+  .diagram-review-links { display: none; }
+  .diagram-review-arrow { display: block; }
   .footer-inner > div { width: 100%; margin-left: 0; }
+}
+@media (max-width: 360px) {
+  .document-intro { padding-bottom: .85rem; }
+  .guide-section { padding-top: 1rem; }
+  .section-intro, .mobile-toc { margin-bottom: .65rem; }
 }

@@ -3,6 +3,7 @@ import { guide as korean } from '../ai-guide/content.mjs';
 import { guide as english } from '../ai-guide/content.en.mjs';
 import { guide as japanese } from '../ai-guide/content.ja.mjs';
 import { guide as chinese } from '../ai-guide/content.zh-cn.mjs';
+import { diagrams } from '../ai-guide/diagrams.mjs';
 import { ui } from '../ai-guide/ui.mjs';
 import { localeHref, locales } from './ai-guide-locales.mjs';
 
@@ -14,6 +15,41 @@ const template = await readFile(new URL('index.template.html', directory), 'utf8
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escape = value => String(value).replace(/[&<>"']/g, char => entities[char]);
 const copyIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
+
+function guideDiagrams({ rooms, review, workflow }) {
+  return [
+    {
+      principle: 4,
+      id: 'project-rooms-diagram',
+      title: rooms.title,
+      body: `<div class="diagram-node diagram-lead">
+      <strong>${escape(rooms.lead)}</strong>
+      <span>${escape(rooms.leadDetail)}</span>
+    </div>
+    <span class="diagram-arrow" aria-hidden="true">↓</span>
+    <ul class="diagram-teams" role="list">${rooms.teams.map(team => `<li class="diagram-node">${escape(team)}</li>`).join('')}</ul>`
+    },
+    {
+      principle: 5,
+      id: 'independent-review-diagram',
+      title: review.title,
+      body: `<ol class="diagram-sequence" role="list">
+      ${review.steps.map((step, index) => `<li class="diagram-node"><strong>AI ${index + 1}</strong>${escape(step)}</li>`).join('\n      ')}
+    </ol>
+    <div class="diagram-review-links" aria-hidden="true"><span></span><span></span><span></span></div>
+    <span class="diagram-arrow diagram-review-arrow" aria-hidden="true">↓</span>
+    <p class="diagram-node diagram-lead"><strong>${escape(review.outcome)}</strong></p>`
+    },
+    {
+      principle: 7,
+      id: 'reusable-workflow-diagram',
+      title: workflow.title,
+      body: `<ol class="diagram-sequence diagram-vertical" role="list">
+      ${workflow.steps.map(step => `<li class="diagram-node">${escape(step)}</li>`).join('\n      ')}
+    </ol>`
+    }
+  ];
+}
 
 function render(lang) {
   const content = guides[lang];
@@ -46,8 +82,22 @@ function render(lang) {
   if (!content.fullPrompt || sources.some(source => !source.title)) throw new Error(`${lang}: incomplete references or review prompt`);
 
   const number = id => String(id).padStart(2, '0');
+  const figures = guideDiagrams(diagrams[lang]);
+  const figureByPrinciple = new Map(figures.map(({ principle, id, title, body }) => [principle, `<figure class="guide-diagram" id="${id}" tabindex="-1">
+    <figcaption>${escape(title)}</figcaption>
+    <div class="diagram-body">
+    ${body}
+    </div>
+  </figure>`]));
+  const diagramLinks = `<details class="diagram-jump">
+    <summary>${escape(labels.diagramLinksTitle)}</summary>
+    <nav aria-label="${escape(labels.diagramLinksTitle)}">
+      ${figures.map(({ principle, id, title }) => `<a href="#${id}">${principle}. ${escape(title)}</a>`).join('\n      ')}
+      <a href="#review-table">${escape(labels.reviewTableLink)}</a>
+    </nav>
+  </details>`;
   const roleSplit = content.roleSplitExample;
-  const roleTable = `<table class="guide-table">
+  const roleTable = `<table class="guide-table" id="role-split-table" tabindex="-1">
     <caption>${escape(roleSplit.caption)}</caption>
     <thead><tr>${roleSplit.columns.map(label => `<th scope="col">${escape(label)}</th>`).join('')}</tr></thead>
     <tbody>
@@ -80,8 +130,9 @@ function render(lang) {
   </div>
   <p class="principle-lead">${escape(lead)}</p>
   <div class="prose">${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}${bulletList}</div>
+  ${figureByPrinciple.get(id) ?? ''}
   ${id === 4 ? roleTable : ''}
-  ${id === 10 ? simulatorFigure : ''}
+  ${id === 10 ? `${simulatorFigure}\n  ${diagramLinks}` : ''}
   <div class="application-example" ${exampleData}>
     <p class="example-label">${escape(audienceLabels.writing)}</p>
     <p class="example-text">${escape(examples.writing)}</p>
@@ -115,6 +166,7 @@ function render(lang) {
     MESSAGES: JSON.stringify(messages).replaceAll('<', '\\u003c'),
     ALTERNATES: alternateLinks,
     LOCALE_LINKS: languageLinks,
+    DIAGRAM_LINKS: diagramLinks,
     MOBILE_TOC: `<div class="mobile-toc"><label for="principle-select">${escape(labels.jump)}
         <select id="principle-select">
           ${options}
