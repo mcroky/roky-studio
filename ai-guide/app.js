@@ -5,7 +5,18 @@
   let toastTimer;
   let authorizedCopy = null;
   const copiedTimers = new WeakMap();
-  const audienceLabels = { writing: '글 · 콘텐츠에 적용하기', planning: '일상 · 기획에 적용하기', coding: '앱 · 바이브코딩에 적용하기' };
+  const messages = JSON.parse(document.getElementById('guide-messages').textContent);
+  const { audienceLabels } = messages;
+  const languageMenu = document.querySelector('.language-menu');
+  const languageLinks = [...languageMenu.querySelectorAll('[data-locale-href]')];
+
+  function updateLanguageLinks() {
+    for (const link of languageLinks) {
+      link.href = link.dataset.localeHref + location.hash;
+    }
+  }
+  updateLanguageLinks();
+  addEventListener('hashchange', updateLanguageLinks);
 
   function notify(message) {
     clearTimeout(toastTimer);
@@ -20,7 +31,7 @@
     if (authorizedCopy !== null && event.clipboardData) {
       event.clipboardData.setData('text/plain', authorizedCopy);
     } else {
-      notify('본문 복사는 제한되어 있어요. 프롬프트 복사 버튼을 이용해 주세요.');
+      notify(messages.bodyCopy);
     }
   });
   document.addEventListener('cut', event => event.preventDefault());
@@ -77,15 +88,15 @@
       try {
         await copyPrompt(text);
         clearTimeout(copiedTimers.get(button));
-        label.textContent = '복사했어요';
+        label.textContent = messages.copied;
         button.classList.add('is-copied');
-        notify('요청문을 복사했어요. 사용 중인 AI에 붙여 넣어 보세요.');
+        notify(messages.copySuccess);
         copiedTimers.set(button, setTimeout(() => {
           label.textContent = originalLabel;
           button.classList.remove('is-copied');
         }, 2200));
       } catch (_) {
-        notify('복사하지 못했어요. 브라우저의 클립보드 권한을 확인한 뒤 다시 눌러 주세요.');
+        notify(messages.copyError);
       } finally {
         copying = false;
         button.removeAttribute('aria-busy');
@@ -110,7 +121,7 @@
   function setTheme(theme, save = true) {
     root.dataset.theme = theme;
     themeButton.setAttribute('aria-pressed', String(theme === 'dark'));
-    themeButton.setAttribute('aria-label', theme === 'dark' ? '밝은 화면으로 변경' : '어두운 화면으로 변경');
+    themeButton.setAttribute('aria-label', theme === 'dark' ? messages.light : messages.dark);
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#101725' : '#f7f8fc';
     if (save) {
       try { localStorage.setItem('rokyAiGuideTheme', theme); } catch (_) {}
@@ -129,17 +140,24 @@
   function closeMenu() {
     mobileMenu.hidden = true;
     menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', '메뉴 열기');
+    menuButton.setAttribute('aria-label', messages.openMenu);
   }
   menuButton.addEventListener('click', () => {
     const opening = mobileMenu.hidden;
     mobileMenu.hidden = !opening;
     menuButton.setAttribute('aria-expanded', String(opening));
-    menuButton.setAttribute('aria-label', opening ? '메뉴 닫기' : '메뉴 열기');
+    menuButton.setAttribute('aria-label', opening ? messages.closeMenu : messages.openMenu);
   });
   mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !mobileMenu.hidden) { closeMenu(); menuButton.focus(); }
+    if (event.key !== 'Escape') return;
+    if (languageMenu.open) {
+      languageMenu.open = false;
+      languageMenu.querySelector('summary').focus();
+    } else if (!mobileMenu.hidden) {
+      closeMenu();
+      menuButton.focus();
+    }
   });
 
   const reviewTabs = [...document.querySelectorAll('[role="tab"][data-review]')];
