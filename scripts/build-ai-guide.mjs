@@ -54,8 +54,8 @@ function guideDiagrams({ rooms, review, workflow }) {
 function render(lang) {
   const content = guides[lang];
   const labels = ui[lang];
-  const { audienceLabels, dark, light, openMenu, closeMenu, bodyCopy, copied, copySuccess, copyError } = labels;
-  const messages = { audienceLabels, dark, light, openMenu, closeMenu, bodyCopy, copied, copySuccess, copyError };
+  const { dark, light, openMenu, closeMenu, bodyCopy, copied, copySuccess, copyError } = labels;
+  const messages = { dark, light, openMenu, closeMenu, bodyCopy, copied, copySuccess, copyError };
   const canonical = publicUrl + locales[lang];
   const assetRoot = locales[lang] ? '../' : '';
   const values = { ...labels, lang, canonical, assetRoot, studioRoot: assetRoot + '../', intro: content.intro, title: content.title };
@@ -64,14 +64,16 @@ function render(lang) {
     throw new Error(`${lang}: expected ten principles and five review stages`);
   }
   const principles = content.principles.map((item, index) => {
-    const { id, sourceIds } = korean.principles[index];
+    const { id } = korean.principles[index];
     for (const field of ['title', 'shortTitle', 'lead', 'prompt']) {
       if (!item[field]) throw new Error(`${lang}: missing ${field} for principle ${id}`);
     }
-    for (const audience of Object.keys(audienceLabels)) {
-      if (!item.examples[audience]) throw new Error(`${lang}: missing ${audience} example for principle ${id}`);
+    const promptCount = item.body.filter(block => block.kind === 'prompt').length;
+    const reviewCount = item.body.filter(block => block.kind === 'review').length;
+    if (promptCount !== 1 || reviewCount !== (id === 1 ? 1 : 0)) {
+      throw new Error(`${lang}: incorrect prompt or review placement for principle ${id}`);
     }
-    return { ...item, id, sourceIds };
+    return { ...item, id };
   });
   if (new Set(principles.map(item => item.id)).size !== 10) throw new Error('Duplicate principle IDs');
 
@@ -118,42 +120,60 @@ function render(lang) {
   const options = principles.map(({ id, shortTitle }) =>
     `<option value="principle-${id}">${id}. ${escape(shortTitle)}</option>`
   ).join('\n          ');
+  const reviewRows = content.reviewSteps.map((step, index) => {
+    const stage = escape(labels.reviewStage.replace('{number}', index + 1));
+    return `<tr>
+        <th scope="row"><span class="review-stage">${stage}</span>${escape(step.label)}</th>
+        <td>${escape(step.question)}</td>
+      </tr>`;
+  }).join('\n      ');
+  const reviewTable = `<section class="article-review" id="review" aria-labelledby="review-title">
+    <h4 id="review-title">${escape(labels.review)}</h4>
+    ${content.reviewIntro.map(text => `<p>${escape(text)}</p>`).join('')}
+    <table class="guide-table" id="review-table" aria-labelledby="review-title" tabindex="-1">
+      <thead><tr><th scope="col">${escape(labels.reviewStageColumn)}</th><th scope="col">${escape(labels.reviewCheckColumn)}</th></tr></thead>
+      <tbody>${reviewRows}</tbody>
+    </table>
+  </section>`;
   const articles = principles.map(item => {
-    const { id, title, lead, paragraphs, bullets, examples, prompt, sourceIds } = item;
-    const exampleData = Object.entries(examples).map(([key, value]) => `data-${key}="${escape(value)}"`).join(' ');
-    const bulletList = bullets.length ? `<ul>${bullets.map(text => `<li>${escape(text)}</li>`).join('')}</ul>` : '';
-    const references = sourceIds.map(id => `<a href="#source-${id}">${escape(sources.find(source => source.id === id).title)}</a>`).join(' ');
+    const { id, title, lead, body, prompt } = item;
+    const promptBox = `<div class="prompt-box">
+    <div class="prompt-box-top">
+      <span class="prompt-box-label">${escape(labels.tryPrompt)}</span>
+      <button class="copy-button" type="button" data-copy-target="prompt-${id}" aria-label="${escape(labels.copyFor.replace('{number}', id))}">${copyIcon}<span>${escape(labels.copyPrompt)}</span></button>
+    </div>
+    <blockquote id="prompt-${id}" data-prompt>${escape(prompt)}</blockquote>
+  </div>`;
+    const renderedBody = body.map(block => {
+      if (typeof block === 'string') return `<p>${escape(block)}</p>`;
+      if (Array.isArray(block)) return `<ul>${block.map(text => `<li>${escape(text)}</li>`).join('')}</ul>`;
+      switch (block.kind) {
+        case 'terms':
+          return `<dl class="document-terms">${block.rows.map(([term, description]) => `<div><dt>${escape(term)}</dt><dd>${escape(description)}</dd></div>`).join('')}</dl>`;
+        case 'source': {
+          const source = sources.find(source => source.id === block.id);
+          if (!source) throw new Error(`${lang}: unknown reference ${block.id}`);
+          return `<p>${escape(block.text)}</p><p class="source-inline"><a href="#source-${block.id}">${escape(source.title)}</a></p>`;
+        }
+        case 'review':
+          return reviewTable;
+        case 'prompt':
+          return [figureByPrinciple.get(id), id === 4 ? roleTable : '', promptBox].filter(Boolean).join('\n    ');
+        default:
+          throw new Error(`${lang}: unknown document block for principle ${id}`);
+      }
+    }).join('\n    ');
     return `<article class="principle" id="principle-${id}" aria-labelledby="principle-heading-${id}">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">${number(id)}</span>
     <h3 id="principle-heading-${id}" tabindex="-1">${escape(title)}</h3>
   </div>
   <p class="principle-lead">${escape(lead)}</p>
-  <div class="prose">${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}${id === 10 ? `\n  ${simulatorFigure}\n  ${diagramLinks}\n  ` : ''}${bulletList}</div>
-  ${figureByPrinciple.get(id) ?? ''}
-  ${id === 4 ? roleTable : ''}
-  <div class="application-example" ${exampleData}>
-    <p class="example-label">${escape(audienceLabels.writing)}</p>
-    <p class="example-text">${escape(examples.writing)}</p>
+  <div class="prose">
+    ${id === 10 ? `${simulatorFigure}\n    ${diagramLinks}\n    ` : ''}${renderedBody}
   </div>
-  <div class="prompt-box">
-    <div class="prompt-box-top">
-      <span class="prompt-box-label">${escape(labels.tryPrompt)}</span>
-      <button class="copy-button" type="button" data-copy-target="prompt-${id}" aria-label="${escape(labels.copyFor.replace('{number}', id))}">${copyIcon}<span>${escape(labels.copyPrompt)}</span></button>
-    </div>
-    <blockquote id="prompt-${id}" data-prompt>${escape(prompt)}</blockquote>
-  </div>
-  ${references ? `<p class="source-inline">${references}</p>` : ''}
 </article>`;
   }).join('\n');
-  const reviewRows = content.reviewSteps.map((step, index) => {
-    const stage = escape(labels.reviewStage.replace('{number}', index + 1));
-    return `<tr>
-            <th scope="row"><span class="review-stage">${stage}</span>${escape(step.label)}</th>
-            <td>${escape(step.question)}</td>
-          </tr>`;
-  }).join('\n          ');
-  const [reviewLead, ...reviewNotes] = content.reviewIntro;
   const languageLinks = languages.map(target => {
     const href = localeHref(lang, target);
     return `<a href="${href}" data-locale-href="${href}" lang="${target}" hreflang="${target}"${lang === target ? ' aria-current="page"' : ''}>${escape(ui[target].languageName)}</a>`;
@@ -173,9 +193,6 @@ function render(lang) {
       </label></div>`,
     TOC: `<ol class="toc-list">\n              ${toc}\n            </ol>`,
     PRINCIPLES: articles,
-    REVIEW_LEAD: `<p>${escape(reviewLead)}</p>`,
-    REVIEW_ROWS: reviewRows,
-    REVIEW_NOTES: reviewNotes.map(text => `<p>${escape(text)}</p>`).join('\n      '),
     COPY_ICON: copyIcon,
     FULL_PROMPT: escape(content.fullPrompt),
     SOURCES: `<ol class="source-list">${sources.map(source => `<li id="source-${source.id}"><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer"><span>${source.id}.</span>${escape(source.title)}</a></li>`).join('')}</ol>`,

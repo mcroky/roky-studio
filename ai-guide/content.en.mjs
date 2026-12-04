@@ -1,76 +1,101 @@
-import { principle, reviewStep } from './localized-content.mjs';
+import { principle, promptBlock, reviewBlock, reviewStep, source, terms } from './localized-content.mjs';
 
 export const guide = {
   title: '10 ways to use AI more effectively',
   intro: 'Over six months, I worked on a wide range of personal and professional projects, from writing, research, and travel planning to making content, organizing work, and building apps. I put this guide together so anyone making something with AI can apply what I learned to their own work.',
   principles: [
     principle('Review and refine', 'Review and refine the first answer in 3–5 passes',
-      'In my experience, the first answer usually needed another three to five passes.',
-      ['I separate fact-checking from revision. Smoother wording does not make a claim more accurate. OpenAI also recommends checking important information against reliable sources, since ChatGPT can sound confident while being wrong.'],
-      ['Fact-checking — compare numbers, dates, quotes, and feature descriptions with original or official sources.', 'Revision — fill in missing requirements and adapt the structure and wording to the intended use.'],
-      'Check the facts and evidence first. Then look for omissions and exceptions. Polish the wording last. Make the necessary changes at each step and briefly tell me what you changed and what remains unverified.',
-      ['Check figures and quotations against the original sources, then edit the copy for your readers.', 'Confirm opening hours and booking rules, then adjust the trip for travel time and your companions’ preferences.', 'Test whether the feature description matches the app, then fix missing functions or awkward screens.']),
+      'In my experience, I usually needed three to five more passes to check and improve the first answer. It helps to separate fact-checking from revision.',
+      [
+        ['Fact-checking — compare numbers, dates, quotes, and feature descriptions with original or official sources.', 'Revision — fill in missing requirements and adjust the structure and language for the intended use.'],
+        'Smoother wording does not mean the facts have been checked.',
+        source(1, 'OpenAI also recommends checking important information against trustworthy sources because ChatGPT can sound confident while being wrong.'),
+        reviewBlock,
+        'What matters is changing what you check and the evidence you use. Getting the same answer after repeatedly asking AI “Are you sure?” adds no independent evidence.',
+        'Adjust the number of passes to the complexity and importance of the work. Finish once you have checked the necessary conditions and evidence. Mark what you could not confirm as unverified. Keep what already works.',
+        promptBlock
+      ],
+      'Check the facts and evidence first. Then look for omissions and exceptions. Polish the wording last. Make the necessary changes at each step and briefly tell me what you changed and what remains unverified.'),
     principle('Ask clarifying questions', 'Have AI ask about anything you have left unclear',
-      'I often use a “100 questions, 100 answers” approach. AI asks questions one at a time and I answer them, turning a vague idea into concrete requirements.',
-      ['You rarely know all the requirements at the start. Ask AI to clarify gaps that could change the direction. For a trip that could mean budget and transport. For an introduction it could mean the audience and key message. For an app it could mean who will use it and when.', 'Adjust the number of questions to the job. Asking about every minor decision can slow things down.'],
-      [],
-      'Ask me one question at a time, starting with unclear requirements that could materially change the direction or outcome. Keep what we have already decided. For minor choices, make a reasonable assumption, state it, and proceed.',
-      ['Ask who will read the piece and what they should feel or do afterward.', 'Have AI ask about budget, companions, transport, and must-do activities before planning your trip.', 'Start by asking who will use the app, in what situation, and which features they need.']),
+      'I often use a “100 questions, 100 answers” approach. AI asks one question at a time and I answer, turning a vague idea into concrete requirements. The number of questions depends on the task.',
+      [
+        'It is hard to explain every requirement at the start of a complex task. Have AI ask first about the gaps that might change the direction.',
+        'For a trip, that could be budget, companions, and transport. For an introduction, ask about the audience and what you want to say. For an app, start with who will use it and in what situation.',
+        'Focus on conditions that affect decisions. Asking about every minor choice can slow the work down.',
+        promptBlock
+      ],
+      'Ask me one question at a time, starting with unclear requirements that could substantially change the direction or result. Keep what we have already decided. For small choices, make a reasonable assumption, state it, and proceed.'),
     principle('Check understanding', 'Ask AI to explain what it understood before starting',
-      'After sharing the material, check what AI understood. Questions fill in missing information. A recap shows how AI interpreted your intent.',
-      ['For writing, ask for the main argument and audience. For an event, ask for the order of preparation and what happens on the day. For an app, ask AI to explain the sequence from the user’s perspective.', 'A short summary or table is often enough. Compare it with the original material and look for requirements that were missed or changed.'],
-      [],
-      'Explain the task I described in plain language. Use a table or flowchart if helpful. Separate confirmed requirements, assumptions you made, and points we still need to check.',
-      ['Before drafting, ask for three sentences on the argument, audience, and order of ideas.', 'Ask for a table from event preparation through wrap-up, then check for missing roles.', 'Have AI explain each screen and action from opening the app to completing the task.']),
+      'After sharing material, check what AI understood. Questions fill gaps in the information. A recap shows how it understood your intent.',
+      [
+        'For writing, ask for the main argument and audience. For an event, ask for the preparation and order of activities on the day. For an app, ask for the sequence a user follows.',
+        'A short summary or table can be enough.',
+        promptBlock,
+        'Set the original material beside the explanation and check for requirements that were missed or changed.'
+      ],
+      'Explain the task I described in plain language. Use a table or flowchart if helpful. Separate confirmed requirements, assumptions you made, and requirements that still need checking.'),
     principle('Divide responsibilities', 'Split large projects by task and assign each chat a scope',
-      'Large jobs can be split into research, planning, production, and review. Small jobs can stay in one chat.',
-      ['For a recurring content project, you might keep separate chats for finding topics, drafting, and reviewing. Share current materials and a summary when another chat needs an update. If several chats edit the same material, decide who owns each part and when to merge the work.',
-        'For a series, pass the audience, purpose, and agreed outline from the planning chat to the drafting chat. Then give the review chat the current draft, original sources for quotations, and any sentences whose sources still need checking.',
-        'Have the review chat note the location of each issue and its supporting evidence. The drafting chat can then find the exact passage and follow up on any open questions about sources.'],
-      ['Purpose — the problem this chat should solve.', 'References — the documents and materials it should follow.', 'Scope — the deliverable it should create or edit.', 'Completion criteria — what to check before the work is done.'],
-      'Summarize the scope of this chat and the shared materials it needs. After finishing, record what changed and how it affects other work.',
-      ['Split a series into planning, drafting, and fact-checking. Share the same audience and style guidance.', 'Divide event work into schedule, budget, and notices. Share dates and confirmed decisions in a common note.', 'Assign planning, design, development, and review so several chats do not edit the same files at once.']),
+      'Large jobs can be split into research, planning, production, and review. For a recurring content project, you might keep separate chats for choosing topics, writing drafts, and reviewing content. Small jobs can stay in one chat.',
+      [
+        'Decide these four things for every chat:',
+        ['Purpose — the problem this chat should solve.', 'References — the current documents and materials it should follow.', 'Scope — the deliverable it should create or edit.', 'Completion criteria — what to check before the work is done.'],
+        'When another chat needs an update, share the latest material and a summary. If several chats edit the same material, decide who owns each part and when to merge the work.',
+        promptBlock
+      ],
+      'Summarize the scope of this chat and the shared materials it needs. After finishing, record what changed and how it affects other work.'),
     principle('Separate making and review', 'Separate production from review',
-      'Review writing from the reader’s point of view and plans from the perspective of the person who will carry them out.',
-      ['Give the reviewer the original requirements, current deliverable, and evidence needed to assess it. You can use another chat or AI, or specify separate criteria in the same conversation.', 'A reviewer’s claims also need checking. Several AIs agreeing is insufficient by itself. Verify facts against original sources and usefulness by trying the result.'],
-      [],
-      'Compare this result with the original requirements. For every finding, give the location and evidence. Separate ① confirmed errors, ② points that need checking, and ③ optional improvements. Say so if you find no issues.',
-      ['Give the reviewer the intended reader and purpose, then ask it to distinguish factual errors from matters of style.', 'Review the event plan as a first-time attendee and look for gaps in instructions, timing, or supplies.', 'Provide the expected app flow and ask for the location, reproduction steps, and evidence for any issue.']),
+      'Review writing from the reader’s point of view and plans from the perspective of the person who will carry them out. Give the reviewer the original requirements, current deliverable, and evidence needed to make a judgment. Use another chat or AI, or specify separate review criteria in the same conversation.',
+      [
+        promptBlock,
+        'The reviewer’s claims also need checking. Treating an unproven suspicion as a confirmed error can lead to unnecessary changes.',
+        'Check facts against original sources and usefulness against the actual result, even when several AIs agree.'
+      ],
+      'Compare this result with the original requirements. Give the location and evidence for each issue and group the findings as follows. ① Confirmed errors ② Points that need checking ③ Optional improvements\nSay so if you find no issues.'),
     principle('Record decisions', 'Keep a short record of progress and decisions',
-      'On a long project, knowing why you made a decision can matter as much as the current deliverable.',
-      ['A travel note could list confirmed plans and what you still need to book. A content project could record the chosen topic and research still to do. Share the note and the relevant material when starting a new chat or task, and keep the record current.', 'Codex users can put recurring instructions in AGENTS.md and track project progress in a separate note.'],
-      ['Purpose — the problem this project solves.', 'Decisions and reasons — what you chose and why.', 'Status — completed, in progress, and open items.', 'Next steps — the next concrete actions.', 'References — relevant files, current versions, and update dates.'],
-      'Write a handoff note with the current purpose, decisions and reasons, completed and open items, next actions, and references. Distinguish completed work from proposals.',
-      ['Log the audience, main claim, verified sources, and next edit in an editorial note.', 'Separate confirmed plans and bookings from decisions still open.', 'Record implemented features, checks you ran, open issues, and files to change next.']),
+      'On a long project, knowing why you made a decision matters as much as the current deliverable. Capture the following in a note or document.',
+      [
+        terms([['Purpose', 'The problem this project aims to solve.'], ['Decisions and reasons', 'What you chose and why.'], ['Current status', 'Completed, in progress, and open items.'], ['Next steps', 'The next concrete actions.'], ['References', 'Relevant files, current versions, and update dates.']]),
+        'For a trip, write down the confirmed schedule and anything you still need to book. For a content project, record the topic and the research still to do.',
+        'When starting a new chat or a new task, share this note and the relevant materials. Update the record whenever things change.',
+        promptBlock,
+        source(2, 'Codex users can put recurring working rules in AGENTS.md. Keep the progress note and recurring instructions suited to their respective purposes.')
+      ],
+      'Write a handoff note with the current purpose, decisions and reasons, completed and open items, next actions, and references. Distinguish completed work from proposals.'),
     principle('Make a reusable guide', 'Turn a successful workflow into a reusable guide',
-      'I call a reusable set of working instructions an “engine.” It can capture writing standards, research steps, or an event checklist.',
-      ['Start with a short document. As you use it again, fix rules that do not fit and add examples where needed.',
-        'Compare the openings of several strong articles. If they often begin with a situation readers recognize, turn that into a rule: “In the first paragraph, show one situation the reader faces.”',
-        'For a new topic, keep the audience and source material the same and compare the openings before and after applying the rule. Check how soon readers can tell what situation they are in and how the article will help. If the scene delays the point, refine the rule to “Describe the situation in one sentence.”',
-        'Codex skills can bundle instructions, reference material, and scripts into reusable procedures.'],
-      ['Who the work is for and what it should accomplish.', 'What materials and real experience to provide.', 'How drafts should be reviewed.', 'How to handle statements that need fact-checking.', 'Examples of a good result.'],
-      'Summarize the workflow and evaluation criteria we can reuse. Include when to apply them, required inputs, examples, and exceptions.',
-      ['Collect audience notes, tone, fact-checking rules, and good examples into a writing guide.', 'Save the schedule, roles, supplies, and debrief checks for the next event.', 'Capture the feature brief, implementation scope, and checks you can reuse for the next app feature.']),
+      'Here, I use “engine” to mean a reusable set of working instructions. It can capture writing standards, research steps, or an event checklist so you can use the same method again. A writing guide, for example, might cover these points.',
+      [
+        ['Who the work is for and what it should accomplish.', 'What source material and real experience to provide.', 'How drafts should be reviewed.', 'How to handle statements that need fact-checking.', 'Examples of a good result.'],
+        promptBlock,
+        'Start with a short document. As you use it again, fix rules that do not fit and add the examples you need.',
+        source(3, 'For Codex users, the official documentation describes skills as a way to bundle instructions, reference material, and scripts where needed into reusable procedures.')
+      ],
+      'Summarize the workflow and evaluation criteria we can reuse next time. Include when to apply them, required inputs, examples, and exceptions.'),
     principle('Plan for exceptions', 'Decide how to handle things that go wrong',
-      'Check what you will do when an important condition changes.',
-      ['For travel it may be rain or a schedule change. For an event it may be a late delivery. In research it may be a missing source, and in an app it may be failed input or saving.', 'Focus on problems likely to matter for this job and decide what to check in advance and how to respond.'],
-      [],
-      'Consider what happens if essential material is missing, the schedule or requirements change, or the work stops halfway through. Pick the problems likely to occur in this job and list what to check in advance and how to respond.',
-      ['Decide whether to hold a quotation without a source or replace it with a supported statement.', 'Set a backup schedule and choose whom to contact first if it rains or supplies arrive late.', 'Check what the app should do for empty input, a failed save, and a double click.']),
+      'Think through how to respond when an important condition changes, alongside planning for when things go smoothly.',
+      [
+        'For travel it may be rain or a change in plans. For an event it may be late supplies. In research it may be a missing source, and in an app it may be failed input or saving.',
+        'Choose the specific situations that are likely to matter for this job.',
+        promptBlock
+      ],
+      'Consider what happens if essential material is missing, the schedule or requirements change, or the work stops halfway through. Pick the problems likely to occur in this job and list what to check in advance and how to respond when they occur.'),
     principle('Keep it manageable', 'Simplify the result so you can use and maintain it',
-      'When I merged two projects, I worried that duplicate or growing code would make it hard for me to understand and edit.',
-      ['Documents should make the essentials easy to find, plans should show the next step, and apps should make key features and their order clear. For an app built with AI, record how to use key features and what to include in a bug report.', 'After simplifying, verify that important information and features are still there. Revisit what to keep as the project grows.'],
-      [],
-      'Find unnecessary complexity that makes this harder for me to use or maintain. For each simplification, list what must stay, what would change, and how to verify it. Explain it in language I can understand.',
-      ['Remove repeated points while keeping evidence and explanations your readers need.', 'Organize the plan around owners, tasks, and deadlines so the next action is easy to find.', 'Document how to use key features, diagnose issues, and request a precise fix.']),
+      'When I merged an existing project with a new one, I worried that duplicate or growing code would make it hard for me to analyze and edit.',
+      [
+        'Other kinds of work also get harder to use and maintain as the result becomes more complex.',
+        'Make the essentials easy to find in documents, the next action clear in plans, and the necessary features and order of use clear in apps.',
+        'When building an app with AI, record how to use key features, what to check when something goes wrong, and what information to include when asking for a fix.',
+        promptBlock,
+        'After simplifying, check that important information and features are still there. As the result grows, decide what to keep and what to tidy up.'
+      ],
+      'Find unnecessary complexity that makes this harder for me to use or maintain. For each simplification, tell me what information or features must stay, what would change, and how to check it. Explain it in language I can understand.'),
     principle('Try it yourself', 'Define what done means and try the result yourself',
-      'Set completion criteria before starting and try the result in a way that matches how it will be used.',
-      ['I built a simulator for a software project to make problems visible. Seeing the equipment in each zone and the transfer robots’ status on one screen helps narrow down where to look when the process differs from what you expect.',
-        'Start by noting the initial state. For example, both robots are marked as standing by and unused equipment is marked as unused. Run the process one step at a time and compare the labels that should change with the ones that should stay the same.',
-        'When something differs from what you expected, note the zone, the action you just took, and both the actual and expected labels. That gives you the same steps to repeat after a fix.'],
-      ['Research — check the source supports the claim and is current enough.', 'Report — see whether readers understand the point, evidence, and next action.', 'Trip or event — verify time, budget, bookings, and supplies.', 'App or website — follow the real flow and check input, saving, and navigation.', 'Audio or video — play the material before and after the edit.'],
-      'State the completion criteria and how I can verify them before you begin. At the end, distinguish what you actually checked from what you could not check.',
-      ['Ask a first-time reader to identify the main point and what they should do next.', 'Walk through the schedule from the start and check travel time, bookings, budget, and supplies.', 'Use the app like a first-time visitor, compare input, saving, and navigation with expectations, and record what you tested.'])
+      'Before starting, decide what done looks like and choose a way to verify the result. I have built a simulator to see problems firsthand when working on software. Depending on what you make, you can also read it, follow it, click through it, or play it back.',
+      [
+        terms([['Research', 'Check whether the original material supports the main claim and is current enough.'], ['Reports', 'See whether the intended readers understand the main points, evidence, and next action.'], ['Trips and events', 'Check travel and preparation time, budget, bookings, supplies, and other practical requirements.'], ['Apps and websites', 'Follow the actual user flow and check that input, saving, and navigation work as intended.'], ['Audio and video', 'Play the material before and after the edit to check how the sound and visuals flow.']]),
+        'If you find a problem, say where it happened, what you did, and what happened. Include the expected result to make the next request more specific.',
+        promptBlock
+      ],
+      'State the completion criteria and how I can verify them before you start. At the end, distinguish what you actually checked from what you could not check.')
   ],
   roleSplitExample: {
     caption: 'Example · Splitting a content series across four chats',
@@ -82,11 +107,7 @@ export const guide = {
       ['Review', 'Check claims and quotes against the original sources. Flag passages that need revision.']
     ]
   },
-  reviewIntro: [
-    'I suggest these five checks based on my own experience.',
-    'Change what you check and the evidence you use. Repeatedly asking AI “Are you sure?” and getting the same answer adds no independent evidence.',
-    'Adjust the number of passes to the complexity and importance of the work. Finish when the requirements and evidence are checked, mark unresolved items as unverified, and keep what already works.'
-  ],
+  reviewIntro: ['Here is the review method I suggest based on my experience.'],
   reviewSteps: [
     reviewStep('Purpose and requirements', 'Does this solve the requested problem? Are any important requirements missing?'),
     reviewStep('Facts and evidence', 'Do figures, dates, quotations, and descriptions match the source material?'),
@@ -127,8 +148,7 @@ Return the final version, a short list of major edits by pass, and what remains 
       'Without the author’s prior permission, you may not copy, repost, edit or adapt this material in whole or in part for distribution or sale, including as posts, card news, videos, PDFs, or course materials.',
       'Attribution does not replace permission. Do not remove or change authorship or present this material as your own work.',
       'The author may request removal, report content to platforms, or consider legal action if infringement is confirmed.',
-      'Lawful quotation and fair use under applicable law are excluded.',
-      'You may use prompts provided through the copy buttons for your own work with AI. This permission does not cover republishing the article or prompts as separate content.'
+      'Lawful quotation and fair use under applicable law are excluded.'
     ]
   }
 };

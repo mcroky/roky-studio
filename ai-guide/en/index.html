@@ -22,9 +22,9 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@loki60542">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=20261204-4">
-  <script id="guide-messages" type="application/json">{"audienceLabels":{"writing":"Example for writing and content","planning":"Example for everyday planning","coding":"Example for apps and vibe coding"},"dark":"Switch to dark theme","light":"Switch to light theme","openMenu":"Open menu","closeMenu":"Close menu","bodyCopy":"Copying the article is restricted. Use a prompt’s copy button.","copied":"Copied","copySuccess":"Prompt copied. Paste it into your AI tool.","copyError":"Could not copy the prompt. Check your browser’s clipboard permissions and try again."}</script>
-  <script src="../app.js?v=20261204-3" defer></script>
+  <link rel="stylesheet" href="../style.css?v=20261204-5">
+  <script id="guide-messages" type="application/json">{"dark":"Switch to dark theme","light":"Switch to light theme","openMenu":"Open menu","closeMenu":"Close menu","bodyCopy":"Copying the article is restricted. Use a prompt’s copy button.","copied":"Copied","copySuccess":"Prompt copied. Paste it into your AI tool.","copyError":"Could not copy the prompt. Check your browser’s clipboard permissions and try again."}</script>
+  <script src="../app.js?v=20261204-5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#guide">Skip to the guide</a>
@@ -77,14 +77,6 @@
     </nav>
   </details>
         </div>
-        <div class="audience-switcher">
-          <span id="audience-title">Examples for</span>
-          <div class="segmented" role="group" aria-labelledby="audience-title">
-            <button type="button" data-audience="writing" aria-pressed="true">Writing</button>
-            <button type="button" data-audience="planning" aria-pressed="false">Planning</button>
-            <button type="button" data-audience="coding" aria-pressed="false">Vibe coding</button>
-          </div>
-        </div>
       </div>
       <div class="mobile-toc"><label for="principle-select">Jump to a principle
         <select id="principle-select">
@@ -123,75 +115,98 @@
     <span class="principle-number" aria-hidden="true">01</span>
     <h3 id="principle-heading-1" tabindex="-1">Review and refine the first answer in 3–5 passes</h3>
   </div>
-  <p class="principle-lead">In my experience, the first answer usually needed another three to five passes.</p>
-  <div class="prose"><p>I separate fact-checking from revision. Smoother wording does not make a claim more accurate. OpenAI also recommends checking important information against reliable sources, since ChatGPT can sound confident while being wrong.</p><ul><li>Fact-checking — compare numbers, dates, quotes, and feature descriptions with original or official sources.</li><li>Revision — fill in missing requirements and adapt the structure and wording to the intended use.</li></ul></div>
-
-
-  <div class="application-example" data-writing="Check figures and quotations against the original sources, then edit the copy for your readers." data-planning="Confirm opening hours and booking rules, then adjust the trip for travel time and your companions’ preferences." data-coding="Test whether the feature description matches the app, then fix missing functions or awkward screens.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Check figures and quotations against the original sources, then edit the copy for your readers.</p>
-  </div>
-  <div class="prompt-box">
+  <p class="principle-lead">In my experience, I usually needed three to five more passes to check and improve the first answer. It helps to separate fact-checking from revision.</p>
+  <div class="prose">
+    <ul><li>Fact-checking — compare numbers, dates, quotes, and feature descriptions with original or official sources.</li><li>Revision — fill in missing requirements and adjust the structure and language for the intended use.</li></ul>
+    <p>Smoother wording does not mean the facts have been checked.</p>
+    <p>OpenAI also recommends checking important information against trustworthy sources because ChatGPT can sound confident while being wrong.</p><p class="source-inline"><a href="#source-1">OpenAI Help — ChatGPT answers and fact-checking</a></p>
+    <section class="article-review" id="review" aria-labelledby="review-title">
+    <h4 id="review-title">Five review passes</h4>
+    <p>Here is the review method I suggest based on my experience.</p>
+    <table class="guide-table" id="review-table" aria-labelledby="review-title" tabindex="-1">
+      <thead><tr><th scope="col">Pass</th><th scope="col">What to check</th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><span class="review-stage">Pass 1</span>Purpose and requirements</th>
+        <td>Does this solve the requested problem? Are any important requirements missing?</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="review-stage">Pass 2</span>Facts and evidence</th>
+        <td>Do figures, dates, quotations, and descriptions match the source material?</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="review-stage">Pass 3</span>Logic and exceptions</th>
+        <td>Under what conditions does the conclusion change or the result fail?</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="review-stage">Pass 4</span>Practical use</th>
+        <td>Does the code run? Can someone actually use the result?</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="review-stage">Pass 5</span>Communication and wrap-up</th>
+        <td>Did you remove repetition and ambiguity? Did the changes preserve the original requirements?</td>
+      </tr></tbody>
+    </table>
+  </section>
+    <p>What matters is changing what you check and the evidence you use. Getting the same answer after repeatedly asking AI “Are you sure?” adds no independent evidence.</p>
+    <p>Adjust the number of passes to the complexity and importance of the work. Finish once you have checked the necessary conditions and evidence. Mark what you could not confirm as unverified. Keep what already works.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-1" aria-label="Copy the prompt for principle 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
     <blockquote id="prompt-1" data-prompt>Check the facts and evidence first. Then look for omissions and exceptions. Polish the wording last. Make the necessary changes at each step and briefly tell me what you changed and what remains unverified.</blockquote>
   </div>
-  <p class="source-inline"><a href="#source-1">OpenAI Help — ChatGPT answers and fact-checking</a></p>
+  </div>
 </article>
 <article class="principle" id="principle-2" aria-labelledby="principle-heading-2">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">02</span>
     <h3 id="principle-heading-2" tabindex="-1">Have AI ask about anything you have left unclear</h3>
   </div>
-  <p class="principle-lead">I often use a “100 questions, 100 answers” approach. AI asks questions one at a time and I answer them, turning a vague idea into concrete requirements.</p>
-  <div class="prose"><p>You rarely know all the requirements at the start. Ask AI to clarify gaps that could change the direction. For a trip that could mean budget and transport. For an introduction it could mean the audience and key message. For an app it could mean who will use it and when.</p><p>Adjust the number of questions to the job. Asking about every minor decision can slow things down.</p></div>
-
-
-  <div class="application-example" data-writing="Ask who will read the piece and what they should feel or do afterward." data-planning="Have AI ask about budget, companions, transport, and must-do activities before planning your trip." data-coding="Start by asking who will use the app, in what situation, and which features they need.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Ask who will read the piece and what they should feel or do afterward.</p>
-  </div>
-  <div class="prompt-box">
+  <p class="principle-lead">I often use a “100 questions, 100 answers” approach. AI asks one question at a time and I answer, turning a vague idea into concrete requirements. The number of questions depends on the task.</p>
+  <div class="prose">
+    <p>It is hard to explain every requirement at the start of a complex task. Have AI ask first about the gaps that might change the direction.</p>
+    <p>For a trip, that could be budget, companions, and transport. For an introduction, ask about the audience and what you want to say. For an app, start with who will use it and in what situation.</p>
+    <p>Focus on conditions that affect decisions. Asking about every minor choice can slow the work down.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-2" aria-label="Copy the prompt for principle 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-2" data-prompt>Ask me one question at a time, starting with unclear requirements that could materially change the direction or outcome. Keep what we have already decided. For minor choices, make a reasonable assumption, state it, and proceed.</blockquote>
+    <blockquote id="prompt-2" data-prompt>Ask me one question at a time, starting with unclear requirements that could substantially change the direction or result. Keep what we have already decided. For small choices, make a reasonable assumption, state it, and proceed.</blockquote>
   </div>
-
+  </div>
 </article>
 <article class="principle" id="principle-3" aria-labelledby="principle-heading-3">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">03</span>
     <h3 id="principle-heading-3" tabindex="-1">Ask AI to explain what it understood before starting</h3>
   </div>
-  <p class="principle-lead">After sharing the material, check what AI understood. Questions fill in missing information. A recap shows how AI interpreted your intent.</p>
-  <div class="prose"><p>For writing, ask for the main argument and audience. For an event, ask for the order of preparation and what happens on the day. For an app, ask AI to explain the sequence from the user’s perspective.</p><p>A short summary or table is often enough. Compare it with the original material and look for requirements that were missed or changed.</p></div>
-
-
-  <div class="application-example" data-writing="Before drafting, ask for three sentences on the argument, audience, and order of ideas." data-planning="Ask for a table from event preparation through wrap-up, then check for missing roles." data-coding="Have AI explain each screen and action from opening the app to completing the task.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Before drafting, ask for three sentences on the argument, audience, and order of ideas.</p>
-  </div>
-  <div class="prompt-box">
+  <p class="principle-lead">After sharing material, check what AI understood. Questions fill gaps in the information. A recap shows how it understood your intent.</p>
+  <div class="prose">
+    <p>For writing, ask for the main argument and audience. For an event, ask for the preparation and order of activities on the day. For an app, ask for the sequence a user follows.</p>
+    <p>A short summary or table can be enough.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-3" aria-label="Copy the prompt for principle 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-3" data-prompt>Explain the task I described in plain language. Use a table or flowchart if helpful. Separate confirmed requirements, assumptions you made, and points we still need to check.</blockquote>
+    <blockquote id="prompt-3" data-prompt>Explain the task I described in plain language. Use a table or flowchart if helpful. Separate confirmed requirements, assumptions you made, and requirements that still need checking.</blockquote>
   </div>
-
+    <p>Set the original material beside the explanation and check for requirements that were missed or changed.</p>
+  </div>
 </article>
 <article class="principle" id="principle-4" aria-labelledby="principle-heading-4">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">04</span>
     <h3 id="principle-heading-4" tabindex="-1">Split large projects by task and assign each chat a scope</h3>
   </div>
-  <p class="principle-lead">Large jobs can be split into research, planning, production, and review. Small jobs can stay in one chat.</p>
-  <div class="prose"><p>For a recurring content project, you might keep separate chats for finding topics, drafting, and reviewing. Share current materials and a summary when another chat needs an update. If several chats edit the same material, decide who owns each part and when to merge the work.</p><p>For a series, pass the audience, purpose, and agreed outline from the planning chat to the drafting chat. Then give the review chat the current draft, original sources for quotations, and any sentences whose sources still need checking.</p><p>Have the review chat note the location of each issue and its supporting evidence. The drafting chat can then find the exact passage and follow up on any open questions about sources.</p><ul><li>Purpose — the problem this chat should solve.</li><li>References — the documents and materials it should follow.</li><li>Scope — the deliverable it should create or edit.</li><li>Completion criteria — what to check before the work is done.</li></ul></div>
-  <figure class="guide-diagram" id="project-rooms-diagram" tabindex="-1">
+  <p class="principle-lead">Large jobs can be split into research, planning, production, and review. For a recurring content project, you might keep separate chats for choosing topics, writing drafts, and reviewing content. Small jobs can stay in one chat.</p>
+  <div class="prose">
+    <p>Decide these four things for every chat:</p>
+    <ul><li>Purpose — the problem this chat should solve.</li><li>References — the current documents and materials it should follow.</li><li>Scope — the deliverable it should create or edit.</li><li>Completion criteria — what to check before the work is done.</li></ul>
+    <p>When another chat needs an update, share the latest material and a summary. If several chats edit the same material, decide who owns each part and when to merge the work.</p>
+    <figure class="guide-diagram" id="project-rooms-diagram" tabindex="-1">
     <figcaption>Project chat structure</figcaption>
     <div class="diagram-body">
     <div class="diagram-node diagram-lead">
@@ -202,7 +217,7 @@
     <ul class="diagram-teams" role="list"><li class="diagram-node">GUI development</li><li class="diagram-node">Feature development</li><li class="diagram-node">Sequence design</li><li class="diagram-node">Code review</li><li class="diagram-node">Debugging</li><li class="diagram-node">Documentation</li></ul>
     </div>
   </figure>
-  <table class="guide-table" id="role-split-table" tabindex="-1">
+    <table class="guide-table" id="role-split-table" tabindex="-1">
     <caption>Example · Splitting a content series across four chats</caption>
     <thead><tr><th scope="col">Chat</th><th scope="col">Responsibility</th></tr></thead>
     <tbody>
@@ -212,27 +227,23 @@
       <tr><th scope="row">Review</th><td>Check claims and quotes against the original sources. Flag passages that need revision.</td></tr>
     </tbody>
   </table>
-  <div class="application-example" data-writing="Split a series into planning, drafting, and fact-checking. Share the same audience and style guidance." data-planning="Divide event work into schedule, budget, and notices. Share dates and confirmed decisions in a common note." data-coding="Assign planning, design, development, and review so several chats do not edit the same files at once.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Split a series into planning, drafting, and fact-checking. Share the same audience and style guidance.</p>
-  </div>
-  <div class="prompt-box">
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-4" aria-label="Copy the prompt for principle 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
     <blockquote id="prompt-4" data-prompt>Summarize the scope of this chat and the shared materials it needs. After finishing, record what changed and how it affects other work.</blockquote>
   </div>
-
+  </div>
 </article>
 <article class="principle" id="principle-5" aria-labelledby="principle-heading-5">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">05</span>
     <h3 id="principle-heading-5" tabindex="-1">Separate production from review</h3>
   </div>
-  <p class="principle-lead">Review writing from the reader’s point of view and plans from the perspective of the person who will carry them out.</p>
-  <div class="prose"><p>Give the reviewer the original requirements, current deliverable, and evidence needed to assess it. You can use another chat or AI, or specify separate criteria in the same conversation.</p><p>A reviewer’s claims also need checking. Several AIs agreeing is insufficient by itself. Verify facts against original sources and usefulness by trying the result.</p></div>
-  <figure class="guide-diagram" id="independent-review-diagram" tabindex="-1">
+  <p class="principle-lead">Review writing from the reader’s point of view and plans from the perspective of the person who will carry them out. Give the reviewer the original requirements, current deliverable, and evidence needed to make a judgment. Use another chat or AI, or specify separate review criteria in the same conversation.</p>
+  <div class="prose">
+    <figure class="guide-diagram" id="independent-review-diagram" tabindex="-1">
     <figcaption>Production and independent review</figcaption>
     <div class="diagram-body">
     <ol class="diagram-sequence" role="list">
@@ -245,50 +256,47 @@
     <p class="diagram-node diagram-lead"><strong>A person makes the final decision</strong></p>
     </div>
   </figure>
-
-  <div class="application-example" data-writing="Give the reviewer the intended reader and purpose, then ask it to distinguish factual errors from matters of style." data-planning="Review the event plan as a first-time attendee and look for gaps in instructions, timing, or supplies." data-coding="Provide the expected app flow and ask for the location, reproduction steps, and evidence for any issue.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Give the reviewer the intended reader and purpose, then ask it to distinguish factual errors from matters of style.</p>
-  </div>
-  <div class="prompt-box">
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-5" aria-label="Copy the prompt for principle 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-5" data-prompt>Compare this result with the original requirements. For every finding, give the location and evidence. Separate ① confirmed errors, ② points that need checking, and ③ optional improvements. Say so if you find no issues.</blockquote>
+    <blockquote id="prompt-5" data-prompt>Compare this result with the original requirements. Give the location and evidence for each issue and group the findings as follows. ① Confirmed errors ② Points that need checking ③ Optional improvements
+Say so if you find no issues.</blockquote>
   </div>
-
+    <p>The reviewer’s claims also need checking. Treating an unproven suspicion as a confirmed error can lead to unnecessary changes.</p>
+    <p>Check facts against original sources and usefulness against the actual result, even when several AIs agree.</p>
+  </div>
 </article>
 <article class="principle" id="principle-6" aria-labelledby="principle-heading-6">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">06</span>
     <h3 id="principle-heading-6" tabindex="-1">Keep a short record of progress and decisions</h3>
   </div>
-  <p class="principle-lead">On a long project, knowing why you made a decision can matter as much as the current deliverable.</p>
-  <div class="prose"><p>A travel note could list confirmed plans and what you still need to book. A content project could record the chosen topic and research still to do. Share the note and the relevant material when starting a new chat or task, and keep the record current.</p><p>Codex users can put recurring instructions in AGENTS.md and track project progress in a separate note.</p><ul><li>Purpose — the problem this project solves.</li><li>Decisions and reasons — what you chose and why.</li><li>Status — completed, in progress, and open items.</li><li>Next steps — the next concrete actions.</li><li>References — relevant files, current versions, and update dates.</li></ul></div>
-
-
-  <div class="application-example" data-writing="Log the audience, main claim, verified sources, and next edit in an editorial note." data-planning="Separate confirmed plans and bookings from decisions still open." data-coding="Record implemented features, checks you ran, open issues, and files to change next.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Log the audience, main claim, verified sources, and next edit in an editorial note.</p>
-  </div>
-  <div class="prompt-box">
+  <p class="principle-lead">On a long project, knowing why you made a decision matters as much as the current deliverable. Capture the following in a note or document.</p>
+  <div class="prose">
+    <dl class="document-terms"><div><dt>Purpose</dt><dd>The problem this project aims to solve.</dd></div><div><dt>Decisions and reasons</dt><dd>What you chose and why.</dd></div><div><dt>Current status</dt><dd>Completed, in progress, and open items.</dd></div><div><dt>Next steps</dt><dd>The next concrete actions.</dd></div><div><dt>References</dt><dd>Relevant files, current versions, and update dates.</dd></div></dl>
+    <p>For a trip, write down the confirmed schedule and anything you still need to book. For a content project, record the topic and the research still to do.</p>
+    <p>When starting a new chat or a new task, share this note and the relevant materials. Update the record whenever things change.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-6" aria-label="Copy the prompt for principle 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
     <blockquote id="prompt-6" data-prompt>Write a handoff note with the current purpose, decisions and reasons, completed and open items, next actions, and references. Distinguish completed work from proposals.</blockquote>
   </div>
-  <p class="source-inline"><a href="#source-2">OpenAI documentation — AGENTS.md instructions</a></p>
+    <p>Codex users can put recurring working rules in AGENTS.md. Keep the progress note and recurring instructions suited to their respective purposes.</p><p class="source-inline"><a href="#source-2">OpenAI documentation — AGENTS.md instructions</a></p>
+  </div>
 </article>
 <article class="principle" id="principle-7" aria-labelledby="principle-heading-7">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">07</span>
     <h3 id="principle-heading-7" tabindex="-1">Turn a successful workflow into a reusable guide</h3>
   </div>
-  <p class="principle-lead">I call a reusable set of working instructions an “engine.” It can capture writing standards, research steps, or an event checklist.</p>
-  <div class="prose"><p>Start with a short document. As you use it again, fix rules that do not fit and add examples where needed.</p><p>Compare the openings of several strong articles. If they often begin with a situation readers recognize, turn that into a rule: “In the first paragraph, show one situation the reader faces.”</p><p>For a new topic, keep the audience and source material the same and compare the openings before and after applying the rule. Check how soon readers can tell what situation they are in and how the article will help. If the scene delays the point, refine the rule to “Describe the situation in one sentence.”</p><p>Codex skills can bundle instructions, reference material, and scripts into reusable procedures.</p><ul><li>Who the work is for and what it should accomplish.</li><li>What materials and real experience to provide.</li><li>How drafts should be reviewed.</li><li>How to handle statements that need fact-checking.</li><li>Examples of a good result.</li></ul></div>
-  <figure class="guide-diagram" id="reusable-workflow-diagram" tabindex="-1">
+  <p class="principle-lead">Here, I use “engine” to mean a reusable set of working instructions. It can capture writing standards, research steps, or an event checklist so you can use the same method again. A writing guide, for example, might cover these points.</p>
+  <div class="prose">
+    <ul><li>Who the work is for and what it should accomplish.</li><li>What source material and real experience to provide.</li><li>How drafts should be reviewed.</li><li>How to handle statements that need fact-checking.</li><li>Examples of a good result.</li></ul>
+    <figure class="guide-diagram" id="reusable-workflow-diagram" tabindex="-1">
     <figcaption>Building a reusable workflow</figcaption>
     <div class="diagram-body">
     <ol class="diagram-sequence diagram-vertical" role="list">
@@ -300,79 +308,70 @@
     </ol>
     </div>
   </figure>
-
-  <div class="application-example" data-writing="Collect audience notes, tone, fact-checking rules, and good examples into a writing guide." data-planning="Save the schedule, roles, supplies, and debrief checks for the next event." data-coding="Capture the feature brief, implementation scope, and checks you can reuse for the next app feature.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Collect audience notes, tone, fact-checking rules, and good examples into a writing guide.</p>
-  </div>
-  <div class="prompt-box">
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-7" aria-label="Copy the prompt for principle 7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-7" data-prompt>Summarize the workflow and evaluation criteria we can reuse. Include when to apply them, required inputs, examples, and exceptions.</blockquote>
+    <blockquote id="prompt-7" data-prompt>Summarize the workflow and evaluation criteria we can reuse next time. Include when to apply them, required inputs, examples, and exceptions.</blockquote>
   </div>
-  <p class="source-inline"><a href="#source-3">OpenAI documentation — Build reusable skills</a></p>
+    <p>Start with a short document. As you use it again, fix rules that do not fit and add the examples you need.</p>
+    <p>For Codex users, the official documentation describes skills as a way to bundle instructions, reference material, and scripts where needed into reusable procedures.</p><p class="source-inline"><a href="#source-3">OpenAI documentation — Build reusable skills</a></p>
+  </div>
 </article>
 <article class="principle" id="principle-8" aria-labelledby="principle-heading-8">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">08</span>
     <h3 id="principle-heading-8" tabindex="-1">Decide how to handle things that go wrong</h3>
   </div>
-  <p class="principle-lead">Check what you will do when an important condition changes.</p>
-  <div class="prose"><p>For travel it may be rain or a schedule change. For an event it may be a late delivery. In research it may be a missing source, and in an app it may be failed input or saving.</p><p>Focus on problems likely to matter for this job and decide what to check in advance and how to respond.</p></div>
-
-
-  <div class="application-example" data-writing="Decide whether to hold a quotation without a source or replace it with a supported statement." data-planning="Set a backup schedule and choose whom to contact first if it rains or supplies arrive late." data-coding="Check what the app should do for empty input, a failed save, and a double click.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Decide whether to hold a quotation without a source or replace it with a supported statement.</p>
-  </div>
-  <div class="prompt-box">
+  <p class="principle-lead">Think through how to respond when an important condition changes, alongside planning for when things go smoothly.</p>
+  <div class="prose">
+    <p>For travel it may be rain or a change in plans. For an event it may be late supplies. In research it may be a missing source, and in an app it may be failed input or saving.</p>
+    <p>Choose the specific situations that are likely to matter for this job.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-8" aria-label="Copy the prompt for principle 8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-8" data-prompt>Consider what happens if essential material is missing, the schedule or requirements change, or the work stops halfway through. Pick the problems likely to occur in this job and list what to check in advance and how to respond.</blockquote>
+    <blockquote id="prompt-8" data-prompt>Consider what happens if essential material is missing, the schedule or requirements change, or the work stops halfway through. Pick the problems likely to occur in this job and list what to check in advance and how to respond when they occur.</blockquote>
   </div>
-
+  </div>
 </article>
 <article class="principle" id="principle-9" aria-labelledby="principle-heading-9">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">09</span>
     <h3 id="principle-heading-9" tabindex="-1">Simplify the result so you can use and maintain it</h3>
   </div>
-  <p class="principle-lead">When I merged two projects, I worried that duplicate or growing code would make it hard for me to understand and edit.</p>
-  <div class="prose"><p>Documents should make the essentials easy to find, plans should show the next step, and apps should make key features and their order clear. For an app built with AI, record how to use key features and what to include in a bug report.</p><p>After simplifying, verify that important information and features are still there. Revisit what to keep as the project grows.</p></div>
-
-
-  <div class="application-example" data-writing="Remove repeated points while keeping evidence and explanations your readers need." data-planning="Organize the plan around owners, tasks, and deadlines so the next action is easy to find." data-coding="Document how to use key features, diagnose issues, and request a precise fix.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Remove repeated points while keeping evidence and explanations your readers need.</p>
-  </div>
-  <div class="prompt-box">
+  <p class="principle-lead">When I merged an existing project with a new one, I worried that duplicate or growing code would make it hard for me to analyze and edit.</p>
+  <div class="prose">
+    <p>Other kinds of work also get harder to use and maintain as the result becomes more complex.</p>
+    <p>Make the essentials easy to find in documents, the next action clear in plans, and the necessary features and order of use clear in apps.</p>
+    <p>When building an app with AI, record how to use key features, what to check when something goes wrong, and what information to include when asking for a fix.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-9" aria-label="Copy the prompt for principle 9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-9" data-prompt>Find unnecessary complexity that makes this harder for me to use or maintain. For each simplification, list what must stay, what would change, and how to verify it. Explain it in language I can understand.</blockquote>
+    <blockquote id="prompt-9" data-prompt>Find unnecessary complexity that makes this harder for me to use or maintain. For each simplification, tell me what information or features must stay, what would change, and how to check it. Explain it in language I can understand.</blockquote>
   </div>
-
+    <p>After simplifying, check that important information and features are still there. As the result grows, decide what to keep and what to tidy up.</p>
+  </div>
 </article>
 <article class="principle" id="principle-10" aria-labelledby="principle-heading-10">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">10</span>
     <h3 id="principle-heading-10" tabindex="-1">Define what done means and try the result yourself</h3>
   </div>
-  <p class="principle-lead">Set completion criteria before starting and try the result in a way that matches how it will be used.</p>
-  <div class="prose"><p>I built a simulator for a software project to make problems visible. Seeing the equipment in each zone and the transfer robots’ status on one screen helps narrow down where to look when the process differs from what you expect.</p><p>Start by noting the initial state. For example, both robots are marked as standing by and unused equipment is marked as unused. Run the process one step at a time and compare the labels that should change with the ones that should stay the same.</p><p>When something differs from what you expected, note the zone, the action you just took, and both the actual and expected labels. That gives you the same steps to repeat after a fix.</p>
-  <figure class="simulator-example">
+  <p class="principle-lead">Before starting, decide what done looks like and choose a way to verify the result. I have built a simulator to see problems firsthand when working on software. Depending on what you make, you can also read it, follow it, click through it, or play it back.</p>
+  <div class="prose">
+    <figure class="simulator-example">
     <a href="../simulator-example.png" target="_blank" rel="noopener" aria-label="View the simulator image full size (opens in a new tab)">
       <img src="../simulator-example.png" width="1004" height="420" loading="lazy" decoding="async" alt="Simulator screen showing equipment zones and two transfer robots">
       <span class="simulator-enlarge" aria-hidden="true">View the simulator image full size (opens in a new tab)</span>
     </a>
     <figcaption>This simulator shows the standby status of the robots and the equipment status in each zone.</figcaption>
   </figure>
-  <details class="diagram-jump">
+    <details class="diagram-jump">
     <summary>Jump to diagrams</summary>
     <nav aria-label="Jump to diagrams">
       <a href="#project-rooms-diagram">4. Project chat structure</a>
@@ -381,57 +380,18 @@
       <a href="#review-table">Five-pass review table</a>
     </nav>
   </details>
-  <ul><li>Research — check the source supports the claim and is current enough.</li><li>Report — see whether readers understand the point, evidence, and next action.</li><li>Trip or event — verify time, budget, bookings, and supplies.</li><li>App or website — follow the real flow and check input, saving, and navigation.</li><li>Audio or video — play the material before and after the edit.</li></ul></div>
-
-
-  <div class="application-example" data-writing="Ask a first-time reader to identify the main point and what they should do next." data-planning="Walk through the schedule from the start and check travel time, bookings, budget, and supplies." data-coding="Use the app like a first-time visitor, compare input, saving, and navigation with expectations, and record what you tested.">
-    <p class="example-label">Example for writing and content</p>
-    <p class="example-text">Ask a first-time reader to identify the main point and what they should do next.</p>
-  </div>
-  <div class="prompt-box">
+    <dl class="document-terms"><div><dt>Research</dt><dd>Check whether the original material supports the main claim and is current enough.</dd></div><div><dt>Reports</dt><dd>See whether the intended readers understand the main points, evidence, and next action.</dd></div><div><dt>Trips and events</dt><dd>Check travel and preparation time, budget, bookings, supplies, and other practical requirements.</dd></div><div><dt>Apps and websites</dt><dd>Follow the actual user flow and check that input, saving, and navigation work as intended.</dd></div><div><dt>Audio and video</dt><dd>Play the material before and after the edit to check how the sound and visuals flow.</dd></div></dl>
+    <p>If you find a problem, say where it happened, what you did, and what happened. Include the expected result to make the next request more specific.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">Try this prompt</span>
+      <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-10" aria-label="Copy the prompt for principle 10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-10" data-prompt>State the completion criteria and how I can verify them before you begin. At the end, distinguish what you actually checked from what you could not check.</blockquote>
+    <blockquote id="prompt-10" data-prompt>State the completion criteria and how I can verify them before you start. At the end, distinguish what you actually checked from what you could not check.</blockquote>
   </div>
-
+  </div>
 </article></div>
       </div>
-    </section>
-
-    <section class="reading-section shell" id="review" aria-labelledby="review-title">
-      <h2 id="review-title">Five review passes</h2>
-      <p>I suggest these five checks based on my own experience.</p>
-      <table class="guide-table" id="review-table" aria-labelledby="review-title" tabindex="-1">
-        <thead>
-          <tr><th scope="col">Pass</th><th scope="col">What to check</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row"><span class="review-stage">Pass 1</span>Purpose and requirements</th>
-            <td>Does this solve the requested problem? Are any important requirements missing?</td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="review-stage">Pass 2</span>Facts and evidence</th>
-            <td>Do figures, dates, quotations, and descriptions match the source material?</td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="review-stage">Pass 3</span>Logic and exceptions</th>
-            <td>Under what conditions does the conclusion change or the result fail?</td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="review-stage">Pass 4</span>Practical use</th>
-            <td>Does the code run? Can someone actually use the result?</td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="review-stage">Pass 5</span>Communication and wrap-up</th>
-            <td>Did you remove repetition and ambiguity? Did the changes preserve the original requirements?</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>Change what you check and the evidence you use. Repeatedly asking AI “Are you sure?” and getting the same answer adds no independent evidence.</p>
-      <p>Adjust the number of passes to the complexity and importance of the work. Finish when the requirements and evidence are checked, mark unresolved items as unverified, and keep what already works.</p>
     </section>
 
     <section class="reading-section shell" id="prompt-kit" aria-labelledby="prompt-title">
@@ -466,12 +426,12 @@ Return the final version, a short list of major edits by pass, and what remains 
 
     <section class="reference-section reading-section shell" aria-label="References and terms of use">
       <details class="info-details"><summary>Official sources</summary><div class="details-content"><ol class="source-list"><li id="source-1"><a href="https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth" target="_blank" rel="noopener noreferrer"><span>1.</span>OpenAI Help — ChatGPT answers and fact-checking</a></li><li id="source-2"><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener noreferrer"><span>2.</span>OpenAI documentation — AGENTS.md instructions</a></li><li id="source-3"><a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer"><span>3.</span>OpenAI documentation — Build reusable skills</a></li></ol></div></details>
-      <details class="info-details rights-details"><summary>Terms of use</summary><div class="details-content"><h3>Unauthorized copying, editing, appropriation, and derivative works are prohibited</h3><p>Written and edited by Roky (@loki60542).</p><p>Without the author’s prior permission, you may not copy, repost, edit or adapt this material in whole or in part for distribution or sale, including as posts, card news, videos, PDFs, or course materials.</p><p>Attribution does not replace permission. Do not remove or change authorship or present this material as your own work.</p><p>The author may request removal, report content to platforms, or consider legal action if infringement is confirmed.</p><p>Lawful quotation and fair use under applicable law are excluded.</p><p>You may use prompts provided through the copy buttons for your own work with AI. This permission does not cover republishing the article or prompts as separate content.</p></div></details>
+      <details class="info-details rights-details"><summary>Terms of use</summary><div class="details-content"><h3>Unauthorized copying, editing, appropriation, and derivative works are prohibited</h3><p>Written and edited by Roky (@loki60542).</p><p>Without the author’s prior permission, you may not copy, repost, edit or adapt this material in whole or in part for distribution or sale, including as posts, card news, videos, PDFs, or course materials.</p><p>Attribution does not replace permission. Do not remove or change authorship or present this material as your own work.</p><p>The author may request removal, report content to platforms, or consider legal action if infringement is confirmed.</p><p>Lawful quotation and fair use under applicable law are excluded.</p></div></details>
       <details class="info-details" id="release-notes">
         <summary>Release notes</summary>
         <div class="details-content">
           <p><strong>v1.1.5 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
-          <p>Restored the earlier text of principle 8 on handling exceptions in travel, events, research, and apps.</p>
+          <p>Restored the supplied manuscript’s reading order and prompts and kept the diagrams and image.</p>
           <p><strong>v1.1.4 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
           <p>Added a scheduler example to principle 8 on turning an exception discussed with Codex into a testable condition.</p>
           <p><strong>v1.1.3 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
@@ -504,6 +464,6 @@ Return the final version, a short list of major edits by pass, and what remains 
     </div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-  <noscript><div class="noscript-note">You can read the guide as usual. Enable JavaScript to copy prompts or switch examples.</div></noscript>
+  <noscript><div class="noscript-note">You can read the guide as usual. Enable JavaScript to copy prompts.</div></noscript>
 </body>
 </html>

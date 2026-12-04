@@ -6,7 +6,6 @@
   let authorizedCopy = null;
   const copiedTimers = new WeakMap();
   const messages = JSON.parse(document.getElementById('guide-messages').textContent);
-  const { audienceLabels } = messages;
   const languageMenu = document.querySelector('.language-menu');
   const languageLinks = [...languageMenu.querySelectorAll('[data-locale-href]')];
 
@@ -104,19 +103,6 @@
     });
   });
 
-  function selectAudience(audience, save = true) {
-    if (!audienceLabels[audience]) return;
-    document.querySelectorAll('[data-audience]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.audience === audience)));
-    document.querySelectorAll('.application-example').forEach(example => {
-      example.querySelector('.example-label').textContent = audienceLabels[audience];
-      example.querySelector('.example-text').textContent = example.dataset[audience];
-    });
-    if (save) {
-      try { localStorage.setItem('rokyAiGuideAudience', audience); } catch (_) { /* Reading stays available when storage is blocked. */ }
-    }
-  }
-  document.querySelectorAll('[data-audience]').forEach(button => button.addEventListener('click', () => selectAudience(button.dataset.audience)));
-
   const themeButton = document.querySelector('.theme-toggle');
   function setTheme(theme, save = true) {
     root.dataset.theme = theme;
@@ -131,8 +117,6 @@
   try {
     const savedTheme = localStorage.getItem('rokyAiGuideTheme');
     if (savedTheme === 'dark' || savedTheme === 'light') setTheme(savedTheme, false);
-    const savedAudience = localStorage.getItem('rokyAiGuideAudience');
-    if (audienceLabels[savedAudience]) selectAudience(savedAudience, false);
   } catch (_) {}
 
   const menuButton = document.querySelector('.menu-toggle');

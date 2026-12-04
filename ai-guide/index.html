@@ -22,9 +22,9 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@loki60542">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261204-4">
-  <script id="guide-messages" type="application/json">{"audienceLabels":{"writing":"글 · 콘텐츠에 적용하기","planning":"일상 · 기획에 적용하기","coding":"앱 · 바이브코딩에 적용하기"},"dark":"어두운 화면으로 변경","light":"밝은 화면으로 변경","openMenu":"메뉴 열기","closeMenu":"메뉴 닫기","bodyCopy":"본문 복사는 제한되어 있어요. 프롬프트 복사 버튼을 이용해 주세요.","copied":"복사했어요","copySuccess":"요청문을 복사했어요. 사용 중인 AI에 붙여 넣어 보세요.","copyError":"복사하지 못했어요. 브라우저의 클립보드 권한을 확인한 뒤 다시 눌러 주세요."}</script>
-  <script src="app.js?v=20261204-3" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261204-5">
+  <script id="guide-messages" type="application/json">{"dark":"어두운 화면으로 변경","light":"밝은 화면으로 변경","openMenu":"메뉴 열기","closeMenu":"메뉴 닫기","bodyCopy":"본문 복사는 제한되어 있어요. 프롬프트 복사 버튼을 이용해 주세요.","copied":"복사했어요","copySuccess":"요청문을 복사했어요. 사용 중인 AI에 붙여 넣어 보세요.","copyError":"복사하지 못했어요. 브라우저의 클립보드 권한을 확인한 뒤 다시 눌러 주세요."}</script>
+  <script src="app.js?v=20261204-5" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#guide">가이드 본문으로 이동</a>
@@ -77,14 +77,6 @@
     </nav>
   </details>
         </div>
-        <div class="audience-switcher">
-          <span id="audience-title">적용 예시</span>
-          <div class="segmented" role="group" aria-labelledby="audience-title">
-            <button type="button" data-audience="writing" aria-pressed="true">글 · 콘텐츠</button>
-            <button type="button" data-audience="planning" aria-pressed="false">일상 · 기획</button>
-            <button type="button" data-audience="coding" aria-pressed="false">바이브코딩</button>
-          </div>
-        </div>
       </div>
       <div class="mobile-toc"><label for="principle-select">원칙 바로가기
         <select id="principle-select">
@@ -124,21 +116,47 @@
     <h3 id="principle-heading-1" tabindex="-1">첫 답변 뒤에 3~5회 확인하고 개선하는 과정을 둔다</h3>
   </div>
   <p class="principle-lead">제 경우에는 첫 답변을 받은 뒤에도 보통 3~5회 확인하고 개선하는 과정이 필요했습니다. 이때 사실 확인과 개선 작업을 구분하는 것이 좋습니다.</p>
-  <div class="prose"><p>문장이 매끄러워졌다고 사실까지 확인된 것은 아닙니다.</p><p>OpenAI도 ChatGPT가 틀린 내용을 확신 있게 말할 수 있으므로, 중요한 정보는 신뢰할 수 있는 출처로 확인할 것을 권장합니다.</p><ul><li>사실 확인: 숫자, 날짜, 인용, 기능 설명 등을 원문이나 공식 자료와 대조합니다.</li><li>개선 작업: 빠진 요구사항을 보충하고, 구성과 표현을 실제 사용 목적에 맞춥니다.</li></ul></div>
-
-
-  <div class="application-example" data-writing="소개글의 수치와 인용을 원문으로 확인한 뒤, 독자에게 잘 전달되도록 문장과 순서를 다듬어 보세요." data-planning="여행 일정의 운영 시간과 예약 조건을 확인한 뒤, 이동 시간과 동행인의 선호를 반영해 일정을 조정해 보세요." data-coding="앱의 기능 설명이 실제 동작과 맞는지 확인한 뒤, 빠진 기능이나 불편한 화면을 구체적으로 수정해 보세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">소개글의 수치와 인용을 원문으로 확인한 뒤, 독자에게 잘 전달되도록 문장과 순서를 다듬어 보세요.</p>
-  </div>
-  <div class="prompt-box">
+  <div class="prose">
+    <ul><li>사실 확인: 숫자, 날짜, 인용, 기능 설명 등을 원문이나 공식 자료와 대조합니다.</li><li>개선 작업: 빠진 요구사항을 보충하고, 구성과 표현을 실제 사용 목적에 맞춥니다.</li></ul>
+    <p>문장이 매끄러워졌다고 사실까지 확인된 것은 아닙니다.</p>
+    <p>OpenAI도 ChatGPT가 틀린 내용을 확신 있게 말할 수 있으므로, 중요한 정보는 신뢰할 수 있는 출처로 확인할 것을 권장합니다.</p><p class="source-inline"><a href="#source-1">OpenAI 도움말 · ChatGPT 답변과 사실 확인</a></p>
+    <section class="article-review" id="review" aria-labelledby="review-title">
+    <h4 id="review-title">5단계 검토</h4>
+    <p>아래는 제 경험을 바탕으로 제안하는 검토 방법입니다.</p>
+    <table class="guide-table" id="review-table" aria-labelledby="review-title" tabindex="-1">
+      <thead><tr><th scope="col">단계</th><th scope="col">확인할 것</th></tr></thead>
+      <tbody><tr>
+        <th scope="row"><span class="review-stage">1차</span>목적과 요구사항</th>
+        <td>요청한 문제를 풀었는가? 중요한 조건이 빠지지 않았는가?</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="review-stage">2차</span>사실과 근거</th>
+        <td>숫자,날짜,인용,기능 설명이 실제 자료와 맞는가?</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="review-stage">3차</span>논리와 예외</th>
+        <td>어떤 조건에서 결론이 달라지거나 동작이 실패하는가?</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="review-stage">4차</span>실제 사용</th>
+        <td>코드는 실행되는가? 결과물을 실제로 쓸 수 있는가?</td>
+      </tr>
+      <tr>
+        <th scope="row"><span class="review-stage">5차</span>전달과 마감</th>
+        <td>중복과 모호한 표현을 줄였는가? 수정하면서 원래 조건을 잃지 않았는가?</td>
+      </tr></tbody>
+    </table>
+  </section>
+    <p>중요한 것은 확인하는 기준과 근거를 바꾸는 것입니다. AI에게 “정말 맞아?”를 여러 번 물어서 같은 답을 받았다고 독립적인 근거가 늘어나지는 않습니다.</p>
+    <p>검토 횟수는 작업의 복잡도와 중요도에 맞게 조절합니다. 필요한 조건과 근거를 확인했다면 마무리하고, 확인하지 못한 부분은 ‘미확인’으로 남깁니다. 횟수를 채우려고 이미 괜찮은 부분까지 고칠 필요는 없습니다.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-1" aria-label="1번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
     <blockquote id="prompt-1" data-prompt>먼저 사실과 근거를 확인하고, 다음에는 누락과 예외를 살펴봐. 표현은 마지막에 다듬어줘. 각 단계에서 필요한 수정을 반영하고, 고친 점과 아직 확인하지 못한 점을 짧게 알려줘.</blockquote>
   </div>
-  <p class="source-inline"><a href="#source-1">OpenAI 도움말 · ChatGPT 답변과 사실 확인</a></p>
+  </div>
 </article>
 <article class="principle" id="principle-2" aria-labelledby="principle-heading-2">
   <div class="principle-heading">
@@ -146,21 +164,18 @@
     <h3 id="principle-heading-2" tabindex="-1">설명이 덜 된 부분은 AI가 질문하게 한다</h3>
   </div>
   <p class="principle-lead">‘100문100답.’ 제가 자주 사용하는 방식입니다. AI가 하나씩 질문하고 제가 답하면서, 막연했던 생각을 구체적인 조건으로 정리합니다. 질문 수는 작업에 따라 조절합니다.</p>
-  <div class="prose"><p>복잡한 일을 맡길 때는 처음부터 모든 조건을 설명하기 어렵습니다. 작업의 방향을 바꿀 만한 빈칸부터 AI가 질문하도록 하면 됩니다.</p><p>예를 들어 여행 계획이라면 예산, 동행인, 이동 수단을 확인하고, 소개글을 쓴다면 독자와 전달할 내용을 확인하는 식입니다. 앱을 만들 때는 누가 어떤 상황에서 사용할지부터 정할 수 있습니다.</p><p>다만 결정에 영향을 주는 조건을 확인하는 것에 초점을 맞춥니다. 사소한 선택까지 모두 질문하면 작업이 지나치게 느려질 수 있습니다.</p></div>
-
-
-  <div class="application-example" data-writing="“누가 읽는 글인지, 읽고 무엇을 느끼거나 행동하길 원하는지부터 질문해줘”라고 요청해 보세요." data-planning="여행 계획을 맡기기 전에 예산, 동행인, 이동 수단, 꼭 하고 싶은 일을 하나씩 질문하게 해 보세요." data-coding="앱을 만들기 전에 누가 어떤 상황에서 쓰는지, 꼭 필요한 기능이 무엇인지부터 질문하게 해 보세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">“누가 읽는 글인지, 읽고 무엇을 느끼거나 행동하길 원하는지부터 질문해줘”라고 요청해 보세요.</p>
-  </div>
-  <div class="prompt-box">
+  <div class="prose">
+    <p>복잡한 일을 맡길 때는 처음부터 모든 조건을 설명하기 어렵습니다. 작업의 방향을 바꿀 만한 빈칸부터 AI가 질문하도록 하면 됩니다.</p>
+    <p>예를 들어 여행 계획이라면 예산, 동행인, 이동 수단을 확인하고, 소개글을 쓴다면 독자와 전달할 내용을 확인하는 식입니다. 앱을 만들 때는 누가 어떤 상황에서 사용할지부터 정할 수 있습니다.</p>
+    <p>다만 결정에 영향을 주는 조건을 확인하는 것에 초점을 맞춥니다. 사소한 선택까지 모두 질문하면 작업이 지나치게 느려질 수 있습니다.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-2" aria-label="2번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
     <blockquote id="prompt-2" data-prompt>작업 방향이나 결과를 크게 바꿀 만한 불명확한 조건부터 하나씩 질문해줘. 이미 정한 내용은 유지하고, 사소한 선택은 합리적으로 가정해 표시한 뒤 진행해줘.</blockquote>
   </div>
-
+  </div>
 </article>
 <article class="principle" id="principle-3" aria-labelledby="principle-heading-3">
   <div class="principle-heading">
@@ -168,21 +183,18 @@
     <h3 id="principle-heading-3" tabindex="-1">작업 전에 이해한 내용을 다시 설명하게 한다</h3>
   </div>
   <p class="principle-lead">자료를 전달한 뒤에는 AI가 무엇을 이해했는지 확인합니다. 질문은 부족한 정보를 채우는 데 쓰고, 다시 설명하게 하는 것은 내 의도를 어떻게 이해했는지 확인하는 데 씁니다.</p>
-  <div class="prose"><p>글쓰기라면 핵심 주장과 독자를, 행사 준비라면 준비 과정과 당일 진행 순서를, 앱 만들기라면 사용자가 어떤 순서로 이용하는지를 설명하게 할 수 있습니다.</p><p>반드시 복잡한 도표를 만들 필요는 없습니다. 짧은 요약이나 표만으로도 확인할 수 있습니다.</p><p>원래 자료와 설명을 나란히 놓고, 빠지거나 달라진 조건이 있는지 확인합니다.</p></div>
-
-
-  <div class="application-example" data-writing="초안을 쓰기 전에 글의 핵심 주장, 독자, 전달 순서를 세 문장으로 설명하게 해 보세요." data-planning="행사 준비부터 당일 진행, 마무리까지의 순서를 표로 정리하게 하고 빠진 역할을 확인해 보세요." data-coding="사용자가 앱을 열고 원하는 일을 마칠 때까지의 화면과 행동 순서를 쉬운 말로 설명하게 해 보세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">초안을 쓰기 전에 글의 핵심 주장, 독자, 전달 순서를 세 문장으로 설명하게 해 보세요.</p>
-  </div>
-  <div class="prompt-box">
+  <div class="prose">
+    <p>글쓰기라면 핵심 주장과 독자를, 행사 준비라면 준비 과정과 당일 진행 순서를, 앱 만들기라면 사용자가 어떤 순서로 이용하는지를 설명하게 할 수 있습니다.</p>
+    <p>반드시 복잡한 도표를 만들 필요는 없습니다. 짧은 요약이나 표만으로도 확인할 수 있습니다.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-3" aria-label="3번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
     <blockquote id="prompt-3" data-prompt>내가 설명한 작업을 쉬운 말로 다시 설명해줘. 필요하면 표나 흐름도로 정리해줘. 확정된 조건, 네가 가정한 조건, 추가로 확인할 조건을 구분해줘.</blockquote>
   </div>
-
+    <p>원래 자료와 설명을 나란히 놓고, 빠지거나 달라진 조건이 있는지 확인합니다.</p>
+  </div>
 </article>
 <article class="principle" id="principle-4" aria-labelledby="principle-heading-4">
   <div class="principle-heading">
@@ -190,8 +202,11 @@
     <h3 id="principle-heading-4" tabindex="-1">큰 프로젝트는 작업별로 대화방과 담당 범위를 나눈다</h3>
   </div>
   <p class="principle-lead">큰 작업은 자료 조사, 기획, 제작, 검토처럼 역할을 나눠 진행할 수 있습니다. 예를 들어 콘텐츠를 꾸준히 만든다면 주제를 정하는 방, 원고를 작성하는 방, 내용을 검토하는 방으로 나눌 수 있습니다. 작은 작업은 한 방에서 진행해도 됩니다.</p>
-  <div class="prose"><p>방을 나눌 때는 다음 네 가지를 함께 정합니다.</p><p>다른 방의 변경 사항이 필요할 때는 최신 자료와 요약을 전달합니다. 여러 방에서 같은 자료를 수정한다면, 누가 어떤 부분을 맡고 언제 하나로 합칠지도 정합니다.</p><p>연재 콘텐츠라면 기획방에서 제작방으로 독자, 글의 목적, 확정한 목차를 넘깁니다. 제작방은 검토방에 현재 초안과 인용한 원문, 아직 출처를 확인하지 못한 문장을 함께 전달합니다.</p><p>검토방은 문제가 있는 문장의 위치와 근거를 남깁니다. 제작방은 어느 원고의 어떤 문장을 다시 볼지 알 수 있고, 출처에 대한 남은 의문도 이어서 확인할 수 있습니다.</p><ul><li>목적: 이 방에서 해결할 문제.</li><li>참조 자료: 현재 기준으로 삼을 문서와 자료.</li><li>담당 범위: 이 방에서 만들거나 수정할 결과물.</li><li>완료 조건: 무엇을 확인하면 작업이 끝나는지.</li></ul></div>
-  <figure class="guide-diagram" id="project-rooms-diagram" tabindex="-1">
+  <div class="prose">
+    <p>방을 나눌 때는 다음 네 가지를 함께 정합니다.</p>
+    <ul><li>목적: 이 방에서 해결할 문제.</li><li>참조 자료: 현재 기준으로 삼을 문서와 자료.</li><li>담당 범위: 이 방에서 만들거나 수정할 결과물.</li><li>완료 조건: 무엇을 확인하면 작업이 끝나는지.</li></ul>
+    <p>다른 방의 변경 사항이 필요할 때는 최신 자료와 요약을 전달합니다. 여러 방에서 같은 자료를 수정한다면, 누가 어떤 부분을 맡고 언제 하나로 합칠지도 정합니다.</p>
+    <figure class="guide-diagram" id="project-rooms-diagram" tabindex="-1">
     <figcaption>프로젝트 대화방 구조</figcaption>
     <div class="diagram-body">
     <div class="diagram-node diagram-lead">
@@ -202,7 +217,7 @@
     <ul class="diagram-teams" role="list"><li class="diagram-node">GUI 개발방</li><li class="diagram-node">기능 개발방</li><li class="diagram-node">시퀀스 설계방</li><li class="diagram-node">코드 검수방</li><li class="diagram-node">디버깅방</li><li class="diagram-node">문서 관리방</li></ul>
     </div>
   </figure>
-  <table class="guide-table" id="role-split-table" tabindex="-1">
+    <table class="guide-table" id="role-split-table" tabindex="-1">
     <caption>예시 · 연재 콘텐츠를 네 대화방으로 나누기</caption>
     <thead><tr><th scope="col">대화방</th><th scope="col">맡을 일</th></tr></thead>
     <tbody>
@@ -212,18 +227,14 @@
       <tr><th scope="row">검토</th><td>원고의 사실과 인용을 원문과 대조하고 수정할 곳을 표시합니다.</td></tr>
     </tbody>
   </table>
-  <div class="application-example" data-writing="연재 콘텐츠를 주제 기획, 원고 작성, 사실 검토로 나누고 같은 독자·문체 기준을 전달해 보세요." data-planning="행사 준비를 일정, 예산, 안내문으로 나누고 날짜·참가 인원·확정 사항을 공통 메모로 공유해 보세요." data-coding="앱의 기획, 화면, 기능, 검토를 나누되 같은 파일을 동시에 고치지 않도록 담당 범위를 정해 보세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">연재 콘텐츠를 주제 기획, 원고 작성, 사실 검토로 나누고 같은 독자·문체 기준을 전달해 보세요.</p>
-  </div>
-  <div class="prompt-box">
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-4" aria-label="4번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
     <blockquote id="prompt-4" data-prompt>이 방의 담당 범위와 필요한 공통 자료를 정리해줘. 작업 후에는 바꾼 내용과 다른 작업에 미치는 영향을 남겨줘.</blockquote>
   </div>
-
+  </div>
 </article>
 <article class="principle" id="principle-5" aria-labelledby="principle-heading-5">
   <div class="principle-heading">
@@ -231,8 +242,8 @@
     <h3 id="principle-heading-5" tabindex="-1">만드는 역할과 검토하는 역할을 나눈다</h3>
   </div>
   <p class="principle-lead">글을 작성한 뒤에는 독자의 관점에서 검토하고, 계획을 세운 뒤에는 실제 실행할 사람의 관점에서 검토해 봅니다. 검토할 때는 원래 요구사항, 현재 결과물, 판단에 필요한 근거를 함께 전달합니다. 새 대화방이나 다른 AI를 활용할 수도 있고, 같은 대화에서 검토 기준을 따로 지정할 수도 있습니다.</p>
-  <div class="prose"><p>이 구분이 중요한 이유는 검토자가 제시한 지적도 확인이 필요하기 때문입니다. 아직 입증되지 않은 의심을 확실한 오류처럼 받아들이면 불필요한 수정이 생길 수 있습니다.</p><p>여러 AI의 동의만으로 검토를 끝내지 말고, 사실은 원문으로, 사용 가능 여부는 실제 결과로 확인합니다.</p></div>
-  <figure class="guide-diagram" id="independent-review-diagram" tabindex="-1">
+  <div class="prose">
+    <figure class="guide-diagram" id="independent-review-diagram" tabindex="-1">
     <figcaption>제작과 독립 검수 흐름</figcaption>
     <div class="diagram-body">
     <ol class="diagram-sequence" role="list">
@@ -245,19 +256,17 @@
     <p class="diagram-node diagram-lead"><strong>사람이 최종 판단</strong></p>
     </div>
   </figure>
-
-  <div class="application-example" data-writing="검토자에게 독자와 글의 목적을 전달하고, 사실 오류와 문체 취향을 나눠 지적하게 해 보세요." data-planning="행사 계획을 처음 참가하는 사람의 관점에서 검토해 달라고 하고, 준비물·안내·시간의 빈칸을 찾아보세요." data-coding="검토자에게 사용 흐름과 기대 동작을 주고 오류가 생기는 위치, 재현 방법, 확인 근거를 요청해 보세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">검토자에게 독자와 글의 목적을 전달하고, 사실 오류와 문체 취향을 나눠 지적하게 해 보세요.</p>
-  </div>
-  <div class="prompt-box">
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-5" aria-label="5번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
-    <blockquote id="prompt-5" data-prompt>이 결과물을 원래 요구사항과 대조해줘. 문제 위치와 근거를 적고, 아래 세 가지를 구분해줘. ① 확인된 오류 ② 추가 확인이 필요한 사항 ③ 선택적인 개선. 문제가 없으면 없다고 말해줘.</blockquote>
+    <blockquote id="prompt-5" data-prompt>이 결과물을 원래 요구사항과 대조해줘. 문제 위치와 근거를 적고, 아래 세 가지를 구분해줘. ① 확인된 오류 ② 추가 확인이 필요한 사항 ③ 선택적인 개선
+문제가 없으면 없다고 말해줘.</blockquote>
   </div>
-
+    <p>이 구분이 중요한 이유는 검토자가 제시한 지적도 확인이 필요하기 때문입니다. 아직 입증되지 않은 의심을 확실한 오류처럼 받아들이면 불필요한 수정이 생길 수 있습니다.</p>
+    <p>여러 AI의 동의만으로 검토를 끝내지 말고, 사실은 원문으로, 사용 가능 여부는 실제 결과로 확인합니다.</p>
+  </div>
 </article>
 <article class="principle" id="principle-6" aria-labelledby="principle-heading-6">
   <div class="principle-heading">
@@ -265,21 +274,19 @@
     <h3 id="principle-heading-6" tabindex="-1">진행 상황과 결정 이유를 짧게 기록한다</h3>
   </div>
   <p class="principle-lead">프로젝트가 길어지면 지금의 결과물만큼 왜 그렇게 결정했는지도 중요해집니다. 메모나 문서 하나에 다음 내용을 정리해 두면 좋습니다.</p>
-  <div class="prose"><p>여행 준비라면 확정한 일정과 아직 예약하지 않은 항목을, 콘텐츠 제작이라면 정한 주제와 남은 자료 조사를 기록하는 식입니다.</p><p>새 대화방이나 새 작업을 시작할 때 이 문서와 필요한 자료를 제공합니다. 내용이 바뀌면 기록도 갱신합니다.</p><p>코덱스 사용자 참고: 반복해서 적용할 작업 규칙은 AGENTS.md에 정리할 수 있습니다. 진행 상황을 담는 메모와 공통 작업 규칙은 용도에 맞게 관리하면 됩니다.</p><ul><li>목적 — 이 프로젝트가 해결하려는 문제</li><li>결정과 이유 — 무엇을 선택했고 왜 선택했는지</li><li>현재 상태 — 완료 진행 미결 사항</li><li>다음 작업 — 다음에 해야 할 구체적인 일</li><li>참조 자료 — 관련 파일, 현재 버전, 갱신 날짜</li></ul></div>
-
-
-  <div class="application-example" data-writing="글의 독자, 확정한 핵심 주장, 확인한 출처, 다음에 보완할 부분을 편집 메모로 남겨 보세요." data-planning="여행에서 확정한 일정과 예약한 항목, 아직 결정하지 않은 항목을 구분해 기록해 보세요." data-coding="앱에서 구현한 기능, 실제 확인한 동작, 남은 오류, 다음 수정 대상 파일을 인수인계 메모로 남겨 보세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">글의 독자, 확정한 핵심 주장, 확인한 출처, 다음에 보완할 부분을 편집 메모로 남겨 보세요.</p>
-  </div>
-  <div class="prompt-box">
+  <div class="prose">
+    <dl class="document-terms"><div><dt>목적</dt><dd>이 프로젝트가 해결하려는 문제</dd></div><div><dt>결정과 이유</dt><dd>무엇을 선택했고 왜 선택했는지</dd></div><div><dt>현재 상태</dt><dd>완료 진행 미결 사항</dd></div><div><dt>다음 작업</dt><dd>다음에 해야 할 구체적인 일</dd></div><div><dt>참조 자료</dt><dd>관련 파일, 현재 버전, 갱신 날짜</dd></div></dl>
+    <p>여행 준비라면 확정한 일정과 아직 예약하지 않은 항목을, 콘텐츠 제작이라면 정한 주제와 남은 자료 조사를 기록하는 식입니다.</p>
+    <p>새 대화방이나 새 작업을 시작할 때 이 문서와 필요한 자료를 제공합니다. 내용이 바뀌면 기록도 갱신합니다.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-6" aria-label="6번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
     <blockquote id="prompt-6" data-prompt>현재 목적, 결정과 이유, 완료·미결 항목, 다음 작업, 관련 자료를 이어서 작업할 수 있는 메모로 정리해줘. 실제로 완료한 것과 제안만 한 것을 구분해줘.</blockquote>
   </div>
-  <p class="source-inline"><a href="#source-2">OpenAI 공식 문서 · AGENTS.md 작업 지침</a></p>
+    <p>코덱스 사용자 참고: 반복해서 적용할 작업 규칙은 AGENTS.md에 정리할 수 있습니다. 진행 상황을 담는 메모와 공통 작업 규칙은 용도에 맞게 관리하면 됩니다.</p><p class="source-inline"><a href="#source-2">OpenAI 공식 문서 · AGENTS.md 작업 지침</a></p>
+  </div>
 </article>
 <article class="principle" id="principle-7" aria-labelledby="principle-heading-7">
   <div class="principle-heading">
@@ -287,8 +294,9 @@
     <h3 id="principle-heading-7" tabindex="-1">잘된 작업 방식은 재사용할 안내서로 남긴다 — 엔진</h3>
   </div>
   <p class="principle-lead">여기서 ‘엔진’은 반복해서 사용할 작업 안내서를 뜻합니다. 글쓰기 기준, 자료 조사 순서, 행사 준비 체크리스트처럼 다음 작업에서도 사용할 방법을 정리하는 것입니다. 예를 들어 글쓰기 안내서에는 다음 내용을 담을 수 있습니다.</p>
-  <div class="prose"><p>처음에는 짧은 문서로 시작하면 됩니다. 다시 사용하면서 잘 맞지 않는 규칙은 고치고, 필요한 예시를 보충합니다.</p><p>예를 들어 좋은 글의 도입부를 비교했을 때 독자가 겪는 상황을 먼저 보여주는 방식이 반복된다면, “첫 문단에 독자가 겪는 장면을 한 가지 제시한다”를 작업 규칙으로 남길 수 있습니다.</p><p>새 주제로 쓸 때는 같은 독자와 자료를 주고, 이 규칙을 적용하기 전후의 두 도입부를 나란히 읽어 봅니다. 독자가 어떤 상황에 놓였고 글이 무엇을 도와주는지 더 일찍 보이는지 확인합니다. 장면 설명이 길어져 요점이 늦게 나온다면 규칙을 “장면을 한 문장으로 제시한다”로 다듬을 수 있습니다.</p><p>코덱스 사용자 참고: 공식 문서에서는 스킬을 지침·참고 자료·필요에 따른 스크립트 등을 묶어 재사용할 작업 절차를 만드는 방식으로 설명합니다.</p><ul><li>누구에게 어떤 목적으로 쓰는지.</li><li>어떤 자료와 실제 경험을 입력해야 하는지.</li><li>초안을 어떤 기준으로 검토하는지.</li><li>사실 확인이 필요한 표현을 어떻게 처리하는지.</li><li>좋은 결과물의 예시가 무엇인지.</li></ul></div>
-  <figure class="guide-diagram" id="reusable-workflow-diagram" tabindex="-1">
+  <div class="prose">
+    <ul><li>누구에게 어떤 목적으로 쓰는지.</li><li>어떤 자료와 실제 경험을 입력해야 하는지.</li><li>초안을 어떤 기준으로 검토하는지.</li><li>사실 확인이 필요한 표현을 어떻게 처리하는지.</li><li>좋은 결과물의 예시가 무엇인지.</li></ul>
+    <figure class="guide-diagram" id="reusable-workflow-diagram" tabindex="-1">
     <figcaption>작업 엔진 만드는 순서</figcaption>
     <div class="diagram-body">
     <ol class="diagram-sequence diagram-vertical" role="list">
@@ -300,19 +308,16 @@
     </ol>
     </div>
   </figure>
-
-  <div class="application-example" data-writing="독자, 문체, 사실 확인 기준, 좋은 글의 예시를 묶어 다음 글에도 사용할 작성 안내서를 만들어 보세요." data-planning="행사 전 확인할 일정·역할·준비물과 행사 후 점검 항목을 다음 행사에도 쓸 체크리스트로 남겨 보세요." data-coding="기능을 만들 때 필요한 설명, 구현 범위, 실행 확인 방법을 다음 기능에도 재사용할 작업 규칙으로 남겨 보세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">독자, 문체, 사실 확인 기준, 좋은 글의 예시를 묶어 다음 글에도 사용할 작성 안내서를 만들어 보세요.</p>
-  </div>
-  <div class="prompt-box">
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-7" aria-label="7번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
     <blockquote id="prompt-7" data-prompt>이번 작업에서 다음에도 사용할 작업 순서와 평가 기준을 정리해줘. 적용할 상황, 필요한 입력, 예시, 예외 조건을 포함해줘.</blockquote>
   </div>
-  <p class="source-inline"><a href="#source-3">OpenAI 공식 문서 · 재사용할 스킬 만들기</a></p>
+    <p>처음에는 짧은 문서로 시작하면 됩니다. 다시 사용하면서 잘 맞지 않는 규칙은 고치고, 필요한 예시를 보충합니다.</p>
+    <p>코덱스 사용자 참고: 공식 문서에서는 스킬을 지침·참고 자료·필요에 따른 스크립트 등을 묶어 재사용할 작업 절차를 만드는 방식으로 설명합니다.</p><p class="source-inline"><a href="#source-3">OpenAI 공식 문서 · 재사용할 스킬 만들기</a></p>
+  </div>
 </article>
 <article class="principle" id="principle-8" aria-labelledby="principle-heading-8">
   <div class="principle-heading">
@@ -320,21 +325,17 @@
     <h3 id="principle-heading-8" tabindex="-1">예상대로 되지 않을 때의 대응 방법도 정한다</h3>
   </div>
   <p class="principle-lead">계획이 잘 진행될 때뿐 아니라, 중요한 조건이 바뀌었을 때 어떻게 대응할지 확인합니다.</p>
-  <div class="prose"><p>여행이라면 비가 오거나 일정이 바뀌는 상황을, 행사라면 준비물이 늦게 도착하는 상황을 생각해 볼 수 있습니다. 자료 조사라면 핵심 근거를 찾지 못했을 때, 앱이라면 입력이나 저장이 제대로 되지 않을 때를 살펴봅니다.</p><p>가능한 모든 문제를 늘어놓기보다는 이번 작업에서 실제로 문제가 될 만한 상황을 구체적으로 정하는 것이 중요합니다.</p></div>
-
-
-  <div class="application-example" data-writing="핵심 인용의 출처를 찾지 못했을 때 문장을 보류할지, 근거가 있는 다른 내용으로 바꿀지 정해 보세요." data-planning="비가 오거나 준비물이 늦게 도착해도 진행할 수 있도록 대체 일정과 먼저 연락할 사람을 정해 보세요." data-coding="빈 입력, 저장 실패, 같은 버튼을 두 번 누르는 상황에서 어떤 안내와 동작이 나와야 하는지 확인해 보세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">핵심 인용의 출처를 찾지 못했을 때 문장을 보류할지, 근거가 있는 다른 내용으로 바꿀지 정해 보세요.</p>
-  </div>
-  <div class="prompt-box">
+  <div class="prose">
+    <p>여행이라면 비가 오거나 일정이 바뀌는 상황을, 행사라면 준비물이 늦게 도착하는 상황을 생각해 볼 수 있습니다. 자료 조사라면 핵심 근거를 찾지 못했을 때, 앱이라면 입력이나 저장이 제대로 되지 않을 때를 살펴봅니다.</p>
+    <p>가능한 모든 문제를 늘어놓기보다는 이번 작업에서 실제로 문제가 될 만한 상황을 구체적으로 정하는 것이 중요합니다.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-8" aria-label="8번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
     <blockquote id="prompt-8" data-prompt>필수 자료가 없거나, 일정과 조건이 바뀌거나, 작업이 중간에 멈추는 상황을 살펴봐. 이번 작업에서 실제로 생길 만한 문제를 골라, 미리 확인할 것과 발생했을 때의 대응 방법을 정리해줘.</blockquote>
   </div>
-
+  </div>
 </article>
 <article class="principle" id="principle-9" aria-labelledby="principle-heading-9">
   <div class="principle-heading">
@@ -342,37 +343,35 @@
     <h3 id="principle-heading-9" tabindex="-1">내가 사용하고 관리할 수 있게 단순화한다</h3>
   </div>
   <p class="principle-lead">기존 프로젝트를 새 프로젝트와 합친 뒤, 코드가 중복되거나 너무 커져 직접 분석하고 수정하기 어려워질까 걱정한 적이 있습니다.</p>
-  <div class="prose"><p>다른 작업에서도 결과물이 복잡해지면 사용하고 관리하기 어려워집니다.</p><p>문서는 핵심을 찾기 쉽게 정리하고, 계획은 다음 행동이 보이게 만들고, 앱은 필요한 기능과 사용 순서가 분명하게 드러나도록 다듬습니다.</p><p>바이브코딩으로 앱을 만든다면 주요 기능의 사용법, 문제가 생겼을 때 확인할 부분, 수정 요청에 필요한 정보를 함께 정리해 두면 좋습니다.</p><p>단순화한 뒤에도 중요한 내용과 기능이 유지되는지 확인합니다. 내용이 늘어날 때마다 남겨야 할 것과 정리할 것을 함께 판단합니다.</p></div>
-
-
-  <div class="application-example" data-writing="같은 이야기를 반복하는 문단을 정리하되, 핵심 근거와 독자에게 필요한 설명이 남아 있는지 확인해 보세요." data-planning="계획표를 담당자, 할 일, 마감 시각 중심으로 정리해 다음 행동을 바로 찾을 수 있게 만들어 보세요." data-coding="기능별 사용법과 오류 확인 방법을 쉬운 말로 받고, 문제가 생겼을 때 구체적으로 수정 요청할 수 있게 정리해 보세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">같은 이야기를 반복하는 문단을 정리하되, 핵심 근거와 독자에게 필요한 설명이 남아 있는지 확인해 보세요.</p>
-  </div>
-  <div class="prompt-box">
+  <div class="prose">
+    <p>다른 작업에서도 결과물이 복잡해지면 사용하고 관리하기 어려워집니다.</p>
+    <p>문서는 핵심을 찾기 쉽게 정리하고, 계획은 다음 행동이 보이게 만들고, 앱은 필요한 기능과 사용 순서가 분명하게 드러나도록 다듬습니다.</p>
+    <p>바이브코딩으로 앱을 만든다면 주요 기능의 사용법, 문제가 생겼을 때 확인할 부분, 수정 요청에 필요한 정보를 함께 정리해 두면 좋습니다.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-9" aria-label="9번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
     <blockquote id="prompt-9" data-prompt>내가 사용하고 관리하는 데 불필요한 복잡성을 찾아줘. 단순화 제안마다 유지해야 할 내용이나 기능, 바뀌는 부분, 확인 방법을 적어줘. 내가 이해할 수 있는 말로 설명해줘.</blockquote>
   </div>
-
+    <p>단순화한 뒤에도 중요한 내용과 기능이 유지되는지 확인합니다. 내용이 늘어날 때마다 남겨야 할 것과 정리할 것을 함께 판단합니다.</p>
+  </div>
 </article>
 <article class="principle" id="principle-10" aria-labelledby="principle-heading-10">
   <div class="principle-heading">
     <span class="principle-number" aria-hidden="true">10</span>
     <h3 id="principle-heading-10" tabindex="-1">완성 기준을 정하고 결과물을 직접 확인한다</h3>
   </div>
-  <p class="principle-lead">작업 전에 어떤 상태를 완성으로 볼지 정하고, 결과물에 맞는 방법으로 직접 확인합니다.</p>
-  <div class="prose"><p>저는 프로그램 작업에서 문제를 눈으로 확인하려고 시뮬레이터를 만들었습니다. 구역별 장비와 이송 로봇의 상태를 한 화면에서 보면, 흐름이 예상과 달라졌을 때 다시 확인할 위치를 좁혀갈 수 있습니다.</p><p>이 화면에서는 먼저 시작 상태를 확인할 수 있습니다. 예를 들어 두 로봇은 ‘대기’, 쓰지 않는 장비는 ‘미사용’으로 표시됩니다. 여기서 작업을 한 단계씩 진행하면, 그 단계에서 바뀌어야 할 표시와 그대로여야 할 표시를 비교할 수 있습니다.</p><p>예상과 다르면 문제가 보인 구역과 직전에 한 조작, 실제로 나온 표시와 기대했던 표시를 함께 적습니다. 다음 수정에서 같은 순서로 다시 확인할 수 있기 때문입니다.</p>
-  <figure class="simulator-example">
+  <p class="principle-lead">작업 전에 어떤 상태를 완성으로 볼지 정하고, 결과물에 맞는 방법으로 확인합니다. 저는 프로그램 작업에서 시뮬레이터를 만들어 문제점을 눈으로 확인하려고 했습니다. 다른 작업에서도 직접 읽고, 따라 해 보고, 눌러 보고, 재생하는 방식으로 확인할 수 있습니다.</p>
+  <div class="prose">
+    <figure class="simulator-example">
     <a href="simulator-example.png" target="_blank" rel="noopener" aria-label="시뮬레이터 이미지 크게 보기 (새 탭)">
       <img src="simulator-example.png" width="1004" height="420" loading="lazy" decoding="async" alt="장비 구역과 이송 로봇 두 대가 표시된 시뮬레이터 화면">
       <span class="simulator-enlarge" aria-hidden="true">시뮬레이터 이미지 크게 보기 (새 탭)</span>
     </a>
     <figcaption>로봇의 대기 상태와 구역별 장비 상태를 한 화면에서 살펴보는 시뮬레이터 예시입니다.</figcaption>
   </figure>
-  <details class="diagram-jump">
+    <details class="diagram-jump">
     <summary>도표 바로가기</summary>
     <nav aria-label="도표 바로가기">
       <a href="#project-rooms-diagram">4. 프로젝트 대화방 구조</a>
@@ -381,61 +380,22 @@
       <a href="#review-table">5단계 검토표</a>
     </nav>
   </details>
-  <ul><li>정보 조사 — 원문이 핵심 주장을 실제로 뒷받침하는지, 자료의 기준 시점이 맞는지 확인합니다.</li><li>보고서 — 대상 독자가 핵심 내용과 근거를 이해하고, 필요한 다음 행동을 알 수 있는지 살펴봅니다.</li><li>여행·행사 계획 — 이동·준비 시간, 예산, 예약, 준비물 등 실행에 필요한 조건이 반영됐는지 확인합니다.</li><li>앱·웹사이트 — 사용자가 이용할 순서대로 직접 눌러 보고, 입력·저장·화면 이동이 의도대로 되는지 확인합니다.</li><li>음원·영상 — 수정 지점의 앞뒤를 직접 재생해 소리와 화면의 흐름을 확인합니다.</li></ul></div>
-
-
-  <div class="application-example" data-writing="처음 읽는 사람에게 핵심 내용과 다음 행동이 무엇인지 물어보고, 의도한 메시지가 전달되는지 확인해 보세요." data-planning="일정표를 처음부터 따라가며 이동·준비 시간, 예약, 예산, 준비물이 빠지지 않았는지 확인해 보세요." data-coding="앱을 처음 여는 사람처럼 입력·저장·화면 이동을 직접 해 보고 기대 결과와 비교해 보세요. 실제 확인한 범위를 기록하세요.">
-    <p class="example-label">글 · 콘텐츠에 적용하기</p>
-    <p class="example-text">처음 읽는 사람에게 핵심 내용과 다음 행동이 무엇인지 물어보고, 의도한 메시지가 전달되는지 확인해 보세요.</p>
-  </div>
-  <div class="prompt-box">
+    <dl class="document-terms"><div><dt>정보 조사</dt><dd>원문이 핵심 주장을 실제로 뒷받침하는지, 자료의 기준 시점이 맞는지 확인합니다.</dd></div><div><dt>보고서</dt><dd>대상 독자가 핵심 내용과 근거를 이해하고, 필요한 다음 행동을 알 수 있는지 살펴봅니다.</dd></div><div><dt>여행·행사 계획</dt><dd>이동·준비 시간, 예산, 예약, 준비물 등 실행에 필요한 조건이 반영됐는지 확인합니다.</dd></div><div><dt>앱·웹사이트</dt><dd>사용자가 이용할 순서대로 직접 눌러 보고, 입력·저장·화면 이동이 의도대로 되는지 확인합니다.</dd></div><div><dt>음원·영상</dt><dd>수정 지점의 앞뒤를 직접 재생해 소리와 화면의 흐름을 확인합니다.</dd></div></dl>
+    <p>문제가 발견되면 어디에서, 무엇을 했을 때, 어떤 결과가 나왔는지 알려줍니다. 여기에 기대했던 결과도 함께 적으면 다음 수정 요청이 구체적이 됩니다.</p>
+    <div class="prompt-box">
     <div class="prompt-box-top">
-      <span class="prompt-box-label">이렇게 요청해 보세요</span>
+      <span class="prompt-box-label">이렇게 요청할 수 있습니다.</span>
       <button class="copy-button" type="button" data-copy-target="prompt-10" aria-label="10번 원칙 요청문 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>요청문 복사</span></button>
     </div>
     <blockquote id="prompt-10" data-prompt>완료 기준과 내가 직접 확인할 방법을 먼저 적고 작업해줘. 마지막에는 실제로 확인한 항목과 확인하지 못한 항목을 구분해줘.</blockquote>
   </div>
-
+  </div>
 </article></div>
       </div>
     </section>
 
-    <section class="reading-section shell" id="review" aria-labelledby="review-title">
-      <h2 id="review-title">5단계 검토</h2>
-      <p>아래는 제 경험을 바탕으로 제안하는 검토 방법입니다.</p>
-      <table class="guide-table" id="review-table" aria-labelledby="review-title" tabindex="-1">
-        <thead>
-          <tr><th scope="col">단계</th><th scope="col">확인할 것</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row"><span class="review-stage">1차</span>목적과 요구사항</th>
-            <td>요청한 문제를 풀었는가? 중요한 조건이 빠지지 않았는가?</td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="review-stage">2차</span>사실과 근거</th>
-            <td>숫자, 날짜, 인용, 기능 설명이 실제 자료와 맞는가?</td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="review-stage">3차</span>논리와 예외</th>
-            <td>어떤 조건에서 결론이 달라지거나 동작이 실패하는가?</td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="review-stage">4차</span>실제 사용</th>
-            <td>코드는 실행되는가? 결과물을 실제로 쓸 수 있는가?</td>
-          </tr>
-          <tr>
-            <th scope="row"><span class="review-stage">5차</span>전달과 마감</th>
-            <td>중복과 모호한 표현을 줄였는가? 수정하면서 원래 조건을 잃지 않았는가?</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>중요한 것은 확인하는 기준과 근거를 바꾸는 것입니다. AI에게 “정말 맞아?”를 여러 번 물어서 같은 답을 받았다고 독립적인 근거가 늘어나지는 않습니다.</p>
-      <p>검토 횟수는 작업의 복잡도와 중요도에 맞게 조절합니다. 필요한 조건과 근거를 확인했다면 마무리하고, 확인하지 못한 부분은 ‘미확인’으로 남깁니다. 횟수를 채우려고 이미 괜찮은 부분까지 고칠 필요는 없습니다.</p>
-    </section>
-
     <section class="reading-section shell" id="prompt-kit" aria-labelledby="prompt-title">
-      <h2 id="prompt-title">5회 검토·수정 요청문</h2>
+      <h2 id="prompt-title">바로 사용할 수 있는 ‘5회 검토·수정’ 요청문</h2>
       <button class="copy-button kit-copy" data-copy-target="full-review-prompt" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>5회 검토 요청문 복사</span></button>
       <div class="full-prompt-card"><pre id="full-review-prompt">아래 자료를 서로 다른 기준으로 다섯 차례 점검하고,
 필요한 수정을 실제로 반영해줘.
@@ -470,12 +430,12 @@
 
     <section class="reference-section reading-section shell" aria-label="참고 자료와 이용 안내">
       <details class="info-details"><summary>참고한 공식 자료</summary><div class="details-content"><ol class="source-list"><li id="source-1"><a href="https://help.openai.com/en/articles/8313428-does-chatgpt-tell-the-truth" target="_blank" rel="noopener noreferrer"><span>1.</span>OpenAI 도움말 · ChatGPT 답변과 사실 확인</a></li><li id="source-2"><a href="https://learn.chatgpt.com/docs/agent-configuration/agents-md" target="_blank" rel="noopener noreferrer"><span>2.</span>OpenAI 공식 문서 · AGENTS.md 작업 지침</a></li><li id="source-3"><a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer"><span>3.</span>OpenAI 공식 문서 · 재사용할 스킬 만들기</a></li></ol></div></details>
-      <details class="info-details rights-details"><summary>자료 이용 안내</summary><div class="details-content"><h3>무단 복제·편집·도용 및 2차 제작 금지</h3><p>작성·편집: 로키(@loki60542)</p><p>본 자료의 전부 또는 일부를 작성자의 사전 허락 없이 복제·재게시하거나, 편집·재가공하여 게시물·카드뉴스·영상·PDF·강의 자료 등 2차 콘텐츠로 제작·배포·판매하는 행위를 금합니다.</p><p>출처 표시는 이용 허락을 대신하지 않습니다. 작성자 표시를 삭제·변경하거나, 원문을 옮겨 자신의 창작물처럼 게시하는 행위도 금합니다.</p><p>권리 침해가 확인될 경우 게시 중단 및 삭제 요청, 플랫폼 신고, 필요한 법적 대응을 검토할 수 있습니다.</p><p>관련 법령에서 허용하는 정당한 인용 및 공정 이용은 제외합니다.</p><p>프롬프트 복사 버튼으로 제공하는 요청문은 본인의 AI 작업에 활용할 수 있습니다. 이 허용은 본문이나 요청문의 별도 콘텐츠 제작·재배포를 포함하지 않습니다.</p></div></details>
+      <details class="info-details rights-details"><summary>자료 이용 안내</summary><div class="details-content"><h3>무단 복제·편집·도용 및 2차 제작 금지</h3><p>작성·편집: 로키(@loki60542)</p><p>본 자료의 전부 또는 일부를 작성자의 사전 허락 없이 복제·재게시하거나, 편집·재가공하여 게시물·카드뉴스·영상·PDF·강의 자료 등 2차 콘텐츠로 제작·배포·판매하는 행위를 금합니다.</p><p>출처 표시는 이용 허락을 대신하지 않습니다. 작성자 표시를 삭제·변경하거나, 원문을 옮겨 자신의 창작물처럼 게시하는 행위도 금합니다.</p><p>권리 침해가 확인될 경우 게시 중단 및 삭제 요청, 플랫폼 신고, 필요한 법적 대응을 검토할 수 있습니다.</p><p>※ 관련 법령에서 허용하는 정당한 인용 및 공정 이용은 제외합니다.</p></div></details>
       <details class="info-details" id="release-notes">
         <summary>업데이트 내역</summary>
         <div class="details-content">
           <p><strong>v1.1.5 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
-          <p>8번의 본문을 여행·행사·자료 조사·앱의 예외를 살펴보는 앞선 버전으로 되돌렸습니다.</p>
+          <p>첨부 원고의 문장 순서와 요청문을 반영하고 기존 도표와 이미지를 유지했습니다.</p>
           <p><strong>v1.1.4 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
           <p>8번에 Codex와 스케줄러를 만들면서 예외 상황을 구체적인 조건으로 정리한 경험을 추가했습니다.</p>
           <p><strong>v1.1.3 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
@@ -508,6 +468,6 @@
     </div>
   </footer>
   <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-  <noscript><div class="noscript-note">본문은 그대로 읽을 수 있습니다. 요청문 복사와 예시 선택은 JavaScript를 켜면 사용할 수 있습니다.</div></noscript>
+  <noscript><div class="noscript-note">본문은 그대로 읽을 수 있습니다. 요청문을 복사하려면 JavaScript를 켜 주세요.</div></noscript>
 </body>
 </html>
