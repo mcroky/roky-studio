@@ -6,6 +6,7 @@ import { guide as chinese } from '../ai-guide/content.zh-cn.mjs';
 import { diagrams } from '../ai-guide/diagrams.mjs';
 import { ui } from '../ai-guide/ui.mjs';
 import { localeHref, locales } from './ai-guide-locales.mjs';
+import { renderGuideText } from './ai-guide-text.mjs';
 
 const directory = new URL('../ai-guide/', import.meta.url);
 const publicUrl = 'https://mcroky.github.io/roky-studio/ai-guide/';
@@ -91,7 +92,7 @@ function render(lang) {
     ${body}
     </div>
   </figure>`]));
-  const diagramLinks = `<details class="diagram-jump">
+  const diagramLinks = `<details class="link-menu diagram-jump">
     <summary>${escape(labels.diagramLinksTitle)}</summary>
     <nav aria-label="${escape(labels.diagramLinksTitle)}">
       ${figures.map(({ principle, id, title }) => `<a href="#${id}">${principle}. ${escape(title)}</a>`).join('\n      ')}
@@ -204,13 +205,20 @@ function render(lang) {
     if (typeof value !== 'string') throw new Error(`${lang}: missing template value ${label ?? marker}`);
     return label ? escape(value) : value;
   });
-  return html.replace(/[ \t]+$/gm, '').replaceAll('\r\n', '\n');
+  return {
+    html: html.replace(/[ \t]+$/gm, '').replaceAll('\r\n', '\n'),
+    plainText: renderGuideText({
+      canonical, content, labels, principles, sources, diagrams: diagrams[lang],
+      simulatorUrl: publicUrl + 'simulator-example.png'
+    })
+  };
 }
 
-const pages = languages.map(lang => ({ lang, html: render(lang) }));
-for (const { lang, html } of pages) {
+const pages = languages.map(lang => ({ lang, ...render(lang) }));
+for (const { lang, html, plainText } of pages) {
   const route = new URL(locales[lang], directory);
   await mkdir(route, { recursive: true });
   await writeFile(new URL('index.html', route), html);
-  console.log(`Built ${lang}: 10 principles, 11 copy buttons, 5 review stages.`);
+  await writeFile(new URL('guide.txt', route), plainText);
+  console.log(`Built ${lang}: HTML and TXT with 10 principles, 11 prompts, 5 review stages.`);
 }

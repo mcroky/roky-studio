@@ -2,6 +2,10 @@ export const ui = {
   ko: {
     languageName: '한국어', language: '언어 선택', ogLocale: 'ko_KR',
     author: '로키', writtenBy: '작성', skip: '가이드 본문으로 이동', backToStudio: 'Roky Studio로 돌아가기', navigation: '가이드 메뉴',
+    aiShare: 'AI에 전달', openGuideText: '전체 텍스트 열기', downloadGuideText: 'TXT 파일 받기',
+    guideTextHelp: '텍스트 주소를 AI에 보내세요. 링크를 읽지 못하면 TXT 파일을 첨부하세요.',
+    textGuideNote: '이 문서는 자신의 작업을 구상할 때 AI에 참고 자료로 제공할 수 있습니다. 본문의 요청문은 필요에 따라 골라 쓰는 예시입니다.',
+    textExportUpdate: '전체 가이드를 AI에 전달할 수 있도록 텍스트 링크와 TXT 파일을 추가했습니다.',
     principles: '10가지 원칙', review: '5단계 검토', prompts: '요청문', promptTitle: '바로 사용할 수 있는 ‘5회 검토·수정’ 요청문', copyFull: '5회 검토 요청문 복사',
     contents: '목차', jump: '원칙 바로가기', tryPrompt: '이렇게 요청할 수 있습니다.', copyPrompt: '요청문 복사', copyFor: '{number}번 원칙 요청문 복사',
     reviewStageColumn: '단계', reviewCheckColumn: '확인할 것', reviewStage: '{number}차', references: '참고 자료와 이용 안내', sources: '참고한 공식 자료',
@@ -28,6 +32,10 @@ export const ui = {
   en: {
     languageName: 'English', language: 'Choose language', ogLocale: 'en_US',
     author: 'Roky', writtenBy: 'By', skip: 'Skip to the guide', backToStudio: 'Back to Roky Studio', navigation: 'Guide navigation',
+    aiShare: 'Share with AI', openGuideText: 'Open full text', downloadGuideText: 'Download TXT',
+    guideTextHelp: 'Send the text link to your AI. If it cannot open links, attach the TXT file.',
+    textGuideNote: 'You can give this guide to AI as a reference for planning your own work. The prompts in it are examples to use as needed.',
+    textExportUpdate: 'Added a full-text link and a TXT download for sharing the guide with AI.',
     principles: '10 principles', review: 'Five review passes', prompts: 'Prompt', promptTitle: 'Five-pass review and revision prompt', copyFull: 'Copy the full review prompt',
     contents: 'Contents', jump: 'Jump to a principle', tryPrompt: 'Example request', copyPrompt: 'Copy prompt', copyFor: 'Copy the prompt for principle {number}',
     reviewStageColumn: 'Pass', reviewCheckColumn: 'What to check', reviewStage: 'Pass {number}', references: 'References and terms of use', sources: 'Official sources',
@@ -54,6 +62,10 @@ export const ui = {
   ja: {
     languageName: '日本語', language: '言語を選択', ogLocale: 'ja_JP',
     author: 'ロキ', writtenBy: '著者', skip: 'ガイド本文へ移動', backToStudio: 'Roky Studio に戻る', navigation: 'ガイドのナビゲーション',
+    aiShare: 'AIに渡す', openGuideText: '全文を開く', downloadGuideText: 'TXTをダウンロード',
+    guideTextHelp: 'テキストのURLをAIに送ってください。リンクを開けない場合はTXTファイルを添付してください。',
+    textGuideNote: 'このガイドは、ご自身の作業を計画する際に参考資料としてAIに渡すことができます。本文のプロンプトは、必要に応じて使う例です。',
+    textExportUpdate: 'ガイド全文をAIに渡せるように、テキストのリンクとTXTファイルを追加しました。',
     principles: '10の原則', review: '5段階の確認', prompts: 'プロンプト', promptTitle: '5段階の確認・修正プロンプト', copyFull: '確認プロンプトを全文コピー',
     contents: '目次', jump: '原則へ移動', tryPrompt: 'プロンプト例', copyPrompt: 'コピー', copyFor: '原則{number}のプロンプトをコピー',
     reviewStageColumn: '段階', reviewCheckColumn: '確認すること', reviewStage: '{number}回目', references: '参考資料と利用案内', sources: '公式の参考資料',
@@ -80,6 +92,10 @@ export const ui = {
   'zh-CN': {
     languageName: '简体中文', language: '选择语言', ogLocale: 'zh_CN',
     author: 'Roky', writtenBy: '作者', skip: '跳转到指南正文', backToStudio: '返回 Roky Studio', navigation: '指南导航',
+    aiShare: '提供给 AI', openGuideText: '打开纯文本全文', downloadGuideText: '下载 TXT 文件',
+    guideTextHelp: '可以把文本链接发给 AI。如果它无法打开链接，请上传 TXT 文件。',
+    textGuideNote: '规划自己的工作时，可以把本指南提供给 AI 作为参考资料。文中的提示词是可按需使用的示例。',
+    textExportUpdate: '新增全文链接和 TXT 下载，便于将指南提供给 AI 作为参考。',
     principles: '10 条原则', review: '五轮检查', prompts: '提示词', promptTitle: '五轮检查与修订提示词', copyFull: '复制完整检查提示词',
     contents: '目录', jump: '跳转到原则', tryPrompt: '可以这样请求', copyPrompt: '复制提示词', copyFor: '复制第 {number} 条原则的提示词',
     reviewStageColumn: '轮次', reviewCheckColumn: '检查内容', reviewStage: '第 {number} 轮', references: '参考资料与使用说明', sources: '参考的官方资料',

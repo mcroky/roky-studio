@@ -7,6 +7,7 @@
   <title>{{title}} | {{author}}</title>
   <meta name="description" content="{{intro}}">
   <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" type="text/plain" href="guide.txt" title="{{openGuideText}}">
   <!-- ALTERNATES -->
   <meta property="og:type" content="article">
   <meta property="og:locale" content="{{ogLocale}}">
@@ -18,7 +19,7 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@loki60542">
   <link rel="icon" href="{{assetRoot}}favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{{assetRoot}}style.css?v=20261204-5">
+  <link rel="stylesheet" href="{{assetRoot}}style.css?v=20261204-6">
   <script id="guide-messages" type="application/json"><!-- MESSAGES --></script>
   <script src="{{assetRoot}}app.js?v=20261204-5" defer></script>
 </head>
@@ -56,7 +57,17 @@
       <p class="document-label">GPT · Codex</p>
       <h1>{{title}}</h1>
       <p class="document-description">{{intro}}</p>
-      <p class="document-author">{{writtenBy}} <a href="https://x.com/loki60542" target="_blank" rel="me noopener noreferrer">{{author}} (@loki60542)</a></p>
+      <div class="document-meta">
+        <p class="document-author">{{writtenBy}} <a href="https://x.com/loki60542" target="_blank" rel="me noopener noreferrer">{{author}} (@loki60542)</a></p>
+        <details class="link-menu ai-share">
+          <summary>{{aiShare}}</summary>
+          <nav aria-label="{{aiShare}}">
+            <a href="guide.txt">{{openGuideText}}</a>
+            <a href="guide.txt" download="roky-ai-guide-{{lang}}.txt">{{downloadGuideText}}</a>
+            <p>{{guideTextHelp}}</p>
+          </nav>
+        </details>
+      </div>
     </header>
 
     <section class="guide-section shell" id="guide" aria-labelledby="guide-title">
@@ -90,6 +101,8 @@
       <details class="info-details" id="release-notes">
         <summary>{{updates}}</summary>
         <div class="details-content">
+          <p><strong>v1.1.7 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
+          <p>{{textExportUpdate}}</p>
           <p><strong>v1.1.6 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
           <p>{{videoExampleUpdate}}</p>
           <p><strong>v1.1.5 · <time datetime="2026-12-04">2026-12-04</time></strong></p>

@@ -80,21 +80,24 @@ button svg { width: 18px; height: 18px; flex: none; }
 h1, h2, h3 { line-height: 1.35; }
 h1 { max-width: 53rem; margin: 0 0 1rem; font-size: clamp(1.9rem, 4.1vw, 2.8rem); letter-spacing: -.035em; font-weight: 750; }
 .document-description { max-width: 43rem; margin: 0; color: var(--muted); }
-.document-author { color: var(--muted); font-size: .875rem; margin: .8rem 0 0; }
+.document-meta { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; margin-top: .4rem; }
+.document-author { color: var(--muted); font-size: .875rem; margin: 0; }
 .document-author a { font-weight: 650; }
 .guide-section { padding-block: 1.6rem 3.5rem; }
 .section-intro { display: flex; align-items: center; justify-content: space-between; gap: .65rem 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 h2 { font-size: clamp(1.4rem, 2.6vw, 1.85rem); letter-spacing: -.02em; margin: 0; }
 .guide-heading { position: relative; display: flex; align-items: center; flex-wrap: wrap; gap: 0 .75rem; }
-.diagram-jump { position: relative; width: max-content; max-width: 100%; font-size: .875rem; }
-.diagram-jump summary { display: flex; align-items: center; gap: .35rem; min-height: 44px; color: var(--blue); cursor: pointer; list-style: none; }
-.diagram-jump summary::-webkit-details-marker { display: none; }
-.diagram-jump summary::after { content: "▾"; }
-.diagram-jump[open] summary::after { content: "▴"; }
-.diagram-jump nav { position: absolute; z-index: 2; inset-block-start: 100%; inset-inline-start: 0; width: min(16rem, calc(100vw - 2rem)); padding: .25rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
+.link-menu { position: relative; width: max-content; max-width: 100%; font-size: .875rem; }
+.link-menu summary { display: flex; align-items: center; gap: .35rem; min-height: 44px; color: var(--blue); cursor: pointer; list-style: none; }
+.link-menu summary::-webkit-details-marker { display: none; }
+.link-menu summary::after { content: "▾"; }
+.link-menu[open] summary::after { content: "▴"; }
+.link-menu nav { position: absolute; z-index: 2; inset-block-start: 100%; inset-inline-start: 0; width: min(16rem, calc(100vw - 2rem)); padding: .25rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); }
 .guide-heading .diagram-jump { position: static; }
-.diagram-jump nav a { display: flex; align-items: center; min-height: 44px; padding: .35rem .55rem; line-height: 1.4; }
-.diagram-jump nav a:hover { background: var(--blue-soft); }
+.link-menu nav a { display: flex; align-items: center; min-height: 44px; padding: .35rem .55rem; line-height: 1.4; }
+.link-menu nav a:hover { background: var(--blue-soft); }
+.ai-share { position: static; }
+.ai-share nav p { margin: .35rem .55rem .5rem; color: var(--muted); line-height: 1.55; }
 .mobile-toc { display: none; }
 .guide-layout { display: grid; grid-template-columns: minmax(11.5rem, 1fr) minmax(0, 3.3fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
 .guide-sidebar { position: sticky; top: calc(var(--header) + 1rem); max-height: calc(100dvh - var(--header) - 2rem); overflow-y: auto; padding: 4px; }
