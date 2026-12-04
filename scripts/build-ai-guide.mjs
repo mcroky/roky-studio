@@ -129,10 +129,9 @@ function render(lang) {
     <h3 id="principle-heading-${id}" tabindex="-1">${escape(title)}</h3>
   </div>
   <p class="principle-lead">${escape(lead)}</p>
-  <div class="prose">${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}${bulletList}</div>
+  <div class="prose">${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}${id === 10 ? `\n  ${simulatorFigure}\n  ${diagramLinks}\n  ` : ''}${bulletList}</div>
   ${figureByPrinciple.get(id) ?? ''}
   ${id === 4 ? roleTable : ''}
-  ${id === 10 ? `${simulatorFigure}\n  ${diagramLinks}` : ''}
   <div class="application-example" ${exampleData}>
     <p class="example-label">${escape(audienceLabels.writing)}</p>
     <p class="example-text">${escape(examples.writing)}</p>
