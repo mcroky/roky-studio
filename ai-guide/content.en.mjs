@@ -92,6 +92,8 @@ export const guide = {
       'Before starting, decide what done looks like and choose a way to verify the result. I have built a simulator to see problems firsthand when working on software. Depending on what you make, you can also read it, follow it, click through it, or play it back.',
       [
         terms([['Research', 'Check whether the original material supports the main claim and is current enough.'], ['Reports', 'See whether the intended readers understand the main points, evidence, and next action.'], ['Trips and events', 'Check travel and preparation time, budget, bookings, supplies, and other practical requirements.'], ['Apps and websites', 'Follow the actual user flow and check that input, saving, and navigation work as intended.'], ['Audio and video', 'Play the material before and after the edit to check how the sound and visuals flow.']]),
+        'I once asked AI for an intro video and got a draft that fell short of what I wanted. AI can make a draft with an animated logo and captions, and it may struggle to time the transitions to the music at the quality you need. If it anticipates that difficulty, it should say up front what it can deliver.',
+        'If the quality is uncertain, start with a preview that runs just a few seconds. If there is little reason to expect the same approach to improve the result, AI should explain why and suggest another way forward. For example, have AI draft the shot order and timing, then finish the work in a video editor.',
         'If you find a problem, say where it happened, what you did, and what happened. Include the expected result to make the next request more specific.',
         promptBlock
       ],
