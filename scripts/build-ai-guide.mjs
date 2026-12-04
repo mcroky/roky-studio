@@ -46,6 +46,22 @@ function render(lang) {
   if (!content.fullPrompt || sources.some(source => !source.title)) throw new Error(`${lang}: incomplete references or review prompt`);
 
   const number = id => String(id).padStart(2, '0');
+  const roleSplit = content.roleSplitExample;
+  const roleTable = `<table class="guide-table">
+    <caption>${escape(roleSplit.caption)}</caption>
+    <thead><tr>${roleSplit.columns.map(label => `<th scope="col">${escape(label)}</th>`).join('')}</tr></thead>
+    <tbody>
+      ${roleSplit.rows.map(([room, task]) => `<tr><th scope="row">${escape(room)}</th><td>${escape(task)}</td></tr>`).join('\n      ')}
+    </tbody>
+  </table>`;
+  const simulatorImage = `${assetRoot}simulator-example.png`;
+  const simulatorFigure = `<figure class="simulator-example">
+    <a href="${simulatorImage}" target="_blank" rel="noopener" aria-label="${escape(labels.simulatorEnlarge)}">
+      <img src="${simulatorImage}" width="1004" height="420" loading="lazy" decoding="async" alt="${escape(labels.simulatorAlt)}">
+      <span class="simulator-enlarge" aria-hidden="true">${escape(labels.simulatorEnlarge)}</span>
+    </a>
+    <figcaption>${escape(labels.simulatorCaption)}</figcaption>
+  </figure>`;
   const toc = principles.map(({ id, shortTitle }, index) =>
     `<li><a href="#principle-${id}"${index === 0 ? ' aria-current="true"' : ''}><span>${number(id)}</span>${escape(shortTitle)}</a></li>`
   ).join('\n              ');
@@ -64,6 +80,8 @@ function render(lang) {
   </div>
   <p class="principle-lead">${escape(lead)}</p>
   <div class="prose">${paragraphs.map(text => `<p>${escape(text)}</p>`).join('')}${bulletList}</div>
+  ${id === 4 ? roleTable : ''}
+  ${id === 10 ? simulatorFigure : ''}
   <div class="application-example" ${exampleData}>
     <p class="example-label">${escape(audienceLabels.writing)}</p>
     <p class="example-text">${escape(examples.writing)}</p>
@@ -78,14 +96,14 @@ function render(lang) {
   ${references ? `<p class="source-inline">${references}</p>` : ''}
 </article>`;
   }).join('\n');
-  const tabs = content.reviewSteps.map((step, index) => {
-    const id = index + 1;
-    return `<button type="button" role="tab" id="review-tab-${id}" data-review="${index}" aria-controls="review-panel-${id}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${escape(labels.reviewStage.replace('{number}', id))}</button>`;
-  }).join('');
-  const panels = content.reviewSteps.map((step, index) => {
-    const id = index + 1;
-    return `<div class="review-panel" id="review-panel-${id}" role="tabpanel" aria-labelledby="review-tab-${id}" tabindex="0"${index ? ' hidden' : ''}><h3>${escape(step.label)}</h3><p class="review-question">${escape(step.question)}</p>${step.detail ? `<p class="review-detail">${escape(step.detail)}</p>` : ''}</div>`;
-  }).join('\n        ');
+  const reviewRows = content.reviewSteps.map((step, index) => {
+    const stage = escape(labels.reviewStage.replace('{number}', index + 1));
+    return `<tr>
+            <th scope="row"><span class="review-stage">${stage}</span>${escape(step.label)}</th>
+            <td>${escape(step.question)}</td>
+          </tr>`;
+  }).join('\n          ');
+  const [reviewLead, ...reviewNotes] = content.reviewIntro;
   const languageLinks = languages.map(target => {
     const href = localeHref(lang, target);
     return `<a href="${href}" data-locale-href="${href}" lang="${target}" hreflang="${target}"${lang === target ? ' aria-current="page"' : ''}>${escape(ui[target].languageName)}</a>`;
@@ -104,9 +122,9 @@ function render(lang) {
       </label></div>`,
     TOC: `<ol class="toc-list">\n              ${toc}\n            </ol>`,
     PRINCIPLES: articles,
-    REVIEW_INTRO: content.reviewIntro.map(text => `<p>${escape(text)}</p>`).join('\n      '),
-    REVIEW_TABS: tabs,
-    REVIEW_PANELS: panels,
+    REVIEW_LEAD: `<p>${escape(reviewLead)}</p>`,
+    REVIEW_ROWS: reviewRows,
+    REVIEW_NOTES: reviewNotes.map(text => `<p>${escape(text)}</p>`).join('\n      '),
     COPY_ICON: copyIcon,
     FULL_PROMPT: escape(content.fullPrompt),
     SOURCES: `<ol class="source-list">${sources.map(source => `<li id="source-${source.id}"><a href="${escape(source.url)}" target="_blank" rel="noopener noreferrer"><span>${source.id}.</span>${escape(source.title)}</a></li>`).join('')}</ol>`,

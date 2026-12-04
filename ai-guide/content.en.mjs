@@ -65,6 +65,16 @@ export const guide = {
       'State the completion criteria and how I can verify them before you begin. At the end, distinguish what you actually checked from what you could not check.',
       ['Ask a first-time reader to identify the main point and what they should do next.', 'Walk through the schedule from the start and check travel time, bookings, budget, and supplies.', 'Use the app like a first-time visitor, compare input, saving, and navigation with expectations, and record what you tested.'])
   ],
+  roleSplitExample: {
+    caption: 'Example · Splitting a content series across four chats',
+    columns: ['Chat', 'Responsibility'],
+    rows: [
+      ['Research', 'Find references and summarize the key findings with their sources.'],
+      ['Planning', 'Define the audience and purpose. Outline the topics and structure for each installment.'],
+      ['Production', 'Write the draft using the agreed outline and style guidance.'],
+      ['Review', 'Check claims and quotes against the original sources. Flag passages that need revision.']
+    ]
+  },
   reviewIntro: [
     'I suggest these five checks based on my own experience.',
     'Change what you check and the evidence you use. Repeatedly asking AI “Are you sure?” and getting the same answer adds no independent evidence.',

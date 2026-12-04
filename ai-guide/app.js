@@ -160,28 +160,6 @@
     }
   });
 
-  const reviewTabs = [...document.querySelectorAll('[role="tab"][data-review]')];
-  function chooseReview(index, focus = false) {
-    reviewTabs.forEach((tab, i) => {
-      const active = i === index;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
-    });
-    if (focus) reviewTabs[index].focus();
-  }
-  reviewTabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => chooseReview(index));
-    tab.addEventListener('keydown', event => {
-      let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % reviewTabs.length;
-      if (event.key === 'ArrowLeft') next = (index + reviewTabs.length - 1) % reviewTabs.length;
-      if (event.key === 'Home') next = 0;
-      if (event.key === 'End') next = reviewTabs.length - 1;
-      if (next !== undefined) { event.preventDefault(); chooseReview(next, true); }
-    });
-  });
-
   document.querySelectorAll('.source-inline a').forEach(link => link.addEventListener('click', () => {
     document.querySelector('.reference-section .info-details').open = true;
   }));

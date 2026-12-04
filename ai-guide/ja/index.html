@@ -22,9 +22,9 @@
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@loki60542">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../style.css?v=20261204-2">
+  <link rel="stylesheet" href="../style.css?v=20261204-3">
   <script id="guide-messages" type="application/json">{"audienceLabels":{"writing":"文章・コンテンツ制作での例","planning":"日常・企画での例","coding":"アプリ・バイブコーディングでの例"},"dark":"ダークテーマに切り替える","light":"ライトテーマに切り替える","openMenu":"メニューを開く","closeMenu":"メニューを閉じる","bodyCopy":"本文のコピーは制限されています。プロンプトのコピーボタンをご利用ください。","copied":"コピーしました","copySuccess":"プロンプトをコピーしました。お使いのAIに貼り付けてください。","copyError":"コピーできませんでした。ブラウザーのクリップボード権限を確認し、もう一度お試しください。"}</script>
-  <script src="../app.js?v=20261204-2" defer></script>
+  <script src="../app.js?v=20261204-3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#guide">ガイド本文へ移動</a>
@@ -114,6 +114,8 @@
   </div>
   <p class="principle-lead">私の場合、最初の回答を受け取ったあとも、たいてい3〜5回の確認と改善が必要でした。</p>
   <div class="prose"><p>事実確認と改善作業は分けて行います。文章が読みやすくなっても、事実が正しいとは限りません。ChatGPTは間違った内容を自信ありげに述べることもあるため、OpenAIも重要な情報を信頼できる情報源で確認するよう勧めています。</p><ul><li>事実確認 — 数字、日付、引用、機能の説明を原文や公式資料と照合します。</li><li>改善作業 — 抜けている要件を補い、構成や表現を用途に合わせます。</li></ul></div>
+
+
   <div class="application-example" data-writing="紹介文の数字と引用を原文で確認してから、読者に伝わるよう文章と順序を整えます。" data-planning="営業時間や予約条件を確認し、移動時間や同行者の希望を反映して旅程を調整します。" data-coding="機能の説明と実際の動きを比べ、足りない機能や使いにくい画面を具体的に直します。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">紹介文の数字と引用を原文で確認してから、読者に伝わるよう文章と順序を整えます。</p>
@@ -134,6 +136,8 @@
   </div>
   <p class="principle-lead">私がよく使うのは「100問100答」です。AIから一つずつ質問を受けて答え、ぼんやりした考えを具体的な条件に落とし込みます。</p>
   <div class="prose"><p>最初にすべての条件を説明するのは難しいものです。まず方向性が変わるような疑問点を尋ねてもらいます。旅行なら予算や交通手段、紹介文なら読者と伝えたい内容、アプリなら誰がどんな場面で使うかを確認します。</p><p>質問数は作業に応じて調整します。細かい選択まで質問すると進行が遅くなります。</p></div>
+
+
   <div class="application-example" data-writing="どんな人が読み、読んだあとにどう感じたり行動したりしてほしいかを最初に聞いてもらいます。" data-planning="旅行の計画前に予算、同行者、交通手段、絶対にしたいことを一つずつ質問してもらいます。" data-coding="アプリを作る前に、誰がどんな状況で使い、どんな機能が必要かを質問してもらいます。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">どんな人が読み、読んだあとにどう感じたり行動したりしてほしいかを最初に聞いてもらいます。</p>
@@ -154,6 +158,8 @@
   </div>
   <p class="principle-lead">資料を渡したあと、AIが何を理解したか確認します。質問で不足情報を補い、説明し直してもらうことで意図の伝わり方を確認します。</p>
   <div class="prose"><p>文章なら主張と読者、イベントなら準備から当日までの流れ、アプリなら利用者の操作順を説明してもらいます。</p><p>短い要約や表で十分なこともあります。元の資料と説明を並べ、抜けたり変わったりした条件を探します。</p></div>
+
+
   <div class="application-example" data-writing="下書きの前に、主張、読者、話の順番を三文で説明してもらいます。" data-planning="準備、当日、後片付けを表にしてもらい、抜けている役割を見つけます。" data-coding="ユーザーがアプリを開いて目的を達成するまでの画面と操作を説明してもらいます。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">下書きの前に、主張、読者、話の順番を三文で説明してもらいます。</p>
@@ -174,6 +180,17 @@
   </div>
   <p class="principle-lead">大きな仕事は調査、企画、制作、確認などに分けて進められます。小さな作業なら一つのチャットでも十分です。</p>
   <div class="prose"><p>連載なら題材の検討、原稿執筆、内容確認に分けられます。他のチャットの変更が必要なときは最新資料と要点を渡します。同じ資料を扱う場合は担当箇所と統合する時期も決めます。</p><ul><li>目的 — このチャットで解決する問題。</li><li>参照資料 — 現時点の基準となる資料。</li><li>担当範囲 — 作成・修正する成果物。</li><li>完了条件 — 終了前に確認する項目。</li></ul></div>
+  <table class="guide-table">
+    <caption>例 · 連載記事の作業を4つのチャットに分ける</caption>
+    <thead><tr><th scope="col">チャット</th><th scope="col">担当する作業</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">資料調査</th><td>参考資料を探し、出典とあわせて要点を整理します。</td></tr>
+      <tr><th scope="row">企画</th><td>読者と目的を決め、各回のテーマと構成を考えます。</td></tr>
+      <tr><th scope="row">制作</th><td>決まった構成と文体の方針に沿って原稿を書きます。</td></tr>
+      <tr><th scope="row">確認</th><td>原稿の事実と引用を原文と照らし合わせ、修正が必要な箇所を示します。</td></tr>
+    </tbody>
+  </table>
+
   <div class="application-example" data-writing="企画、執筆、事実確認を分け、読者と文体の方針を共有します。" data-planning="日程、予算、案内に分け、日付や確定事項を共通メモにまとめます。" data-coding="企画、画面、機能、確認を分け、同じファイルを同時に編集しないよう担当を決めます。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">企画、執筆、事実確認を分け、読者と文体の方針を共有します。</p>
@@ -194,6 +211,8 @@
   </div>
   <p class="principle-lead">文章は読者の目線で、計画は実行する人の目線で確認します。</p>
   <div class="prose"><p>確認を頼むときは当初の要件、現在の成果物、判断に必要な根拠を渡します。別のチャットやAIを使っても、同じチャットで確認基準を指定しても構いません。</p><p>指摘そのものにも確認が必要です。複数のAIが同意しても、それだけで判断せず、事実は原文、使いやすさは実際の成果物で確認します。</p></div>
+
+
   <div class="application-example" data-writing="読者と目的を伝え、事実の誤りと文体上の好みを分けてもらいます。" data-planning="初参加者の目線で計画を読み、持ち物、案内、時間に抜けがないか確認します。" data-coding="操作の流れと期待する動作を伝え、問題箇所、再現手順、根拠を求めます。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">読者と目的を伝え、事実の誤りと文体上の好みを分けてもらいます。</p>
@@ -214,6 +233,8 @@
   </div>
   <p class="principle-lead">長いプロジェクトでは、現在の成果物と同じくらい、なぜその判断をしたかが重要です。</p>
   <div class="prose"><p>旅行なら決まった予定と未予約のもの、記事制作ならテーマと残りの調査を記録します。新しいチャットや作業ではメモと必要資料を渡し、変更があれば更新します。</p><p>Codexでは繰り返し適用するルールをAGENTS.mdにまとめ、進捗メモと使い分けられます。</p><ul><li>目的 — 解決する問題。</li><li>決定と理由 — 何を選び、なぜ選んだか。</li><li>現在の状態 — 完了、進行中、未決の項目。</li><li>次の作業 — 次に取る具体的な行動。</li><li>参照資料 — 関連ファイル、現行版、更新日。</li></ul></div>
+
+
   <div class="application-example" data-writing="読者、決まった主張、確認した出典、次の修正箇所を編集メモに残します。" data-planning="決定した日程や予約と、未決定の内容を分けて記録します。" data-coding="実装した機能、確認済みの動作、残っている問題、次に編集するファイルを記録します。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">読者、決まった主張、確認した出典、次の修正箇所を編集メモに残します。</p>
@@ -234,6 +255,8 @@
   </div>
   <p class="principle-lead">ここでいう「エンジン」は、繰り返し使える作業ガイドです。</p>
   <div class="prose"><p>文章の基準、調査の順序、イベントのチェックリストなどをまとめます。短い文書から始め、使いながらルールや例を見直します。Codexのスキルでは指示、参考資料、必要に応じたスクリプトをまとめられます。</p><ul><li>誰に向け、どの目的で使うか。</li><li>どんな資料や経験を入力するか。</li><li>下書きをどの基準で確認するか。</li><li>事実確認が必要な表現をどう扱うか。</li><li>良い成果物の例。</li></ul></div>
+
+
   <div class="application-example" data-writing="読者、文体、事実確認基準、良い文章の例を次回用のガイドにします。" data-planning="日程、役割、持ち物、イベント後の確認項目をチェックリストにします。" data-coding="必要な機能の説明、実装範囲、確認方法を次の開発で使えるルールにします。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">読者、文体、事実確認基準、良い文章の例を次回用のガイドにします。</p>
@@ -254,6 +277,8 @@
   </div>
   <p class="principle-lead">重要な条件が変わったとき、どう対応するかを確認します。</p>
   <div class="prose"><p>旅行なら雨や日程変更、イベントなら備品の遅れ、調査なら根拠が見つからない状況、アプリなら入力や保存の失敗を想定します。</p><p>すべてを並べるより、今回起きそうな問題を具体的に選びます。</p></div>
+
+
   <div class="application-example" data-writing="出典が見つからない引用を保留するか、根拠のある内容に変えるかを決めます。" data-planning="雨や備品の遅れに備え、代替日程と最初の連絡先を決めます。" data-coding="空欄、保存失敗、ボタンの二度押しで必要な案内と動作を確認します。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">出典が見つからない引用を保留するか、根拠のある内容に変えるかを決めます。</p>
@@ -274,6 +299,8 @@
   </div>
   <p class="principle-lead">既存のプロジェクトを統合したとき、コードの重複や肥大化で自分では把握しづらくなるのではと心配したことがあります。</p>
   <div class="prose"><p>文書は要点を探しやすく、計画は次の行動が分かるように、アプリは必要な機能と利用手順が見えるようにします。アプリ開発では主要機能の使い方や、問題の確認・修正依頼に必要な情報もまとめます。</p><p>シンプルにしたあとも、大切な内容と機能が残っているか確認します。</p></div>
+
+
   <div class="application-example" data-writing="重複した説明を整理して、根拠と読者に必要な説明が残っているか確認します。" data-planning="担当者、やること、期限を中心に計画表を整理します。" data-coding="使い方、障害の確認方法、修正を依頼するのに必要な情報をまとめます。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">重複した説明を整理して、根拠と読者に必要な説明が残っているか確認します。</p>
@@ -294,6 +321,14 @@
   </div>
   <p class="principle-lead">作業前に、どうなったら完了かを決めます。私はプログラムの問題を目で見て確認するためにシミュレーターを作ったことがあります。</p>
   <div class="prose"><p>成果物に合わせて、読んだり、手順を追ったり、操作したり、再生したりします。問題があれば、どこで何をしたときにどうなり、本来どうなるはずだったかを伝えます。</p><ul><li>情報収集 — 原文が主張を裏付けるか、資料の時点が適切か。</li><li>報告書 — 読者に要点、根拠、次の行動が伝わるか。</li><li>旅行・イベント — 移動、準備、予算、予約、持ち物に漏れがないか。</li><li>アプリ・サイト — 実際の順序で操作し、入力、保存、画面移動を確認。</li><li>音声・動画 — 編集箇所の前後を再生し、流れを確認。</li></ul></div>
+
+  <figure class="simulator-example">
+    <a href="../simulator-example.png" target="_blank" rel="noopener" aria-label="シミュレーター画像を原寸で表示（新しいタブ）">
+      <img src="../simulator-example.png" width="1004" height="420" loading="lazy" decoding="async" alt="装置のエリアと2台の搬送ロボットを表示したシミュレーター画面">
+      <span class="simulator-enlarge" aria-hidden="true">シミュレーター画像を原寸で表示（新しいタブ）</span>
+    </a>
+    <figcaption>ロボットの待機状況とエリアごとの装置の状態を一画面で確認できるシミュレーターの例です。</figcaption>
+  </figure>
   <div class="application-example" data-writing="初めて読む人に、要点と次に何をすべきか尋ねます。" data-planning="計画表を最初からたどり、準備・移動の時間、予約、予算、持ち物を確かめます。" data-coding="初めて使う人のように入力、保存、画面移動を試し、確認できた範囲を記録します。">
     <p class="example-label">文章・コンテンツ制作での例</p>
     <p class="example-text">初めて読む人に、要点と次に何をすべきか尋ねます。</p>
@@ -313,16 +348,35 @@
     <section class="reading-section shell" id="review" aria-labelledby="review-title">
       <h2 id="review-title">5段階の確認</h2>
       <p>以下は、私の経験をもとにした確認方法です。</p>
+      <table class="guide-table" aria-labelledby="review-title">
+        <thead>
+          <tr><th scope="col">段階</th><th scope="col">確認すること</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><span class="review-stage">1回目</span>目的と要件</th>
+            <td>依頼した問題を解決していますか。重要な条件が抜けていませんか。</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="review-stage">2回目</span>事実と根拠</th>
+            <td>数字、日付、引用、機能の説明は実際の資料と合っていますか。</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="review-stage">3回目</span>論理と例外</th>
+            <td>どんな条件で結論が変わったり、動作が失敗したりしますか。</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="review-stage">4回目</span>実際の使用</th>
+            <td>コードは動きますか。成果物は実際に使えますか。</td>
+          </tr>
+          <tr>
+            <th scope="row"><span class="review-stage">5回目</span>伝え方と仕上げ</th>
+            <td>重複や曖昧な表現を減らし、当初の条件を維持できていますか。</td>
+          </tr>
+        </tbody>
+      </table>
       <p>確認基準と根拠を変えることが大切です。「本当に合っていますか」と繰り返し尋ねて同じ回答を得ても、独立した根拠が増えるわけではありません。</p>
       <p>作業の複雑さと重要度に応じて回数を調整し、必要な根拠と条件がそろったら終えます。確認できなかった点は未確認として残し、問題のない箇所はそのままにします。</p>
-      <div class="review-workbench">
-        <div class="review-tabs" role="tablist" aria-label="確認の段階"><button type="button" role="tab" id="review-tab-1" data-review="0" aria-controls="review-panel-1" aria-selected="true" tabindex="0">1回目</button><button type="button" role="tab" id="review-tab-2" data-review="1" aria-controls="review-panel-2" aria-selected="false" tabindex="-1">2回目</button><button type="button" role="tab" id="review-tab-3" data-review="2" aria-controls="review-panel-3" aria-selected="false" tabindex="-1">3回目</button><button type="button" role="tab" id="review-tab-4" data-review="3" aria-controls="review-panel-4" aria-selected="false" tabindex="-1">4回目</button><button type="button" role="tab" id="review-tab-5" data-review="4" aria-controls="review-panel-5" aria-selected="false" tabindex="-1">5回目</button></div>
-        <div class="review-panel" id="review-panel-1" role="tabpanel" aria-labelledby="review-tab-1" tabindex="0"><h3>目的と要件</h3><p class="review-question">依頼した問題を解決していますか。重要な条件が抜けていませんか。</p></div>
-        <div class="review-panel" id="review-panel-2" role="tabpanel" aria-labelledby="review-tab-2" tabindex="0" hidden><h3>事実と根拠</h3><p class="review-question">数字、日付、引用、機能の説明は実際の資料と合っていますか。</p></div>
-        <div class="review-panel" id="review-panel-3" role="tabpanel" aria-labelledby="review-tab-3" tabindex="0" hidden><h3>論理と例外</h3><p class="review-question">どんな条件で結論が変わったり、動作が失敗したりしますか。</p></div>
-        <div class="review-panel" id="review-panel-4" role="tabpanel" aria-labelledby="review-tab-4" tabindex="0" hidden><h3>実際の使用</h3><p class="review-question">コードは動きますか。成果物は実際に使えますか。</p></div>
-        <div class="review-panel" id="review-panel-5" role="tabpanel" aria-labelledby="review-tab-5" tabindex="0" hidden><h3>伝え方と仕上げ</h3><p class="review-question">重複や曖昧な表現を減らし、当初の条件を維持できていますか。</p></div>
-      </div>
     </section>
 
     <section class="reading-section shell" id="prompt-kit" aria-labelledby="prompt-title">
@@ -361,6 +415,8 @@
       <details class="info-details" id="release-notes">
         <summary>更新履歴</summary>
         <div class="details-content">
+          <p><strong>v1.1.1 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
+          <p>原則4に分担例の表、原則10にシミュレーターの画像を追加し、5段階の確認を一つの表にまとめました。</p>
           <p><strong>v1.1 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
           <p>文書形式のレイアウトに変更し、英語・日本語・中国語（簡体字）を追加しました。</p>
           <p><strong>v1.0 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
