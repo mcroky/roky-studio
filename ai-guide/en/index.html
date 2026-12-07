@@ -167,7 +167,7 @@
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-1" aria-label="Copy the prompt for principle 1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-1" data-prompt>Check the facts and evidence first. Then look for omissions and exceptions. Polish the wording last. Make the necessary changes at each step and briefly tell me what you changed and what remains unverified.</blockquote>
+    <blockquote id="prompt-1" data-prompt>Review this draft using different criteria in sequence. First compare facts such as figures, dates, and quotes with the original sources you can access. Mark anything you cannot verify. Check the revised draft for missing requirements and exceptions, then polish the wording. Stop once the necessary checks are complete and show the revised draft, the main changes, and what remains unverified.</blockquote>
   </div>
   </div>
 </article>
@@ -186,7 +186,7 @@
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-2" aria-label="Copy the prompt for principle 2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-2" data-prompt>Ask me one question at a time, starting with unclear requirements that could substantially change the direction or result. Keep what we have already decided. For small choices, make a reasonable assumption, state it, and proceed.</blockquote>
+    <blockquote id="prompt-2" data-prompt>Use the conditions I have already given you. Ask about one missing condition at a time, starting with the one most likely to change the direction or result. Update the requirements after each answer and decide whether another question is needed. State reasonable assumptions for minor choices. Once the important conditions are clear, summarize your understanding in a sentence or two and start.</blockquote>
   </div>
   </div>
 </article>
@@ -204,7 +204,7 @@
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-3" aria-label="Copy the prompt for principle 3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-3" data-prompt>Explain the task I described in plain language. Use a table or flowchart if helpful. Separate confirmed requirements, assumptions you made, and requirements that still need checking.</blockquote>
+    <blockquote id="prompt-3" data-prompt>Before starting, restate the result I want and what counts as done in plain language. Separate the conditions I confirmed, your assumptions, and the points you cannot yet confirm. Flag any detail you might have understood differently from my explanation or materials. For work where order matters, briefly walk through it in the order the user will experience it.</blockquote>
   </div>
     <p>Set the original material beside the explanation and check for requirements that were missed or changed.</p>
   </div>
@@ -245,7 +245,7 @@
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-4" aria-label="Copy the prompt for principle 4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-4" data-prompt>Summarize the scope of this chat and the shared materials it needs. After finishing, record what changed and how it affects other work.</blockquote>
+    <blockquote id="prompt-4" data-prompt>Define what this chat should solve, what it will deliver, which parts it owns, which current materials and versions it should use, and what counts as done. If the scope overlaps with another chat, flag which parts I need to assign and when to hand them over. Afterward, leave the output location, changes and their impact, what you actually checked, and what remains.</blockquote>
   </div>
   </div>
 </article>
@@ -274,8 +274,7 @@
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-5" aria-label="Copy the prompt for principle 5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-5" data-prompt>Compare this result with the original requirements. Give the location and evidence for each issue and group the findings as follows. ① Confirmed errors ② Points that need checking ③ Optional improvements
-Say so if you find no issues.</blockquote>
+    <blockquote id="prompt-5" data-prompt>Take the role of an independent reviewer and compare the result with the original requirements. Give the location, supporting evidence, and impact on users for each finding, with the most important first. Separate confirmed errors, items that need checking, and optional improvements. Mark evidence you cannot inspect as unverified. Say so if you find no confirmed errors.</blockquote>
   </div>
     <p>The reviewer’s claims also need checking. Treating an unproven suspicion as a confirmed error can lead to unnecessary changes.</p>
     <p>Check facts against original sources and usefulness against the actual result, even when several AIs agree.</p>
@@ -296,7 +295,7 @@ Say so if you find no issues.</blockquote>
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-6" aria-label="Copy the prompt for principle 6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-6" data-prompt>Write a handoff note with the current purpose, decisions and reasons, completed and open items, next actions, and references. Distinguish completed work from proposals.</blockquote>
+    <blockquote id="prompt-6" data-prompt>Write one handoff note so we can resume in a new chat. Include the current goal, decisions and reasons, open conditions, and the locations and versions of reference materials. Distinguish completed work, proposals, and open items. Include evidence for checks you actually ran. Say what to do first next time and what materials are needed to start.</blockquote>
   </div>
     <p>Codex users can put recurring working rules in AGENTS.md. Keep the progress note and recurring instructions suited to their respective purposes.</p><p class="source-inline"><a href="#source-2">OpenAI documentation — AGENTS.md instructions</a></p>
   </div>
@@ -326,7 +325,7 @@ Say so if you find no issues.</blockquote>
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-7" aria-label="Copy the prompt for principle 7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-7" data-prompt>Summarize the workflow and evaluation criteria we can reuse next time. Include when to apply them, required inputs, examples, and exceptions.</blockquote>
+    <blockquote id="prompt-7" data-prompt>Turn the reusable parts of this work into a short guide. Include when to use it, the inputs, the steps, and the criteria for a good result. Add one example and a case where the rule needs adjusting. Explain what showed that a rule worked in this task, and label rules that still need trying on new work as proposals.</blockquote>
   </div>
     <p>Start with a short document. As you use it again, fix rules that do not fit and add the examples you need.</p>
     <p>For Codex users, the official documentation describes skills as a way to bundle instructions, reference material, and scripts where needed into reusable procedures.</p><p class="source-inline"><a href="#source-3">OpenAI documentation — Build reusable skills</a></p>
@@ -346,7 +345,7 @@ Say so if you find no issues.</blockquote>
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-8" aria-label="Copy the prompt for principle 8"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-8" data-prompt>Consider what happens if essential material is missing, the schedule or requirements change, or the work stops halfway through. Pick the problems likely to occur in this job and list what to check in advance and how to respond when they occur.</blockquote>
+    <blockquote id="prompt-8" data-prompt>Use the materials and constraints we have now to identify the exceptions most likely to matter. For each one, briefly list an early warning sign, what information to check, and a fallback if it happens. Distinguish what you can handle from the point at which I need to make a decision.</blockquote>
   </div>
   </div>
 </article>
@@ -365,7 +364,7 @@ Say so if you find no issues.</blockquote>
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-9" aria-label="Copy the prompt for principle 9"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-9" data-prompt>Find unnecessary complexity that makes this harder for me to use or maintain. For each simplification, tell me what information or features must stay, what would change, and how to check it. Explain it in language I can understand.</blockquote>
+    <blockquote id="prompt-9" data-prompt>Find what makes this harder for me to use or maintain. Identify the information, functions, and data that must stay, then start with the change that removes the biggest obstacle. Explain what changes and how it affects normal use. Include a way to repeat the same core task before and after the change and check that what matters is still there.</blockquote>
   </div>
     <p>After simplifying, check that important information and features are still there. As the result grows, decide what to keep and what to tidy up.</p>
   </div>
@@ -402,7 +401,7 @@ Say so if you find no issues.</blockquote>
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-10" aria-label="Copy the prompt for principle 10"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-10" data-prompt>State the completion criteria and how I can verify them before you start. At the end, distinguish what you actually checked from what you could not check.</blockquote>
+    <blockquote id="prompt-10" data-prompt>Before starting, briefly state what done looks like, the steps I can take to check it, and the expected result. If the tools available make that quality or verification hard to reach, say what you can deliver and suggest a short prototype or a way to finish with another tool. Afterward, distinguish how you actually tested it, what happened, what remains unverified, and what I can check next.</blockquote>
   </div>
   </div>
 </article>
@@ -420,13 +419,13 @@ Say so if you find no issues.</blockquote>
       <span class="prompt-box-label">Example request</span>
       <button class="copy-button" type="button" data-copy-target="prompt-11" aria-label="Copy the prompt for principle 11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
     </div>
-    <blockquote id="prompt-11" data-prompt>First judge whether you can complete and verify the request below in one pass using the materials and tools available. If the scope is clear and the result can be checked right away, go ahead.
+    <blockquote id="prompt-11" data-prompt>First judge whether you can build and validate the request below in one pass with the materials and tools available. If it is small and the scope is clear, go ahead.
 
-If it is hard to verify everything at once, briefly explain where the difficulty lies. Keep my overall goal and required conditions, then split the work into deliverables that can be checked. For each stage, say what to make, what inputs are needed, and what result would count as done.
+If it is hard to check everything at once, tell me briefly why. Keep the final goal and required conditions, and split the work into deliverables that can be checked. For each stage, list the deliverable, the inputs or results it depends on, and what counts as done. Flag any work that needs another stage to finish first.
 
-Summarize the full sequence and write a ready-to-copy prompt for the first stage. If a missing decision would materially change the direction or outcome, ask about it one question at a time. Start any work you can do within the agreed scope.
+Show the whole sequence briefly and write a ready-to-copy prompt for the first stage. Ask one question at a time about missing decisions that could change the direction, and start what you can within the agreed scope.
 
-At the end of each stage, distinguish what you made, what you checked, what remains unverified, and what work is still open. Carry the result and confirmed conditions into the next stage’s prompt.
+At the end of each stage, distinguish the actual deliverable, evidence for what was checked, unverified items, and remaining requirements. Carry this stage’s result and confirmed conditions into the next prompt.
 
 My request
 [Paste the task here]</blockquote>
@@ -472,6 +471,8 @@ Return the final version, a short list of major edits by pass, and what remains 
       <details class="info-details" id="release-notes">
         <summary>Release notes</summary>
         <div class="details-content">
+          <p><strong>v1.2.1 · <time datetime="2026-12-07">2026-12-07</time></strong></p>
+          <p>Refined all 11 copyable prompts with clearer instructions and ways to check the results.</p>
           <p><strong>v1.2.0 · <time datetime="2026-12-07">2026-12-07</time></strong></p>
           <p>Principle 11 adds a method and a prompt for splitting large requests into verifiable stages.</p>
           <p><strong>v1.1.7 · <time datetime="2026-12-04">2026-12-04</time></strong></p>

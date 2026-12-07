@@ -15,7 +15,7 @@ export const guide = {
         'Adjust the number of passes to the complexity and importance of the work. Finish once you have checked the necessary conditions and evidence. Mark what you could not confirm as unverified. Keep what already works.',
         promptBlock
       ],
-      'Check the facts and evidence first. Then look for omissions and exceptions. Polish the wording last. Make the necessary changes at each step and briefly tell me what you changed and what remains unverified.'),
+      'Review this draft using different criteria in sequence. First compare facts such as figures, dates, and quotes with the original sources you can access. Mark anything you cannot verify. Check the revised draft for missing requirements and exceptions, then polish the wording. Stop once the necessary checks are complete and show the revised draft, the main changes, and what remains unverified.'),
     principle('Ask clarifying questions', 'Have AI ask about anything you have left unclear',
       'I often use a “100 questions, 100 answers” approach. AI asks one question at a time and I answer, turning a vague idea into concrete requirements. The number of questions depends on the task.',
       [
@@ -24,7 +24,7 @@ export const guide = {
         'Focus on conditions that affect decisions. Asking about every minor choice can slow the work down.',
         promptBlock
       ],
-      'Ask me one question at a time, starting with unclear requirements that could substantially change the direction or result. Keep what we have already decided. For small choices, make a reasonable assumption, state it, and proceed.'),
+      'Use the conditions I have already given you. Ask about one missing condition at a time, starting with the one most likely to change the direction or result. Update the requirements after each answer and decide whether another question is needed. State reasonable assumptions for minor choices. Once the important conditions are clear, summarize your understanding in a sentence or two and start.'),
     principle('Check understanding', 'Ask AI to explain what it understood before starting',
       'After sharing material, check what AI understood. Questions fill gaps in the information. A recap shows how it understood your intent.',
       [
@@ -33,7 +33,7 @@ export const guide = {
         promptBlock,
         'Set the original material beside the explanation and check for requirements that were missed or changed.'
       ],
-      'Explain the task I described in plain language. Use a table or flowchart if helpful. Separate confirmed requirements, assumptions you made, and requirements that still need checking.'),
+      'Before starting, restate the result I want and what counts as done in plain language. Separate the conditions I confirmed, your assumptions, and the points you cannot yet confirm. Flag any detail you might have understood differently from my explanation or materials. For work where order matters, briefly walk through it in the order the user will experience it.'),
     principle('Divide responsibilities', 'Split large projects by task and assign each chat a scope',
       'Large jobs can be split into research, planning, production, and review. For a recurring content project, you might keep separate chats for choosing topics, writing drafts, and reviewing content. Small jobs can stay in one chat.',
       [
@@ -42,7 +42,7 @@ export const guide = {
         'When another chat needs an update, share the latest material and a summary. If several chats edit the same material, decide who owns each part and when to merge the work.',
         promptBlock
       ],
-      'Summarize the scope of this chat and the shared materials it needs. After finishing, record what changed and how it affects other work.'),
+      'Define what this chat should solve, what it will deliver, which parts it owns, which current materials and versions it should use, and what counts as done. If the scope overlaps with another chat, flag which parts I need to assign and when to hand them over. Afterward, leave the output location, changes and their impact, what you actually checked, and what remains.'),
     principle('Separate making and review', 'Separate production from review',
       'Review writing from the reader’s point of view and plans from the perspective of the person who will carry them out. Give the reviewer the original requirements, current deliverable, and evidence needed to make a judgment. Use another chat or AI, or specify separate review criteria in the same conversation.',
       [
@@ -50,7 +50,7 @@ export const guide = {
         'The reviewer’s claims also need checking. Treating an unproven suspicion as a confirmed error can lead to unnecessary changes.',
         'Check facts against original sources and usefulness against the actual result, even when several AIs agree.'
       ],
-      'Compare this result with the original requirements. Give the location and evidence for each issue and group the findings as follows. ① Confirmed errors ② Points that need checking ③ Optional improvements\nSay so if you find no issues.'),
+      'Take the role of an independent reviewer and compare the result with the original requirements. Give the location, supporting evidence, and impact on users for each finding, with the most important first. Separate confirmed errors, items that need checking, and optional improvements. Mark evidence you cannot inspect as unverified. Say so if you find no confirmed errors.'),
     principle('Record decisions', 'Keep a short record of progress and decisions',
       'On a long project, knowing why you made a decision matters as much as the current deliverable. Capture the following in a note or document.',
       [
@@ -60,7 +60,7 @@ export const guide = {
         promptBlock,
         source(2, 'Codex users can put recurring working rules in AGENTS.md. Keep the progress note and recurring instructions suited to their respective purposes.')
       ],
-      'Write a handoff note with the current purpose, decisions and reasons, completed and open items, next actions, and references. Distinguish completed work from proposals.'),
+      'Write one handoff note so we can resume in a new chat. Include the current goal, decisions and reasons, open conditions, and the locations and versions of reference materials. Distinguish completed work, proposals, and open items. Include evidence for checks you actually ran. Say what to do first next time and what materials are needed to start.'),
     principle('Make a reusable guide', 'Turn a successful workflow into a reusable guide',
       'Here, I use “engine” to mean a reusable set of working instructions. It can capture writing standards, research steps, or an event checklist so you can use the same method again. A writing guide, for example, might cover these points.',
       [
@@ -69,7 +69,7 @@ export const guide = {
         'Start with a short document. As you use it again, fix rules that do not fit and add the examples you need.',
         source(3, 'For Codex users, the official documentation describes skills as a way to bundle instructions, reference material, and scripts where needed into reusable procedures.')
       ],
-      'Summarize the workflow and evaluation criteria we can reuse next time. Include when to apply them, required inputs, examples, and exceptions.'),
+      'Turn the reusable parts of this work into a short guide. Include when to use it, the inputs, the steps, and the criteria for a good result. Add one example and a case where the rule needs adjusting. Explain what showed that a rule worked in this task, and label rules that still need trying on new work as proposals.'),
     principle('Plan for exceptions', 'Decide how to handle things that go wrong',
       'Think through how to respond when an important condition changes, alongside planning for when things go smoothly.',
       [
@@ -77,7 +77,7 @@ export const guide = {
         'Choose the specific situations that are likely to matter for this job.',
         promptBlock
       ],
-      'Consider what happens if essential material is missing, the schedule or requirements change, or the work stops halfway through. Pick the problems likely to occur in this job and list what to check in advance and how to respond when they occur.'),
+      'Use the materials and constraints we have now to identify the exceptions most likely to matter. For each one, briefly list an early warning sign, what information to check, and a fallback if it happens. Distinguish what you can handle from the point at which I need to make a decision.'),
     principle('Keep it manageable', 'Simplify the result so you can use and maintain it',
       'When I merged an existing project with a new one, I worried that duplicate or growing code would make it hard for me to analyze and edit.',
       [
@@ -87,7 +87,7 @@ export const guide = {
         promptBlock,
         'After simplifying, check that important information and features are still there. As the result grows, decide what to keep and what to tidy up.'
       ],
-      'Find unnecessary complexity that makes this harder for me to use or maintain. For each simplification, tell me what information or features must stay, what would change, and how to check it. Explain it in language I can understand.'),
+      'Find what makes this harder for me to use or maintain. Identify the information, functions, and data that must stay, then start with the change that removes the biggest obstacle. Explain what changes and how it affects normal use. Include a way to repeat the same core task before and after the change and check that what matters is still there.'),
     principle('Try it yourself', 'Define what done means and try the result yourself',
       'Before starting, decide what done looks like and choose a way to verify the result. I have built a simulator to see problems firsthand when working on software. Depending on what you make, you can also read it, follow it, click through it, or play it back.',
       [
@@ -97,7 +97,7 @@ export const guide = {
         'If you find a problem, say where it happened, what you did, and what happened. Include the expected result to make the next request more specific.',
         promptBlock
       ],
-      'State the completion criteria and how I can verify them before you start. At the end, distinguish what you actually checked from what you could not check.'),
+      'Before starting, briefly state what done looks like, the steps I can take to check it, and the expected result. If the tools available make that quality or verification hard to reach, say what you can deliver and suggest a short prototype or a way to finish with another tool. Afterward, distinguish how you actually tested it, what happened, what remains unverified, and what I can check next.'),
     principle('Split large requests into stages', 'Break work into stages when it is hard to verify all at once',
       'When you ask AI to build several features, test them, and deploy them in one go, the reply can mention every requirement while only some of the result is ready to try. AI should first summarize the overall goal and required conditions, then say what it can build and check with the materials and tools available.',
       [
@@ -105,13 +105,13 @@ export const guide = {
         'At the end of a stage, AI should briefly report what it built, what it verified, and what remains. Carry the result and confirmed requirements into the next prompt. That saves you from explaining the work again and makes it clear what you can use now.',
         promptBlock
       ],
-      `First judge whether you can complete and verify the request below in one pass using the materials and tools available. If the scope is clear and the result can be checked right away, go ahead.
+      `First judge whether you can build and validate the request below in one pass with the materials and tools available. If it is small and the scope is clear, go ahead.
 
-If it is hard to verify everything at once, briefly explain where the difficulty lies. Keep my overall goal and required conditions, then split the work into deliverables that can be checked. For each stage, say what to make, what inputs are needed, and what result would count as done.
+If it is hard to check everything at once, tell me briefly why. Keep the final goal and required conditions, and split the work into deliverables that can be checked. For each stage, list the deliverable, the inputs or results it depends on, and what counts as done. Flag any work that needs another stage to finish first.
 
-Summarize the full sequence and write a ready-to-copy prompt for the first stage. If a missing decision would materially change the direction or outcome, ask about it one question at a time. Start any work you can do within the agreed scope.
+Show the whole sequence briefly and write a ready-to-copy prompt for the first stage. Ask one question at a time about missing decisions that could change the direction, and start what you can within the agreed scope.
 
-At the end of each stage, distinguish what you made, what you checked, what remains unverified, and what work is still open. Carry the result and confirmed conditions into the next stage’s prompt.
+At the end of each stage, distinguish the actual deliverable, evidence for what was checked, unverified items, and remaining requirements. Carry this stage’s result and confirmed conditions into the next prompt.
 
 My request
 [Paste the task here]`)
