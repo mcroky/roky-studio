@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title description">
-  <title id="title">AI를 더 똑똑하게 쓰는 10가지 방법</title>
+  <title id="title">AI를 더 똑똑하게 쓰는 11가지 방법</title>
   <desc id="description">로키의 GPT·Codex 실전 가이드. 파란색 바탕에 흰색 검토 노트와 연두색 강조를 배치한 표지.</desc>
   <rect width="1200" height="800" rx="36" fill="#2844db"/>
   <path d="M0 660H1200M640 0V800" stroke="#fff" stroke-opacity=".16" stroke-width="2"/>
@@ -9,7 +9,7 @@
     <text x="66" y="94" font-size="28" font-weight="700" letter-spacing="3" fill="#e5ebff">GPT · CODEX</text>
     <text x="64" y="250" font-size="74" font-weight="800" letter-spacing="-3" fill="#fff">AI를 더</text>
     <text x="64" y="348" font-size="74" font-weight="800" letter-spacing="-3" fill="#fff">똑똑하게 쓰는</text>
-    <text x="64" y="446" font-size="74" font-weight="800" letter-spacing="-3" fill="#dfff8a">10가지 방법</text>
+    <text x="64" y="446" font-size="74" font-weight="800" letter-spacing="-3" fill="#dfff8a">11가지 방법</text>
     <rect x="65" y="510" width="490" height="62" rx="31" fill="#fff" fill-opacity=".12"/>
     <text x="93" y="551" font-size="26" font-weight="600" fill="#fff">글쓰기 · 일상 · 바이브코딩</text>
     <text x="65" y="726" font-size="26" font-weight="700" fill="#fff">ROKY STUDIO</text>
@@ -23,7 +23,7 @@
     <rect x="704" y="106" width="360" height="520" rx="22" fill="#fff"/>
     <rect x="735" y="143" width="190" height="36" rx="18" fill="#edf1ff"/>
     <text x="756" y="168" font-family="Arial,sans-serif" font-size="18" font-weight="700" letter-spacing="1" fill="#2844db">FIELD NOTES</text>
-    <text x="731" y="410" font-family="Arial,sans-serif" font-size="245" font-weight="700" letter-spacing="-18" fill="#2844db">10</text>
+    <text x="731" y="410" font-family="Arial,sans-serif" font-size="245" font-weight="700" letter-spacing="-18" fill="#2844db">11</text>
     <path d="M738 442H1026" stroke="#e0e5f3" stroke-width="2"/>
     <g fill="none" stroke="#2844db" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
       <rect x="740" y="474" width="22" height="22" rx="5"/>

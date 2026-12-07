@@ -12,6 +12,8 @@ const directory = new URL('../ai-guide/', import.meta.url);
 const publicUrl = 'https://mcroky.github.io/roky-studio/ai-guide/';
 const guides = { ko: korean, en: english, ja: japanese, 'zh-CN': chinese };
 const languages = Object.keys(locales);
+const principleCount = 11;
+const reviewStageCount = 5;
 const template = await readFile(new URL('index.template.html', directory), 'utf8');
 const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const escape = value => String(value).replace(/[&<>"']/g, char => entities[char]);
@@ -61,11 +63,12 @@ function render(lang) {
   const assetRoot = locales[lang] ? '../' : '';
   const values = { ...labels, lang, canonical, assetRoot, studioRoot: assetRoot + '../', intro: content.intro, title: content.title };
 
-  if (content.principles.length !== 10 || content.reviewSteps.length !== 5) {
-    throw new Error(`${lang}: expected ten principles and five review stages`);
+  if (content.principles.length !== principleCount || content.reviewSteps.length !== reviewStageCount) {
+    throw new Error(`${lang}: expected ${principleCount} principles and ${reviewStageCount} review stages`);
   }
   const principles = content.principles.map((item, index) => {
     const { id } = korean.principles[index];
+    if (id !== index + 1) throw new Error(`${lang}: principle IDs must be consecutive in reading order`);
     for (const field of ['title', 'shortTitle', 'lead', 'prompt']) {
       if (!item[field]) throw new Error(`${lang}: missing ${field} for principle ${id}`);
     }
@@ -76,7 +79,6 @@ function render(lang) {
     }
     return { ...item, id };
   });
-  if (new Set(principles.map(item => item.id)).size !== 10) throw new Error('Duplicate principle IDs');
 
   const sources = korean.sources.map((source, index) => ({
     ...source,
@@ -220,5 +222,5 @@ for (const { lang, html, plainText } of pages) {
   await mkdir(route, { recursive: true });
   await writeFile(new URL('index.html', route), html);
   await writeFile(new URL('guide.txt', route), plainText);
-  console.log(`Built ${lang}: HTML and TXT with 10 principles, 11 prompts, 5 review stages.`);
+  console.log(`Built ${lang}: HTML and TXT with ${principleCount} principles, ${principleCount + 1} prompts, ${reviewStageCount} review stages.`);
 }

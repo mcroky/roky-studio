@@ -1,4 +1,4 @@
-GPT · Codex · 10 ways to use AI more effectively
+GPT · Codex · 11 ways to use AI more effectively
 By Roky (@loki60542)
 https://mcroky.github.io/roky-studio/ai-guide/en/
 
@@ -203,6 +203,26 @@ If you find a problem, say where it happened, what you did, and what happened. I
 
 Example request
 State the completion criteria and how I can verify them before you start. At the end, distinguish what you actually checked from what you could not check.
+
+11. Break work into stages when it is hard to verify all at once
+
+When you ask AI to build several features, test them, and deploy them in one go, the reply can mention every requirement while only some of the result is ready to try. AI should first summarize the overall goal and required conditions, then say what it can build and check with the materials and tools available.
+
+Split the work around what you can check at the end of each stage. For a calendar app that will need sign-in, team sharing, and reminders, first check that one person can add and edit events and still see the saved changes after reopening the app. Keep sign-in, sharing, and reminders in the overall plan and return to them after checking the first result.
+
+At the end of a stage, AI should briefly report what it built, what it verified, and what remains. Carry the result and confirmed requirements into the next prompt. That saves you from explaining the work again and makes it clear what you can use now.
+
+Example request
+First judge whether you can complete and verify the request below in one pass using the materials and tools available. If the scope is clear and the result can be checked right away, go ahead.
+
+If it is hard to verify everything at once, briefly explain where the difficulty lies. Keep my overall goal and required conditions, then split the work into deliverables that can be checked. For each stage, say what to make, what inputs are needed, and what result would count as done.
+
+Summarize the full sequence and write a ready-to-copy prompt for the first stage. If a missing decision would materially change the direction or outcome, ask about it one question at a time. Start any work you can do within the agreed scope.
+
+At the end of each stage, distinguish what you made, what you checked, what remains unverified, and what work is still open. Carry the result and confirmed conditions into the next stage’s prompt.
+
+My request
+[Paste the task here]
 
 Five-pass review and revision prompt
 Review the material below in five passes, using a different criterion each time.

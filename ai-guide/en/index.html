@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f7f8fc">
-  <title>10 ways to use AI more effectively | Roky</title>
+  <title>11 ways to use AI more effectively | Roky</title>
   <meta name="description" content="Over six months, I worked on a wide range of personal and professional projects, from writing, research, and travel planning to making content, organizing work, and building apps. I put this guide together so anyone making something with AI can apply what I learned to their own work.">
   <link rel="canonical" href="https://mcroky.github.io/roky-studio/ai-guide/en/">
   <link rel="alternate" type="text/plain" href="guide.txt" title="Open full text">
@@ -16,10 +16,10 @@
   <meta property="og:type" content="article">
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="Roky Studio">
-  <meta property="og:title" content="10 ways to use AI more effectively">
+  <meta property="og:title" content="11 ways to use AI more effectively">
   <meta property="og:description" content="Over six months, I worked on a wide range of personal and professional projects, from writing, research, and travel planning to making content, organizing work, and building apps. I put this guide together so anyone making something with AI can apply what I learned to their own work.">
   <meta property="og:url" content="https://mcroky.github.io/roky-studio/ai-guide/en/">
-  <meta property="og:image" content="https://mcroky.github.io/roky-studio/assets/ai-guide.svg">
+  <meta property="og:image" content="https://mcroky.github.io/roky-studio/assets/ai-guide.svg?v=20261207">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:creator" content="@loki60542">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -34,7 +34,7 @@
     <div class="shell header-inner">
       <a class="brand" href="../../" aria-label="Back to Roky Studio">Roky Studio</a>
       <nav class="desktop-nav" aria-label="Guide navigation">
-        <a href="#guide">10 principles</a><a href="#review">Five review passes</a><a href="#prompt-kit">Prompt</a>
+        <a href="#guide">11 principles</a><a href="#review">Five review passes</a><a href="#prompt-kit">Prompt</a>
       </nav>
       <div class="header-actions">
         <details class="language-menu">
@@ -51,7 +51,7 @@
       </div>
     </div>
     <nav id="mobile-menu" class="mobile-menu" aria-label="Guide navigation" hidden>
-      <a href="#guide">10 principles</a><a href="#review">Five review passes</a><a href="#prompt-kit">Prompt</a>
+      <a href="#guide">11 principles</a><a href="#review">Five review passes</a><a href="#prompt-kit">Prompt</a>
       <a href="../../">Back to Roky Studio</a>
     </nav>
   </header>
@@ -59,7 +59,7 @@
   <main id="top">
     <header class="document-intro shell">
       <p class="document-label">GPT · Codex</p>
-      <h1>10 ways to use AI more effectively</h1>
+      <h1>11 ways to use AI more effectively</h1>
       <p class="document-description">Over six months, I worked on a wide range of personal and professional projects, from writing, research, and travel planning to making content, organizing work, and building apps. I put this guide together so anyone making something with AI can apply what I learned to their own work.</p>
       <div class="document-meta">
         <p class="document-author">By <a href="https://x.com/loki60542" target="_blank" rel="me noopener noreferrer">Roky (@loki60542)</a></p>
@@ -77,7 +77,7 @@
     <section class="guide-section shell" id="guide" aria-labelledby="guide-title">
       <div class="section-intro">
         <div class="guide-heading">
-          <h2 id="guide-title">10 principles</h2>
+          <h2 id="guide-title">11 principles</h2>
           <details class="link-menu diagram-jump">
     <summary>Jump to diagrams</summary>
     <nav aria-label="Jump to diagrams">
@@ -101,6 +101,7 @@
           <option value="principle-8">8. Plan for exceptions</option>
           <option value="principle-9">9. Keep it manageable</option>
           <option value="principle-10">10. Try it yourself</option>
+          <option value="principle-11">11. Split large requests into stages</option>
         </select>
       </label></div>
       <div class="guide-layout">
@@ -118,6 +119,7 @@
               <li><a href="#principle-8"><span>08</span>Plan for exceptions</a></li>
               <li><a href="#principle-9"><span>09</span>Keep it manageable</a></li>
               <li><a href="#principle-10"><span>10</span>Try it yourself</a></li>
+              <li><a href="#principle-11"><span>11</span>Split large requests into stages</a></li>
             </ol>
           </nav>
         </aside>
@@ -403,6 +405,33 @@ Say so if you find no issues.</blockquote>
     <blockquote id="prompt-10" data-prompt>State the completion criteria and how I can verify them before you start. At the end, distinguish what you actually checked from what you could not check.</blockquote>
   </div>
   </div>
+</article>
+<article class="principle" id="principle-11" aria-labelledby="principle-heading-11">
+  <div class="principle-heading">
+    <span class="principle-number" aria-hidden="true">11</span>
+    <h3 id="principle-heading-11" tabindex="-1">Break work into stages when it is hard to verify all at once</h3>
+  </div>
+  <p class="principle-lead">When you ask AI to build several features, test them, and deploy them in one go, the reply can mention every requirement while only some of the result is ready to try. AI should first summarize the overall goal and required conditions, then say what it can build and check with the materials and tools available.</p>
+  <div class="prose">
+    <p>Split the work around what you can check at the end of each stage. For a calendar app that will need sign-in, team sharing, and reminders, first check that one person can add and edit events and still see the saved changes after reopening the app. Keep sign-in, sharing, and reminders in the overall plan and return to them after checking the first result.</p>
+    <p>At the end of a stage, AI should briefly report what it built, what it verified, and what remains. Carry the result and confirmed requirements into the next prompt. That saves you from explaining the work again and makes it clear what you can use now.</p>
+    <div class="prompt-box">
+    <div class="prompt-box-top">
+      <span class="prompt-box-label">Example request</span>
+      <button class="copy-button" type="button" data-copy-target="prompt-11" aria-label="Copy the prompt for principle 11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>Copy prompt</span></button>
+    </div>
+    <blockquote id="prompt-11" data-prompt>First judge whether you can complete and verify the request below in one pass using the materials and tools available. If the scope is clear and the result can be checked right away, go ahead.
+
+If it is hard to verify everything at once, briefly explain where the difficulty lies. Keep my overall goal and required conditions, then split the work into deliverables that can be checked. For each stage, say what to make, what inputs are needed, and what result would count as done.
+
+Summarize the full sequence and write a ready-to-copy prompt for the first stage. If a missing decision would materially change the direction or outcome, ask about it one question at a time. Start any work you can do within the agreed scope.
+
+At the end of each stage, distinguish what you made, what you checked, what remains unverified, and what work is still open. Carry the result and confirmed conditions into the next stage’s prompt.
+
+My request
+[Paste the task here]</blockquote>
+  </div>
+  </div>
 </article></div>
       </div>
     </section>
@@ -443,6 +472,8 @@ Return the final version, a short list of major edits by pass, and what remains 
       <details class="info-details" id="release-notes">
         <summary>Release notes</summary>
         <div class="details-content">
+          <p><strong>v1.2.0 · <time datetime="2026-12-07">2026-12-07</time></strong></p>
+          <p>Principle 11 adds a method and a prompt for splitting large requests into verifiable stages.</p>
           <p><strong>v1.1.7 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
           <p>Added a full-text link and a TXT download for sharing the guide with AI.</p>
           <p><strong>v1.1.6 · <time datetime="2026-12-04">2026-12-04</time></strong></p>
