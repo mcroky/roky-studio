@@ -19,6 +19,16 @@ const words = {
   active: ['인식 중','Live','認識中','识别中'],
   wait: ['준비 중','Starting','準備中','准备中'],
   on: ['카메라 켜기','Start camera','カメラをオン','开启摄像头'],
+  frontOn: ['전면 카메라 켜기','Start front camera','前面カメラをオン','开启前置摄像头'],
+  phoneFrame: ['휴대폰을 세우고 상체가 보이도록 조금 떨어져 주세요.','Prop up your phone and step back until your upper body is in view.','スマホを立てて上半身が映るように離れてください。','请立好手机，稍微后退，让上半身进入画面。'],
+  phoneTips: [
+    '휴대폰 화면을 얼굴 쪽으로 세워 두고 전면 카메라 켜기를 누르세요. 앱 안에서 카메라가 열리지 않으면 이 주소를 Safari나 Chrome에서 열어 주세요.',
+    'Prop up your phone facing you and tap Start front camera. If the camera is unavailable in an in-app browser, open this page in Safari or Chrome.',
+    'スマホを自分に向けて立て、前面カメラをオンにします。アプリ内で使えないときは、SafariかChromeで開いてください。',
+    '将手机屏幕朝向自己并立好，点击开启前置摄像头。若在应用内无法打开摄像头，请用 Safari 或 Chrome 打开本页。'
+  ],
+  frontMissing: ['전면 카메라를 찾지 못했어요. Safari나 Chrome에서 다시 열어 주세요.','No front camera found. Try opening this page in Safari or Chrome.','前面カメラが見つかりません。SafariかChromeで開いてください。','未找到前置摄像头。请用 Safari 或 Chrome 重新打开。'],
+  mobileRelease: ['휴대폰은 전면 카메라, PC는 기본 웹캠으로 손짓을 인식해요.','Phones use the front camera. Computers use the default webcam.','スマホは前面カメラ、パソコンは標準のカメラを使います。','手机使用前置摄像头，电脑使用默认摄像头。'],
   stop: ['카메라 끄기','Stop camera','カメラをオフ','关闭摄像头'],
   cancel: ['취소','Cancel','キャンセル','取消'],
   privacy: ['영상은 내 기기에서만 처리돼요','Video stays on this device','映像はこの端末内で処理します','视频只在本机处理'],
@@ -56,7 +66,7 @@ const words = {
   denied: ['주소창 옆 사이트 설정에서 카메라를 허용하고 다시 켜 주세요.','Allow camera access in site settings and try again.','サイト設定でカメラを許可して再試行してください。','请在网站设置中允许摄像头并重试。'],
   device: ['웹캠을 쓰는 다른 앱을 닫고 카메라를 다시 켜 주세요.','Close other camera apps and try again.','他のカメラアプリを閉じて再試行してください。','请关闭其他使用摄像头的应用后重试。'],
   model: ['인터넷 연결을 확인한 후 최신 Chrome이나 Edge에서 다시 시도해 주세요.','Check your connection and retry in Chrome or Edge.','通信を確認し、ChromeかEdgeで再試行してください。','请检查网络并在 Chrome 或 Edge 中重试。'],
-  secure: ['Chrome이나 Edge에서 공개 사이트 또는 로컬 실행 주소로 열어 주세요.','Use the public site or localhost in Chrome or Edge.','ChromeかEdgeで公開サイトかlocalhostを開いてください。','请在 Chrome 或 Edge 打开网站或本地服务器。'],
+  secure: ['Safari, Chrome 또는 Edge에서 손짓 앨범의 HTTPS 주소를 열어 주세요.','Open the HTTPS album link in Safari, Chrome or Edge.','Safari、Chrome、EdgeでアルバムのHTTPSリンクを開いてください。','请在 Safari、Chrome 或 Edge 中打开相册的 HTTPS 链接。'],
   photos: [
     ['에메랄드빛 호수','안개 낀 초원','바닷가 마을','파도가 머문 자리','구름 위의 노을','별이 쏟아지는 밤'],
     ['Emerald lake','Misty hills','Coastal village','Sunlit shores','Above the clouds','Starry night'],

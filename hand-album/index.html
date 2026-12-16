@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="웹캠 앞에서 손을 들면 사진이 한 장 넘어가요. 손짓 앨범을 직접 써 보고 단계별 예제로 만들어 보세요.">
+  <meta name="description" content="휴대폰 전면 카메라나 PC 웹캠 앞에서 손을 들면 사진이 한 장 넘어가요. 손짓 앨범을 직접 써 보고 단계별 예제로 만들어 보세요.">
   <meta property="og:title" content="손짓 앨범 · Roky Studio">
   <meta property="og:image" content="https://mcroky.github.io/roky-studio/hand-album/photos/1.jpg">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'">
   <title>손짓 앨범 · Roky Studio</title>
   <link rel="icon" href="./favicon.svg">
   <link rel="stylesheet" href="./font/index.css">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./style.css?v=1.1.0">
+  <script type="module" src="./app.mjs?v=1.1.0"></script>
 </head>
 <body>
   <header>
@@ -51,7 +51,7 @@
         <div class="panelHead"><svg aria-hidden="true"><use href="icons.svg#video"/></svg><h2 id="panelTitle" data-t="gesture"></h2><div id="badge"></div></div>
         <div class="preview">
           <img id="drawing" src="pose.svg" alt="">
-          <video id="video" muted playsinline hidden></video>
+          <video id="video" autoplay muted playsinline hidden></video>
           <canvas id="joints" hidden></canvas>
           <div class="corners" aria-hidden="true"></div>
         </div>

@@ -1,8 +1,8 @@
 import { initialGate, step, observe, visible } from './gesture.mjs';
-import { makeCamera } from './camera.mjs';
+import { makeCamera } from './camera.mjs?v=1.1.0';
 import { loadDetector } from './vision.mjs';
-import { languages, dictionary } from './strings.mjs';
-import { showGuide } from './guide.mjs';
+import { languages, dictionary } from './strings.mjs?v=1.1.0';
+import { showGuide } from './guide.mjs?v=1.1.0';
 
 const $ = id => document.getElementById(id);
 const icon = (button, name) => button.querySelector('use').setAttribute('href', 'icons.svg#' + name);
@@ -161,26 +161,26 @@ function plot(points = []) {
 function renderCamera() {
   const live = mode === 'active';
   const loading = mode === 'asking' || mode === 'loading';
-  const other = {asking:'allow',loading:'modelWait',raise:'how',down:'again',find:'frame'};
+  const other = {asking:'allow',loading:'modelWait',raise:'how',down:'again',find:camera.frontOnly ? 'phoneFrame' : 'frame'};
   const title = live ? prompt : loading ? mode : mode === 'off' ? 'raise' : 'error';
   $('panel').dataset.mode = mode;
   $('badge').textContent = live ? t.active : loading ? t.wait : t.off;
-  $('camera').querySelector('span').textContent = live ? t.stop : loading ? t.cancel : t.on;
+  const startLabel = camera.frontOnly ? t.frontOn : t.on;
+  $('camera').querySelector('span').textContent = live ? t.stop : loading ? t.cancel : startLabel;
   icon($('camera'),live ? 'stop' : loading ? 'close' : 'video');
   $('instruction').textContent = t[title];
   $('fullHint').textContent = t[title];
   $('hint').textContent = t[other[title] || (mode === 'ended' ? 'device' : mode)];
-  $('drawing').hidden = live || mode === 'loading';
+  $('drawing').hidden = live || loading;
   $('video').hidden = !$('drawing').hidden;
   $('joints').hidden = !live;
   updateFull();
 }
 
 const camera = makeCamera({
+  device: navigator,
   video: $('video'),
-  acquire: () => navigator.mediaDevices.getUserMedia({
-    video:{facingMode:'user', width:{ideal:640}, height:{ideal:480}}, audio:false,
-  }),
+  acquire: options => navigator.mediaDevices.getUserMedia(options),
   load: loadDetector,
   status: value => {
     mode = value;
@@ -226,9 +226,10 @@ function modal(title, text) {
   }));
   $('modal').showModal();
 }
-$('help').onclick = () => modal('help',t.tips);
+$('help').onclick = () => modal('help', camera.frontOnly ? t.phoneTips + '|' + t.tips : t.tips);
 document.querySelector('[data-dialog=donate]').onclick = () => modal('donate',t.donation);
-document.querySelector('[data-dialog=changes]').onclick = () => modal('changes','v1.0.0 · 2026.12.16|' + t.release);
+document.querySelector('[data-dialog=changes]').onclick = () => modal('changes',
+  'v1.1.0 · 2026.12.16|' + t.mobileRelease + '|v1.0.0 · 2026.12.16|' + t.release);
 $('close').onclick = () => $('modal').close();
 $('copy').onclick = async () => {
   try {

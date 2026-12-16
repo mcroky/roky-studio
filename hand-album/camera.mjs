@@ -1,5 +1,7 @@
 // One object per request. A late camera grant or model belongs only to its request.
-export function makeCamera({ video, acquire, load, status, sample, schedule, cancel }) {
+export function makeCamera({ device, video, acquire, load, status, sample, schedule, cancel }) {
+  const constraints = cameraOptions(device);
+  const frontOnly = constraints.video.facingMode?.exact === 'user';
   let current = null;
 
   function stop(reason = 'off') {
@@ -21,13 +23,17 @@ export function makeCamera({ video, acquire, load, status, sample, schedule, can
     status('asking');
     let stage = 'device';
     try {
-      const stream = await acquire();
+      const stream = await acquire(constraints);
       if (current !== session) {
         stream.getTracks().forEach(track => track.stop());
         return;
       }
       session.stream = stream;
       const track = stream.getVideoTracks()[0];
+      // Some browsers accept unknown constraints. Never display a reported rear feed.
+      if (frontOnly && !acceptsFront(track.getSettings?.()?.facingMode)) {
+        return stop('frontMissing');
+      }
       track.addEventListener('ended', () => {
         if (current === session) stop('ended');
       }, { once: true });
@@ -64,10 +70,27 @@ export function makeCamera({ video, acquire, load, status, sample, schedule, can
       if (current !== session) return;
       if (stage === 'model') stop('model');
       else if (error.name === 'NotAllowedError') stop('denied');
+      else if (frontOnly && ['OverconstrainedError', 'NotFoundError'].includes(error.name)) stop('frontMissing');
       else if (error.name === 'NotFoundError') stop('missing');
       else stop('device');
     }
   }
 
-  return { start, stop, get running() { return !!current; } };
+  return { start, stop, frontOnly, get running() { return !!current; } };
+}
+
+// A narrow window or a touch screen alone does not make a PC a phone.
+export function cameraOptions({ userAgentData, userAgent = '', platform, maxTouchPoints = 0 } = {}) {
+  const mobileHint = userAgentData?.mobile === true;
+  const mobileOS = /^(Android|iOS)$/i.test(userAgentData?.platform ?? '');
+  const handheld = /Android|iPhone|iPad|iPod|Mobi/i.test(userAgent);
+  const touchMac = (platform === 'MacIntel' || /Macintosh/i.test(userAgent)) && maxTouchPoints > 1;
+  const video = { width: {ideal:640}, height: {ideal:480} };
+  if (mobileHint || mobileOS || handheld || touchMac) video.facingMode = {exact:'user'};
+  return { video, audio:false };
+}
+
+// Missing facing metadata is common. The browser still received an exact constraint.
+export function acceptsFront(facing) {
+  return !facing || facing === 'user';
 }
