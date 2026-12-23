@@ -26,7 +26,7 @@ function start() {
   $('installDesktop').hidden=true;
   $('installTitle').textContent='홈 화면에 항문 가드 추가';
   $(apple?'installApple':'installAndroid').hidden=false;
-  $('installLimit').textContent='휴대폰 카메라는 앱이 화면에 보일 때만 자세를 감지해요. PC와 자동으로 연결되지는 않아요.';
+  $('installLimit').textContent='Android 설치 앱은 화면이 숨겨져도 영상 수신 중에는 감지를 이어가요. PC와 자동으로 연결되지는 않아요.';
   const flow=installer(state=>{
     const busy=state==='busy';
     button.disabled=action.disabled=busy;

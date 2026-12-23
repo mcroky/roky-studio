@@ -76,5 +76,5 @@ export function frameDriver(video, onStall, Processor=globalThis.MediaStreamTrac
       close:()=>detector.close()
     };
   }
-  return {source,wrap,start,schedule,cancel};
+  return {source,wrap,start,schedule,cancel,get decoded(){return !!image;}};
 }

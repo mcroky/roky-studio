@@ -1,6 +1,6 @@
 import {makeCamera} from './camera.mjs';
 import {cameraInput} from './camera-input.mjs';
-import {frameDriver} from './frames.mjs';
+import {frameDriver} from './frames.mjs?v=037';
 import {loadDetector} from './vision.mjs';
 import {postureTracker,movementLevel} from './posture.mjs';
 import {MAX_GAP} from './timer.mjs';
@@ -36,6 +36,10 @@ function finishAccess() {
   reply?.();
 }
 const tray = trayHost(window.chrome?.webview,location.origin);
+const androidApp = !tray && (navigator.userAgentData?.platform==='Android' || /Android/i.test(navigator.userAgent)) &&
+  matchMedia('(display-mode: standalone), (display-mode: minimal-ui)').matches;
+let hiddenFrameCount;
+if (androidApp) put('backgroundNote','앱을 전환하거나 잠가도 영상이 들어오면 계속 감지해요. 멈추려면 일시정지를 누르세요.');
 const autoLaunch = !!tray && window.guardAutoLaunch===true;
 let waitingForSeat = false;
 let shortRest = false;
@@ -195,7 +199,7 @@ function display(next) {
   $('state').dataset.tone = tone || 'quiet';
   put('hint',next === 'calibrating' ? hint+' '+Math.round(tracker.progress*100)+'%' : hint);
   const live = !!video.srcObject;
-  $('backgroundNote').hidden = !tray && (!auto || camera.frontOnly);
+  $('backgroundNote').hidden = !tray && (!auto || (camera.frontOnly && !androidApp));
   tray?.sync(manual ? 'manual' : !camera.running ? 'idle' :
     ['asking','loading'].includes(state) ? 'pending' : state==='stalled' ? 'stalled':waitingForSeat ? 'waiting':'camera');
   if (autoLaunch && document.hidden && ['busy','lockError','unsupported','ended','model','device','denied','missing'].includes(next))
@@ -252,10 +256,25 @@ function takeSample(kind,shown,time,wall) {
   else renderTime();
 }
 
+function presentedFrames() {
+  const quality=video.getVideoPlaybackQuality?.();
+  return quality?.totalVideoFrames-(quality?.droppedVideoFrames??0);
+}
+
 function sample(points) {
   const time = clock(), wall = Date.now();
   const track = video.srcObject?.getVideoTracks()[0];
-  if (!track || track.muted || track.readyState==='ended' || (document.hidden && camera.frontOnly)) {
+  if (document.hidden && androidApp && !frames.decoded) {
+    // currentTime alone can advance without new images.
+    const count=presentedFrames();
+    const fresh=Number.isFinite(count) && count>hiddenFrameCount;
+    hiddenFrameCount=count;
+    if (!fresh) {
+      if (time-lastFrame>MAX_GAP && state!=='stalled') interrupt('stalled');
+      return;
+    }
+  }
+  if (!track || track.muted || track.readyState==='ended' || (document.hidden && camera.frontOnly && !androidApp)) {
     if (state !== 'stalled') interrupt('stalled');
     return;
   }
@@ -292,7 +311,8 @@ const camera = makeCamera({
   cancel:frames.cancel,
   status:status => {
     if (status === 'active') {
-      const direct = frames.start(!camera.frontOnly);
+      hiddenFrameCount=undefined;
+      const direct = frames.start(!camera.frontOnly || androidApp);
       log(direct ? '카메라 프레임 직접 감지' : '비디오 재생 기반 감지');
       lastFrame = clock();
       lastWall = Date.now();
@@ -404,16 +424,21 @@ setInterval(() => {
 
 document.addEventListener('visibilitychange', () => {
   if (!isRunning()) return;
-  if (document.hidden && camera.running && camera.frontOnly) return pause('hidden');
+  if (document.hidden && camera.running && camera.frontOnly &&
+      (!androidApp || ['asking','loading'].includes(state))) return pause('hidden');
+  if (androidApp && camera.running) {
+    hiddenFrameCount=presentedFrames();
+    if (!document.hidden && video.srcObject && video.paused) video.play().catch(()=>{});
+  }
   if (document.hidden) save();
-  log(document.hidden ? '백그라운드 전환 · 측정 유지' : '작업 창 복귀');
+  log(document.hidden ? '백그라운드 전환 · 영상 수신 확인' : '작업 창 복귀');
 });
 function suspend() {
   stopSound();
   if (isRunning()) pause('sleep');
 }
 document.addEventListener('freeze',()=>{
-  if (camera.running && !camera.frontOnly && !['asking','loading'].includes(state)) {
+  if (camera.running && (!camera.frontOnly || androidApp) && !['asking','loading'].includes(state)) {
     interrupt('stalled');
     save();
   } else suspend();
