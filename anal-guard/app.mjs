@@ -6,7 +6,8 @@ import {postureTracker,movementLevel} from './posture.mjs';
 import {MAX_GAP} from './timer.mjs';
 import {messages} from './messages.mjs';
 import {initPhone} from './phone-ui.mjs';
-import {createAlerts} from './alerts.mjs';
+import {createAlerts} from './alerts.mjs?v=034';
+import {createChime} from './chime.mjs';
 import {trayHost} from './tray.mjs';
 import {storage,dayKey} from './storage.mjs';
 
@@ -36,6 +37,7 @@ function finishAccess() {
 const tray = trayHost(window.chrome?.webview,location.origin);
 const autoLaunch = !!tray && window.guardAutoLaunch===true;
 let waitingForSeat = false;
+let shortRest = false;
 if (tray) {
   put('backgroundNote','측정 중 X를 누르면 트레이에서 계속 감지해요. 트레이 아이콘을 우클릭하면 일시정지하거나 종료할 수 있어요.');
   put('backgroundHelp','측정 중 닫기(X)를 누르면 카메라가 켜진 채 트레이에서 계속 동작해요. 트레이 아이콘을 두 번 눌러 창을 열거나 우클릭해서 일시정지 또는 종료하세요. 측정하지 않을 때 X를 누르면 앱이 종료돼요.');
@@ -59,7 +61,37 @@ const alerts = createAlerts(tray?.api ?? window.Notification,log,message=>{
   $('testPC').hidden = !ready;
   put('pcText',ready ? 'PC 알림 켜짐' : config.pc ? 'PC 알림 권한 확인' : 'PC 알림 설정');
 });
-$('testPC').onclick = () => alerts.send($('sound').checked);
+const chime = tray ? null : createChime(window.AudioContext || window.webkitAudioContext, message=>{
+  log(message);
+  put('soundInfo',message);
+  put('soundFeedback',message);
+});
+function sendReminder(sound) {
+  const local = !!(sound && chime?.play());
+  alerts.send(sound,local);
+}
+function syncSound() {
+  $('sampleSound').hidden = $('listen').hidden = !!tray;
+  $('sampleSound').disabled = !$('sound').checked;
+  put('listen',config.sound ? '알림음 미리듣기' : '알림음 꺼짐 · 설정');
+  if (tray) put('soundHelp','Windows 알림 소리를 사용해요. PC 알림을 켜고 테스트하세요.');
+}
+function stopSound() {
+  chime?.stop();
+  put('soundInfo','');
+  put('soundFeedback','');
+}
+$('testPC').onclick = () => sendReminder($('sound').checked);
+$('sampleSound').onclick = () => { if ($('sound').checked) chime?.play(); };
+$('listen').onclick = () => {
+  if (config.sound) chime?.play();
+  else $('pcState').click();
+};
+$('sound').onchange = () => {
+  if (!$('sound').checked) stopSound();
+  syncSound();
+};
+syncSound();
 const movementNames = ['매우 좁게','좁게','기본','넓게','매우 넓게'];
 const movementInput = $('movement');
 const restStates = ['standing','away','manualRest'];
@@ -103,7 +135,7 @@ function renderTime() {
   progress.value = complete ? limit : Math.min(limit,resting ? session.rest : session.elapsed);
   progress.dataset.rest = resting || complete ? 'yes':'no';
   progress.setAttribute('aria-label',resting || complete ? '휴식 진행률':'착석 목표 진행률');
-  put('nextLabel',complete ? '다음 측정' : resting ? '휴식 완료까지' : '다음 휴식까지');
+  put('nextLabel',complete ? '다음 측정' : resting ? '초기화까지' : '다음 휴식까지');
   put('remaining',complete ? '착석 대기 중' : resting ? countdown(limit-session.rest)
     : due() ? '휴식할 시간이에요' : countdown(limit-session.elapsed));
   $('reminder').hidden = !(due() && ['sitting','manual'].includes(state));
@@ -138,6 +170,8 @@ function display(next) {
     label='착석 대기 중';
     hint='의자에 앉아 얼굴과 양쪽 어깨가 보이면 자동으로 측정을 시작해요.';
   }
+  if (shortRest && ['sitting','manual'].includes(next))
+    hint = '휴식이 '+config.duration+'분보다 짧아 이전 착석 시간에서 이어가요.';
   if (restStates.includes(next)) {
     if (restComplete) {
       label = '휴식 완료';
@@ -185,14 +219,19 @@ function takeSample(kind,shown,time,wall) {
   if (result.gap) log('시간 간격 이상 · 구간 제외');
   if (result.cancelled) log('휴식 중단 · 착석 시간 유지');
   if (kind === 'seat') restComplete = false;
-  if (kind === 'rest') alerts.close();
+  if (kind === 'rest') {
+    if (!restStates.includes(state)) stopSound();
+    alerts.close();
+    shortRest = session.elapsed > 0;
+  }
   if (result.completed) {
     restComplete = true;
+    shortRest = false;
     log('휴식 완료 · 착석 시간 자동 초기화');
   }
   if (result.remind) {
     log('휴식 시점 도달 · 화면 표시');
-    alerts.send(config.sound);
+    sendReminder(config.sound);
     phone?.notify();
   }
   const minute = Math.floor(session.elapsed/60000);
@@ -222,6 +261,8 @@ function sample(points) {
 }
 
 function finishRun(reason) {
+  shortRest=false;
+  stopSound();
   waitingForSeat=false;
   interrupt(reason);
   save();
@@ -321,6 +362,7 @@ function startMeasurement(onLaunch=false) {
 }
 $('start').onclick = () => {
   if (isRunning()) return pause(auto ? 'paused':'manualPause');
+  if (config.sound) chime?.prepare();
   startMeasurement();
 };
 $('manualBreak').onclick = () => {
@@ -358,6 +400,7 @@ document.addEventListener('visibilitychange', () => {
   log(document.hidden ? '백그라운드 전환 · 측정 유지' : '작업 창 복귀');
 });
 function suspend() {
+  stopSound();
   if (isRunning()) pause('sleep');
 }
 document.addEventListener('freeze',()=>{
@@ -388,6 +431,7 @@ for (const button of document.querySelectorAll('[data-open]')) {
     $('preview').checked = showVideo;
     $('pc').checked = config.pc;
     $('sound').checked = config.sound;
+    syncSound();
     movementInput.value = config.movement;
     describeMovement();
     $(button.dataset.open).showModal();
@@ -402,6 +446,9 @@ $('config').onsubmit = event => {
   config = {minutes:$('minutes').valueAsNumber,duration:$('duration').valueAsNumber,
     movement:movementLevel(movementInput.valueAsNumber),pc:$('pc').checked,sound:$('sound').checked};
   showVideo = $('preview').checked;
+  if (config.sound && isRunning()) chime?.prepare();
+  if (!config.sound) stopSound();
+  syncSound();
   store.saveConfig(config);
   alerts.configure(config.pc,true);
   $('settings').close();
@@ -414,6 +461,8 @@ $('confirm').onclick = () => {
   exclusive(()=>{
     pause(auto ? 'idle':'manualIdle');
     session.reset();
+    shortRest = false;
+    stopSound();
     lastMinute = 0;
     restComplete = false;
     save();

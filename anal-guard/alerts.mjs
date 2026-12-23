@@ -37,14 +37,14 @@ export function createAlerts(api, log, update) {
       } catch { result('default'); }
     } else result(permission());
   }
-  function send(sound=true) {
+  function send(sound=true, localSound=false) {
     if (!enabled) return log('PC 알림 꺼짐');
     if (permission() !== 'granted') return report('PC 알림 권한 없음');
     close();
     try {
-      const notice = new api(reminder,{tag:'break-reminder',silent:!sound});
+      const notice = new api(reminder,{tag:'break-reminder',silent:!sound || localSound});
       current = notice;
-      report(sound ? 'PC 알림 표시 요청 · 소리 켜짐' : 'PC 알림 표시 요청 · 무음');
+      report(!sound ? 'PC 알림 표시 요청 · 무음' : localSound ? 'PC 알림 표시 요청 · 웹 알림음' : 'PC 알림 표시 요청 · 시스템 소리');
       notice.onshow = () => {
         if (current === notice) report('브라우저에서 PC 알림 표시 확인');
       };

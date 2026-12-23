@@ -176,6 +176,12 @@ progress[data-rest=yes]+.rest b{color:#07846a}
 #unlink{color:#a04433;background:#fff2ef}
 #testPC,#pushInfo{margin-top:10px}
 #settings small{font-size:13px}
+.soundRow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:14px 0 4px;flex-wrap:wrap}
+.soundRow label{margin:0}
+#sampleSound{font-size:14px;color:#245fe6;background:#e7efff;height:44px;padding:0 12px}
+#sampleSound:disabled{opacity:.5;cursor:default}
+#soundInfo:not(:empty),#soundFeedback:not(:empty){display:block;flex-basis:100%;color:#38588d;margin-top:5px}
+#soundInfo:empty,#soundFeedback:empty{display:none}
 @media(prefers-reduced-motion:reduce){button{transition:none}}
 
 .identity{display:grid;justify-items:start;line-height:1.25}

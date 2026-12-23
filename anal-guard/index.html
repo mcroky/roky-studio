@@ -9,7 +9,7 @@
   <title>항문 가드 · 착석 타이머</title>
   <link rel="icon" href="logo.svg">
   <link rel="stylesheet" href="font/index.css">
-  <link rel="stylesheet" href="style.css?v=033">
+  <link rel="stylesheet" href="style.css?v=034">
 </head>
 <body>
 <header><div class="wrap">
@@ -77,7 +77,9 @@
   </section>
   <section class="channels" aria-label="휴식 알림">
     <button id="pcState"><svg><use href="icons.svg#bell"/></svg><span id="pcText">PC 알림 설정</span></button>
+    <button id="listen" type="button" hidden>알림음 미리듣기</button>
     <button id="phoneOpen" hidden>휴대폰 연결</button>
+    <small id="soundFeedback" role="status"></small>
   </section>
   <details>
     <summary><svg><use href="icons.svg#history"/></svg>감지 기록<span id="count">0</span><svg><use href="icons.svg#down"/></svg></summary>
@@ -92,7 +94,7 @@
   <p>Windows와 Mac에서 Chrome을 권장해요. 측정하는 동안 이 탭을 열어 두세요.</p>
   <div>
     <a href="../#feedback" target="_blank" rel="noopener noreferrer">의견 보내기</a>
-    <a href="../#guard-release" target="_blank" rel="noopener noreferrer">업데이트 v0.3.3</a>
+    <a href="../#guard-release" target="_blank" rel="noopener noreferrer">업데이트 v0.3.4</a>
     <a href="https://litt.ly/roky.studio" target="_blank" rel="noopener noreferrer">전자책</a>
     <a href="https://x.com/loki60542" target="_blank" rel="noopener noreferrer">X</a>
     <a href="https://www.threads.com/@loki60542" target="_blank" rel="noopener noreferrer">Threads</a>
@@ -147,11 +149,15 @@
         <small>1~60분</small>
       </div>
     </div>
-    <label><input type="checkbox" id="pc" aria-describedby="alertInfo"> PC 휴식 알림 받기</label>
+    <div class="soundRow">
+      <label><input type="checkbox" id="sound" checked> 휴식 알림 소리</label>
+      <button type="button" id="sampleSound" hidden>미리듣기</button>
+    </div>
+    <small id="soundHelp">PC 알림 권한과 별개로 이 탭에서 알림음이 울려요. 무음으로 쓰려면 체크를 해제하고 적용하세요.</small>
+    <small id="soundInfo" role="status"></small>
+    <label><input type="checkbox" id="pc" aria-describedby="alertInfo"> PC 알림 배너 받기</label>
     <small id="alertInfo" role="status"></small>
     <small id="pcHelp">적용 후 브라우저 권한을 허용해 주세요. Windows 또는 macOS의 알림 설정에서도 허용해야 해요.</small>
-    <label><input type="checkbox" id="sound" checked> PC 알림 소리</label>
-    <small>체크를 해제하면 무음으로 알려드려요. 소리는 기기의 음량과 알림 설정에 따라 달라져요.</small>
     <button type="button" id="testPC" hidden>PC 테스트 알림 보내기</button>
     <label><input type="checkbox" id="preview"> 감지 중 카메라 미리보기</label>
     <p id="saveNote">설정과 오늘의 기록은 이 브라우저에만 저장해요. 카메라 미리보기는 창을 닫으면 꺼져요.</p>
@@ -173,7 +179,7 @@
   <p>PC 절전이나 브라우저 제한으로 영상이 끊기면 그동안의 시간은 제외해요. 영상이 다시 들어오면 자동으로 확인해요. 카메라가 종료된 경우에는 다시 시작하세요. 모바일에서 다른 앱으로 전환하면 자동 감지를 중단해요.</p>
   <p>수동 모드는 일어날 때 휴식 시작을 눌러 주세요. 시간이 차면 측정이 멈추고 다시 시작할 수 있어요. 일시정지는 휴식으로 세지 않아요.</p>
   <p>오늘의 기록은 이 기기의 자정에 새로 시작해요. 새로고침하면 감지 로그와 진행 중인 휴식은 사라지고 착석 시간과 오늘의 기록은 유지돼요.</p>
-  <small>v0.3.3 · 생활 습관을 위한 도구이며 의료 진단이나 예방 효과를 제공하지 않아요.</small>
+  <small>v0.3.4 · 생활 습관을 위한 도구이며 의료 진단이나 예방 효과를 제공하지 않아요.</small>
   <button class="primary" data-close>확인</button>
 </dialog>
 <dialog id="confirmReset" aria-labelledby="resetTitle">
@@ -181,6 +187,6 @@
   <p>측정을 멈추고 현재 착석 시간만 0으로 돌려요. 오늘의 기록은 유지돼요.</p>
   <div class="actions"><button data-close>취소</button><button class="primary" id="confirm">초기화</button></div>
 </dialog>
-<script type="module" src="app.mjs?v=033"></script>
+<script type="module" src="app.mjs?v=034"></script>
 </body>
 </html>
