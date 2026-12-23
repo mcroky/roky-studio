@@ -115,6 +115,18 @@ function renderTime() {
 
 function display(next) {
   let [label,hint,tone] = messages[next];
+  const access = !tray && auto && ['idle','asking','denied','device','ended'].includes(next);
+  $('permissionNote').hidden = !access;
+  if (access) {
+    const blocked = next==='denied';
+    const failed = next==='device' || next==='ended';
+    put('permissionTitle',failed ? '이미 권한을 허용했다면' : blocked ? '카메라 권한을 확인해 주세요' : '착석 감지에 카메라를 사용해요');
+    put('permissionDetail',failed
+      ? '다른 탭이나 앱에서 진행 중인 카메라 측정을 먼저 멈춰 주세요. 화상회의와 트레이 앱도 확인하세요.'
+      : blocked || next==='asking'
+        ? '요청창이 뜨면 허용을 눌러 주세요. 창이 없으면 주소창 왼쪽의 사이트 설정에서 카메라를 허용하고 새로고침하세요.'
+        : '관리 시작을 누른 뒤 브라우저에서 카메라 사용을 허용해 주세요. 이미 허용했다면 바로 연결돼요.');
+  }
   const retry = ['device','ended','missing'].includes(next);
   if (next==='device') {
     const problem = input.problem();
