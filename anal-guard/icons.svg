@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 .8-2 1-2 3m0 3h.01"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="m10 2-1 2.5-2 .9-2.5-.7-2 3.6L4 10v4l-1.5 1.7 2 3.6 2.5-.7 2 .9 1 2.5h4l1-2.5 2-.9 2.5.7 2-3.6L20 14v-4l1.5-1.7-2-3.6-2.5.7-2-.9L14 2Z"/></symbol>
+<symbol id="cam" viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v6l4 2"/></symbol>
+<symbol id="history" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 9a9 9 0 1 1 .5 7M12 7v5l3 2"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 9a9 9 0 1 1 .5 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4Q6 2 8 3L21 11Q22 12 21 13L8 21Q6 22 6 20Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="5"/></symbol>
+<symbol id="streak" viewBox="0 0 24 24"><path d="M4 20V13m6 7V9m6 11V5m-4 3 4-4 4 4"/></symbol>
+<symbol id="cup" viewBox="0 0 24 24"><path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5Zm14 1h2a3 3 0 1 1 0 6h-2M7 3v2m5-2v2"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M5 10a7 7 0 0 1 14 0q0 4 2 7H3q2-3 2-7m4 10q3 3 6 0"/></symbol>
+</svg>

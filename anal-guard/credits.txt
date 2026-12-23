@@ -1,0 +1,9 @@
+항문 가드 · 0.3.1
+MediaPipe Tasks Vision 1.4.0 (Google LLC, Apache 2.0)
+The bundled copy of vision_bundle.mjs has its optional usage logger initialization disabled.
+See vision/LICENSE and vision/NOTICE.
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/1.4.0
+Pose Landmarker Lite float16 version 1
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+Noto Sans KR Variable 5.3.2 (SIL Open Font License, font/LICENSE)
+https://fontsource.org/fonts/noto-sans-kr

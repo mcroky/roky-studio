@@ -1,0 +1,406 @@
+import {makeCamera} from './camera.mjs';
+import {frameDriver} from './frames.mjs';
+import {loadDetector} from './vision.mjs';
+import {postureTracker,movementLevel} from './posture.mjs';
+import {MAX_GAP} from './timer.mjs';
+import {messages} from './messages.mjs';
+import {initPhone} from './phone-ui.mjs';
+import {createAlerts} from './alerts.mjs';
+import {trayHost} from './tray.mjs';
+import {storage,dayKey} from './storage.mjs';
+
+const $ = id => document.getElementById(id);
+const video = document.querySelector('video');
+const clock = () => Math.trunc(performance.now());
+const pad = n => String(n).padStart(2,'0');
+const format = ms => [Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60].map(pad).join(':');
+function countdown(ms) {
+  const sec = Math.max(0,Math.ceil(ms/1000));
+  return Math.floor(sec/60)+'분 '+pad(sec%60)+'초';
+}
+function put(id,text) {
+  if ($(id).textContent !== text) $(id).textContent = text;
+}
+
+let auto = true, manual = false, showVideo = false;
+let state = 'idle', tracker, lastFrame, lastWall, lastMinute = 0;
+let logStart = clock(), savedAt = 0, session, restComplete = false;
+let accessing = false, release, pendingClose;
+function finishAccess() {
+  accessing=false;
+  const reply=pendingClose;
+  pendingClose=undefined;
+  reply?.();
+}
+const tray = trayHost(window.chrome?.webview,location.origin);
+const autoLaunch = !!tray && window.guardAutoLaunch===true;
+let waitingForSeat = false;
+if (tray) {
+  put('backgroundNote','측정 중 X를 누르면 트레이에서 계속 감지해요. 트레이 아이콘을 우클릭하면 일시정지하거나 종료할 수 있어요.');
+  put('backgroundHelp','측정 중 닫기(X)를 누르면 카메라가 켜진 채 트레이에서 계속 동작해요. 트레이 아이콘을 두 번 눌러 창을 열거나 우클릭해서 일시정지 또는 종료하세요. 측정하지 않을 때 X를 누르면 앱이 종료돼요.');
+  if (autoLaunch) put('backgroundNote','자동 감지가 켜져 있어요. X를 누르면 트레이에서 계속 감지해요. 트레이를 우클릭하면 일시정지하거나 자동 실행을 끌 수 있어요.');
+  put('saveNote','설정과 오늘의 기록은 이 PC의 트레이 앱에만 저장해요.');
+  put('pcHelp','Windows 알림 설정에서 이 앱의 알림을 허용하세요.');
+}
+const store = storage(problem => {
+  const note = problem === 'invalid' ? '잘못된 저장값을 제외했어요.' : '브라우저 저장이 제한되어 이 창에서만 적용돼요.';
+  put('saveNote',note);
+  put('storageWarning',note);
+  $('storageWarning').hidden = false;
+  if (session) log(note);
+},!!tray);
+let config = store.config();
+session = store.load(Date.now());
+const phone = initPhone(log);
+const alerts = createAlerts(tray?.api ?? window.Notification,log,message=>{
+  put('alertInfo',message);
+  const ready = config.pc && alerts.permission()==='granted';
+  $('testPC').hidden = !ready;
+  put('pcText',ready ? 'PC 알림 켜짐' : config.pc ? 'PC 알림 권한 확인' : 'PC 알림 설정');
+});
+$('testPC').onclick = () => alerts.send($('sound').checked);
+const movementNames = ['매우 좁게','좁게','기본','넓게','매우 넓게'];
+const movementInput = $('movement');
+const restStates = ['standing','away','manualRest'];
+const isRunning = () => !!manual || camera.running;
+const due = () => session.elapsed >= config.minutes*60000;
+
+function log(message) {
+  const entry = document.createElement('li');
+  const time = document.createElement('span');
+  time.textContent = format(clock()-logStart);
+  const elapsed = document.createElement('span');
+  elapsed.textContent = format(session.elapsed);
+  const label = document.createElement('strong');
+  label.textContent = message;
+  entry.append(time,label,elapsed);
+  $('events').prepend(entry);
+  if ($('events').childElementCount > 100) $('events').lastChild.remove();
+  put('count',String($('events').childElementCount));
+}
+
+function save() {
+  store.saveDay(session.snapshot());
+  savedAt = clock();
+}
+
+function renderStats() {
+  const data = session.snapshot();
+  put('longest',format(data.longest));
+  put('total',format(data.total));
+  put('breaks',String(data.breaks));
+  put('today',new Date(data.day).toLocaleDateString('ko-KR',{month:'long',day:'numeric'}));
+}
+
+function renderTime() {
+  const resting = restStates.includes(state) && session.elapsed > 0;
+  const complete = restStates.includes(state) && restComplete;
+  const limit = (resting ? config.duration : config.minutes)*60000;
+  const progress = $('progress');
+  put('elapsed',format(session.elapsed));
+  progress.max = limit;
+  progress.value = complete ? limit : Math.min(limit,resting ? session.rest : session.elapsed);
+  progress.dataset.rest = resting || complete ? 'yes':'no';
+  progress.setAttribute('aria-label',resting || complete ? '휴식 진행률':'착석 목표 진행률');
+  put('nextLabel',complete ? '다음 측정' : resting ? '휴식 완료까지' : '다음 휴식까지');
+  put('remaining',complete ? '착석 대기 중' : resting ? countdown(limit-session.rest)
+    : due() ? '휴식할 시간이에요' : countdown(limit-session.elapsed));
+  $('reminder').hidden = !(due() && ['sitting','manual'].includes(state));
+  $('manualBreak').hidden = !manual || !session.elapsed;
+  put('manualBreak',manual === 'rest' ? '착석 재개':'휴식 시작');
+  $('reset').hidden = !session.elapsed && !isRunning();
+  renderStats();
+}
+
+function display(next) {
+  let [label,hint,tone] = messages[next];
+  if (waitingForSeat && (next==='align' || next==='ready')) {
+    label='착석 대기 중';
+    hint='의자에 앉아 얼굴과 양쪽 어깨가 보이면 자동으로 측정을 시작해요.';
+  }
+  if (restStates.includes(next)) {
+    if (restComplete) {
+      label = '휴식 완료';
+      hint = '다시 앉으면 0초부터 자동으로 측정해요.';
+      tone = 'active';
+    } else if (!session.elapsed) {
+      hint = '앉으면 자동으로 측정을 시작해요.';
+    } else {
+      hint = config.duration+'분간 쉬면 착석 시간이 초기화돼요.';
+    }
+  }
+  if (state !== next) log(waitingForSeat && next==='align' ? label : messages[next][0]);
+  state = next;
+  put('state',label);
+  $('state').dataset.tone = tone || 'quiet';
+  put('hint',next === 'calibrating' ? hint+' '+Math.round(tracker.progress*100)+'%' : hint);
+  const live = !!video.srcObject;
+  $('backgroundNote').hidden = !tray && (!auto || camera.frontOnly);
+  tray?.sync(manual ? 'manual' : !camera.running ? 'idle' :
+    ['asking','loading'].includes(state) ? 'pending' : state==='stalled' ? 'stalled':waitingForSeat ? 'waiting':'camera');
+  if (autoLaunch && document.hidden && ['busy','lockError','unsupported','ended','model','device','denied','missing'].includes(next))
+    tray.showError();
+  video.hidden = !(live && showVideo);
+  $('mascot').hidden = !video.hidden;
+  $('camera').classList.toggle('live',live);
+  put('cameraLabel',!auto ? '카메라 미사용' : live ? '카메라 켜짐' :
+    camera.running ? '권한 확인 중' : '카메라 꺼짐');
+  $('start').querySelector('use').setAttribute('href','icons.svg#'+(isRunning() ? 'pause':'play'));
+  $('start').querySelector('span').textContent = isRunning() ? (['asking','loading'].includes(state) ? '시작 취소':'일시정지')
+    : session.elapsed ? '이어서 시작' : auto ? '관리 시작' : '타이머 시작';
+  renderTime();
+}
+
+function interrupt(reason) {
+  if (session.rest) log('휴식 중단 · 착석 시간 유지');
+  session.interrupt();
+  tracker?.interrupt();
+  alerts.close();
+  display(reason);
+}
+
+function takeSample(kind,shown,time,wall) {
+  const result = session.observe(kind,time,wall,config.minutes*60000,config.duration*60000);
+  if (result.firstOfDay) log('새 날짜 · 오늘 통계 시작');
+  if (result.gap) log('시간 간격 이상 · 구간 제외');
+  if (result.cancelled) log('휴식 중단 · 착석 시간 유지');
+  if (kind === 'seat') restComplete = false;
+  if (kind === 'rest') alerts.close();
+  if (result.completed) {
+    restComplete = true;
+    log('휴식 완료 · 착석 시간 자동 초기화');
+  }
+  if (result.remind) {
+    log('휴식 시점 도달 · 화면 표시');
+    alerts.send(config.sound);
+    phone?.notify();
+  }
+  const minute = Math.floor(session.elapsed/60000);
+  if (minute && minute !== lastMinute) log('착석 시간 확인');
+  lastMinute = minute;
+  if (result.completed || result.remind || result.firstOfDay || time-savedAt >= 1000) save();
+  if (result.completed && manual) return pause('manualDone');
+  if (result.gap && manual) return pause('sleep');
+  if (state !== shown || shown === 'calibrating' || result.completed) display(shown);
+  else renderTime();
+}
+
+function sample(points) {
+  const time = clock(), wall = Date.now();
+  const track = video.srcObject?.getVideoTracks()[0];
+  if (!track || track.muted || track.readyState==='ended' || (document.hidden && camera.frontOnly)) {
+    if (state !== 'stalled') interrupt('stalled');
+    return;
+  }
+  const next = tracker.observe(points,time,wall,video.videoWidth/video.videoHeight,config.movement);
+  if (tracker.calibrated) waitingForSeat=false;
+  lastFrame = time;
+  lastWall = wall;
+  const shown = next === 'unknown' && tracker.checking ? 'checking' : next;
+  const kind = next === 'sitting' ? 'seat' : restStates.includes(next) ? 'rest' : 'unknown';
+  takeSample(kind,shown,time,wall);
+}
+
+function finishRun(reason) {
+  waitingForSeat=false;
+  interrupt(reason);
+  save();
+  release?.();
+  release = undefined;
+}
+
+const frames = frameDriver(video,()=>{
+  if (camera.running && state!=='stalled') interrupt('stalled');
+});
+const camera = makeCamera({
+  device:navigator, video:frames.source,
+  acquire:constraints => navigator.mediaDevices.getUserMedia(constraints),
+  load:async()=>frames.wrap(await loadDetector()),
+  schedule:frames.schedule,
+  cancel:frames.cancel,
+  status:status => {
+    if (status === 'active') {
+      const direct = frames.start(!camera.frontOnly);
+      log(direct ? '카메라 프레임 직접 감지' : '비디오 재생 기반 감지');
+      lastFrame = clock();
+      lastWall = Date.now();
+      display('ready');
+    } else if (camera.running) interrupt(status);
+    else finishRun(status);
+  },
+  sample
+});
+
+function pause(reason) {
+  if (camera.running) camera.stop(reason);
+  else if (manual) {
+    manual = false;
+    finishRun(reason);
+  } else display(reason);
+}
+tray?.bind(()=>{
+  if (isRunning()) pause(manual ? 'manualPause':'paused');
+},log,reply=>{
+  if (accessing) pendingClose=reply;
+  else reply();
+});
+
+// A second tab can view today's counters without starting a second reminder stream.
+async function exclusive(action, allowHidden=false) {
+  if (accessing) return;
+  if (isRunning()) return action();
+  accessing = true;
+  const run = () => {
+    if (document.hidden && !allowHidden) return;
+    session = store.load(Date.now(),session);
+    lastMinute = Math.floor(session.elapsed/60000);
+    action();
+  };
+  try {
+    if (!navigator.locks?.request) return run();
+    await navigator.locks.request('anal-guard.measure.v1',{ifAvailable:true}, lock=>{
+      if (!lock) return display('busy');
+      const done = new Promise(resolve=>{ release = resolve; });
+      run();
+      if (!isRunning()) release = undefined;
+      else {
+        finishAccess();
+        return done;
+      }
+    });
+  } catch {
+    pause('lockError');
+  } finally {
+    finishAccess();
+  }
+}
+
+function manualTick() {
+  takeSample(manual,manual === 'rest' ? 'manualRest':'manual',clock(),Date.now());
+}
+function startMeasurement(onLaunch=false) {
+  if (isRunning() || accessing || (onLaunch && (!autoLaunch || !auto))) return;
+  exclusive(()=>{
+    restComplete = false;
+    session.interrupt();
+    if (!auto) {
+      manual = 'seat';
+      return manualTick();
+    }
+    if (!navigator.mediaDevices?.getUserMedia) return display('unsupported');
+    waitingForSeat=onLaunch;
+    tracker = postureTracker(onLaunch);
+    if (onLaunch) log('Windows 자동 감지 시작');
+    camera.start();
+  },onLaunch);
+}
+$('start').onclick = () => {
+  if (isRunning()) return pause(auto ? 'paused':'manualPause');
+  startMeasurement();
+};
+$('manualBreak').onclick = () => {
+  if (!manual || !session.elapsed) return;
+  manual = manual === 'seat' ? 'rest':'seat';
+  manualTick();
+};
+for (const mode of ['auto','manual']) {
+  $(mode).onclick = () => {
+    if (accessing || auto === (mode === 'auto')) return;
+    auto = !auto;
+    $('auto').setAttribute('aria-pressed',String(auto));
+    $('manual').setAttribute('aria-pressed',String(!auto));
+    pause(auto ? 'idle':'manualIdle');
+  };
+}
+
+setInterval(() => {
+  if (manual) return manualTick();
+  if (session.rollover(Date.now())) {
+    log('새 날짜 · 오늘 통계 시작');
+    if (camera.running) save();
+    renderStats();
+  }
+  if (camera.running && !['asking','loading','stalled'].includes(state)) {
+    const wallGap = Date.now()-lastWall;
+    if (clock()-lastFrame > MAX_GAP || wallGap > MAX_GAP || wallGap < 0) interrupt('stalled');
+  }
+},250);
+
+document.addEventListener('visibilitychange', () => {
+  if (!isRunning()) return;
+  if (document.hidden && camera.running && camera.frontOnly) return pause('hidden');
+  if (document.hidden) save();
+  log(document.hidden ? '백그라운드 전환 · 측정 유지' : '작업 창 복귀');
+});
+function suspend() {
+  if (isRunning()) pause('sleep');
+}
+document.addEventListener('freeze',()=>{
+  if (camera.running && !camera.frontOnly && !['asking','loading'].includes(state)) {
+    interrupt('stalled');
+    save();
+  } else suspend();
+});
+window.addEventListener('pagehide',suspend);
+window.addEventListener('storage',event=>{
+  if (event.key === dayKey && !isRunning()) {
+    session = store.load(Date.now(),session);
+    renderTime();
+  }
+});
+
+function describeMovement() {
+  const level = movementLevel(movementInput.valueAsNumber);
+  const description = level+'단계 · '+movementNames[level-1];
+  $('movementValue').value = description;
+  movementInput.setAttribute('aria-valuetext',description);
+}
+movementInput.oninput = describeMovement;
+for (const button of document.querySelectorAll('[data-open]')) {
+  button.onclick = () => {
+    $('minutes').value = config.minutes;
+    $('duration').value = config.duration;
+    $('preview').checked = showVideo;
+    $('pc').checked = config.pc;
+    $('sound').checked = config.sound;
+    movementInput.value = config.movement;
+    describeMovement();
+    $(button.dataset.open).showModal();
+  };
+}
+for (const button of document.querySelectorAll('[data-close]')) {
+  button.onclick = () => button.closest('dialog').close();
+}
+$('pcState').onclick = () => document.querySelector('[data-open=settings]').click();
+$('config').onsubmit = event => {
+  event.preventDefault();
+  config = {minutes:$('minutes').valueAsNumber,duration:$('duration').valueAsNumber,
+    movement:movementLevel(movementInput.valueAsNumber),pc:$('pc').checked,sound:$('sound').checked};
+  showVideo = $('preview').checked;
+  store.saveConfig(config);
+  alerts.configure(config.pc,true);
+  $('settings').close();
+  log('설정 적용 · 감지 폭 '+config.movement+'단계 · 착석 '+config.minutes+'분 · 휴식 '+config.duration+'분');
+  display(state);
+};
+$('reset').onclick = () => $('confirmReset').showModal();
+$('confirm').onclick = () => {
+  $('confirmReset').close();
+  exclusive(()=>{
+    pause(auto ? 'idle':'manualIdle');
+    session.reset();
+    lastMinute = 0;
+    restComplete = false;
+    save();
+    display(state);
+    log('타이머 초기화');
+  });
+};
+$('clear').onclick = () => {
+  logStart = clock();
+  $('events').replaceChildren();
+  put('count','0');
+};
+alerts.configure(config.pc);
+display(session.elapsed ? 'paused':'idle');
+if (autoLaunch) startMeasurement(true);

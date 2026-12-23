@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="PC에서만 자세를 감지하고 앉아 있는 시간을 재는 휴식 타이머">
+  <meta name="referrer" content="no-referrer">
+  <title>항문 가드 · 착석 타이머</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="font/index.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap">
+  <div class="identity"><strong class="brand"><img src="logo.svg" alt="">항문 가드</strong><a href="../" target="_blank" rel="noopener noreferrer">Roky Studio로 돌아가기</a></div>
+  <nav>
+    <button data-open="guide"><svg><use href="icons.svg#help"/></svg>사용 방법</button>
+    <button data-open="settings"><svg><use href="icons.svg#settings"/></svg>설정</button>
+  </nav>
+</div></header>
+<main class="wrap">
+  <div class="bar">
+    <h1>착석 타이머</h1>
+    <div class="switch" role="group" aria-label="측정 방식">
+      <button id="auto" aria-pressed="true"><svg><use href="icons.svg#cam"/></svg>자동 감지</button>
+      <button id="manual" aria-pressed="false"><svg><use href="icons.svg#clock"/></svg>수동 타이머</button>
+    </div>
+  </div>
+  <section class="card" aria-label="현재 측정">
+    <div class="panel">
+      <div class="meter">
+        <div id="status" role="status">
+          <strong id="state" data-tone="quiet">시작 전</strong>
+          <span id="hint">의자에 앉은 뒤 관리를 시작해 주세요.</span>
+        </div>
+        <div id="elapsed" role="timer" aria-label="착석 시간">00:00:00</div>
+        <progress id="progress" value="0" max="3000000" aria-label="착석 목표 진행률"></progress>
+        <div class="rest"><span id="nextLabel">다음 휴식까지</span><b id="remaining">50분 00초</b></div>
+      </div>
+      <div class="visual">
+        <img id="mascot" src="guard.svg" alt="">
+        <video muted playsinline hidden aria-label="내 카메라 미리보기"></video>
+        <span id="camera"><svg><use href="icons.svg#cam"/></svg><span id="cameraLabel">카메라 꺼짐</span></span>
+      </div>
+    </div>
+    <div id="reminder" role="alert" hidden><svg><use href="icons.svg#bell"/></svg>잠깐 일어날 시간입니다</div>
+    <div class="actions controls">
+      <button class="primary" id="start"><svg><use href="icons.svg#play"/></svg><span>관리 시작</span></button>
+      <button id="manualBreak" hidden>휴식 시작</button>
+      <button id="reset" hidden><svg><use href="icons.svg#reset"/></svg>초기화</button>
+    </div>
+    <div id="backgroundNote" hidden>PC에서 창을 최소화해도 카메라가 켜져 있어요. 멈추려면 일시정지를 누르세요.</div>
+    <div class="privacy"><svg><use href="icons.svg#lock"/></svg>영상은 이 기기에서만 분석하며 저장하거나 전송하지 않아요.</div>
+  </section>
+  <section class="stats" aria-labelledby="statsTitle">
+    <div class="statsTitle"><h2 id="statsTitle">오늘의 기록</h2><time id="today"></time></div>
+    <dl>
+      <div><dt><svg><use href="icons.svg#streak"/></svg>최장 연속 착석</dt><dd id="longest">00:00:00</dd></div>
+      <div><dt><svg><use href="icons.svg#clock"/></svg>누적 착석</dt><dd id="total">00:00:00</dd></div>
+      <div><dt><svg><use href="icons.svg#cup"/></svg>완료한 휴식</dt><dd><span id="breaks">0</span><small>회</small></dd></div>
+    </dl>
+    <p id="storageWarning" role="status" hidden></p>
+  </section>
+  <section class="channels" aria-label="휴식 알림">
+    <button id="pcState"><svg><use href="icons.svg#bell"/></svg><span id="pcText">PC 알림 설정</span></button>
+    <button id="phoneOpen" hidden>휴대폰 연결</button>
+  </section>
+  <details>
+    <summary><svg><use href="icons.svg#history"/></svg>감지 기록<span id="count">0</span><svg><use href="icons.svg#down"/></svg></summary>
+    <div class="records">
+      <div>이 창에서만 최근 100건을 보관해요.<button id="clear">기록 지우기</button></div>
+      <div class="columns"><span>경과</span><span>상태 변화</span><span>착석</span></div>
+      <ol id="events"></ol>
+    </div>
+  </details>
+</main>
+<footer class="wrap studio">
+  <p>Windows와 Mac에서 Chrome을 권장해요. 측정하는 동안 이 탭을 열어 두세요.</p>
+  <div>
+    <a href="../#feedback" target="_blank" rel="noopener noreferrer">의견 보내기</a>
+    <a href="../#guard-release" target="_blank" rel="noopener noreferrer">업데이트 v0.3.1</a>
+    <a href="https://litt.ly/roky.studio" target="_blank" rel="noopener noreferrer">전자책</a>
+    <a href="https://x.com/loki60542" target="_blank" rel="noopener noreferrer">X</a>
+    <a href="https://www.threads.com/@loki60542" target="_blank" rel="noopener noreferrer">Threads</a>
+  </div>
+  <button data-open="support">더 좋은 앱을 위한 후원</button>
+</footer>
+<dialog id="support" aria-labelledby="support-title">
+  <h2 id="support-title">더 좋은 앱을 위한 후원</h2>
+  <p><a href="https://buymeacoffee.com/roky.studio" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a></p>
+  <p>카카오뱅크 <span id="bank-account-number">3333071025774</span></p>
+  <button id="bank-account-copy">계좌번호 복사</button>
+  <p id="bank-copy-status" role="status"></p>
+  <button class="primary" data-close>닫기</button>
+</dialog>
+<script src="../bank-transfer.js" defer></script>
+<dialog id="phonePanel" aria-labelledby="phoneTitle">
+  <h2 id="phoneTitle">휴대폰으로 휴식 알림 받기</h2>
+  <p id="phoneState" role="status">연결 상태 확인 중</p>
+  <div id="ticket" hidden>
+    <img id="qr" alt="휴대폰으로 스캔할 연결 QR 코드">
+    <strong id="pin"></strong><small id="valid"></small>
+    <p>안드로이드는 Chrome에서 열어 주세요. iPhone은 Safari에서 홈 화면에 추가한 뒤 아이콘을 열고 위 코드를 입력해 주세요.</p>
+  </div>
+  <p>PC에서 감지하는 동안 휴대폰 화면이 꺼져 있어도 알림을 받을 수 있어요. 연결은 한 대만 가능하며 새 연결이 기존 연결을 대체해요.</p>
+  <small>임시 연결은 서버가 종료되거나 시작 후 24시간이 지나면 끊겨요. 연결 창을 닫으면 사용 전 QR은 만료돼요. QR과 코드를 공유하지 마세요.</small>
+  <div class="phoneButtons">
+    <button id="issue" hidden>QR 만들기</button><button id="testPhone" hidden>테스트 알림</button>
+    <button id="unlink" hidden>연결 해제</button>
+  </div>
+  <small id="pushInfo" role="status"></small>
+  <button class="primary" data-close>닫기</button>
+</dialog>
+<dialog id="settings" aria-labelledby="options">
+  <form id="config">
+    <h2 id="options">감지 및 타이머 설정</h2>
+    <div class="movement">
+      <div class="movement-title">
+        <label for="movement">움직임 감지 폭</label>
+        <output id="movementValue" for="movement">3단계 · 기본</output>
+      </div>
+      <input id="movement" type="range" min="1" max="5" step="1" value="3" aria-describedby="movementHelp">
+      <div class="movement-scale" aria-hidden="true"><span>좁게</span><span>기본</span><span>넓게</span></div>
+      <p id="movementHelp">앉아서 몸을 움직일 때 감지가 자주 끊기면 오른쪽으로 넓혀 보세요.</p>
+    </div>
+    <div class="intervals">
+      <div><label for="minutes">알림 주기</label>
+        <div class="field"><input id="minutes" type="number" inputmode="numeric" min="1" max="180" value="50" required>분</div>
+        <small>1~180분</small>
+      </div>
+      <div><label for="duration">휴식 시간</label>
+        <div class="field"><input id="duration" type="number" inputmode="numeric" min="1" max="60" value="5" required>분</div>
+        <small>1~60분</small>
+      </div>
+    </div>
+    <label><input type="checkbox" id="pc" aria-describedby="alertInfo"> PC 휴식 알림 받기</label>
+    <small id="alertInfo" role="status"></small>
+    <small id="pcHelp">적용 후 브라우저 권한을 허용해 주세요. Windows 또는 macOS의 알림 설정에서도 허용해야 해요.</small>
+    <label><input type="checkbox" id="sound" checked> PC 알림 소리</label>
+    <small>체크를 해제하면 무음으로 알려드려요. 소리는 기기의 음량과 알림 설정에 따라 달라져요.</small>
+    <button type="button" id="testPC" hidden>PC 테스트 알림 보내기</button>
+    <label><input type="checkbox" id="preview"> 감지 중 카메라 미리보기</label>
+    <p id="saveNote">설정과 오늘의 기록은 이 브라우저에만 저장해요. 카메라 미리보기는 창을 닫으면 꺼져요.</p>
+    <div class="actions"><button type="button" data-close>취소</button><button class="primary">적용</button></div>
+  </form>
+</dialog>
+<dialog id="guide" aria-labelledby="how">
+  <h2 id="how">사용 방법</h2>
+  <h3>1. 앉아서 시작하세요</h3>
+  <p>카메라를 고정하고 얼굴과 양쪽 어깨가 보이게 앉아 주세요. 관리 시작을 누르고 권한을 허용한 뒤 약 3초 동안 가만히 계세요.</p>
+  <p>처음 한 번 시작하면, 카메라가 켜진 동안 다시 앉을 때마다 자동으로 측정해요.</p>
+  <h3>2. 일어나면 휴식 시간을 재요</h3>
+  <p>고개를 돌리거나 몸을 조금 기울여도 양쪽 어깨가 잘 보이면 계속 측정해요. 어깨가 충분히 올라가면 기립으로, 옆으로 이동한 뒤 사라지면 자리 비움으로 추정해요.</p>
+  <p>자세가 모호하면 측정을 잠시 멈춰요. 양쪽 어깨가 가려지거나 여러 명이 보여 1.5초 이상 확인할 수 없으면 감지 불가로 표시해요.</p>
+  <p>서 있거나 자리 비움이 확인된 상태가 설정한 시간만큼 이어지면 휴식 1회로 기록해요. 다시 앉으면 0부터 시작해요. 짧은 휴식이나 감지 중단 뒤에는 기존 착석 시간에서 이어져요.</p>
+  <p>기본값은 착석 50분, 휴식 5분이에요. PC 알림을 켜고 권한을 허용하면 착석 구간마다 한 번 알려드려요. 알림을 받지 못해도 화면에서 확인할 수 있어요.</p>
+  <h3>3. PC에서 다른 작업을 해도 돼요</h3>
+  <p id="backgroundHelp">관리 시작 후 다른 탭을 보거나 창을 최소화해도 카메라로 계속 확인해요. 다른 작업 중에 알림을 받으려면 설정에서 PC 알림을 허용하세요. 일시정지하거나 탭을 닫으면 카메라가 꺼져요.</p>
+  <p>PC 절전이나 브라우저 제한으로 영상이 끊기면 그동안의 시간은 제외해요. 영상이 다시 들어오면 자동으로 확인해요. 카메라가 종료된 경우에는 다시 시작하세요. 모바일에서 다른 앱으로 전환하면 자동 감지를 중단해요.</p>
+  <p>수동 모드는 일어날 때 휴식 시작을 눌러 주세요. 시간이 차면 측정이 멈추고 다시 시작할 수 있어요. 일시정지는 휴식으로 세지 않아요.</p>
+  <p>오늘의 기록은 이 기기의 자정에 새로 시작해요. 새로고침하면 감지 로그와 진행 중인 휴식은 사라지고 착석 시간과 오늘의 기록은 유지돼요.</p>
+  <small>v0.3.1 · 생활 습관을 위한 도구이며 의료 진단이나 예방 효과를 제공하지 않아요.</small>
+  <button class="primary" data-close>확인</button>
+</dialog>
+<dialog id="confirmReset" aria-labelledby="resetTitle">
+  <h2 id="resetTitle">착석 시간을 초기화할까요?</h2>
+  <p>측정을 멈추고 현재 착석 시간만 0으로 돌려요. 오늘의 기록은 유지돼요.</p>
+  <div class="actions"><button data-close>취소</button><button class="primary" id="confirm">초기화</button></div>
+</dialog>
+<script type="module" src="app.mjs"></script>
+</body>
+</html>
