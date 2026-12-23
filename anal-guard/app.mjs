@@ -7,6 +7,7 @@ import {MAX_GAP} from './timer.mjs';
 import {messages} from './messages.mjs';
 import {initPhone} from './phone-ui.mjs';
 import {createAlerts} from './alerts.mjs?v=034';
+import {repeatSound} from './repeat.mjs';
 import {createChime} from './chime.mjs';
 import {trayHost} from './tray.mjs';
 import {storage,dayKey} from './storage.mjs';
@@ -66,6 +67,11 @@ const chime = tray ? null : createChime(window.AudioContext || window.webkitAudi
   put('soundInfo',message);
   put('soundFeedback',message);
 });
+const repeats = repeatSound(
+  () => { log('5초 반복 알림음'); chime.play(); },
+  () => !!chime && config.sound && due() && (manual==='seat' || (camera.running && state==='sitting')),
+  clock, () => Date.now()
+);
 function sendReminder(sound) {
   const local = !!(sound && chime?.play());
   alerts.send(sound,local);
@@ -206,6 +212,7 @@ function display(next) {
 }
 
 function interrupt(reason) {
+  repeats.interrupt();
   if (session.rest) log('휴식 중단 · 착석 시간 유지');
   session.interrupt();
   tracker?.interrupt();
@@ -215,6 +222,7 @@ function interrupt(reason) {
 
 function takeSample(kind,shown,time,wall) {
   const result = session.observe(kind,time,wall,config.minutes*60000,config.duration*60000);
+  if (chime) repeats.observe(kind,time,wall,result.gap,result.remind);
   if (result.firstOfDay) log('새 날짜 · 오늘 통계 시작');
   if (result.gap) log('시간 간격 이상 · 구간 제외');
   if (result.cancelled) log('휴식 중단 · 착석 시간 유지');
@@ -261,6 +269,7 @@ function sample(points) {
 }
 
 function finishRun(reason) {
+  repeats.stop();
   shortRest=false;
   stopSound();
   waitingForSeat=false;
@@ -446,6 +455,7 @@ $('config').onsubmit = event => {
   config = {minutes:$('minutes').valueAsNumber,duration:$('duration').valueAsNumber,
     movement:movementLevel(movementInput.valueAsNumber),pc:$('pc').checked,sound:$('sound').checked};
   showVideo = $('preview').checked;
+  if (!due()) repeats.stop();
   if (config.sound && isRunning()) chime?.prepare();
   if (!config.sound) stopSound();
   syncSound();
@@ -461,6 +471,7 @@ $('confirm').onclick = () => {
   exclusive(()=>{
     pause(auto ? 'idle':'manualIdle');
     session.reset();
+    repeats.stop();
     shortRest = false;
     stopSound();
     lastMinute = 0;
