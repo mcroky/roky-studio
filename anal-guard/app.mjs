@@ -1,4 +1,5 @@
 import {makeCamera} from './camera.mjs';
+import {cameraInput} from './camera-input.mjs';
 import {frameDriver} from './frames.mjs';
 import {loadDetector} from './vision.mjs';
 import {postureTracker,movementLevel} from './posture.mjs';
@@ -114,6 +115,13 @@ function renderTime() {
 
 function display(next) {
   let [label,hint,tone] = messages[next];
+  const retry = ['device','ended','missing'].includes(next);
+  if (next==='device') {
+    const problem = input.problem();
+    hint = problem.hint;
+    label += ' · ' + problem.code;
+  }
+  $('cameraRetry').hidden = !retry || camera.frontOnly;
   if (waitingForSeat && (next==='align' || next==='ready')) {
     label='착석 대기 중';
     hint='의자에 앉아 얼굴과 양쪽 어깨가 보이면 자동으로 측정을 시작해요.';
@@ -129,7 +137,7 @@ function display(next) {
       hint = config.duration+'분간 쉬면 착석 시간이 초기화돼요.';
     }
   }
-  if (state !== next) log(waitingForSeat && next==='align' ? label : messages[next][0]);
+  if (state !== next) log(next==='device' || (waitingForSeat && next==='align') ? label : messages[next][0]);
   state = next;
   put('state',label);
   $('state').dataset.tone = tone || 'quiet';
@@ -147,7 +155,7 @@ function display(next) {
     camera.running ? '권한 확인 중' : '카메라 꺼짐');
   $('start').querySelector('use').setAttribute('href','icons.svg#'+(isRunning() ? 'pause':'play'));
   $('start').querySelector('span').textContent = isRunning() ? (['asking','loading'].includes(state) ? '시작 취소':'일시정지')
-    : session.elapsed ? '이어서 시작' : auto ? '관리 시작' : '타이머 시작';
+    : retry ? '카메라 다시 시도' : session.elapsed ? '이어서 시작' : auto ? '관리 시작' : '타이머 시작';
   renderTime();
 }
 
@@ -212,9 +220,11 @@ function finishRun(reason) {
 const frames = frameDriver(video,()=>{
   if (camera.running && state!=='stalled') interrupt('stalled');
 });
+const input = cameraInput(navigator.mediaDevices, $('cameraSelect'), $('cameraHelp'));
+$('refreshCameras').onclick = input.list;
 const camera = makeCamera({
   device:navigator, video:frames.source,
-  acquire:constraints => navigator.mediaDevices.getUserMedia(constraints),
+  acquire:input.acquire,
   load:async()=>frames.wrap(await loadDetector()),
   schedule:frames.schedule,
   cancel:frames.cancel,
@@ -226,7 +236,10 @@ const camera = makeCamera({
       lastWall = Date.now();
       display('ready');
     } else if (camera.running) interrupt(status);
-    else finishRun(status);
+    else {
+      finishRun(status);
+      if (!$('cameraRetry').hidden) input.list();
+    }
   },
   sample
 });

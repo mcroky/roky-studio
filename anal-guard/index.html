@@ -9,7 +9,7 @@
   <title>항문 가드 · 착석 타이머</title>
   <link rel="icon" href="logo.svg">
   <link rel="stylesheet" href="font/index.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=032">
 </head>
 <body>
 <header><div class="wrap">
@@ -45,6 +45,12 @@
       </div>
     </div>
     <div id="reminder" role="alert" hidden><svg><use href="icons.svg#bell"/></svg>잠깐 일어날 시간입니다</div>
+    <div id="cameraRetry" hidden>
+      <label for="cameraSelect">사용할 카메라</label>
+      <select id="cameraSelect" aria-describedby="cameraHelp"><option value="">기본 카메라 · 호환 모드</option></select>
+      <button id="refreshCameras" type="button">목록 새로고침</button>
+      <p id="cameraHelp" role="status"></p>
+    </div>
     <div class="actions controls">
       <button class="primary" id="start"><svg><use href="icons.svg#play"/></svg><span>관리 시작</span></button>
       <button id="manualBreak" hidden>휴식 시작</button>
@@ -79,7 +85,7 @@
   <p>Windows와 Mac에서 Chrome을 권장해요. 측정하는 동안 이 탭을 열어 두세요.</p>
   <div>
     <a href="../#feedback" target="_blank" rel="noopener noreferrer">의견 보내기</a>
-    <a href="../#guard-release" target="_blank" rel="noopener noreferrer">업데이트 v0.3.1</a>
+    <a href="../#guard-release" target="_blank" rel="noopener noreferrer">업데이트 v0.3.2</a>
     <a href="https://litt.ly/roky.studio" target="_blank" rel="noopener noreferrer">전자책</a>
     <a href="https://x.com/loki60542" target="_blank" rel="noopener noreferrer">X</a>
     <a href="https://www.threads.com/@loki60542" target="_blank" rel="noopener noreferrer">Threads</a>
@@ -160,7 +166,7 @@
   <p>PC 절전이나 브라우저 제한으로 영상이 끊기면 그동안의 시간은 제외해요. 영상이 다시 들어오면 자동으로 확인해요. 카메라가 종료된 경우에는 다시 시작하세요. 모바일에서 다른 앱으로 전환하면 자동 감지를 중단해요.</p>
   <p>수동 모드는 일어날 때 휴식 시작을 눌러 주세요. 시간이 차면 측정이 멈추고 다시 시작할 수 있어요. 일시정지는 휴식으로 세지 않아요.</p>
   <p>오늘의 기록은 이 기기의 자정에 새로 시작해요. 새로고침하면 감지 로그와 진행 중인 휴식은 사라지고 착석 시간과 오늘의 기록은 유지돼요.</p>
-  <small>v0.3.1 · 생활 습관을 위한 도구이며 의료 진단이나 예방 효과를 제공하지 않아요.</small>
+  <small>v0.3.2 · 생활 습관을 위한 도구이며 의료 진단이나 예방 효과를 제공하지 않아요.</small>
   <button class="primary" data-close>확인</button>
 </dialog>
 <dialog id="confirmReset" aria-labelledby="resetTitle">
@@ -168,6 +174,6 @@
   <p>측정을 멈추고 현재 착석 시간만 0으로 돌려요. 오늘의 기록은 유지돼요.</p>
   <div class="actions"><button data-close>취소</button><button class="primary" id="confirm">초기화</button></div>
 </dialog>
-<script type="module" src="app.mjs"></script>
+<script type="module" src="app.mjs?v=032"></script>
 </body>
 </html>
