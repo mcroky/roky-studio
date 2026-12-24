@@ -13,7 +13,7 @@
   <link rel="apple-touch-icon" href="app-192.png">
   <link rel="icon" href="logo.svg">
   <link rel="stylesheet" href="font/index.css">
-  <link rel="stylesheet" href="style.css?v=037">
+  <link rel="stylesheet" href="style.css?v=038">
 </head>
 <body>
 <header><div class="wrap">
@@ -37,6 +37,20 @@
       <button id="auto" aria-pressed="true"><svg><use href="icons.svg#cam"/></svg>자동 감지</button>
       <button id="manual" aria-pressed="false"><svg><use href="icons.svg#clock"/></svg>수동 타이머</button>
     </div>
+  </div>
+  <p id="installStatus" role="status" tabindex="-1"></p>
+  <div id="installHelp" hidden>
+    <ol id="installApple" hidden>
+      <li>이 페이지를 <strong>Safari</strong>에서 열어 주세요.</li>
+      <li><strong>공유</strong>를 누르고 <strong>홈 화면에 추가</strong>를 선택하세요.</li>
+      <li>‘웹 앱으로 열기’가 보이면 켜고 <strong>추가</strong>를 누르세요.</li>
+    </ol>
+    <ol id="installAndroid" hidden>
+      <li>이 페이지를 <strong>Chrome</strong>에서 열어 주세요.</li>
+      <li>오른쪽 위 <strong>⋮ 메뉴</strong>에서 <strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 선택하세요.</li>
+      <li><strong>설치</strong> 또는 <strong>추가</strong>를 누르세요.</li>
+    </ol>
+    <p id="installOffline" hidden>설치 준비가 제한됐어요. 브라우저 메뉴에서 홈 화면에 추가해 보세요.</p>
   </div>
   <section class="card" aria-label="현재 측정">
     <div class="panel">
@@ -105,7 +119,7 @@
   <p>Windows와 Mac에서 Chrome을 권장해요. 측정하는 동안 이 탭을 열어 두세요.</p>
   <div>
     <a href="../#feedback" target="_blank" rel="noopener noreferrer">의견 보내기</a>
-    <a href="../#guard-release" target="_blank" rel="noopener noreferrer">업데이트 v0.3.7</a>
+    <a href="../#guard-release" target="_blank" rel="noopener noreferrer">업데이트 v0.3.8</a>
     <a href="https://litt.ly/roky.studio" target="_blank" rel="noopener noreferrer">전자책</a>
     <a href="https://x.com/loki60542" target="_blank" rel="noopener noreferrer">X</a>
     <a href="https://www.threads.com/@loki60542" target="_blank" rel="noopener noreferrer">Threads</a>
@@ -190,7 +204,7 @@
   <p>PC 절전이나 브라우저 제한으로 영상이 끊기면 그동안의 시간은 제외해요. 영상이 다시 들어오면 자동으로 확인해요. 카메라가 종료된 경우에는 다시 시작하세요. Android 홈 화면 앱에서는 다른 앱으로 전환해도 영상이 들어오면 계속 측정해요. 기기가 카메라를 제한하면 측정을 보류해요. 그 외 모바일 환경은 화면을 벗어나면 중단해요.</p>
   <p>수동 모드는 일어날 때 휴식 시작을 눌러 주세요. 시간이 차면 측정이 멈추고 다시 시작할 수 있어요. 일시정지는 휴식으로 세지 않아요.</p>
   <p>오늘의 기록은 이 기기의 자정에 새로 시작해요. 새로고침하면 감지 로그와 진행 중인 휴식은 사라지고 착석 시간과 오늘의 기록은 유지돼요.</p>
-  <small>v0.3.7 · 생활 습관을 위한 도구이며 의료 진단이나 예방 효과를 제공하지 않아요.</small>
+  <small>v0.3.8 · 생활 습관을 위한 도구이며 의료 진단이나 예방 효과를 제공하지 않아요.</small>
   <button class="primary" data-close>확인</button>
 </dialog>
 <dialog id="confirmReset" aria-labelledby="resetTitle">
@@ -202,27 +216,15 @@
   <h2 id="installTitle">휴대폰에 앱 설치</h2>
   <div id="installDesktop">
     <p>휴대폰 카메라로 QR 코드를 스캔하고 링크를 열어 주세요.</p>
-    <img id="installQR" src="install-qr.png" width="246" height="246" alt="항문 가드 설치 안내를 여는 QR 코드">
-    <p>Android는 Chrome에서, iPhone은 Safari에서 홈 화면에 추가할 수 있어요.</p>
+    <img id="installQR" src="install-qr.png" width="246" height="246" alt="항문 가드 설치 페이지를 여는 QR 코드">
+    <p>Android는 Chrome에서 앱 설치를 누르세요. iPhone은 Safari에서 공유 후 홈 화면에 추가하세요.</p>
   </div>
-  <ol id="installApple" hidden>
-    <li>이 페이지를 <strong>Safari</strong>에서 열어 주세요.</li>
-    <li><strong>공유</strong>를 누르고 <strong>홈 화면에 추가</strong>를 선택하세요.</li>
-    <li>‘웹 앱으로 열기’가 보이면 켜고 <strong>추가</strong>를 누르세요.</li>
-  </ol>
-  <ol id="installAndroid" hidden>
-    <li>이 페이지를 <strong>Chrome</strong>에서 열어 주세요.</li>
-    <li>오른쪽 위 <strong>⋮ 메뉴</strong>에서 <strong>홈 화면에 추가</strong> 또는 <strong>앱 설치</strong>를 선택하세요.</li>
-    <li><strong>설치</strong> 또는 <strong>추가</strong>를 누르세요.</li>
-  </ol>
   <p id="installLimit">이 QR은 앱 설치용이에요. PC 기록이나 휴대폰 알림은 연결되지 않아요.</p>
-  <p id="installOffline" hidden>설치 준비가 제한됐어요. 브라우저 메뉴에서 홈 화면에 추가해 보세요.</p>
   <div class="actions">
     <button id="installClose" type="button">닫기</button>
-    <button id="installNow" type="button" class="primary" hidden>앱 설치</button>
   </div>
 </dialog>
-<script type="module" src="install.mjs?v=037"></script>
+<script type="module" src="install.mjs?v=038"></script>
 <script type="module" src="app.mjs?v=037"></script>
 </body>
 </html>

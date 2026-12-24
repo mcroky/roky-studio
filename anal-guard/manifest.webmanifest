@@ -9,6 +9,9 @@
   "display": "standalone",
   "theme_color": "#f4f7fc",
   "background_color": "#f4f7fc",
+  "related_applications": [
+    {"platform": "webapp", "url": "./manifest.webmanifest"}
+  ],
   "icons": [
     {
       "src": "./app-192.png",

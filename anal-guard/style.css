@@ -186,11 +186,14 @@ progress[data-rest=yes]+.rest b{color:#07846a}
 #installApp{background:#e4edff;color:#1956cc;font-size:14px;gap:6px;padding:0 13px;white-space:nowrap}
 #installApp:hover{background:#d6e5ff}
 #installApp svg{display:block}
+#installStatus:empty{display:none}
+#installStatus,#installHelp{font-size:14px;line-height:1.6;color:#38588d;margin:0 0 16px}
+#installHelp{background:white;padding:6px 18px;border:1px solid var(--line);border-radius:16px}
 #installDialog h2{margin-bottom:12px}
 #installQR{display:block;margin:0 auto 8px;max-width:100%;height:auto}
-#installDialog ol{padding-left:23px;line-height:1.65;font-size:16px;color:#425674}
-#installDialog li{padding-left:3px;margin:10px 0}
-#installDialog li::marker{font-weight:750;color:var(--blue)}
+#installHelp ol{padding-left:23px;line-height:1.65;font-size:16px;color:#425674}
+#installHelp li{padding-left:3px;margin:10px 0}
+#installHelp li::marker{font-weight:750;color:var(--blue)}
 #installLimit{padding:12px 15px;background:#f3f6fb;border-radius:12px;font-size:14px;margin:16px 0 0}
 #installClose{flex:1}
 @media(max-width:660px){

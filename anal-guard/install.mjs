@@ -1,64 +1,85 @@
 import {cameraOptions} from './camera.mjs';
-import {installer} from './installer.mjs';
+import {installer} from './installer.mjs?v=038';
 
 const $=id=>document.getElementById(id);
-const button=$('installApp'), dialog=$('installDialog'), action=$('installNow');
-const mobile=!!cameraOptions(navigator).video.facingMode;
+const button=$('installApp'), label=$('installLabel'), dialog=$('installDialog');
+const status=$('installStatus'), help=$('installHelp');
+const standalone=matchMedia('(display-mode: standalone), (display-mode: minimal-ui)');
 const apple=/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
   navigator.userAgentData?.platform==='iOS' ||
   (/Mac/i.test(navigator.platform) && navigator.maxTouchPoints>1);
-const standalone=matchMedia('(display-mode: standalone), (display-mode: minimal-ui)');
-const scanner=new URL(location.href).searchParams.get('install')==='1';
-const embedded=/KAKAOTALK|NAVER\(|Instagram|FBAN|FBAV|; wv\)/i.test(navigator.userAgent);
-function showGuide() {
-  if (!dialog.open) dialog.showModal();
-}
+const scan=new URL(location.href).searchParams.get('install')==='1';
+
 function start() {
   if (standalone.matches || navigator.standalone || location.origin==='https://guard.local') return;
-  button.hidden=false;
-  if (!mobile) {
-    button.onclick=showGuide;
+  if (!cameraOptions(navigator).video.facingMode) {
+    button.hidden=false;
+    button.onclick=()=>dialog.showModal();
+    $('installClose').onclick=()=>dialog.close();
     return;
   }
-  $('installLabel').textContent='앱 설치';
+
   $('installQRIcon').hidden=true;
   $('installDownload').hidden=false;
-  $('installDesktop').hidden=true;
-  $('installTitle').textContent='홈 화면에 항문 가드 추가';
   $(apple?'installApple':'installAndroid').hidden=false;
-  $('installLimit').textContent='Android 설치 앱은 화면이 숨겨져도 영상 수신 중에는 감지를 이어가요. PC와 자동으로 연결되지는 않아요.';
-  const flow=installer(state=>{
+  const direct=typeof navigator.install==='function' ? async()=>{
+    await navigator.install();
+    return true;
+  } : undefined;
+  const flow=installer(render,direct);
+
+  function render(state) {
     const busy=state==='busy';
-    button.disabled=action.disabled=busy;
-    action.hidden=!flow.ready && !busy;
-    if (state==='installed') {
-      button.hidden=true;
-      dialog.close();
-    } else if (state==='guide') showGuide();
-  });
-  button.onclick=action.onclick=flow.tap;
-  window.addEventListener('appinstalled',flow.installed);
-  standalone.addEventListener?.('change',()=>{ if (standalone.matches) flow.installed(); });
-  if (!apple && !embedded) {
-    window.addEventListener('beforeinstallprompt',e=>{
-      if (typeof e.prompt!=='function') return;
-      e.preventDefault();
-      flow.offer(async()=>{
-        const choice=await e.prompt();
-        return (choice ?? await e.userChoice)?.outcome==='accepted';
-      });
-    });
-    if (typeof navigator.install==='function') flow.offer(async()=>{
-      await navigator.install();
-      return true;
-    });
+    const done=state==='installed';
+    const expanded=state==='guide' && help.hidden;
+    help.hidden=!expanded;
+    button.setAttribute('aria-disabled',String(busy));
+    if (!flow.ready && !busy) {
+      button.setAttribute('aria-controls',help.id);
+      button.setAttribute('aria-expanded',String(expanded));
+    } else {
+      button.removeAttribute('aria-controls');
+      button.removeAttribute('aria-expanded');
+    }
+    label.textContent=busy?'설치 확인 중':flow.ready?'앱 설치':expanded?'안내 닫기':'설치 방법';
+    status.textContent=done?'홈 화면에서 항문 가드를 열어 주세요.':
+      state==='dismissed'?'설치를 완료하지 않았어요.':
+      scan && state==='ready'?'앱 설치를 누르고 휴대폰에서 확인해 주세요.':
+      scan && state==='idle' && !apple?'설치할 수 있으면 ‘앱 설치’ 버튼이 표시돼요.':'';
+    if (done && document.activeElement===button) status.focus();
+    button.hidden=done;
   }
-  if (scanner) showGuide();
+
+  button.onclick=flow.tap;
+  window.addEventListener('appinstalled',flow.installed);
+  standalone.addEventListener?.('change',()=>{if (standalone.matches) flow.installed();});
+  window.addEventListener('beforeinstallprompt',event=>{
+    if (typeof event.prompt!=='function') return;
+    event.preventDefault();
+    flow.offer(async()=>{
+      const choice=await event.prompt();
+      return (choice ?? await event.userChoice)?.outcome==='accepted';
+    });
+  });
+  render(flow.ready?'ready':'idle');
+
+  // Only a positive match for this manifest is evidence of an existing install.
+  // An absent prompt can also mean Chrome is still checking eligibility.
+  async function checkInstalled() {
+    if (flow.done || typeof navigator.getInstalledRelatedApps!=='function') return;
+    try {
+      const apps=await navigator.getInstalledRelatedApps();
+      const manifest=document.querySelector('link[rel="manifest"]').href;
+      if (apps.some(app=>app.platform==='webapp' && app.url &&
+          new URL(app.url,manifest).href===manifest)) flow.installed();
+    } catch { /* Private mode or unsupported platform. Keep the normal prompt path. */ }
+  }
+  checkInstalled();
+  window.addEventListener('pageshow',event=>{if (event.persisted) checkInstalled();});
   if ('serviceWorker' in navigator && window.isSecureContext) {
     navigator.serviceWorker.register('./install-sw.js',{scope:'./'}).catch(()=>{
       $('installOffline').hidden=false;
     });
   }
 }
-$('installClose').onclick=()=>dialog.close();
 start();
