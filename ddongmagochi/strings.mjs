@@ -94,7 +94,7 @@ installDevice 게임 기록은 이 기기의 이 브라우저에 저장돼요. �
 android 안드로이드 · Chrome|Android · Chrome|Android · Chrome|安卓 · Chrome
 apple 아이폰 · Safari|iPhone · Safari|iPhone · Safari|iPhone · Safari
 android1 Chrome에서 이 페이지 열기|Open this page in Chrome|Chromeでこのページを開く|用 Chrome 打开此页
-android2 오른쪽 위 ⋮ → 홈 화면에 추가|Top right ⋮ → Add to Home screen|右上の ⋮ → ホーム画面に追加|右上角 ⋮ → 添加到主屏幕
+android2 ⋮ → ‘설치 및 바로가기 만들기’ 또는 ‘홈 화면에 추가’|⋮ → Install and create shortcut or Add to Home screen|⋮ → 「インストールしてショートカットを作成」または「ホーム画面に追加」|⋮ → “安装并创建快捷方式”或“添加到主屏幕”
 android3 설치 또는 추가를 눌러 확인|Choose Install or Add to confirm|「インストール」か「追加」で確定|选择安装或添加并确认
 apple1 Safari에서 이 페이지 열기|Open this page in Safari|Safariでこのページを開く|用 Safari 打开此页
 apple2 공유 → 홈 화면에 추가|Share → Add to Home Screen|共有 → ホーム画面に追加|分享 → 添加到主屏幕
