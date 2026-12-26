@@ -76,13 +76,13 @@ globalThis['kotlin-kotlin-stdlib'] = function (_) {
   initMetadataForClass(AbstractMutableList, 'AbstractMutableList', VOID, AbstractMutableCollection, [AbstractMutableCollection, KtList, Collection]);
   initMetadataForClass(AbstractMap, 'AbstractMap', VOID, VOID, [KtMap]);
   initMetadataForClass(AbstractMutableMap, 'AbstractMutableMap', VOID, AbstractMap, [AbstractMap, KtMap]);
-  initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [AbstractMutableCollection, KtSet, Collection]);
+  initMetadataForClass(AbstractMutableSet, 'AbstractMutableSet', VOID, AbstractMutableCollection, [AbstractMutableCollection, Collection, KtSet]);
   initMetadataForCompanion(Companion_1);
   initMetadataForClass(ArrayList, 'ArrayList', ArrayList_init_$Create$, AbstractMutableList, [AbstractMutableList, KtList, Collection]);
   initMetadataForClass(HashMap, 'HashMap', HashMap_init_$Create$, AbstractMutableMap, [AbstractMutableMap, KtMap]);
-  initMetadataForClass(HashMapEntrySetBase, 'HashMapEntrySetBase', VOID, AbstractMutableSet, [KtSet, Collection, AbstractMutableSet]);
+  initMetadataForClass(HashMapEntrySetBase, 'HashMapEntrySetBase', VOID, AbstractMutableSet, [Collection, KtSet, AbstractMutableSet]);
   initMetadataForClass(HashMapEntrySet, 'HashMapEntrySet', VOID, HashMapEntrySetBase);
-  initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [AbstractMutableSet, KtSet, Collection]);
+  initMetadataForClass(HashSet, 'HashSet', HashSet_init_$Create$, AbstractMutableSet, [AbstractMutableSet, Collection, KtSet]);
   initMetadataForCompanion(Companion_2);
   initMetadataForClass(Itr, 'Itr');
   initMetadataForClass(KeysItr, 'KeysItr', VOID, Itr);
@@ -126,7 +126,7 @@ globalThis['kotlin-kotlin-stdlib'] = function (_) {
   initMetadataForInterface(InternalMap, 'InternalMap');
   initMetadataForClass(InternalHashMap, 'InternalHashMap', InternalHashMap_init_$Create$, VOID, [InternalMap]);
   initMetadataForClass(LinkedHashMap, 'LinkedHashMap', LinkedHashMap_init_$Create$, HashMap, [HashMap, KtMap]);
-  initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [HashSet, KtSet, Collection]);
+  initMetadataForClass(LinkedHashSet, 'LinkedHashSet', LinkedHashSet_init_$Create$, HashSet, [HashSet, Collection, KtSet]);
   initMetadataForClass(Exception, 'Exception', Exception_init_$Create$, Error);
   initMetadataForClass(RuntimeException, 'RuntimeException', RuntimeException_init_$Create$, Exception);
   initMetadataForClass(IllegalArgumentException, 'IllegalArgumentException', IllegalArgumentException_init_$Create$, RuntimeException);
@@ -6825,6 +6825,24 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
     Finger_initEntries();
     return Finger_CANCEL_instance;
   }
+  function canReplay(archive, index, size) {
+    return (size === 8 || size === 12) && (0 <= archive ? archive < 1 << size : false) && (0 <= index ? index < size : false) && !((archive & 1 << index) === 0);
+  }
+  function nextReplay(archive, index, size) {
+    if (!canReplay(archive, index, size))
+      return -1;
+    var inductionVariable = 1;
+    if (inductionVariable < size)
+      do {
+        var distance = inductionVariable;
+        inductionVariable = inductionVariable + 1 | 0;
+        var candidate = (index + distance | 0) % size | 0;
+        if (canReplay(archive, candidate, size))
+          return candidate;
+      }
+       while (inductionVariable < size);
+    return -1;
+  }
   function get_cellsA() {
     _init_properties_ScholarHead_kt__iuznlg();
     return cellsA;
@@ -7401,6 +7419,8 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
     // Inline function 'kotlin.collections.toTypedArray' call
     var this_2 = get_levelTalk();
     bridge.levelTalk = copyToArray(this_2);
+    bridge.canReplay = main$lambda;
+    bridge.nextReplay = main$lambda_0;
     // Inline function 'kotlin.collections.map' call
     var this_3 = get_entries();
     // Inline function 'kotlin.collections.mapTo' call
@@ -7420,53 +7440,66 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
     }
     // Inline function 'kotlin.collections.toTypedArray' call
     bridge.endings = copyToArray(destination);
-    bridge.story = main$lambda;
-    bridge.applyStory = main$lambda_0(condition);
-    bridge.quip = main$lambda_1(condition, pet);
+    bridge.story = main$lambda_1;
+    bridge.applyStory = main$lambda_2(condition);
+    bridge.quip = main$lambda_3(condition, pet);
     var theatre = {_v: null};
     var filmPaper = {_v: null};
     var ending = {_v: null};
-    bridge.startFilm = main$lambda_2(ending, filmPaper, theatre);
-    bridge.film = main$lambda_3(theatre, filmPaper, ending);
-    bridge.render = main$lambda_4(pet, canvas, ctx, paper, condition);
-    bridge.configure = main$lambda_5(pet);
-    bridge.down = main$lambda_6(pet);
-    bridge.stroke = main$lambda_7(pet);
-    bridge.glance = main$lambda_8(pet);
-    bridge.inside = main$lambda_9(pet);
-    bridge.up = main$lambda_10(pet);
-    bridge.cancel = main$lambda_11(pet);
-    bridge.show = main$lambda_12(pet);
+    bridge.startFilm = main$lambda_4(ending, theatre, filmPaper);
+    bridge.film = main$lambda_5(theatre, filmPaper, ending);
+    bridge.render = main$lambda_6(pet, canvas, ctx, paper, condition);
+    bridge.configure = main$lambda_7(pet);
+    bridge.down = main$lambda_8(pet);
+    bridge.stroke = main$lambda_9(pet);
+    bridge.glance = main$lambda_10(pet);
+    bridge.inside = main$lambda_11(pet);
+    bridge.up = main$lambda_12(pet);
+    bridge.cancel = main$lambda_13(pet);
+    bridge.show = main$lambda_14(pet);
     if (playRule(Place_GUARD_getInstance(), Request_OPEN_getInstance(), false, false, false).equals(Effect_OPEN_GUARD_getInstance()))
       bridge.guard = 'https://mcroky.github.io/roky-studio/anal-guard/';
-    bridge.care = main$lambda_13;
-    bridge.progress = main$lambda_14(pet);
-    bridge.reward = main$lambda_15(pet);
-    bridge.card = main$lambda_16;
-    bridge.renderStudio = main$lambda_17(pet, canvas, ctx, paper, condition);
-    bridge.studioActor = main$lambda_18;
+    bridge.care = main$lambda_15;
+    bridge.progress = main$lambda_16(pet);
+    bridge.reward = main$lambda_17(pet);
+    bridge.card = main$lambda_18;
+    bridge.renderStudio = main$lambda_19(pet, canvas, ctx, paper, condition);
+    bridge.studioActor = main$lambda_20;
     w.dunduniPlayer = bridge;
   }
-  function main$lambda(days, total, water, walk, rise, eat, all, specs, album) {
+  function main$lambda(archive, index, size) {
+    return canReplay(archive, index, size);
+  }
+  function main$lambda_0(archive, index, size) {
+    return nextReplay(archive, index, size);
+  }
+  function main$lambda_1(days, total, water, walk, rise, eat, all, specs, album) {
     var book = readStory(toLong(days), toLong(total), toLong(water), toLong(walk), toLong(rise), toLong(eat), all, specs, album);
     var r = {};
     r.state = book.fa_1.r_1;
     r.archive = book.ga_1;
     return r;
   }
-  function main$lambda_0($condition) {
+  function main$lambda_2($condition) {
     return function (name) {
       $condition._v = valueOf_0(name);
       return Unit_instance;
     };
   }
-  function main$lambda_1($condition, $pet) {
+  function main$lambda_3($condition, $pet) {
     return function (kind, turn, shades, winter, water, walk, rest, fiber) {
       return $condition._v.equals(Condition_GHOST_getInstance()) ? ghostQuip(turn) : $condition._v.equals(Condition_SULK_getInstance()) && (turn % 2 | 0) === 0 ? sulkQuip(turn / 2 | 0) : roomQuip(valueOf(kind), turn, $pet.h7_1.a6_1, shades, winter, water, walk, rest, fiber);
     };
   }
-  function main$lambda_2($ending, $filmPaper, $theatre) {
-    return function (c, index, stage, reduced) {
+  function main$lambda_4($ending, $theatre, $filmPaper) {
+    return function (c, index, stage, reduced, archive) {
+      var tmp;
+      if (!canReplay(archive, index, get_entries().h())) {
+        $ending._v = null;
+        $theatre._v = null;
+        $filmPaper._v = null;
+        return false;
+      }
       var end = get_entries().k(index);
       $ending._v = end;
       $filmPaper._v = new WebPaper(c.getContext('2d'));
@@ -7476,10 +7509,10 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
       this_0.r8(false, reduced);
       this_0.t8(end.equals(Ending_MARATHON_getInstance()) ? Move_WALK_getInstance() : Move_WAVE_getInstance());
       $theatre._v = this_0;
-      return Unit_instance;
+      return true;
     };
   }
-  function main$lambda_3($theatre, $filmPaper, $ending) {
+  function main$lambda_5($theatre, $filmPaper, $ending) {
     return function (c, dt, faceB) {
       var g = c.getContext('2d');
       var width = c.width;
@@ -7505,7 +7538,7 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
       return Unit_instance;
     };
   }
-  function main$lambda_4($pet, $canvas, $ctx, $paper, $condition) {
+  function main$lambda_6($pet, $canvas, $ctx, $paper, $condition) {
     return function (dt, bow, pillow, faceB, shades, winter) {
       var p = $pet.z8(dt);
       var width = $canvas.width;
@@ -7518,13 +7551,13 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
       return p.a7_1.r_1;
     };
   }
-  function main$lambda_5($pet) {
+  function main$lambda_7($pet) {
     return function (reduced) {
       $pet.r8(false, reduced);
       return Unit_instance;
     };
   }
-  function main$lambda_6($pet) {
+  function main$lambda_8($pet) {
     return function (x, y) {
       var tmp;
       if (playRule(Place_HOME_getInstance(), Request_TOUCH_getInstance(), false, false, false).equals(Effect_EXPRESS_getInstance())) {
@@ -7534,35 +7567,35 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
       return $pet.i7_1.r_1;
     };
   }
-  function main$lambda_7($pet) {
+  function main$lambda_9($pet) {
     return function (x, y) {
       return $pet.x8(x, y).r_1;
     };
   }
-  function main$lambda_8($pet) {
+  function main$lambda_10($pet) {
     return function (x, y) {
       $pet.v8(x, y);
       return Unit_instance;
     };
   }
-  function main$lambda_9($pet) {
+  function main$lambda_11($pet) {
     return function (x, y) {
       return $pet.u8(x, y);
     };
   }
-  function main$lambda_10($pet) {
+  function main$lambda_12($pet) {
     return function () {
       $pet.y8();
       return Unit_instance;
     };
   }
-  function main$lambda_11($pet) {
+  function main$lambda_13($pet) {
     return function () {
       $pet.s8();
       return Unit_instance;
     };
   }
-  function main$lambda_12($pet) {
+  function main$lambda_14($pet) {
     return function (kind) {
       var action;
       switch (kind) {
@@ -7616,10 +7649,10 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
       return $pet.i7_1.r_1;
     };
   }
-  function main$lambda_13(checked, done) {
+  function main$lambda_15(checked, done) {
     return careDecision(checked, done).r_1;
   }
-  function main$lambda_14($pet) {
+  function main$lambda_16($pet) {
     return function (count) {
       var progress = growth(toLong(count));
       $pet.p8(progress.v9_1);
@@ -7632,13 +7665,13 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
       return o;
     };
   }
-  function main$lambda_15($pet) {
+  function main$lambda_17($pet) {
     return function (levelUp) {
       $pet.q8(levelUp);
       return Unit_instance;
     };
   }
-  function main$lambda_16(c, stage, faceB, shades, winter) {
+  function main$lambda_18(c, stage, faceB, shades, winter) {
     var g = c.getContext('2d');
     var postcard = new WebPaper(g);
     var figure = new Companion();
@@ -7653,7 +7686,7 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
     drawScholar(postcard, figure.h7_1, faceB, VOID, VOID, shades, winter);
     return Unit_instance;
   }
-  function main$lambda_17($pet, $canvas, $ctx, $paper, $condition) {
+  function main$lambda_19($pet, $canvas, $ctx, $paper, $condition) {
     return function (dt, bow, pillow, faceB, shades, winter, badge, night) {
       var p = $pet.z8(dt);
       var width = $canvas.width;
@@ -7671,7 +7704,7 @@ globalThis['Ddongmagochi:petweb'] = function (_, kotlin_kotlin) {
       return p.a7_1.r_1;
     };
   }
-  function main$lambda_18(c, stage, move, reduced, badge) {
+  function main$lambda_20(c, stage, move, reduced, badge) {
     var local = new Companion();
     var screen = new WebPaper(c.getContext('2d'));
     local.p8(stage);

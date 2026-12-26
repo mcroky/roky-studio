@@ -42,13 +42,11 @@ book=notebook({
   changeMotion:value=>{reduced=value;setPref('reduce',value?'1':'0');actor.reduce(reduced)}
 })
 phone.addEventListener?.('change',installLabel)
-// Keep the controls beside the actor on desktop and directly below it on phones.
-// DOM and keyboard order stay in sync when rotating the device.
+// Put the care controls right after the companion on small screens.
 function arrange(){
-  const panel=document.querySelector('aside')
-  const todayPanel=panel.querySelector('.today')
-  if(compact.matches)panel.prepend(todayPanel)
-  else panel.insertBefore(todayPanel,panel.querySelector('.guard'))
+  const nav=document.querySelector('#game nav')
+  if(compact.matches)document.querySelector('aside').insertBefore(nav,document.querySelector('.guard'))
+  else document.querySelector('.play').append(nav)
 }
 compact.addEventListener?.('change',arrange)
 arrange()
@@ -82,17 +80,23 @@ node('lang').onchange=e=>{
 function updateGoals(s){
   const focus=s.record.focus
   const kept=s.checked.has(focus)
-  node('promise-title').textContent=t(kept?'kept':'goal')
+  node('promise-title').textContent=t(kept?'kept':habits.indexOf(focus)>=4?'optional':'goal')
   node('promise-name').textContent=short(focus)
   node('promise').classList.toggle('kept',kept)
-  node('tip').textContent=kept?t('focusWin',s.weekCounts[habits.indexOf(focus)]):tip(focus)
+  node('tip').textContent=kept?t('focusWin'):tip(focus)
+  node('promise').title=t('switchGoal')
+  node('week-summary').textContent=s.weekDays?t('habitSummary',s.weekDays):t('timeToStart')
+  node('marks').innerHTML=s.week.map(d=>'<i class="'+(d.marks.length?'logged':'')+'">'+(d.marks.length?icon('check'):'')+'</i>').join('')
+  node('optional-note').textContent=t('optional')
+  node('optional-tag').textContent=t('optionalShort')
   node('edit').hidden=s.checked.size===0
   node('edit').textContent=t(editing?'done':'edit')
   node('edit').setAttribute('aria-pressed',String(editing))
   node('instruction').textContent=t(editing?'editing':'instruction')
   const earned=dayCredit(s.checked.size)
   node('limit').textContent=t(earned===4?'full':'limit')
-  node('hearts').innerHTML=Array.from({length:4},(_,i)=>'<i class="'+(i<earned?'filled':'')+'">'+icon('heart')+'</i>').join('')
+  node('hearts').innerHTML=earned?'<i class="filled">'+icon('heart')+'</i> +'+earned:''
+  node('hearts').hidden=earned===0
   node('hearts').setAttribute('aria-label',t('hearts',earned))
   node('care').classList.toggle('editing',editing)
   for(const key of habits){
@@ -117,7 +121,8 @@ function paint(){
   node('days').textContent=s.days?t('days',s.days):t('meet')
   for(const [id,bits] of [['owned',r.gifts],['found',s.archive]]){
     const n=bits.toString(2).split('1').length-1
-    node(id).textContent=n+'/12'
+    node(id).textContent=id==='found'?String(n):n+'/12'
+    node(id).hidden=id==='found'&&n===0
   }
   const scene=r.room+'|'+lang
   if(scene!==decoration){
@@ -184,7 +189,7 @@ async function run(op={type:'read'}){
   node('loading').hidden=true
   paint()
   actor.sync(s,op,prev)
-  if(book.view()&&book.view()!=='install'&&book.view()!=='movie')book.sync()
+  if(book.view()&&book.view()!=='install'&&(book.view()!=='movie'||s.archive!==prev?.archive))book.sync()
   report(s,prev)
 }
 node('edit').onclick=()=>{editing=!editing;updateGoals(snapshot)}
@@ -242,7 +247,11 @@ setInterval(()=>{if(!document.hidden&&snapshot?.day!==today())wake()},15000)
 
 async function start(){
   for(const el of document.querySelectorAll('[data-i]'))el.innerHTML=icon(el.dataset.i)
-  node('care').innerHTML=habits.map(k=>'<button class="act '+k+'" id="care-'+k+'" data-care="'+k+'">'+icon(k)+'<span></span><b></b></button>').join('')
+  const control=k=>'<button class="act '+k+'" id="care-'+k+'" data-care="'+k+'"'+
+    (k==='EASE'||k==='EXIT'?' aria-describedby="optional-note"':'')+'>'+icon(k)+'<span></span><b></b></button>'
+  node('care').innerHTML=habits.slice(0,4).map(control).join('')+
+    '<p class="optional-bar"><strong id="optional-note"></strong><span id="optional-tag"></span></p>'+
+    habits.slice(4).map(control).join('')
   initLanguage()
   visit()
   if('serviceWorker' in navigator){

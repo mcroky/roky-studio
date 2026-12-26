@@ -2,6 +2,7 @@
 import {items} from './rules.mjs'
 import {t} from './strings.mjs'
 const glyphs={
+  guide:'<path d="M16 8C12 5 8 5 3 6v20c5-1 9-1 13 2 4-3 8-3 13-2V6c-5-1-9-1-13 2Zm0 0v20M7 14h5m-2.5-2.5v5M20 13h5m-5 5h5"/>',
   qr:'<path d="M4 4h9v9H4zM19 4h9v9h-9zM4 19h9v9H4zM19 19h4v5h5m-9 4h1m8-9h.1M8 8h1m14 0h1M8 23h1" stroke-width="2.6"/>',
   globe:'<circle cx="16" cy="16" r="12"/><ellipse cx="16" cy="16" rx="5.5" ry="12"/><path d="M4 16h24M6 10h20M6 22h20"/>',
   options:'<path d="M5 9h5m6 0h11M5 23h12m6 0h4"/><circle cx="13" cy="9" r="4"/><circle cx="20" cy="23" r="4"/>',

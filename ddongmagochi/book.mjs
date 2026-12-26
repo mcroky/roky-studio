@@ -31,10 +31,40 @@ function installation(state,offline){
     btn('close',t(state==='installed'?'start':'play'),'outline full')+links
 }
 
+const emergencySources=()=>'<div class="links health-links">'+
+  outLink('https://www.nhs.uk/conditions/piles-haemorrhoids/','NHS')+
+  outLink('https://www.niddk.nih.gov/health-information/digestive-diseases/hemorrhoids/symptoms-causes','NIDDK · '+t('guideSource'))+
+  outLink('https://www.niddk.nih.gov/health-information/digestive-diseases/hemorrhoids/treatment','NIDDK · '+t('guideCareSource'))+
+  outLink('https://www.niddk.nih.gov/health-information/digestive-diseases/constipation/treatment','NIDDK · '+t('guideMoveSource'))+'</div>'
+
+function careGuide(){
+  const item=(symbol,key)=>'<li>'+icon(symbol)+'<span>'+t(key)+'</span></li>'
+  return section(t('seekCare'))+
+    '<section class="urgent"><strong>'+t('urgentTitle')+'</strong>'+note(t('urgentBody'))+'</section>'+
+    '<section class="consult"><strong>'+t('callTitle')+'</strong>'+note(t('callBody'))+note(t('persistBody'))+'</section>'+
+    '<section class="care-notes">'+section(t('dailyTitle'))+
+    '<ul>'+item('EAT','guideFood')+item('WALK','guideMove')+item('EXIT','guideToilet')+item('SIP','guideSkin')+'</ul></section>'+
+    note(t('wellness'),'smallprint')+section(t('sources'))+emergencySources()+btn('close',t('done'),'outline full')
+}
+
+// Suggest an unlogged everyday habit without assigning a health score.
+// Switching the focus uses the same non-awarding operation as the goal picker.
+function weeklyIdea(s){
+  const candidates=habits.slice(0,4).filter(key=>key!==s.record.focus&&!s.checked.has(key))
+  const key=candidates.sort((a,b)=>s.weekCounts[habits.indexOf(a)]-s.weekCounts[habits.indexOf(b)])[0]
+  if(!key||!s.weekDays)return ''
+  return '<section class="idea"><b>'+t('habitPick')+'</b><div class="row">'+icon(key)+section(short(key))+'</div>'+
+    note(tip(key))+'<button class="outline" data-goal="'+key+'">'+t('nextPlan')+icon('next')+'</button>'+
+    note(t('addFocus'),'smallprint')+'</section>'
+}
 function journal(s,selectedDay){
   const d=s.week.find(d=>d.day===selectedDay)||s.week[6]
   const counts=s.weekCounts
-  const best=counts.indexOf(Math.max(...counts))
+  const daily=counts.slice(0,4)
+  const peak=Math.max(...daily)
+  const best=daily.indexOf(peak)
+  const feedback=!s.weekDays?t('first'):!peak?t('noTask'):
+    daily.filter(n=>n===peak).length>1?t('everydayCount',daily.filter(Boolean).length):t('often',short(habits[best]))
   const dates=s.week.map(({day,marks})=>
     '<button data-day="'+day+'" aria-pressed="'+(day===d.day)+'" class="'+(marks.length?'logged':'')+'"><span>'+
       date(day,{weekday:'short'})+'</span><b>'+date(day,{day:'numeric'}).replace(/[日일]/g,'')+'</b>'+
@@ -44,13 +74,14 @@ function journal(s,selectedDay){
     note(t('eachDay'))+'<div class="week-grid">'+dates+'</div>'+
     '<div class="entries">'+section(date(d.day,{month:'long',day:'numeric',weekday:'short'}))+
     (d.marks.length?d.marks.map(key=>'<span>'+icon(key)+t(key)+'</span>').join(''):note(t('restDay')))+'</div>'+
-    section(t('weekMix'))+badges+note(s.weekDays?t('often',short(habits[best])):t('first'),'tip')+
-    opener('goal',t('goalPick'))+note(t('breaks'))+note(t('allTime',s.days))
+    section(t('weekMix'))+badges+note(feedback,'tip')+
+    note(t('focusHistory',short(s.record.focus),counts[habits.indexOf(s.record.focus)]))+
+    weeklyIdea(s)+opener('goal',t('goalPick'))+opener('careGuide')+note(t('breaks'))+note(t('allTime',s.days))
 }
 
 function goal(s){
   return note(t('goalNote'))+'<div class="choices">'+habits.map((k,i)=>
-    '<button data-goal="'+k+'" aria-pressed="'+(k===s.record.focus)+'"><i>'+icon(k)+'</i><span><b>'+short(k)+'</b><small>'+tip(k)+'</small></span>'+
+    '<button data-goal="'+k+'" aria-pressed="'+(k===s.record.focus)+'"><i>'+icon(k)+'</i><span><b>'+short(k)+'</b><small>'+(i>=4?t('optional')+' · ':'')+tip(k)+'</small></span>'+
     (k===s.record.focus?icon('check'):'')+'</button>').join('')+'</div>'+note(t('noTask'),'tip')+note(t('wellness'))
 }
 
@@ -72,35 +103,48 @@ function dress(s){
     '<div class="shelf">'+shelf+'</div>'+btn('close',t('start'),'outline full')
 }
 function growth(s){
-  return note(t('unlockGuide'))+'<div class="steps">'+thresholds.map((n,i)=>
+  return note(t('noScore'))+note(t('unlockGuide'))+'<div class="steps">'+thresholds.map((n,i)=>
     '<article class="'+(s.level.rank===i?'current':s.level.rank<i?'future':'earned')+'">'+
     '<span class="level-num">Lv.'+(i+1)+'</span><canvas width="340" height="310" data-rank="'+i+'" data-costume="'+costumes[i]+'" aria-hidden="true"></canvas><strong>'+title(i)+
     '</strong><small>'+icon('heart')+n+(s.level.rank===i?' · '+t('current'):s.level.rank>i?icon('check'):'')+'</small></article>').join('')+'</div>'+opener('album')
 }
-function album(s){
-  return note(t('albumInfo'))+'<div class="gallery">'+Array.from({length:12},(_,i)=>
-    '<button data-film="'+i+'" class="'+(has(s.archive,i)?'found':'preview')+'"><span>'+String(i+1).padStart(2,'0')+
-    '</span><strong>'+ending(i,'title')+'</strong><small>'+t(has(s.archive,i)?'revisit':'preview')+icon('next')+'</small></button>').join('')+'</div>'
+// The journal owns discovery. Album, playback and navigation only read its mask.
+function album(s,pet){
+  const films=[]
+  for(let i=0;i<12;i++){
+    if(!pet.canReplay(s.archive,i,12))continue
+    films.push('<button data-film="'+i+'" class="found"><span>'+icon('film')+'</span>'+
+      '<strong>'+ending(i,'title')+'</strong><small>'+t('revisit')+icon('next')+'</small></button>')
+  }
+  if(!films.length)return '<section class="sealed">'+
+    '<div class="pocket" aria-hidden="true"><i>'+icon('lock')+'</i></div>'+
+    section(t('sealed'))+note(t('secret'),'aside-joke')+note(t('hiddenInfo'))+btn('close',t('start'),'outline full')+'</section>'
+  return '<div class="row album-caption">'+section(t('earned',films.length))+'</div>'+
+    note(t('albumInfo'))+'<div class="gallery">'+films.join('')+'</div>'
 }
-function movie(s,i){
+function movie(s,i,pet){
+  const another=pet.nextReplay(s.archive,i,12)>=0
   return '<div class="film-art art-'+i+'">'+
     '<canvas width="900" height="600" id="movie-canvas" aria-hidden="true"></canvas></div>'+
-    '<div class="row movie-heading"><h3>'+ending(i,'title')+'</h3><small class="right">'+t(has(s.archive,i)?'revisit':'preview')+'</small></div>'+
-    note(ending(i,'joke'),'punchline')+note(ending(i,'punch'),'punchline')+note(ending(i,'rule'),'tip')+
-    '<div class="row end-actions">'+btn('back',t('album'),'outline')+btn('next',t('following')+icon('next'))+'</div>'
+    '<div class="row movie-heading"><h3>'+ending(i,'title')+'</h3><small class="right">'+t('revisit')+'</small></div>'+
+    note(ending(i,'joke'),'punchline')+note(ending(i,'punch'),'punchline')+
+    (i===7?note(t('fiction'),'tip'):note(ending(i,'rule'),'tip'))+
+    '<div class="row end-actions">'+btn('back',t('album'),'outline')+
+    (another?btn('next',t('following')+icon('next')):'')+'</div>'
 }
 function info(k,s,reduced){
   switch(k){
+    case 'careGuide':return careGuide()
     case 'options':
       return '<button class="row-btn" data-action="motion" aria-pressed="'+reduced+'">'+t('reduce')+'<i class="switch"></i></button>'+
-        ['help','install','privacy','updates','reset'].map(key=>opener(key)).join('')+note(t('wellness'))
+        ['careGuide','help','install','privacy','updates','reset'].map(key=>opener(key)).join('')+note(t('wellness'))
     case 'help':
-      return [1,2,3,4].map(n=>note(t('help'+n),'help-line')).join('')+note(t('noTask'),'tip')+
+      return opener('careGuide')+[1,2,3,4].map(n=>note(t('help'+n),'help-line')).join('')+note(t('noTask'),'tip')+
         note(t('wellness'))+section(t('sources'))+'<div class="links">'+
         outLink('https://www.nhs.uk/conditions/piles-haemorrhoids/','NHS')+
         outLink('https://www.niddk.nih.gov/health-information/digestive-diseases/hemorrhoids/treatment','NIDDK')+'</div>'
     case 'privacy':return note(t('local'),'help-line')+note(t('private'),'help-line')+opener('reset')
-    case 'updates':return section('v1.0.0 · 2026.12.26')+note(t('release'),'help-line')+opener('install')
+    case 'updates':return section('v1.1.0 · 2026.12.26')+note(t('release11'),'help-line')+section('v1.0.0 · 2026.12.26')+note(t('release'),'help-line')+opener('install')
     case 'reset':return note(t('sure'),'tip')+btn('cancel',t('cancel'),'outline full')+btn('reset',t('erase'),'outline danger full')
     case 'returned':
       return note(t('guardNote'),'help-line')+
@@ -110,21 +154,22 @@ function info(k,s,reduced){
 export function notebook({pet,flow,actor,current,run,settings,changeMotion,finishVisit}){
   const sheet=get('sheet'),content=get('content')
   const history=[]
-  let view='',selectedDay=null,filmIndex=0,animation=0,offline=false,openerNode
+  let view='',selectedDay=null,filmIndex=-1,animation=0,offline=false,openerNode
   function render(keep=false){
     if(!view)return
     cancelAnimationFrame(animation)
     const s=current(),reduced=settings()
+    if(view==='movie'&&(!s||!pet.canReplay(s.archive,filmIndex,12))){close();return}
     const scrolled=keep?sheet.scrollTop:0
     const focused=document.activeElement
-    const findFocus=keep&&focused?.dataset?Object.keys(focused.dataset).find(x=>['day','look','item','action'].includes(x)):null
+    const findFocus=keep&&focused?.dataset?Object.keys(focused.dataset).find(x=>['day','look','item','action','film'].includes(x)):null
     const wasOpen=sheet.open
     get('heading').textContent=view==='install'?t('toHome'):view==='week'?t('journal7'):t(view)
     get('back').hidden=!history.length
     sheet.dataset.view=view
     const page={
       install:()=>installation(flow.state(),offline),
-      goal:()=>goal(s),week:()=>journal(s,selectedDay),growth:()=>growth(s),dress:()=>dress(s),album:()=>album(s),movie:()=>movie(s,filmIndex)
+      goal:()=>goal(s),week:()=>journal(s,selectedDay),growth:()=>growth(s),dress:()=>dress(s),album:()=>album(s,pet),movie:()=>movie(s,filmIndex,pet)
     }[view]
     content.innerHTML=page?page():info(view,s,reduced)
     if(!wasOpen){
@@ -167,6 +212,7 @@ export function notebook({pet,flow,actor,current,run,settings,changeMotion,finis
   function close(){
     cancelAnimationFrame(animation)
     if(view==='returned')finishVisit()
+    filmIndex=-1
     history.length=0
     view=''
     if(sheet.open)sheet.close()
@@ -176,8 +222,12 @@ export function notebook({pet,flow,actor,current,run,settings,changeMotion,finis
     if(openerNode?.isConnected)openerNode.focus({preventScroll:true})
     openerNode=null
   }
-  function open(where){
+  function open(where,film=-1){
     if(view===where)return
+    if(where==='movie'){
+      if(view!=='album'||!Number.isInteger(film)||!pet.canReplay(current().archive,film,12))return
+      filmIndex=film
+    }
     if(view)history.push(view)
     if(where==='week')selectedDay=null
     view=where
@@ -185,8 +235,10 @@ export function notebook({pet,flow,actor,current,run,settings,changeMotion,finis
   }
   function back(){
     if(!history.length){close();return}
+    const lastFilm=view==='movie'?filmIndex:-1
     view=history.pop()
     render()
+    if(lastFilm>=0&&view==='album')content.querySelector('[data-film="'+lastFilm+'"]')?.focus()
   }
   get('close').onclick=close
   get('back').onclick=back
@@ -210,14 +262,24 @@ export function notebook({pet,flow,actor,current,run,settings,changeMotion,finis
       return
     }
     if(d.item){run({type:'item',key:d.item,on:!has(s.record.room,items.indexOf(d.item))});return}
-    if(d.film!==undefined){filmIndex=+d.film;open('movie');return}
+    if(d.film!==undefined){
+      if(/^(?:[0-9]|1[01])$/.test(d.film))open('movie',Number(d.film))
+      return
+    }
     switch(d.action){
       case 'motion':changeMotion(!settings());render(true);break
       case 'back':case 'cancel':back();break
       case 'close':case 'skip':close();break
       case 'break':close();run({type:'care',key:'RISE',on:true});break
       case 'reset':close();run({type:'reset'});break
-      case 'next':filmIndex=(filmIndex+1)%12;render();break
+      case 'next':{
+        if(view!=='movie')return
+        const next=pet.nextReplay(s.archive,filmIndex,12)
+        if(next<0)return
+        filmIndex=next
+        render()
+        break
+      }
       case 'prompt':flow.request();break
       case 'copyLink':
         Promise.resolve().then(()=>navigator.clipboard.writeText(installURL)).then(()=>{el.textContent=t('copied')}).catch(()=>{
@@ -234,7 +296,7 @@ export function notebook({pet,flow,actor,current,run,settings,changeMotion,finis
   }
 }
 function originalFilm(pet,c,s,i,reduced,faceB){
-  pet.startFilm(c,i,s.level.costume,reduced)
+  if(!pet.startFilm(c,i,s.level.costume,reduced,s.archive&255))throw Error('Invalid film selection')
   return dt=>pet.film(c,dt,faceB)
 }
 

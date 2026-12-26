@@ -74,7 +74,7 @@ nav{gap:10px}
 nav button{border:1.5px solid var(--line);border-radius:18px;box-shadow:0 3px var(--shadow);background:var(--paper);min-height:57px;justify-content:center;flex:1.2;gap:7px;font-size:15px;padding:7px 3px}
 nav button:first-child{flex:1}
 nav button svg{width:26px;height:26px}
-nav b{font:750 13px/1.5 system-ui;padding:1px 6px;border-radius:10px;color:#84442b;background:#ffe7d2}
+nav b{white-space:nowrap;flex:none;font:750 13px/1.5 system-ui;padding:1px 6px;border-radius:10px;color:#84442b;background:#ffe7d2}
 nav button:last-child b{color:#73568b;background:#f2e8ff}
 aside{display:flex;flex-direction:column;gap:17px;background:var(--paper);border:1.5px solid #e7cfa8;border-radius:31px;padding:clamp(18px,1.84vw,26px);box-shadow:0 5px var(--shadow),0 16px 36px #9f572c09}
 .row{gap:8px}
@@ -100,12 +100,12 @@ aside{display:flex;flex-direction:column;gap:17px;background:var(--paper);border
 .heading{min-height:30px}
 .heading h2{font-size:20px}
 #edit{color:#86553a;font-size:13px;padding:8px;margin-block:-8px;margin-right:0}
-#hearts{color:#e8d8c3;gap:2px}
+#hearts{color:#854335;gap:4px;font-size:14px;font-weight:750}
 #hearts svg{width:15px;height:15px}
 #instruction,#limit{font-size:13px;color:var(--sub);font-weight:550;line-height:1.45}
 #instruction{margin:2px 0 12px}
 #limit{margin:13px 0 0;text-wrap:pretty}
-#care{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#care{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
 .act{
  display:flex;align-items:center;justify-content:flex-start;gap:7px;position:relative;text-align:left;
  padding:9px 10px;font-size:14px;font-weight:800;letter-spacing:-.045em;
@@ -263,7 +263,7 @@ meter::-webkit-meter-optimum-value{background:#77ad8a}
 .gallery{grid-template-columns:1fr 1fr}
 .gallery button{align-items:flex-start;text-align:left;padding:12px 14px;position:relative;background:#fbf4e5}
 .gallery .found{background:#f2e8ff;border-color:#c8bae0}
-.gallery button>span{font:900 13px/1.2 system-ui;color:#955d3f}
+.gallery button>span{color:#70518c}
 .gallery button>strong{font-size:16px}
 .gallery small{margin-top:auto}
 .film-art{border-radius:20px;overflow:hidden;background:radial-gradient(#fff6cc,#ffd89f)}
@@ -339,7 +339,7 @@ button:not(:disabled){transition:background .14s,transform .14s,box-shadow .14s}
  #instruction,#limit{font-size:12px}
  #instruction{margin:0 0 9px}
  .heading h2{font-size:17px}
- #care{gap:9px 7px;grid-template-columns:repeat(3,minmax(0,1fr))}
+ #care{gap:9px 7px;grid-template-columns:repeat(2,minmax(0,1fr))}
  .act{padding:8px 3px;flex-direction:column;gap:4px;min-height:74px;text-align:center;font-size:12px;border-radius:15px}
  .act>svg{width:27px;height:27px}
  .act b:not(:empty){right:2px;top:2px;box-shadow:none;width:18px;height:18px}
@@ -489,3 +489,100 @@ button:not(:disabled){transition:background .14s,transform .14s,box-shadow .14s}
 
 #mood{font-size:14px;line-height:1.5;font-weight:650;background:#f9edf8;color:#604768;border:1px solid #dfc6db;padding:10px 14px;margin:0;width:100%;text-wrap:balance}
 @media(max-width:600px){#mood{font-size:12px;padding:7px 10px}}
+
+/* Let people record one real action without needing to finish a checklist. */
+.habit-tools{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:8px}
+.habit-tools button{min-width:0;min-height:51px;padding:7px 10px;border-radius:15px;font-size:13px;font-weight:800}
+#week-strip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#edf6ed;color:#275e48}
+#marks{display:flex;align-items:center;gap:5px}
+#marks i{width:13px;height:13px;border-radius:50%;background:#fff;border:1px solid #adccb6}
+#marks i.logged{background:var(--green);border-color:var(--green);color:white}
+#marks i:last-child{outline:1px solid #578569;outline-offset:1px}
+#marks svg{width:11px;height:11px}
+#care-guide{display:flex;align-items:center;gap:6px;justify-content:center;background:#eaf3fa;color:#235b7a;text-align:left}
+#care-guide svg{width:23px;height:23px}
+#care-guide small{display:block;margin-top:2px;font-size:11px;line-height:1.2;color:#355f76}
+#care-guide b{font-size:13px}
+@media(max-width:360px){#care-guide b{font-size:12px}#care-guide small{font-size:10px}}
+@media(max-width:410px){aside nav button>svg{width:18px;height:18px}}
+.optional-bar{display:flex;align-items:center;gap:7px;grid-column:1/-1;margin:5px 0 -3px;font-size:13px;color:var(--sub)}
+.optional-bar span{flex:none;border-radius:10px;padding:2px 7px;background:#ede8f6;color:#635081;font-size:12px;font-weight:750}
+.optional-bar:after{content:"";flex:1;height:1px;background:var(--line)}
+#care .act{min-height:55px}
+.level{padding-block:11px 0;border-top:1px dashed var(--line);border-radius:0}
+#promise{width:100%}
+#hearts{flex:none}
+#care .act[data-target=yes][aria-pressed=false]:after{position:absolute;content:"★";top:1px;right:6px;font-size:13px;color:#95571f}
+#care .act[data-target=yes][aria-pressed=false]{box-shadow:0 3px var(--rim),inset 0 0 0 1px var(--fg)}
+#care .act[data-target=yes][aria-pressed=false] span{padding-right:7px}
+#care .act:disabled{box-shadow:none}
+#instruction,#limit{font-weight:600}
+#limit{margin-top:12px}
+.care-notes ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:11px}
+.care-notes li{display:flex;align-items:flex-start;gap:10px;line-height:1.58;font-size:15px}
+.care-notes li svg,.idea .row svg{width:27px;height:27px;color:var(--green)}
+.urgent,.consult,.idea{font-size:15px;border-radius:17px;padding:14px 16px;margin:12px 0}
+.urgent{color:#892e23;background:#ffece5;border:1px solid #f0b9a7}
+.consult{background:#fff3d9;color:#664018}
+.urgent p,.consult p{color:inherit;margin:6px 0 0}
+.health-links{flex-wrap:wrap;gap:3px 16px;font-size:14px}
+.idea{background:#ecf6ec;color:#1f5c43}
+.idea>b{font-size:13px}
+.idea .row{margin-top:8px}
+.idea .outline{padding:9px 12px;box-shadow:none;background:var(--paper);border-color:#c7dcc8;min-height:44px;font-size:14px}
+.idea .smallprint{margin-bottom:0}
+.row-btn{gap:12px}
+.sealed{text-align:center;padding:19px 4px 4px}
+.sealed h3{font-size:21px}
+.sealed p{max-width:29em;text-wrap:balance;margin-inline:auto}
+.aside-joke{font-size:15px;line-height:1.65;color:#65407f;font-weight:700;margin:12px auto}
+.sealed .outline{margin-top:20px}
+.pocket{position:relative;margin:9px auto 23px;width:100px;height:74px;border-radius:10px;border:2px solid #775483;background:#eedafe;box-shadow:0 5px #ebd9c5;transform:rotate(-6deg);isolation:isolate}
+.pocket:before,.pocket:after{position:absolute;content:"";inset:0;border-radius:8px;clip-path:polygon(0 0,100% 0,100% 15%,50% 66%,0 15%);background:#775483;z-index:-1}
+.pocket:after{background:#fff9eb;transform:translateY(-2px)}
+.pocket i{color:white;background:#8754a1;border-radius:50%;padding:7px;box-shadow:0 2px #643675;transform:translateY(18px)}
+.pocket svg{width:21px;height:21px}
+.album-caption h3{color:var(--green)}
+.gallery button:only-child{grid-column:1/-1}
+.gallery .found{gap:7px;padding:14px;background:#f5edff}
+.gallery .found small{color:#624475}
+.gallery .found span{background:#e9d8ff;border-radius:12px;padding:6px}
+.gallery button>span svg{width:23px;height:23px}
+.movie-heading{align-items:flex-start}
+@media(min-width:901px){
+ aside{gap:12px;padding-block:18px}
+ #care .act{padding-block:8px}
+ .guard a{padding-block:10px}
+ #tip{font-size:14px}
+}
+@media(max-width:900px){
+ .layout{gap:13px}
+ aside nav button{min-height:46px;gap:5px}
+ aside nav b{display:none}
+ aside nav button:last-child{flex:1.1}
+}
+@media(max-width:600px),(min-width:650px) and (max-width:900px) and (max-height:550px){
+ #care .act{flex-direction:row;text-align:left;padding:8px 11px;gap:7px;min-height:51px;font-size:13px}
+ #care .act>svg{width:26px;height:26px}
+ #care .act b:not(:empty){top:-4px;right:1px;box-shadow:0 0 0 1px var(--paper)}
+ #care .act>span{margin-block:0;line-height:1.32}
+ #care .act span{max-width:unset}
+ #promise{padding-block:10px}
+ #week-strip,#care-guide{min-height:46px;padding:6px}
+ #week-summary{font-size:12px}
+ #tip{line-height:1.45}
+ #instruction{margin-bottom:9px}
+ .habit-tools{gap:7px}
+ .today #edit{min-height:42px}
+ .optional-bar{margin-top:3px}
+ .guard a{padding-block:9px}
+ .care-notes li{font-size:14px}
+}
+@media(max-width:360px),(min-width:650px) and (max-width:900px) and (max-height:550px){
+ .habit-tools button{font-size:12px}
+ #care .act{gap:5px;font-size:12px;padding-inline:7px}
+ #marks{gap:4px}
+ #marks i{width:12px;height:12px}
+ #care-guide svg{width:20px}
+ aside nav button{font-size:12px;gap:3px}
+}
