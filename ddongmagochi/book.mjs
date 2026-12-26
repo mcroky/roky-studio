@@ -42,6 +42,7 @@ function careGuide(){
   return section(t('seekCare'))+
     '<section class="urgent"><strong>'+t('urgentTitle')+'</strong>'+note(t('urgentBody'))+'</section>'+
     '<section class="consult"><strong>'+t('callTitle')+'</strong>'+note(t('callBody'))+note(t('persistBody'))+'</section>'+
+    note(t('titleNotice'),'note title-info')+
     '<a class="row-btn" id="guide-doctor" href="./care.html">'+icon('guide')+t('doctorCare')+icon('next')+'</a>'+
     '<section class="care-notes">'+section(t('dailyTitle'))+
     '<ul>'+item('EAT','guideFood')+item('WALK','guideMove')+item('EXIT','guideToilet')+item('SIP','guideSkin')+'</ul></section>'+
@@ -104,7 +105,7 @@ function dress(s){
     '<div class="shelf">'+shelf+'</div>'+btn('close',t('start'),'outline full')
 }
 function growth(s){
-  return note(t('noScore'))+note(t('unlockGuide'))+'<div class="steps">'+thresholds.map((n,i)=>
+  return note(t('titleNotice'),'note title-info')+note(t('noScore'))+note(t('unlockGuide'))+'<div class="steps">'+thresholds.map((n,i)=>
     '<article class="'+(s.level.rank===i?'current':s.level.rank<i?'future':'earned')+'">'+
     '<span class="level-num">Lv.'+(i+1)+'</span><canvas width="340" height="310" data-rank="'+i+'" data-costume="'+costumes[i]+'" aria-hidden="true"></canvas><strong>'+title(i)+
     '</strong><small>'+icon('heart')+n+(s.level.rank===i?' · '+t('current'):s.level.rank>i?icon('check'):'')+'</small></article>').join('')+'</div>'+opener('album')
@@ -145,7 +146,8 @@ function info(k,s,reduced){
         outLink('https://www.nhs.uk/conditions/piles-haemorrhoids/','NHS')+
         outLink('https://www.niddk.nih.gov/health-information/digestive-diseases/hemorrhoids/treatment','NIDDK')+'</div>'
     case 'privacy':return note(t('local'),'help-line')+note(t('private'),'help-line')+opener('reset')
-    case 'updates':return section('v1.1.0 · 2026.12.26')+note(t('release11'),'help-line')+section('v1.0.0 · 2026.12.26')+note(t('release'),'help-line')+opener('install')
+    case 'updates':return section('v1.1.1 · 2026.12.26')+note(t('release111'),'help-line')+
+      section('v1.1.0 · 2026.12.26')+note(t('release11'),'help-line')+section('v1.0.0 · 2026.12.26')+note(t('release'),'help-line')+opener('install')
     case 'reset':return note(t('sure'),'tip')+btn('cancel',t('cancel'),'outline full')+btn('reset',t('erase'),'outline danger full')
     case 'returned':
       return note(t('guardNote'),'help-line')+

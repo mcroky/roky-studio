@@ -36,7 +36,9 @@ full 오늘은 하트를 다 모았어요. 더 채울 필요 없어요.|That’s
 days 함께한 {0}일|{0} care days|お世話 {0}日|相伴 {0}天
 dayN {0}일|{0} d|{0}日|{0}天
 next {0}까지 하트 {1}개|{1} hearts to {0}|{0}まであと{1}個|离{0}还差{1}颗心
-doctor 치핵박사 학위 취득!|Doctorate earned!|博士号を取得！|获得博士学位！
+doctor 치핵박사 칭호 달성!|Title earned: Dr. Piles!|「痔核博士」の称号を獲得！|获得“痔博士”称号！
+titleNotice 치핵박사는 게임 속 가상의 캐릭터이자 성장 칭호입니다. 제작자의 실제 학위나 의료인 자격을 의미하지 않습니다.|Dr. Piles is a fictional character and an in-game title. The title does not represent the creator’s academic or medical credentials.|「おしり博士」は架空のキャラクターで、「痔核博士」はゲーム内で成長すると得られる称号です。制作者の学位や医療資格を示すものではありません。|“痔疮博士”是游戏中的虚构角色，“痔博士”是角色成长后获得的称号。该称号不代表创作者的实际学位或医疗执业资格。
+release111 치핵박사 칭호를 얻으면 ‘치핵박사 칭호 달성!’이 표시돼요. 첫 화면과 성장 도감, 항문 건강 안내에서 칭호의 의미를 확인할 수 있어요.|The final reward now reads “Title earned: Dr. Piles!” The home screen, Growth and Health guide explain the title.|最高の称号を獲得したときの表示を変更しました。ホーム、成長図鑑、おしりのケアに称号の説明を追加しました。|更新了获得最高称号时的提示，并在首页、成长图鉴和肛门健康指南中说明了称号的含义。
 hearts 하트 {0}개|{0} hearts|ハート{0}個|{0}颗心
 SIP 물 마셨어|Had water|水を飲んだ|喝了水
 WALK 걸었어|Went walking|歩いた|走了走

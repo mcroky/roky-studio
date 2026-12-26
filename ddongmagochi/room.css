@@ -50,6 +50,8 @@ header{justify-content:space-between;padding:0 2px 19px;gap:8px}
 .tools svg{width:21px;height:21px}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(332px,33.4vw,402px);gap:clamp(20px,2.3vw,32px);align-items:center}
 .play{min-width:0;display:grid;gap:14px}
+.title-note{margin:0;padding-inline:4px;font-size:14px;line-height:1.55;color:var(--sub);text-align:center;text-wrap:balance}
+@media(max-width:600px){.title-note{font-size:13px}}
 .scene{
  position:relative;isolation:isolate;background:#ffd791;overflow:hidden;aspect-ratio:1.5;
  border-radius:34px;box-shadow:0 0 0 1.5px #e5c69b,0 6px #eed3a8,0 15px 34px #9f572c12;
