@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#fff7e9">
+  <meta name="description" content="내가 물을 마시면 박사도 꼴깍! 실제로 한 작은 습관을 기록하며 빤쮸씨를 치핵박사로 키워 보세요.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; img-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self'; connect-src 'self'; manifest-src 'self'; font-src 'self'">
+  <title>똥마고치 · 치핵박사 키우기 | Roky Studio</title>
+  <link rel="canonical" href="https://mcroky.github.io/roky-studio/ddongmagochi/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="똥마고치 · 치핵박사 키우기">
+  <meta property="og:description" content="물을 마시고, 걷고, 일어나 쉬면 박사도 따라 해요. 실천한 날만큼 방에 선물이 쌓여요.">
+  <meta property="og:url" content="https://mcroky.github.io/roky-studio/ddongmagochi/">
+  <meta property="og:image" content="https://mcroky.github.io/roky-studio/assets/ddongmagochi.webp">
+  <meta name="apple-mobile-web-app-title" content="똥마고치">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./app.webmanifest">
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="stylesheet" href="./room.css">
+  <link rel="preload" href="./room.webp" as="image">
+</head>
+<body>
+  <img hidden id="face-a" src="./a.webp" alt="">
+  <img hidden id="face-b" src="./b.webp" alt="">
+  <main>
+    <header>
+      <div class="brand">
+        <img src="./mark.svg" width="50" height="50" alt="">
+        <div><h1 data-t="title">똥마고치</h1><p data-t="sub">치핵박사 키우기</p></div>
+      </div>
+      <div class="tools">
+        <a id="studio" href="../" data-label="returnHome"><i data-i="back"></i>Roky Studio</a>
+        <button class="install" data-open="install"><i data-i="qr"></i><span id="install-label">휴대폰 설치</span></button>
+        <label class="language">
+          <i data-i="globe"></i><span id="lang-code">KO</span>
+          <select id="lang" aria-label="언어 / Language / 言語 / 语言">
+            <option value="ko">한국어</option><option value="en">English</option>
+            <option value="ja">日本語</option><option value="zh">简体中文</option>
+          </select>
+        </label>
+        <button class="round" data-open="options" data-label="options"><i data-i="options"></i></button>
+      </div>
+    </header>
+    <noscript>게임을 실행하려면 자바스크립트를 켜 주세요. Please enable JavaScript to play.</noscript>
+    <div id="problem" role="alert" hidden></div>
+    <div id="loading">연구실 문 여는 중…</div>
+    <div class="layout" id="game" hidden>
+      <section class="play">
+        <div class="scene" id="scene">
+          <img draggable="false" src="./room.webp" alt="">
+          <div class="decor" id="decor"></div>
+          <canvas id="dunduni" role="button" tabindex="0" width="1536" height="1024" data-label="touch"></canvas>
+          <div id="toys"></div>
+          <button class="day" data-open="week"><i data-i="calendar"></i><span id="days"></span></button>
+          <button class="help" data-open="help" data-label="help"><i data-i="help"></i></button>
+          <div id="delight" aria-hidden="true"></div>
+          <div id="notice" aria-live="polite" role="status" hidden></div>
+        </div>
+        <div class="say">
+          <strong id="speaker"></strong><p id="bubble"></p>
+          <button id="talk" data-label="talk"><i data-i="chat"></i></button>
+        </div>
+        <section id="mood" role="status" hidden></section>
+        <nav>
+          <button data-open="week"><i data-i="diary"></i><span data-t="week"></span></button>
+          <button data-open="dress"><i data-i="gift"></i><span data-t="dress"></span><b id="owned"></b></button>
+          <button data-open="album"><i data-i="film"></i><span data-t="album"></span><b id="found"></b></button>
+        </nav>
+      </section>
+      <aside>
+        <button class="level" data-open="growth">
+          <span class="row"><b class="lv" id="lv"></b><strong id="rank"></strong><span id="total" class="right"></span></span>
+          <span class="bar"><span id="bar"></span></span>
+          <span class="row caption"><span id="remaining"></span><b class="right"><span data-t="growth"></span><i data-i="next"></i></b></span>
+        </button>
+        <button id="promise" data-open="goal">
+          <span class="row"><b id="promise-title"></b><span id="promise-name"></span><i class="right" data-i="pen"></i></span>
+          <span id="tip"></span>
+        </button>
+        <div class="today">
+          <div class="row heading"><h2 data-t="today"></h2><span id="hearts"></span><button class="right" id="edit" hidden></button></div>
+          <p id="instruction"></p>
+          <div id="care"></div>
+          <p id="limit"></p>
+        </div>
+        <div class="guard">
+          <a id="guard" href="https://mcroky.github.io/roky-studio/anal-guard/" target="_blank" rel="noopener noreferrer">
+            <i data-i="guard"></i>
+            <span><strong data-t="guard"></strong><small data-t="guardDesc"></small></span>
+            <i class="right" data-i="external"></i>
+          </a>
+          <button id="returned" data-open="returned" hidden data-t="backGuard"></button>
+        </div>
+      </aside>
+    </div>
+    <footer>
+      <button data-open="privacy" data-t="privacy"></button>
+      <button data-open="updates">v1.0.0 · <span data-t="updates"></span></button>
+      <a href="https://mcroky.github.io/roky-studio/#feedback" target="_blank" rel="noopener noreferrer" data-t="feedback"></a>
+      <span class="social"><a href="https://x.com/loki60542" target="_blank" rel="me noopener noreferrer">X</a><a href="https://www.threads.com/@loki60542" target="_blank" rel="me noopener noreferrer">Threads</a>
+      <a href="https://litt.ly/roky.studio" target="_blank" rel="noopener noreferrer" data-t="book"></a></span>
+    </footer>
+  </main>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="sheet-head"><button class="round" id="back" data-label="back"><i data-i="back"></i></button><h2 id="heading"></h2><button id="close" class="round right" data-label="close" autofocus><i data-i="close"></i></button></div>
+    <div id="content"></div>
+  </dialog>
+  <script src="./engine.js"></script>
+  <script type="module" src="./main.mjs"></script>
+</body></html>
