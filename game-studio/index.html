@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17191e">
+<meta name="description" content="내 그림과 3D 캐릭터에 동작을 입히고 이펙트를 조합해 보세요. 브라우저에서 바로 플레이할 게임, 무음 영상, 스프라이트를 만들 수 있습니다.">
+<meta property="og:title" content="로키 게임 제작 스튜디오 · Roky Game Studio">
+<meta property="og:description" content="내 동작이 스킬이 됩니다. 모션 캡처와 이펙트 편집부터 게임 만들기까지 브라우저에서 시작하세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mcroky.github.io/roky-studio/game-studio/">
+<meta property="og:image" content="https://mcroky.github.io/roky-studio/game-studio/preview.png">
+<meta property="og:image:alt" content="초승달을 그리며 검을 휘두르는 로봇 하루와 타임라인">
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
+<link rel="stylesheet" href="./style.css">
+<title>로키 게임 제작 스튜디오 · Roky</title>
+<script type="module" src="./main.js"></script>
+</head>
+<body>
+<div id="app">
+  <header id="header"></header>
+  <nav id="rail"></nav>
+  <aside id="library"></aside>
+  <main id="stage">
+    <canvas id="viewport" width="900" height="660" tabindex="0"></canvas>
+    <div id="fxTarget" hidden aria-hidden="true"></div>
+    <div id="tools"></div>
+    <div id="monitor" hidden>
+      <div id="cameraView"></div><canvas id="overlay"></canvas>
+      <div id="trackingStatus"></div>
+    </div>
+    <div id="recordBar" hidden></div>
+  </main>
+  <aside id="inspector"></aside>
+  <section id="timeline"></section>
+  <footer id="footer"></footer>
+</div>
+<dialog id="modal"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="splash"><img src="./mark.svg" alt="">ROKY <span>GAME STUDIO</span></div>
+<noscript>JavaScript가 필요합니다.</noscript>
+</body>
+</html>

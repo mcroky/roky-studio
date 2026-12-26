@@ -1,0 +1,28 @@
+Roky Game Studio 1.1.0
+이 앱은 브라우저에서 모델을 읽고 영상의 관절과 표정 계수를 분석합니다.
+작업 중 아래 주소에 요청을 보내지 않습니다. 파일은 앱과 함께 제공됩니다.
+
+Runtime
+Three.js 0.186.0 (MIT)   https://threejs.org/
+MediaPipe Tasks Vision 1.4.0 (Apache-2.0)   https://github.com/google-ai-edge/mediapipe
+fflate 0.8.2 (MIT)   https://github.com/101arrowz/fflate
+gifenc 1.0.3 (MIT)   https://github.com/mattdesl/gifenc
+Lucide 0.468.0   https://lucide.dev/
+Inter Variable 5.2.8 and Noto Sans KR Variable 5.3.2 via Fontsource (OFL-1.1)
+https://fontsource.org/
+See licenses/ for the copied dependency licenses and notices.
+
+Google MediaPipe models
+models/pose.task     Pose Landmarker Lite
+https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker
+SHA-256 59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a
+models/hand.task     Hand Landmarker
+https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker
+SHA-256 fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1
+models/face.task     Face Landmarker
+https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
+SHA-256 64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff
+
+The built-in characters, rig, sample movements, drawing, effects and project examples
+were authored for this studio. No camera feeds, third-party test photographs, user
+projects, MotionBricks data, sound recordings or music are included in the examples.
