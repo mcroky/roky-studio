@@ -130,6 +130,13 @@ aside{display:flex;flex-direction:column;gap:17px;background:var(--paper);border
 .guard .right svg{width:18px}
 .guard small{display:block;font-size:12px;color:#3d5986}
 .guard strong{font-size:15px;line-height:1.2}
+#doctor-care,#guide-doctor{background:#d9f5e9;color:#145a4f}
+#doctor-care small{color:#30675e}
+#doctor-care{border-bottom:1px solid #bedfdc}
+#guide-doctor{margin:14px 0;padding:11px 13px;border-radius:14px}
+#guide-doctor svg:first-child{width:26px}
+#guide-doctor svg:last-child{margin-left:auto}
+#doctor-care:focus-visible,#guard:focus-visible{outline-offset:-4px}
 #returned{text-align:center;font-size:14px;border-top:1px solid #c9dcf8;padding:10px;width:100%}
 footer{margin-top:18px;color:var(--sub);gap:18px;font-size:13px;font-weight:650;flex-wrap:wrap}
 footer a,footer button{min-height:40px;gap:4px;font-weight:650}

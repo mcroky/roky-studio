@@ -65,6 +65,8 @@ stale 다른 창에서 초기화했어요. 새 기록을 확인해 주세요.|An
 temporary 임시 모드예요. 이 창을 닫거나 새로 고치면 기록이 사라져요.|Temporary play. Reloading or closing loses this session.|一時モード。再読み込みや終了で記録が消えます。|临时模式。刷新或关闭将丢失记录。
 issue 저장을 확인할 수 없어요. 기록을 덮어쓰지 않았어요. 이 브라우저의 저장 설정을 확인하고 다시 열어 주세요.|Could not access your save. It was not overwritten. Check browser storage and reopen.|保存を確認できません。上書きしていません。ブラウザの設定を確認してください。|无法访问存档，未覆盖。请检查浏览器存储设置后重新打开。
 startError 게임을 열 수 없어요. 인터넷에 연결한 뒤 새로 고침해 주세요.|Can’t open the game. Reconnect and reload.|接続して再読み込みしてください。|请联网后刷新重试。
+doctorCare 항문관리 박사|The Care Lab|おしりケア博士|肛肠护理博士
+doctorCareDesc 예방 정보 · 타이머 · 나만의 일지|Prevention, timers and a private journal|予防情報・タイマー・自分用の記録|预防知识、计时器与个人日记
 guard 항문 가드 열기|Open Anal Guard|肛門ガードを開く|打开肛门卫士
 guardDesc 새 창에서 앉은 시간과 휴식 챙기기|Sitting and break timer in a new tab|別のタブで座った時間と休憩を管理|在新窗口中管理久坐和休息
 backGuard 돌아왔어 · 휴식 확인|Back from a break?|戻ったよ・休憩確認|已返回，确认休息

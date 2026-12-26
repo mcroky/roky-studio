@@ -42,6 +42,7 @@ function careGuide(){
   return section(t('seekCare'))+
     '<section class="urgent"><strong>'+t('urgentTitle')+'</strong>'+note(t('urgentBody'))+'</section>'+
     '<section class="consult"><strong>'+t('callTitle')+'</strong>'+note(t('callBody'))+note(t('persistBody'))+'</section>'+
+    '<a class="row-btn" id="guide-doctor" href="./care.html">'+icon('guide')+t('doctorCare')+icon('next')+'</a>'+
     '<section class="care-notes">'+section(t('dailyTitle'))+
     '<ul>'+item('EAT','guideFood')+item('WALK','guideMove')+item('EXIT','guideToilet')+item('SIP','guideSkin')+'</ul></section>'+
     note(t('wellness'),'smallprint')+section(t('sources'))+emergencySources()+btn('close',t('done'),'outline full')
