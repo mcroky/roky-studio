@@ -1,0 +1,18 @@
+분신 알바 · Clone Shift · Roky Studio · 1.1.0
+Game, interaction, original characters and visual direction by Roky Studio with Codex.
+Cover, booth, cooks, food and guests created for this game using OpenAI image generation.
+Original instrumental theme generated with Sound, 32 s. Short interaction sounds rendered in Web Audio.
+
+Jua · Copyright 2018 The BM JUA Project Authors
+@fontsource/jua 5.3.1 · SIL Open Font License 1.1 · assets/font-LICENSE.txt
+https://github.com/google/fonts/tree/main/ofl/jua
+
+Google MediaPipe Tasks Vision 1.4.0 · Google LLC
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/1.4.0
+Apache-2.0 · See vision/LICENSE and vision/NOTICE.
+The packaged vision_bundle.mjs was modified by Roky Studio to disable the usage logger.
+Pose Landmarker Lite float16 version 1
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker
+
+The standalone HTML includes the font and MediaPipe notices in the notices section of its source.
