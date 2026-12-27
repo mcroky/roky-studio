@@ -1,0 +1,13 @@
+DUSTLINE 1.1.0 · Roky Studio
+The arena, weapon and flying machines use original geometry and hard surface artwork.
+Static title artwork and distant landscape created for this game with OpenAI ImageGen.
+Original instrumental loop created with Sound. Other effects are generated in Web Audio.
+The browser processes camera frames locally. This build uses no external asset URLs at runtime.
+
+Runtime and bundled font licenses are included under licenses/.
+Three.js r186 (MIT) https://threejs.org/
+Lucide 0.468.0 (ISC) https://lucide.dev/
+Inter Variable 5.2.8 and Noto Sans KR Variable 5.3.2 (OFL-1.1) https://fontsource.org/
+MediaPipe Tasks Vision 1.4.0 (Apache-2.0) https://github.com/google-ai-edge/mediapipe
+Hand Landmarker (Google MediaPipe) https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker
+hand.task SHA-256 fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1

@@ -1,3 +1,5 @@
 tla/*.tla text eol=lf
 tla/*.matrix text eol=lf
 tla/*.mutations text eol=lf
+# Preserve the exact bytes used by the offline integrity manifest.
+dustline/** -text

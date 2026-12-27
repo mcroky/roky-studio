@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 715 125" role="img" aria-labelledby="t">
+<title id="t">DUSTLINE</title>
+<defs>
+ <filter id="screen" x="0%" y="0%" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency=".45 .31" numOctaves="3" seed="317"/>
+  <feColorMatrix type="saturate" values="0"/>
+  <feComponentTransfer><feFuncR type="linear" slope="18" intercept="-3.9"/><feFuncG type="linear" slope="18" intercept="-3.9"/><feFuncB type="linear" slope="18" intercept="-3.9"/><feFuncA type="linear" slope="0" intercept="1"/></feComponentTransfer>
+ </filter>
+ <mask id="weather"><rect x="0" y="0" width="715" height="125" fill="#fff"/><rect x="0" y="0" width="715" height="125" filter="url(#screen)" opacity=".8"/>
+ <path fill="#000" d="m4 83 200-8L4 89zm28 21 65-1-73 5zm26-68 170-14-179 11zm339 67 200-20-168 20zm96-82 177-6-138 7zM147 93l139-14-103 13z"/></mask>
+</defs>
+<g mask="url(#weather)">
+<g transform="translate(26,5) skewX(-12)" fill="#fff5da" fill-rule="evenodd">
+ <path d="M0 0h69l22 22v70l-22 22H0zm30 25v64h23l7-7V32l-7-7z"/>
+ <path d="M100 0h31v83l6 6h17l6-6V0h31v94l-20 20h-51l-20-20z"/>
+ <path d="M218 0h70v24h-55l-4 4v11l59 23v34l-18 18h-72V89h55l5-5v-7l-59-24V19z"/>
+ <path d="M295 0h88v26h-28v88h-32V26h-28z"/>
+ <g fill="#ffb52b">
+  <path d="M392 0h31v88h42v26h-73z"/>
+  <path d="M473 0h31v114h-31z"/>
+  <path d="M513 0h28l31 58V0h28v114h-28l-30-58v58h-29z"/>
+  <path d="M608 0h76v24h-46v20h41v24h-41v22h46v24h-76z"/>
+ </g>
+</g>
+</g>
+</svg>

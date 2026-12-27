@@ -1,0 +1,26 @@
+{
+  "name": "DUSTLINE · 더스트라인",
+  "short_name": "DUSTLINE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#081e27",
+  "theme_color": "#081e27",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "id": "./",
+  "description": "휴대폰 후면 카메라로 주변에 나타난 드론을 격추하는 AR FPS"
+}
