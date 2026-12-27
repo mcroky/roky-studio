@@ -1,0 +1,22 @@
+기지개 · Stretch Break · Roky Studio
+Original illustration and movement guide made for this app.
+Camera controller based on the local Hand Album and Clone Shift utilities.
+
+MediaPipe Tasks Vision 1.4.0, Google LLC
+https://www.npmjs.com/package/@mediapipe/tasks-vision/v/1.4.0
+Apache License 2.0. See vision/LICENSE and vision/NOTICE.
+The distributed runner was modified to disable the optional usage logger.
+
+MediaPipe Pose Landmarker Lite (float16, version 1)
+https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task
+https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker
+
+Noto Sans KR variable, Fontsource 5.3.2
+https://fontsource.org/fonts/noto-sans-kr
+SIL Open Font License 1.1. See font/LICENSE.
+
+Movement references
+https://www.nhs.uk/live-well/exercise/sitting-exercises/
+https://www.mayoclinic.org/healthy-lifestyle/adult-health/multimedia/shoulder-stretches/vid-20084699
+https://www.healthlinkbc.ca/healthwise/program-seated-exercises
+https://sirona-cic.org.uk/advice-information/leaflet-library/musculoskeletal-msk-services/keep-active-at-work/
