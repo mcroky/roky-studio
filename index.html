@@ -72,7 +72,7 @@ a[href="#bank-transfer"] { display: none !important; }
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">프로젝트 살펴보기 <span aria-hidden="true">↘</span></a>
             <a class="hero-secondary" href="#updates">업데이트 내역 <span aria-hidden="true">↗</span></a>
-            <span class="hero-count"><strong id="hero-project-count">30</strong> PROJECTS & COUNTING</span>
+            <span class="hero-count"><strong id="hero-project-count">31</strong> PROJECTS & COUNTING</span>
           </div>
           <div class="visitor-counter" aria-label="Roky Studio 방문 통계">
             <div class="visitor-counter-icon" aria-hidden="true">◉</div>
@@ -96,7 +96,7 @@ a[href="#bank-transfer"] { display: none !important; }
         <div class="shell">
           <div class="section-heading">
             <div>
-              <p class="section-kicker">THE COLLECTION <span id="project-range">01 — 30</span></p>
+              <p class="section-kicker">THE COLLECTION <span id="project-range">01 — 31</span></p>
               <h2 id="projects-title">Roky Studio의 프로젝트</h2>
               <p>짧게 둘러보고 바로 시작하세요. 자세한 소개는 펼쳐볼 수 있어요.</p>
             </div>
@@ -110,6 +110,19 @@ a[href="#bank-transfer"] { display: none !important; }
           <p class="project-result-count" id="project-result-count" role="status" aria-live="polite" hidden></p>
 
           <div class="project-grid">
+            <article class="project-card" id="ai-atlas" data-category="도구">
+              <div class="project-art screenshot-art"><img class="project-thumbnail" src="assets/ai-atlas.png" alt="AI Atlas의 분야별 메뉴, 게임 세계관 추천과 AI 활용 가이드 목록" width="1440" height="900" loading="lazy" /></div>
+              <div class="project-content">
+                <div class="card-topline"><span class="category">AI 활용 가이드</span><span class="availability live"><i></i> 공개 사용</span></div>
+                <h3>AI Atlas</h3>
+                <p class="project-summary">12개 분야의 AI 실습과 프롬프트를 한곳에서.</p>
+                <details class="project-details"><summary><span class="more-label">상세 보기</span><span class="less-label">설명 접기</span></summary>
+                  <p class="project-description">게임, 업무, 예술, 운동, 코딩 등에서 예시를 골라 내 자료에 맞게 질문을 만들고 결과를 검토해 보세요. 복사한 프롬프트는 사용하는 AI 도구에 직접 붙여 넣습니다.</p>
+                  <ul class="feature-list" aria-label="주요 특징"><li>실습 72개</li><li>추천 코스 12개</li><li>답변 비교</li></ul>
+                </details>
+                <a class="project-link" href="ai-atlas/">AI Atlas 열기 <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
             <article class="project-card" id="robo-boxing" data-category="게임">
               <div class="project-art screenshot-art"><img class="project-thumbnail" src="robo-boxing/poster.webp" style="object-fit:cover;object-position:right center" alt="빨간 글러브를 들고 링에 오른 로봇 볼트" width="512" height="512" /></div>
               <div class="project-content">
@@ -546,6 +559,15 @@ a[href="#bank-transfer"] { display: none !important; }
             </div>
           </div>
           <div class="updates-grid" id="updates-latest">
+            <article class="update-card update-card-ai-atlas" id="ai-atlas-release">
+              <details class="update-details">
+                <summary><h3><span class="update-meta"><span class="update-project">AI Atlas</span><time datetime="2026-12-28">2026.12.28</time></span><span class="update-title">12개 분야에서 AI 활용법 실습하기 <span>v1.1.0</span></span></h3></summary>
+                <div class="update-body">
+                  <p>72개 가이드에서 나만의 프롬프트를 만들고 두 답변을 직접 비교해 보세요. 분야별 코스에서 실습을 마친 곳을 표시하면 다음 가이드로 이어집니다.</p>
+                  <a href="ai-atlas/">AI Atlas 열기</a>
+                </div>
+              </details>
+            </article>
             <article class="update-card update-card-robo-boxing" id="robo-boxing-release">
               <details class="update-details">
                 <summary><h3><span class="update-meta"><span class="update-project">로보 복싱</span><time datetime="2026-12-28">2026.12.28</time></span><span class="update-title">웹캠으로 로봇과 겨루는 60초 복싱 <span>v1.1.0</span></span></h3></summary>
@@ -564,6 +586,10 @@ a[href="#bank-transfer"] { display: none !important; }
                 </div>
               </details>
             </article>
+          </div>
+          <details class="updates-more" id="updates-more">
+            <summary><span class="more-label">더보기 <span id="updates-more-count">(30)</span></span><span class="less-label">접기</span></summary>
+            <div class="updates-grid" id="updates-older">
             <article class="update-card update-card-wish-cake" id="wish-cake-release">
               <details class="update-details">
                 <summary><h3><span class="update-meta"><span class="update-project">후~ 생일 케이크</span><time datetime="2026-12-27">2026.12.27</time></span><span class="update-title">촛불을 끄면 열리는 생일 편지 <span>v1.0.0</span></span></h3></summary>
@@ -573,10 +599,6 @@ a[href="#bank-transfer"] { display: none !important; }
                 </div>
               </details>
             </article>
-          </div>
-          <details class="updates-more" id="updates-more">
-            <summary><span class="more-label">더보기 <span id="updates-more-count">(29)</span></span><span class="less-label">접기</span></summary>
-            <div class="updates-grid" id="updates-older">
             <article class="update-card update-card-stretch-break" id="stretch-break-release">
               <details class="update-details">
                 <summary><h3><span class="update-meta"><span class="update-project">기지개</span><time datetime="2026-12-27">2026.12.27</time></span><span class="update-title">책상 앞에서 가볍게, 1분 의자 스트레칭 <span>v1.0.0</span></span></h3></summary>
@@ -843,7 +865,7 @@ a[href="#bank-transfer"] { display: none !important; }
             <input type="hidden" name="_url" value="https://mcroky.github.io/roky-studio/" />
             <div class="feedback-honeypot" aria-hidden="true"><label for="feedback-website">웹사이트</label><input id="feedback-website" name="_honey" type="text" tabindex="-1" autocomplete="off" /></div>
             <label for="feedback-project">어떤 프로젝트에 대한 의견인가요?</label>
-            <select id="feedback-project" name="project" required><option value="" disabled selected>프로젝트를 선택해 주세요</option><option value="로보 복싱">로보 복싱</option><option value="더스트라인">더스트라인</option><option value="후~ 생일 케이크">후~ 생일 케이크</option><option value="기지개">기지개</option><option value="분신 알바">분신 알바</option><option value="로키 게임 제작 스튜디오">로키 게임 제작 스튜디오</option><option value="감정 없는 세상">감정 없는 세상</option><option value="똥마고치">똥마고치</option><option value="항문관리 박사">항문관리 박사</option><option value="항문 가드">항문 가드</option><option value="손짓 앨범">손짓 앨범</option><option value="별편지 사진관">별편지 사진관</option><option value="별편지 마을">별편지 마을</option><option value="받은 파일 정리기">받은 파일 정리기</option><option value="AI 활용 가이드">AI 활용 가이드 · GPT·Codex</option><option value="냉장고 두 끼">냉장고 두 끼</option><option value="나갈때">나갈때</option><option value="지렁이로 살기">지렁이로 살기</option><option value="감정지도">감정지도</option><option value="어디서 만들었지?">어디서 만들었지?</option><option value="로키의 음악일기">로키의 음악일기</option><option value="오늘의 퍼즐">오늘의 퍼즐</option><option value="작은정원">작은정원</option><option value="로키 워킷">로키 워킷</option><option value="용사월드">용사월드</option><option value="내일은 탁구왕">내일은 탁구왕</option><option value="스트레스 브레이크">스트레스 브레이크</option><option value="우리 동네 런닝 코스">우리 동네 런닝 코스</option><option value="코트러시">코트러시 · COURT RUSH</option><option value="함께교회">함께교회</option><option value="Roky Studio 홈페이지">Roky Studio 홈페이지</option><option value="기타">기타</option></select>
+            <select id="feedback-project" name="project" required><option value="" disabled selected>프로젝트를 선택해 주세요</option><option value="AI Atlas">AI Atlas</option><option value="로보 복싱">로보 복싱</option><option value="더스트라인">더스트라인</option><option value="후~ 생일 케이크">후~ 생일 케이크</option><option value="기지개">기지개</option><option value="분신 알바">분신 알바</option><option value="로키 게임 제작 스튜디오">로키 게임 제작 스튜디오</option><option value="감정 없는 세상">감정 없는 세상</option><option value="똥마고치">똥마고치</option><option value="항문관리 박사">항문관리 박사</option><option value="항문 가드">항문 가드</option><option value="손짓 앨범">손짓 앨범</option><option value="별편지 사진관">별편지 사진관</option><option value="별편지 마을">별편지 마을</option><option value="받은 파일 정리기">받은 파일 정리기</option><option value="AI 활용 가이드">AI 활용 가이드 · GPT·Codex</option><option value="냉장고 두 끼">냉장고 두 끼</option><option value="나갈때">나갈때</option><option value="지렁이로 살기">지렁이로 살기</option><option value="감정지도">감정지도</option><option value="어디서 만들었지?">어디서 만들었지?</option><option value="로키의 음악일기">로키의 음악일기</option><option value="오늘의 퍼즐">오늘의 퍼즐</option><option value="작은정원">작은정원</option><option value="로키 워킷">로키 워킷</option><option value="용사월드">용사월드</option><option value="내일은 탁구왕">내일은 탁구왕</option><option value="스트레스 브레이크">스트레스 브레이크</option><option value="우리 동네 런닝 코스">우리 동네 런닝 코스</option><option value="코트러시">코트러시 · COURT RUSH</option><option value="함께교회">함께교회</option><option value="Roky Studio 홈페이지">Roky Studio 홈페이지</option><option value="기타">기타</option></select>
             <div class="feedback-fields"><div><label for="feedback-name">이름 <span>선택</span></label><input id="feedback-name" name="name" type="text" maxlength="60" placeholder="어떻게 불러드릴까요?" autocomplete="name" /></div><div><label for="feedback-email">답장 받을 이메일 <span>선택</span></label><input id="feedback-email" name="email" type="email" maxlength="120" placeholder="답장을 원할 때만 입력" autocomplete="email" /></div></div>
             <label for="feedback-message">의견</label>
             <textarea id="feedback-message" name="message" rows="6" minlength="10" maxlength="2000" placeholder="프로젝트를 사용하며 느낀 점이나 아이디어를 적어주세요." required></textarea>
