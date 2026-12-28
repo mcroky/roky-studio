@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fff0d5">
+<meta name="description" content="두 주먹으로 로봇과 겨루는 1인칭 복싱. 웹캠, 키보드 또는 터치로 60초 승부에 도전하세요.">
+<meta name="version" content="1.1.0">
+<meta property="og:title" content="로보 복싱 · ROBO BOXING">
+<meta property="og:description" content="웹캠으로 펀치와 가드, 회피를 직접 해 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://mcroky.github.io/roky-studio/robo-boxing/poster.webp">
+<meta property="og:image:alt" content="빨간 글러브를 들고 도전하는 로봇 볼트">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
+<title>로보 복싱 · ROBO BOXING</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css?v=5c61d5f816ad">
+</head>
+<body data-page="home">
+<div id="app">
+  <header>
+    <a id="studio" href="https://mcroky.github.io/roky-studio/" target="_blank" rel="noopener noreferrer" data-a="studio"><i data-icon="ArrowLeft"></i><span>Roky Studio</span></a>
+    <nav>
+      <button class="icon language" id="language" data-a="language"><i data-icon="Globe"></i><b id="langCode">KO</b></button>
+      <button class="icon" id="audio" data-a="mute"><i data-icon="Volume2"></i></button>
+      <button class="icon" id="full" data-a="fullscreen"><i data-icon="Maximize"></i></button>
+      <button class="icon" id="settings" data-a="settings"><i data-icon="Settings"></i></button>
+      <button class="icon" id="pause" data-a="pause" hidden><i data-icon="Pause"></i></button>
+    </nav>
+  </header>
+  <main>
+    <section id="home" aria-labelledby="logo">
+      <div class="art" aria-hidden="true"></div>
+      <div class="start">
+        <h1 id="logo" aria-label="Robo Boxing"></h1>
+        <div class="strap"><span data-t="tag"></span></div>
+        <div class="actions">
+          <button class="rival" id="selectBot" aria-haspopup="dialog">
+            <i data-icon="Bot"></i><span data-t="rival"></span><strong id="opponent"></strong>
+            <span id="rank"></span><i data-icon="ChevronDown"></i>
+          </button>
+          <button class="ticket primary" id="cameraStart"><i data-icon="Video"></i><span data-t="cameraStart"></span><i data-icon="ChevronsRight"></i></button>
+          <button class="ticket" id="manualStart"><i data-icon="Gamepad2"></i><span data-t="manualStart"></span><i data-icon="ChevronsRight"></i></button>
+        </div>
+        <div class="textLinks">
+          <button data-open="how"><i data-icon="CircleHelp"></i><span data-t="how"></span></button>
+          <button data-open="history"><i data-icon="Trophy"></i><span data-t="record"></span></button>
+        </div>
+      </div>
+      <button class="version" data-open="about" data-a="about">v1.1.0</button>
+    </section>
+    <section id="ring" tabindex="-1" hidden data-a="match">
+      <div id="stands" aria-hidden="true"></div>
+      <div id="ropes" aria-hidden="true"></div>
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <canvas id="hits" aria-hidden="true"></canvas>
+      <div id="hud">
+        <div class="corner blue">
+          <div class="playerName"><span data-t="you"></span><b id="playerHealth">100</b></div>
+          <div class="gauge"><div id="life" role="meter" aria-valuemin="0" aria-valuemax="100" data-a="yourHP"></div></div>
+          <div class="energy"><i data-icon="Zap"></i><div><b id="energy" role="meter" aria-valuemin="0" aria-valuemax="100" data-a="stamina"></b></div></div>
+        </div>
+        <div id="clock"><em id="fightType">TIME</em><strong id="timer">60</strong></div>
+        <div class="corner red">
+          <div class="playerName"><span id="name">BOLT</span><b id="botHealth">100</b></div>
+          <div class="gauge"><div id="botLife" role="meter" aria-valuemin="0" aria-valuemax="100" data-a="botHP"></div></div>
+          <div id="combo" hidden><strong id="chain">2</strong> <em>COMBO</em></div>
+        </div>
+      </div>
+      <div id="mission" hidden><b></b><span></span></div>
+      <div id="advice" hidden><i data-icon="TriangleAlert"></i><span></span><b></b></div>
+      <div id="announce" role="status" aria-live="polite" hidden></div>
+      <div id="burst" hidden></div>
+      <div id="statusText" role="status" hidden></div>
+      <div id="deck">
+        <div class="punches">
+          <button data-action="jab"><kbd>A</kbd><span data-t="jab"></span></button>
+          <button data-action="guard"><i data-icon="Shield"></i><span data-t="guard"></span><kbd>SPACE</kbd></button>
+          <button data-action="cross"><span data-t="cross"></span><kbd>D</kbd></button>
+        </div>
+        <div class="dodges">
+          <button data-action="left" data-a="leanL"><i data-icon="MoveLeft"></i><span data-t="dodge"></span></button>
+          <button data-action="right" data-a="leanR"><span data-t="dodge"></span><i data-icon="MoveRight"></i></button>
+        </div>
+      </div>
+    </section>
+    <section id="setup" hidden aria-labelledby="setupTitle">
+      <div class="setupCard">
+        <div class="setupSide">
+          <h2 id="setupTitle" data-t="setup"></h2>
+          <p data-t="space"></p>
+          <div class="instruction">
+            <div class="figure ready"></div>
+            <span data-t="stance"></span>
+          </div>
+          <p class="privacy"><i data-icon="ShieldCheck"></i><span data-t="privacy"></span></p>
+        </div>
+        <div id="lensSpace"></div>
+        <div class="setupButtons">
+          <button class="plain" data-home><i data-icon="ArrowLeft"></i><span data-t="home"></span></button>
+          <button class="compact" id="retry" hidden><i data-icon="RefreshCw"></i><span data-t="retry"></span></button>
+          <button class="compact" id="switch"><i data-icon="Gamepad2"></i><span data-t="switch"></span></button>
+        </div>
+      </div>
+    </section>
+    <div id="lens" hidden>
+      <div class="feed">
+        <video muted playsinline disablepictureinpicture></video>
+        <canvas id="skeleton" aria-hidden="true"></canvas>
+        <i id="missing" data-icon="VideoOff"></i>
+        <div class="reticle"></div>
+        <button id="hideCam" data-a="preview"><i data-icon="EyeOff"></i></button>
+      </div>
+      <p id="signal" role="status"></p>
+      <div id="track"><b></b></div>
+    </div>
+    <button class="icon" id="showCam" data-a="preview" hidden><i data-icon="Eye"></i></button>
+    <section id="pauseScreen" class="shade" aria-labelledby="pauseTitle" hidden>
+      <div class="paper card">
+        <div class="stars" aria-hidden="true">★ ★ ★</div>
+        <h2 id="pauseTitle" data-t="paused"></h2>
+        <p id="pauseNote"></p>
+        <button class="ticket primary" id="resume"><i data-icon="Play"></i><span data-t="resume"></span></button>
+        <button class="ticket" id="changeMode"><i data-icon="Gamepad2"></i><span></span></button>
+        <div class="textLinks">
+          <button data-open="how"><i data-icon="CircleHelp"></i><span data-t="how"></span></button>
+          <button data-home><i data-icon="House"></i><span data-t="exit"></span></button>
+        </div>
+      </div>
+    </section>
+    <section id="result" class="shade" aria-labelledby="verdict" hidden>
+      <div class="paper card score">
+        <div class="stars" aria-hidden="true">★ ★ ★</div>
+        <h2 id="verdict"></h2>
+        <div id="reason"></div>
+        <div class="totals">
+          <div><b id="hitCount"></b><span data-t="hits"></span></div>
+          <div><b id="highCombo"></b><span data-t="maxCombo"></span></div>
+          <div><b id="counterCount"></b><span data-t="counter"></span></div>
+        </div>
+        <div id="report">
+          <div><span data-t="accuracy"></span><strong id="accuracy"></strong><small id="attempts"></small><div><b></b></div></div>
+          <div><span data-t="defense"></span><strong id="defense"></strong><small id="stops"></small><div><b></b></div></div>
+        </div>
+        <div id="goals" hidden></div>
+        <p id="cheer"></p>
+        <button class="ticket primary" id="again"><i data-icon="RotateCcw"></i><span data-t="again"></span></button>
+        <button class="plain" data-home><i data-icon="House"></i><span data-t="home"></span></button>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog id="panel" class="paper" aria-labelledby="panelName">
+  <div class="panelTop"><h2 id="panelName"></h2><button id="close" class="icon" data-a="close" autofocus><i data-icon="X"></i></button></div>
+  <div id="contents"></div>
+</dialog>
+<template id="more">
+  <footer>
+    <a href="https://mcroky.github.io/roky-studio/#feedback" target="_blank" rel="noopener noreferrer" data-t="feedback"></a>
+    <a href="https://x.com/loki60542" target="_blank" rel="me noopener noreferrer">X</a>
+    <a href="https://www.threads.com/@loki60542" target="_blank" rel="me noopener noreferrer">Threads</a>
+    <a href="https://litt.ly/roky.studio" target="_blank" rel="noopener noreferrer" data-t="ebooks"></a>
+    <button data-open="about" data-t="about"></button>
+  </footer>
+</template>
+<div class="toast" hidden role="status"></div>
+<noscript>JavaScript가 필요합니다. Please enable JavaScript.</noscript>
+<script src="app.js?v=4d7abedad883"></script>
+</body>
+</html>
