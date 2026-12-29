@@ -815,3 +815,135 @@ html:lang(en) .brand b{font-weight:400;letter-spacing:-.02em}
   .preview-photo.group-photo:has(img:nth-child(3)) img:first-child{grid-column:span 2}
   .preview-photo.group-photo img{min-height:0}
 }
+
+/* Special editions. Use the same source panel on desktop and touch. */
+.roky-entry,.roky-modes button,.roky-identity,.roky-actions,.roky-downloads{display:flex;align-items:center}
+.roky-entry{width:100%;margin:0 0 13px;gap:13px;padding:6px 13px;text-align:left;flex-wrap:nowrap;
+  border-radius:15px;color:#4b1630;border:1px solid #f0c9ca;
+  background:linear-gradient(106deg,#fff3e6 0,#ffedef 54%,#fff5f2 100%)}
+.roky-entry:hover{border-color:#b35b71;background:#ffe7e6}
+.roky-entry b,.roky-entry small{display:block}
+.roky-entry b{font-size:14px;font-weight:800}
+.roky-entry small{font-size:12px;color:#76425a;font-weight:560}
+.roky-entry>.ico{margin-left:auto}
+.roky-mark{display:flex;align-items:center;gap:4px;flex:none}
+.roky-mark img,.roky-modes img{object-fit:contain;flex:none}
+.roky-mark img+img{margin-left:-4px}
+.source .samples:has(+.roky-entry){margin-bottom:12px}
+.preview-photo img:is(.roky,[class^=roky-]),.portrait.full-cover img{object-fit:contain;object-position:center;background:#f6e9ed}
+.preview-photo img.roky,.preview-photo:hover img.roky{transform:none;object-position:center!important;background:#231a2a}
+.dialog.roky-dialog{width:min(866px,calc(100% - 32px));padding:20px 26px 18px}
+.dialog.roky-dialog .modal-head{margin-bottom:10px}
+.roky-modes,.roky-tracks,.roky-tiles,.roky-split{display:grid;min-width:0}
+.roky-modes{grid-template-columns:repeat(2,minmax(0,1fr));padding:4px;background:#f2eff4;border-radius:17px;gap:5px;margin-bottom:16px}
+.roky-modes button{font-size:15px;font-weight:700;line-height:1.3;justify-content:center;gap:12px;padding:5px 7px;color:#625b6a;border:1px solid transparent;border-radius:13px}
+.roky-modes button:hover{background:#faf9fb}
+.roky-modes button[aria-pressed=true]{background:white;color:#561736;border-color:#914459;box-shadow:0 1px 4px #32142b1c}
+.roky-split{grid-template-columns:minmax(0,27%) 1fr;gap:24px;align-items:start}
+.roky-identity{flex-direction:column;gap:13px;text-align:center;min-width:0}
+.roky-cover{display:block;width:100%;border-radius:13px;background:#301321;box-shadow:0 1px 2px #34162b24,0 5px 14px #41122f10}
+.roky-cover img{width:100%;height:auto;object-fit:contain}
+.roky-cover:not(.roky-star){padding:6px}
+.roky-cover:not(.roky-star):hover{box-shadow:0 0 0 3px #ffb6be}
+.roky-star{aspect-ratio:4/5;display:flex;align-items:center;
+  background:radial-gradient(circle at center,#fff9ef 20%,#ffedee 74%,#f8d9e5)}
+.roky-star img{width:94%;margin:0 auto;filter:drop-shadow(0 4px 2px #4d0a1c1a)}
+.roky-title h3{font-size:21px;font-weight:850}
+.roky-title p{font-size:13px;line-height:1.55;margin:6px 0 0}
+.roky-title .btn{margin:4px auto 0;color:#722c4a}
+.roky-options{min-width:0}
+.roky-tracks{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.roky-tracks .btn.choice{padding:6px 4px;min-height:41px;line-height:1.25}
+.roky-tiles{margin-top:11px;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--lilac);border-radius:17px;padding:11px;gap:7px}
+.roky-tiles button{position:relative;border-radius:10px;aspect-ratio:1}
+.roky-tiles canvas{width:100%;height:auto;filter:drop-shadow(0 2px 1px #3e286428)}
+.roky-tiles button:hover{background:#ffffff96;transform:translateY(-2px)}
+.roky-actions{gap:10px;margin:15px 0 0;padding-top:15px;border-top:1px solid var(--line)}
+.roky-actions .btn{min-height:48px}
+.roky-actions .ink{margin-right:auto}
+.dialog #roky-hint{text-align:right;margin-top:7px;font-size:12px}
+.roky-full.dialog{width:min(720px,calc(100% - 24px));padding:19px}
+.roky-full .modal-head{margin-bottom:9px}
+.original-photo{margin:0;text-align:center;font-size:13px;color:#5f5962}
+.original-photo img{width:auto;margin:auto;height:auto;max-height:max(170px,calc(90dvh - 163px));max-width:100%;object-fit:contain}
+.original-photo figcaption{padding-top:10px;display:flex;align-items:center;justify-content:center;gap:8px 20px;flex-wrap:wrap}
+.original-photo a{min-height:40px;font-size:13px;text-decoration:none}
+.roky-downloads .btn{flex:1}
+.roky-large .editor-bg canvas{height:auto;cursor:default;touch-action:auto}
+.roky-downloads{gap:9px;margin-top:16px}
+.roky-current{text-align:center;font-size:17px;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
+.editor .editor-bg canvas[role=img]{cursor:default;touch-action:auto}
+.edit-form .locked-poster{margin:7px 0;padding:11px 12px;font-size:13px;line-height:1.55}
+.edit-form:has(.locked-poster) .toggles{grid-template-columns:1fr 1fr}
+@media(min-width:1091px){
+  .workspace .samples{margin-top:10px}
+  .source .samples:has(+.roky-entry){margin-bottom:9px}
+  .workspace .roky-entry{margin-bottom:11px}
+  .workspace .setting+.setting{margin-top:clamp(10px,calc(5vh - 28px),17px)}
+  .workspace .preview-photo{height:clamp(105px,calc(34vh - 151px),185px)}
+}
+/* Short laptops need all three rows in view, independently of the
+   number of controls or the length of text in the photo column. */
+@media(min-width:1091px) and (max-height:888px){
+  .workspace .stage{align-self:start;min-height:calc(100dvh - clamp(90px,16vh - 24px,118px))}
+}
+@media(min-width:1091px) and (max-height:760px){
+  .workspace .roky-entry{padding-block:4px;margin-bottom:7px}
+  .workspace .roky-mark img{height:38px;width:auto}
+  .workspace .preview-photo{height:clamp(96px,41vh - 200px,112px)}
+}
+@media(max-height:820px) and (min-width:735px){
+  .dialog.roky-dialog{width:min(775px,calc(100% - 28px));padding:15px 21px}
+  .roky-modes{margin-bottom:12px}
+  .roky-tiles{margin-top:8px;gap:4px;padding:9px}
+  .roky-identity{gap:10px}
+  .roky-actions{margin-top:12px;padding-top:11px}
+}
+@media(max-width:900px){
+  .roky-entry{margin:1px auto 0;flex-basis:100%;grid-column:1/-1;justify-content:flex-start;gap:12px;padding:5px 12px}
+  .roky-entry>span+span{display:flex;align-items:center;gap:9px;flex-wrap:wrap;row-gap:0}
+  .roky-mark img{height:38px;width:auto}
+  .roky-entry b{font-size:13px}
+  .source .samples:has(+.roky-entry){margin-bottom:0}
+}
+@media(max-width:734px){
+  .dialog.roky-dialog{width:calc(100% - 18px);max-height:96dvh;padding:14px 15px max(14px,env(safe-area-inset-bottom));border-radius:21px}
+  .dialog.roky-dialog .modal-head{margin-bottom:5px}
+  .roky-dialog .modal-head h2{font-size:19px}
+  .roky-modes{margin-bottom:12px}
+  .roky-modes button{padding:4px 3px;gap:7px;font-size:13px}
+  .roky-modes img{width:27px;height:34px}
+  .roky-split{grid-template-columns:1fr;gap:11px}
+  .roky-identity{flex-direction:row;text-align:left;gap:14px;justify-content:flex-start}
+  .roky-cover{width:82px;flex:none}
+  .roky-cover:not(.roky-star){padding:3px;border-radius:7px}
+  .roky-title{flex:1}
+  .roky-title p{font-size:12.5px;line-height:1.55;margin:3px 0}
+  .roky-title h3{font-size:17px}
+  .roky-title .btn{font-size:12px;min-height:31px;margin:0}
+  .roky-tracks{gap:5px}
+  .roky-tracks .btn.choice{font-size:12.5px;min-height:41px}
+  .roky-tiles{padding:7px;gap:4px;margin-top:8px}
+  .roky-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px;padding-top:11px}
+  .roky-actions .ink{grid-column:1/-1;margin:0}
+  .roky-actions .btn{min-height:45px;font-size:13px;padding:7px 5px;gap:4px}
+  .roky-dialog .helper#roky-hint{text-align:center;line-height:1.44}
+}
+@media(max-width:380px){
+  .roky-entry{padding:5px 9px;gap:8px}
+  .roky-entry small{display:none}
+  .roky-modes button,.roky-tracks .btn.choice{font-size:12px}
+  .roky-title p{font-size:12px}
+  .roky-split{gap:7px}
+  .roky-cover{width:65px}
+  .roky-modes{margin-bottom:7px}
+  .roky-actions .btn{font-size:12.5px}
+  .roky-actions .btn:not(.ink) svg{display:none}
+  .dialog.roky-dialog{padding-inline:12px}
+}
+@media(min-width:475px) and (max-width:734px){
+  .roky-tiles{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+  .roky-tiles button:hover{transform:none}
+}
