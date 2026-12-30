@@ -11,6 +11,22 @@
   font-style: normal;
   font-display: swap;
   font-weight: 100 900;
+  src: url(font/noto-sans-kr-101-wght-normal.woff2?v=42fdd16baa93) format('woff2-variations');
+  unicode-range: U+3b1,U+2466,U+25a1,U+25a3,U+261c,U+3008-3009,U+305b,U+305d,U+3069,U+30a7,U+30ba,U+30cf,U+30ef,U+3151,U+3157,U+4e4b,U+4e5f,U+4e8c,U+4eca,U+4ed6,U+4f5b,U+50cf,U+5149,U+5165,U+5171,U+5229,U+529b,U+5316,U+539f,U+53f2,U+571f,U+5728,U+58eb,U+591c,U+5b78,U+5c11,U+5c55,U+5ddd,U+5e02,U+5fb7,U+60c5,U+610f,U+611f,U+6625,U+66f8,U+6797,U+679c,U+682a,U+6d2a,U+706b,U+7406,U+767b,U+76f8,U+77e5,U+7acb,U+898b,U+8a69,U+8def,U+8fd1,U+901a,U+90e8,U+91cd,U+975e,U+ae14,U+ae6c,U+aec0,U+afc7,U+afc9,U+b01c,U+b028,U+b308,U+b311,U+b314,U+b31c,U+b524,U+b560,U+b764,U+b920,U+b9e3,U+bd48,U+be7d,U+c0db,U+c231,U+c270,U+c2e3,U+c37d,U+c3ed,U+c530,U+c6a5,U+c6dc,U+c7a4,U+c954,U+c974,U+d000,U+d565,U+d667,U+d6c5,U+d79d,U+ff1e;
+}
+@font-face {
+  font-family: 'Noto Sans KR Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(font/noto-sans-kr-104-wght-normal.woff2?v=00386be02444) format('woff2-variations');
+  unicode-range: U+2161,U+2228,U+2299,U+2464,U+2517,U+2640,U+3042,U+304a,U+3053,U+3061,U+307f,U+3082,U+308c,U+3092,U+30a8,U+30ab,U+30ad,U+30b0,U+30b3,U+30b7,U+30c1,U+30c6,U+30c9,U+30d5,U+30d7,U+30de,U+30e0-30e1,U+30ec-30ed,U+4e0b,U+4e0d,U+4ee3,U+53f0,U+548c,U+5b89,U+5bb6,U+5c0f,U+611b,U+6771,U+6aa2,U+6bcd,U+6c34,U+6cd5,U+6d77,U+767d,U+795e,U+8ecd,U+9999,U+9ad8,U+ac07,U+ac1a,U+ac40,U+ad0c,U+ad88,U+ada4,U+ae01,U+ae65,U+aebd,U+aec4,U+afe8,U+b139,U+b205,U+b383,U+b38c,U+b42c,U+b461,U+b55c,U+b78f,U+b8fb,U+b9f7,U+bafc,U+bc99,U+bed8,U+bfcd,U+c0bf,U+c0f9,U+c167,U+c204,U+c20f,U+c22f,U+c258,U+c298,U+c2bc,U+c388,U+c501,U+c50c,U+c5b9,U+c5ce,U+c641,U+c648,U+c73d,U+ca50,U+ca61,U+cc4c,U+ceac,U+d0d4,U+d5f7,U+d6d7,U+ff1a;
+}
+@font-face {
+  font-family: 'Noto Sans KR Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
   src: url(font/noto-sans-kr-105-wght-normal.woff2?v=77b99af17900) format('woff2-variations');
   unicode-range: U+2103,U+2463,U+25c6,U+25cb,U+266c,U+3001,U+300a,U+3046,U+304c-304d,U+304f,U+3055,U+3059,U+3063,U+3066-3068,U+306f,U+3089,U+30b8,U+30bf,U+314f,U+4e0a,U+570b,U+5730,U+5916,U+5929,U+5c71,U+5e74,U+5fc3,U+601d,U+6027,U+63d0,U+6709,U+6734,U+751f,U+7684,U+82f1,U+9053,U+91d1,U+97f3,U+ac2f,U+ac4d,U+adc4,U+ade4,U+ae41,U+ae4d-ae4e,U+aed1,U+afb9,U+b0e0,U+b299,U+b365,U+b46c,U+b480,U+b4c8,U+b7b4,U+b819,U+b918,U+baab,U+bab9,U+be8f,U+bed7,U+c0ec,U+c19f,U+c1a5,U+c3d9,U+c464,U+c53d,U+c553,U+c570,U+c5cc,U+c633,U+c6a4,U+c7a3,U+c7a6,U+c886,U+c9d9-c9da,U+c9ec,U+ca0c,U+cc21,U+cd1b,U+cd78,U+cdc4,U+cef8,U+cfe4,U+d0a5,U+d0b5,U+d0ec,U+d15d,U+d188,U+d23c,U+d2ac,U+d729,U+d79b,U+ff01,U+ff08-ff09,U+ff5c;
 }
@@ -594,4 +610,79 @@ h2{font-weight:950;font-size:clamp(24px,3.1vw,39px);line-height:1.24;letter-spac
 }
 @media(hover:hover){
  .option:hover,.tab:hover{outline:2px solid var(--red);outline-offset:2px}
+}
+
+/* A six-card lineup with the title route in fight order. */
+#panel:has(.roster){width:min(95vw,630px)}
+.modes{margin:0 0 13px;grid-template-columns:1.25fr 1fr .9fr}
+.modes .tab{font-size:clamp(13px,2.7vw,16px);padding:3px;font-weight:850}
+.bracket{display:grid;grid-template-columns:repeat(6,1fr);font:italic 900 11px Inter,sans-serif;gap:3px;margin:12px 0;letter-spacing:-.03em}
+.bracket span{padding:7px 0;text-align:center;background:#d7c2a5;color:#4b3928;transform:skew(-6deg)}
+.bracket .current{color:white;background:#c92c1a}
+.bracket .won{color:#fff4cc;background:#135446}
+.picker.roster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.roster .bot{flex-direction:column;gap:6px;padding:10px 7px;text-align:center;justify-content:flex-start}
+.roster .portrait{flex:0 0 auto;width:58px}
+.roster .bot strong{font-size:17px}
+.roster .bot em{margin-left:6px;font-size:12px}
+#contents .roster .bot small{font-size:12px}
+#contents .belt{font-size:16px;font-weight:860;margin-bottom:12px}
+#moveStats{font-size:14px;font-weight:790;line-height:1.35}
+#result .score{gap:clamp(7px,1.32dvh,13px)}
+#again{font-size:clamp(14px,5cqw,18px)}
+@media(max-width:480px){
+ .bracket{grid-template-columns:repeat(3,1fr);font-size:12px}
+ #contents:has(.roster){padding:10px}
+ .picker.roster{gap:5px}
+ .roster .portrait{width:44px}
+ .roster .bot{padding:6px 4px;gap:3px}
+ .roster .bot strong{font-size:15px}
+ .roster .bot em{margin-left:4px;font-size:11px}
+ #moveStats{font-size:12px}
+}
+@media(max-height:585px) and (orientation:landscape) {
+ #result .score{gap:3px 10px}
+ #moveStats{grid-column:1/-1;font-size:12px}
+ #again{font-size:14px}
+}
+@media(min-width:530px){
+ .roster .bot{flex-direction:row;text-align:left;gap:8px;padding:11px 9px}
+}
+/* Put power punches directly above their corresponding hand. */
+#deck{width:min(96vw,790px);display:grid;grid-template-columns:1fr min(61vw,478px) 1fr;gap:7px;align-items:stretch}
+#deck .dodges{display:contents}
+#deck .punches,#deck .specials{grid-column:2;grid-row:2;display:grid;gap:6px;grid-template-columns:1fr 1.24fr 1fr}
+#deck .specials{grid-row:1}
+#deck .specials button{background:#302339ee;border-color:#ffb676;color:#ffd395}
+#deck .specials button.pulse,#deck .specials button.pressed{background:#cd4516;color:white}
+#deck button.tired:not(.pulse){opacity:.67}
+#deck button{padding:.15em .23em;min-height:clamp(46px,6dvh,60px)}
+#deck .dodges button{grid-row:1/3;align-self:stretch;flex-direction:column;min-height:44px;background:#0c1422ce}
+#deck .dodges [data-action=left]{grid-column:1}
+#deck .dodges [data-action=right]{grid-column:3}
+#deck .dodges button.pulse{background:#1461b8}
+#statusText{bottom:calc(var(--safeBottom) + clamp(118px,15dvh,159px))}
+@media(max-width:600px){
+ #deck{grid-template-columns:1fr calc(96vw - 99px) 1fr;gap:5px;font-size:clamp(12px,3.45vw,16px)}
+ #deck .punches,#deck .specials{gap:4px;grid-template-columns:1fr 1.33fr 1fr}
+ #deck .dodges span,#deck [data-action=guard] svg{display:none}
+ #deck .dodges svg{width:20px;height:20px}
+ #deck button{min-height:clamp(46px,6.65dvh,63px);padding:0}
+}
+@media(orientation:landscape) and (max-height:500px){
+ #deck{width:min(98vw,805px);grid-template-columns:.8fr 1fr 1fr 1.22fr 1.22fr 1fr 1fr .8fr;gap:4px;font-size:clamp(11px,2vw,15px)}
+ #deck .dodges button,#deck button{grid-row:1;min-height:45px;min-width:44px}
+ #deck .punches,#deck .specials{display:contents}
+ #deck [data-action=hookL]{grid-column:2}
+ #deck [data-action=jab]{grid-column:3}
+ #deck [data-action=guard]{grid-column:4}
+ #deck [data-action=upperR]{grid-column:5}
+ #deck [data-action=cross]{grid-column:6}
+ #deck [data-action=hookR]{grid-column:7}
+ #deck .dodges [data-action=right]{grid-column:8}
+ #deck .dodges span{display:none}
+ #statusText{bottom:65px}
+}
+@media(orientation:portrait){
+ [data-source=cam] #statusText{bottom:calc(var(--safeBottom) + 1px)}
 }

@@ -1,4 +1,4 @@
-로보 복싱 · Robo Boxing · 1.1.0 · Roky Studio
+로보 복싱 · Robo Boxing · 1.2.0 · Roky Studio
 
 Original game, character rig, gloves, procedural sound effects and UI.
 Poster, stadium and instruction art generated with OpenAI ImageGen.

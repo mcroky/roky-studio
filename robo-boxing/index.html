@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff0d5">
-<meta name="description" content="두 주먹으로 로봇과 겨루는 1인칭 복싱. 웹캠, 키보드 또는 터치로 60초 승부에 도전하세요.">
-<meta name="version" content="1.1.0">
+<meta name="description" content="로봇 6대와 겨루는 챔피언 로드. 훅으로 가드를 깨고 어퍼컷으로 반격하세요. 웹캠, 키보드 또는 터치로 60초 승부에 도전하세요.">
+<meta name="version" content="1.2.0">
 <meta property="og:title" content="로보 복싱 · ROBO BOXING">
 <meta property="og:description" content="웹캠으로 펀치와 가드, 회피를 직접 해 보세요.">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <title>로보 복싱 · ROBO BOXING</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=5c61d5f816ad">
+<link rel="stylesheet" href="style.css?v=29a2c616bbc5">
 </head>
 <body data-page="home">
 <div id="app">
@@ -47,7 +47,7 @@
           <button data-open="history"><i data-icon="Trophy"></i><span data-t="record"></span></button>
         </div>
       </div>
-      <button class="version" data-open="about" data-a="about">v1.1.0</button>
+      <button class="version" data-open="about" data-a="about">v1.2.0</button>
     </section>
     <section id="ring" tabindex="-1" hidden data-a="match">
       <div id="stands" aria-hidden="true"></div>
@@ -77,6 +77,11 @@
           <button data-action="jab"><kbd>A</kbd><span data-t="jab"></span></button>
           <button data-action="guard"><i data-icon="Shield"></i><span data-t="guard"></span><kbd>SPACE</kbd></button>
           <button data-action="cross"><span data-t="cross"></span><kbd>D</kbd></button>
+        </div>
+        <div class="specials">
+          <button data-action="hookL" data-a="leftHook"><kbd>Z</kbd><span data-t="hook"></span></button>
+          <button data-action="upperR" data-a="upper"><kbd>X</kbd><span data-t="upper"></span></button>
+          <button data-action="hookR" data-a="rightHook"><span data-t="hook"></span><kbd>C</kbd></button>
         </div>
         <div class="dodges">
           <button data-action="left" data-a="leanL"><i data-icon="MoveLeft"></i><span data-t="dodge"></span></button>
@@ -142,6 +147,7 @@
           <div><span data-t="accuracy"></span><strong id="accuracy"></strong><small id="attempts"></small><div><b></b></div></div>
           <div><span data-t="defense"></span><strong id="defense"></strong><small id="stops"></small><div><b></b></div></div>
         </div>
+        <div id="moveStats"></div>
         <div id="goals" hidden></div>
         <p id="cheer"></p>
         <button class="ticket primary" id="again"><i data-icon="RotateCcw"></i><span data-t="again"></span></button>
@@ -165,6 +171,6 @@
 </template>
 <div class="toast" hidden role="status"></div>
 <noscript>JavaScript가 필요합니다. Please enable JavaScript.</noscript>
-<script src="app.js?v=4d7abedad883"></script>
+<script src="app.js?v=5fa36be4a093"></script>
 </body>
 </html>
