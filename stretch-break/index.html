@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fafaf5">
-<meta name="description" content="책상 앞에서 가볍게 따라 하는 다섯 가지 의자 스트레칭. 내 기기에서 자세를 인식해 유지 시간을 세어 줘요.">
+<meta name="description" content="책상 앞에서 가볍게 따라 하는 열 가지 의자 스트레칭. 내 기기에서 자세를 인식해 유지 시간을 세어 줘요.">
 <meta property="og:title" content="기지개 · 의자 스트레칭">
-<meta property="og:description" content="다섯 동작 중 원하는 것만 골라 웹캠이나 타이머로 가볍게 몸을 풀어요.">
+<meta property="og:description" content="목과 팔, 옆구리 등 열 동작 중 원하는 것만 골라 웹캠이나 타이머로 가볍게 몸을 풀어요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mcroky.github.io/roky-studio/stretch-break/">
 <meta property="og:image" content="https://mcroky.github.io/roky-studio/stretch-break/preview.jpg">
 <meta property="og:image:alt" content="햇살이 들어오는 창가에서 의자에 앉아 두 팔을 뻗는 모습">
-<meta name="version" content="1.0.0">
+<meta name="version" content="1.1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob:; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <title>기지개 · 의자 스트레칭</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=79b9574868b4">
+<link rel="stylesheet" href="style.css?v=5367509b31c1">
 </head>
 <body>
 <header class="topbar">
@@ -44,6 +44,10 @@
     <div>
       <div class="title-row"><h1 data-t="title">의자 스트레칭</h1><div id="length" role="group"><button data-min="1"></button><button data-min="2"></button></div></div>
       <p data-t="subtitle"></p>
+      <div class="course-row">
+        <div id="courses" role="group"></div>
+        <button id="edit" class="simple" aria-haspopup="dialog"><span data-i="edit"></span><span data-t="edit"></span></button>
+      </div>
     </div>
   </div>
   <section id="guide">
@@ -69,7 +73,6 @@
     <div class="strip">
       <h2 data-t="list"></h2>
       <span id="timing"></span>
-      <button id="edit" class="simple" aria-haspopup="dialog"><span data-i="edit"></span><span data-t="edit"></span></button>
     </div>
     <div id="steps"></div>
   </div>
@@ -91,7 +94,7 @@
     <span id="line-note" hidden></span>
   </div>
   <section id="work" hidden>
-    <div class="meter" aria-hidden="true"><div></div><div></div><div></div><div></div><div></div></div>
+    <div class="meter" aria-hidden="true"></div>
     <div class="instruction">
       <div class="now">
         <div class="stage"><span id="phase"></span><span id="order"></span></div>
@@ -136,7 +139,7 @@
 <footer class="page">
   <nav>
     <a href="https://mcroky.github.io/roky-studio/#feedback" target="_blank" rel="noopener noreferrer"><span data-t="feedback"></span><span data-i="external"></span></a>
-    <button id="news"><span data-t="news"></span> <span>v1.0.0</span></button>
+    <button id="news"><span data-t="news"></span> <span>v1.1.0</span></button>
     <a href="https://x.com/loki60542" target="_blank" rel="me noopener noreferrer">X<span data-i="external"></span></a>
     <a href="https://www.threads.com/@loki60542" target="_blank" rel="me noopener noreferrer">Threads<span data-i="external"></span></a>
     <!--web--><a href="https://litt.ly/roky.studio" target="_blank" rel="noopener noreferrer"><span data-t="ebook"></span><span data-i="external"></span></a><!--/web-->
@@ -148,6 +151,6 @@
   <div id="modal-body"></div>
 </dialog>
 <noscript>이 앱은 자바스크립트가 필요해요. Please enable JavaScript.</noscript>
-<script src="app.js?v=9c1f88258edf"></script>
+<script src="app.js?v=445b36225746"></script>
 </body>
 </html>
