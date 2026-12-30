@@ -60,6 +60,7 @@
   <div class="actions" id="launch">
     <div id="loadout" hidden>
       <button data-action="operations"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iRadar"/></svg><span id="opLabel"></span></button>
+      <button data-action="missions"><span data-t="huntTab">보스·미션</span></button>
       <button data-action="armory"><b id="level"></b><span data-t="armory"></span></button>
     </div>
     <button data-action="lens" class="bar primary"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iScanLine"/></svg><span id="startLabel">AR 전투 시작</span><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iChevronsRight"/></svg></button>
@@ -77,12 +78,12 @@
 </main>
 <footer id="footer">
   <span class="privacy"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iShieldCheck"/></svg><span data-t="privacy">카메라 영상은 이 기기에서만 처리됩니다.</span></span>
-  <button data-action="info"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iInfo"/></svg><span data-t="info">게임 정보</span><b>v1.2.0</b></button>
+  <button data-action="info"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iInfo"/></svg><span data-t="info">게임 정보</span><b>v1.3.0</b></button>
 </footer>
 <section id="hud" hidden>
   <div class="hud-top">
     <div class="mission">
-      <div class="wave-name"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iRadar"/></svg><span data-t="wave"></span> <strong id="waveNo">01</strong><em>/ 03</em></div>
+      <div class="wave-name"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iRadar"/></svg><span data-t="wave"></span> <strong id="waveNo">01</strong><em id="waveTotal">/ 03</em></div>
       <div class="left-count"><span data-t="remaining"></span><b id="remaining">8</b></div>
     </div>
     <div class="scoreboard"><span data-t="score"></span><b id="score">000000</b><strong id="combo"></strong></div>
@@ -196,6 +197,7 @@
 <dialog id="sheet" aria-labelledby="sheetTitle">
   <div class="pane-head"><h2 id="sheetTitle"></h2><button data-action="close" class="plain close" data-label="close"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iX"/></svg></button></div>
   <section id="operations" hidden></section>
+  <section id="missions" hidden></section>
   <section id="armory" hidden></section>
   <section id="settings">
     <label class="row"><span data-t="effects"></span><input type="range" min="0" max="100" data-setting="sound"></label>
@@ -218,7 +220,7 @@
   </section>
   <section id="help">
     <p class="lead" data-t="objective"></p>
-    <div class="manual"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iTrophy"/></svg><div><b data-t="armory"></b><p data-t="earn"></p><p data-t="stars"></p></div></div>
+    <div class="manual"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iTrophy"/></svg><div><b data-t="armory"></b><p data-t="earn"></p><p data-t="stars"></p><p data-t="supplyGuide"></p><p data-t="combatGuide"></p><p data-t="runBonus"></p></div></div>
     <div class="manual"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iCrosshair"/></svg><div><b data-t="ops"></b><p data-t="helmet"></p></div></div>
     <div class="manual"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iScanLine"/></svg><div><b data-t="spatial"></b><p data-t="spatialHelp"></p></div></div>
     <div class="manual"><svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"><use href="#iSmartphone"/></svg><div><b data-t="camRear"></b><p data-t="around"></p></div></div>
@@ -236,7 +238,7 @@
   <section id="info">
     <p class="lead" data-t="about"></p>
     <h3 data-t="updates"></h3>
-    <div class="release"><strong>v1.2.0</strong> <time datetime="2026-12-30">2026.12.30</time></div>
+    <div class="release"><strong>v1.3.0</strong> <time datetime="2026-12-30">2026.12.30</time></div>
     <p data-t="updateText"></p>
     <h3 data-t="data"></h3>
     <p data-t="dataText"></p>
