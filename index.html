@@ -76,7 +76,7 @@ a[href="#bank-transfer"] { display: none !important; }
           <div class="hero-actions">
             <a class="button button-primary" href="#projects">프로젝트 살펴보기 <span aria-hidden="true">↘</span></a>
             <a class="hero-secondary" href="#updates">업데이트 내역 <span aria-hidden="true">↗</span></a>
-            <span class="hero-count"><strong id="hero-project-count">34</strong> PROJECTS & COUNTING</span>
+            <span class="hero-count"><strong id="hero-project-count">35</strong> PROJECTS & COUNTING</span>
           </div>
           <div class="visitor-counter" aria-label="Roky Studio 방문 통계">
             <div class="visitor-counter-icon" aria-hidden="true">◉</div>
@@ -100,7 +100,7 @@ a[href="#bank-transfer"] { display: none !important; }
         <div class="shell">
           <div class="section-heading">
             <div>
-              <p class="section-kicker">THE COLLECTION <span id="project-range">01 — 34</span></p>
+              <p class="section-kicker">THE COLLECTION <span id="project-range">01 — 35</span></p>
               <h2 id="projects-title">Roky Studio의 프로젝트</h2>
               <p>짧게 둘러보고 바로 시작하세요. 자세한 소개는 펼쳐볼 수 있어요.</p>
             </div>
@@ -114,6 +114,19 @@ a[href="#bank-transfer"] { display: none !important; }
           <p class="project-result-count" id="project-result-count" role="status" aria-live="polite" hidden></p>
 
           <div class="project-grid">
+            <article class="project-card" id="zipgrim" data-category="도구">
+              <div class="project-art screenshot-art"><img class="project-thumbnail" src="zipgrim/icon.svg" alt="평면도를 입체로 접은 파란 집그림 아이콘" width="512" height="512" loading="lazy" /></div>
+              <div class="project-content">
+                <div class="card-topline"><span class="category">3D 인테리어</span><span class="availability live"><i></i> 설치 없이 사용</span></div>
+                <h3>집그림</h3>
+                <p class="project-summary">우리 집 평수를 고르고 가구를 놓아 보세요. 직접 걸어 보며 통로와 예산을 확인할 수 있어요.</p>
+                <details class="project-details"><summary><span class="more-label">상세 보기</span><span class="less-label">설명 접기</span></summary>
+                  <p class="project-description">집그림(Zipgrim)에서 1~100평 평면도를 직접 만들거나 집들이에서 같은 평수의 두 배치를 비교해 보세요. 벽과 창을 옮기고 가구를 배치하면 3D 공간과 견적이 함께 바뀝니다. 구매할 순서를 정하고 설계 파일을 기기에 저장할 수 있어요.</p>
+                  <ul class="feature-list" aria-label="주요 특징"><li>집들이 40개</li><li>가구 72종</li><li>4개 언어</li></ul>
+                </details>
+                <a class="project-link" href="zipgrim/">집그림 열기 <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
             <article class="project-card project-pc-care" id="pc-care" data-category="도구">
               <div class="project-art screenshot-art"><img class="project-thumbnail" src="assets/pc-care.svg" alt="돋보기로 모니터를 살펴보는 PC 다듬기 아이콘" width="420" height="420" loading="lazy" /></div>
               <div class="project-content">
@@ -596,13 +609,22 @@ a[href="#bank-transfer"] { display: none !important; }
         <div class="shell">
           <div class="section-heading updates-heading">
             <div>
-              <p class="section-kicker">WHAT'S NEW <span id="updates-as-of">2026.12.30 기준</span></p>
+              <p class="section-kicker">WHAT'S NEW <span id="updates-as-of">2026.12.31 기준</span></p>
               <h2 id="updates-title">업데이트 내역</h2>
               <p>최신 3개만 먼저 보여드려요. 나머지는 더보기에서 확인하세요.</p>
               <p class="updates-sync-status" id="updates-sync-status" role="status" aria-live="polite"></p>
             </div>
           </div>
           <div class="updates-grid" id="updates-latest">
+            <article class="update-card update-card-zipgrim" id="zipgrim-release">
+              <details class="update-details">
+                <summary><h3><span class="update-meta"><span class="update-project">집그림</span><time datetime="2026-12-31">2026.12.31</time></span><span class="update-title">같은 평수, 다른 배치 40가지 <span>v1.6.0</span></span></h3></summary>
+                <div class="update-body">
+                  <p>24평 주방에 홈 카페를 만들까요, 네 명이 둘러앉을 식탁을 둘까요? 5~60평의 집들이에서 두 배치와 비용을 비교하고 마음에 드는 안을 직접 고쳐 보세요. 가구 72종을 골라 놓고 예산에 맞춰 이번에 살 물건과 나중에 살 물건을 나눌 수 있어요.</p>
+                  <a href="zipgrim/">집그림 열기</a>
+                </div>
+              </details>
+            </article>
             <article class="update-card update-card-pc-care" id="pc-care-release">
               <details class="update-details">
                 <summary><h3><span class="update-meta"><span class="update-project">PC 다듬기</span><time datetime="2026-12-30">2026.12.30</time></span><span class="update-title">증상으로 Windows 설정 찾기 <span>v0.3.2</span></span></h3></summary>
@@ -622,6 +644,10 @@ a[href="#bank-transfer"] { display: none !important; }
                 </div>
               </details>
             </article>
+          </div>
+          <details class="updates-more" id="updates-more">
+            <summary><span class="more-label">더보기 <span id="updates-more-count">(34)</span></span><span class="less-label">접기</span></summary>
+            <div class="updates-grid" id="updates-older">
             <article class="update-card update-card-robo-boxing" id="robo-boxing-release">
               <details class="update-details">
                 <summary><h3><span class="update-meta"><span class="update-project">로보 복싱</span><time datetime="2026-12-30">2026.12.30</time></span><span class="update-title">훅과 어퍼컷으로 도전하는 챔피언 로드 <span>v1.2.0</span></span></h3></summary>
@@ -632,10 +658,6 @@ a[href="#bank-transfer"] { display: none !important; }
                 </div>
               </details>
             </article>
-          </div>
-          <details class="updates-more" id="updates-more">
-            <summary><span class="more-label">더보기 <span id="updates-more-count">(33)</span></span><span class="less-label">접기</span></summary>
-            <div class="updates-grid" id="updates-older">
             <article class="update-card update-card-stretch-break" id="stretch-break-release">
               <details class="update-details">
                 <summary><h3><span class="update-meta"><span class="update-project">기지개</span><time datetime="2026-12-30">2026.12.30</time></span><span class="update-title">목과 팔을 풀어 주는 새 동작 5가지 <span>v1.1.0</span></span></h3></summary>
@@ -938,7 +960,7 @@ a[href="#bank-transfer"] { display: none !important; }
             <input type="hidden" name="_url" value="https://mcroky.github.io/roky-studio/" />
             <div class="feedback-honeypot" aria-hidden="true"><label for="feedback-website">웹사이트</label><input id="feedback-website" name="_honey" type="text" tabindex="-1" autocomplete="off" /></div>
             <label for="feedback-project">어떤 프로젝트에 대한 의견인가요?</label>
-            <select id="feedback-project" name="project" required><option value="" disabled selected>프로젝트를 선택해 주세요</option><option value="PC 다듬기">PC 다듬기</option><option value="짤콩">짤콩</option><option value="데빌헌터">데빌헌터</option><option value="AI Atlas">AI Atlas</option><option value="로보 복싱">로보 복싱</option><option value="더스트라인">더스트라인</option><option value="후~ 생일 케이크">후~ 생일 케이크</option><option value="기지개">기지개</option><option value="분신 알바">분신 알바</option><option value="로키 게임 제작 스튜디오">로키 게임 제작 스튜디오</option><option value="감정 없는 세상">감정 없는 세상</option><option value="똥마고치">똥마고치</option><option value="항문관리 박사">항문관리 박사</option><option value="항문 가드">항문 가드</option><option value="손짓 앨범">손짓 앨범</option><option value="별편지 사진관">별편지 사진관</option><option value="별편지 마을">별편지 마을</option><option value="받은 파일 정리기">받은 파일 정리기</option><option value="AI 활용 가이드">AI 활용 가이드 · GPT·Codex</option><option value="냉장고 두 끼">냉장고 두 끼</option><option value="나갈때">나갈때</option><option value="지렁이로 살기">지렁이로 살기</option><option value="감정지도">감정지도</option><option value="어디서 만들었지?">어디서 만들었지?</option><option value="로키의 음악일기">로키의 음악일기</option><option value="오늘의 퍼즐">오늘의 퍼즐</option><option value="작은정원">작은정원</option><option value="로키 워킷">로키 워킷</option><option value="용사월드">용사월드</option><option value="내일은 탁구왕">내일은 탁구왕</option><option value="스트레스 브레이크">스트레스 브레이크</option><option value="우리 동네 런닝 코스">우리 동네 런닝 코스</option><option value="코트러시">코트러시 · COURT RUSH</option><option value="함께교회">함께교회</option><option value="Roky Studio 홈페이지">Roky Studio 홈페이지</option><option value="기타">기타</option></select>
+            <select id="feedback-project" name="project" required><option value="" disabled selected>프로젝트를 선택해 주세요</option><option value="집그림">집그림</option><option value="PC 다듬기">PC 다듬기</option><option value="짤콩">짤콩</option><option value="데빌헌터">데빌헌터</option><option value="AI Atlas">AI Atlas</option><option value="로보 복싱">로보 복싱</option><option value="더스트라인">더스트라인</option><option value="후~ 생일 케이크">후~ 생일 케이크</option><option value="기지개">기지개</option><option value="분신 알바">분신 알바</option><option value="로키 게임 제작 스튜디오">로키 게임 제작 스튜디오</option><option value="감정 없는 세상">감정 없는 세상</option><option value="똥마고치">똥마고치</option><option value="항문관리 박사">항문관리 박사</option><option value="항문 가드">항문 가드</option><option value="손짓 앨범">손짓 앨범</option><option value="별편지 사진관">별편지 사진관</option><option value="별편지 마을">별편지 마을</option><option value="받은 파일 정리기">받은 파일 정리기</option><option value="AI 활용 가이드">AI 활용 가이드 · GPT·Codex</option><option value="냉장고 두 끼">냉장고 두 끼</option><option value="나갈때">나갈때</option><option value="지렁이로 살기">지렁이로 살기</option><option value="감정지도">감정지도</option><option value="어디서 만들었지?">어디서 만들었지?</option><option value="로키의 음악일기">로키의 음악일기</option><option value="오늘의 퍼즐">오늘의 퍼즐</option><option value="작은정원">작은정원</option><option value="로키 워킷">로키 워킷</option><option value="용사월드">용사월드</option><option value="내일은 탁구왕">내일은 탁구왕</option><option value="스트레스 브레이크">스트레스 브레이크</option><option value="우리 동네 런닝 코스">우리 동네 런닝 코스</option><option value="코트러시">코트러시 · COURT RUSH</option><option value="함께교회">함께교회</option><option value="Roky Studio 홈페이지">Roky Studio 홈페이지</option><option value="기타">기타</option></select>
             <div class="feedback-fields"><div><label for="feedback-name">이름 <span>선택</span></label><input id="feedback-name" name="name" type="text" maxlength="60" placeholder="어떻게 불러드릴까요?" autocomplete="name" /></div><div><label for="feedback-email">답장 받을 이메일 <span>선택</span></label><input id="feedback-email" name="email" type="email" maxlength="120" placeholder="답장을 원할 때만 입력" autocomplete="email" /></div></div>
             <label for="feedback-message">의견</label>
             <textarea id="feedback-message" name="message" rows="6" minlength="10" maxlength="2000" placeholder="프로젝트를 사용하며 느낀 점이나 아이디어를 적어주세요." required></textarea>
