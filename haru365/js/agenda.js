@@ -12,12 +12,13 @@ const Agenda=(()=>{
   function entries(s,z,goals){
     const layout=z.daily.map(day=>{
       const {i,list,count,total}=day,d=days[i],off=rests(goals,i);
-      if(!total&&!off.length&&!s.data.notes[i])return '';
+      const moved=Moves.routes(goals,i);
+      if(!total&&!off.length&&!s.data.notes[i]&&!moved.length)return '';
       const sorted=[...list].sort((a,b)=>(a.time||'24').localeCompare(b.time||'24'));
-      const detail=sorted.map(g=>`<span class="entry-task ${done(g,i)?'yes':amount(g,i)?'some':''}"><i>${done(g,i)?icon('check'):''}</i>
-        ${g.time?'<time>'+g.time+'</time>':''}${esc(g.title)}</span>`).join('')+
+      const detail=moved.filter(({from})=>from===i).map(Moves.entry).join('')+sorted.map(g=>`<span class="entry-task ${done(g,i)?'yes':amount(g,i)?'some':''}"><i>${done(g,i)?icon('check'):''}</i>
+        ${g.time?'<time>'+g.time+'</time>':''}${esc(g.title)}${Moves.origin(g,i)!==i?icon('swap'):''}</span>`).join('')+
         off.map(g=>'<span class="entry-task day-off">'+icon('leaf')+esc(g.title)+` ${tr('· 휴식')}</span>`).join('');
-      const stamp=total?(i>s.now?total+tr('개 예정'):count+' / '+total):off.length?tr('휴식'):tr('회고');
+      const stamp=total?(i>s.now?total+tr('개 예정'):count+' / '+total):off.length?tr('휴식'):moved.length?tr('옮긴 일정'):tr('회고');
       return btn('calday','<span class="entry-date"><strong>'+d.d+'</strong>'+weekdays[d.w]+'</span><span class="entry-stack">'+
         detail+(s.data.notes[i]?'<span class="entry-task">'+icon('note')+`${tr('하루 회고')}</span>`:'')+
         '</span><span class="entry-score">'+stamp+'</span>','agenda-row',i,

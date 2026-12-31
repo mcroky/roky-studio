@@ -29,7 +29,7 @@ const Records=(()=>{
   function parse(raw){
     let from;
     try{from=JSON.parse(raw.replace(/^\uFEFF/,''));}catch{throw Error(tr('JSON 백업 파일을 읽을 수 없어요.'));}
-    valid(obj(from)&&from.format==='haru-2027'&&from.version===1&&Array.isArray(from.goals)&&obj(from.notes)&&obj(from.reviews),tr('하루한칸 2027 백업 파일인지 확인해 주세요.'));
+    valid(obj(from)&&from.format==='haru-2027'&&[1,2].includes(from.version)&&Array.isArray(from.goals)&&obj(from.notes)&&obj(from.reviews),tr('하루한칸 2027 백업 파일인지 확인해 주세요.'));
     const data=Year.fresh(),ids=new Set();
     if(from.favorites!==undefined){
       valid(Array.isArray(from.favorites)&&from.favorites.every(n=>int(n,0,Year.templates.length-1)));
@@ -46,7 +46,24 @@ const Records=(()=>{
       valid(int(g.amount,1,999999999)&&str(g.unit,6)&&str(g.cue,70)&&str(g.why,250)&&str(g.first,80)&&obj(g.marks));
       if(g.time!==undefined)valid(str(g.time,5));
       const copy={id:g.id,title:g.title,cat:g.cat,week:[...new Set(g.week)].sort().join(''),start:g.start,end:g.end,
-        archived:g.archived,amount:g.amount,unit:g.unit,cue:g.cue,why:g.why,first:g.first,time:g.time||'',ready:g.ready===true,breaks:[],rest:[],marks:{}};
+        archived:g.archived,amount:g.amount,unit:g.unit,cue:g.cue,why:g.why,first:g.first,time:g.time||'',ready:g.ready===true,breaks:[],rest:[],marks:{},moves:[],rewards:[]};
+      if(g.rewards!==undefined){
+        valid(Array.isArray(g.rewards)&&g.rewards.length<=365);
+        const targets=new Set();
+        for(const r of g.rewards){
+          valid(obj(r)&&int(r.at,1,365)&&!targets.has(r.at)&&str(r.text,80)&&r.text.trim()&&typeof r.claimed==='boolean');
+          copy.rewards.push({at:r.at,text:r.text,claimed:r.claimed});
+          targets.add(r.at);
+        }
+        copy.rewards.sort((a,b)=>a.at-b.at);
+      }
+      if(g.moves!==undefined){
+        valid(Array.isArray(g.moves)&&g.moves.length<=182);
+        for(const pair of g.moves){
+          valid(Array.isArray(pair)&&pair.length===2&&pair.every(i=>int(i,g.start,g.end)));
+          copy.moves.push(pair);
+        }
+      }
       if(g.rest!==undefined){
         valid(Array.isArray(g.rest)&&g.rest.length<=365&&g.rest.every(i=>int(i,g.start,g.end)));
         copy.rest=[...new Set(g.rest)].sort((a,b)=>a-b);
@@ -184,7 +201,7 @@ const Records=(()=>{
       ${Object.entries(themes).map(([key,[name]])=>btn('theme','<i style="background-image:var(--'+key+')"></i>'+name,'scene-option',key,'aria-pressed="'+(chosen===key)+'"')).join('')}</div>
       <label class="agree"><input type="checkbox" id="automatic" ${chosen==='auto'?'checked':''}>${tr('계절에 맞춰 배경 바꾸기')}</label>`;
   }
-  function settings(s,blocked){
+  function settings(s,blocked,canUndo=false){
     const data=s.data;
     return `<div class="settings">
       ${btn('install',icon('phone')+tr('앱 설치와 오프라인 사용'),'secondary wide')}
@@ -193,10 +210,12 @@ const Records=(()=>{
       <h3>${tr('홈 배경')}</h3>${themesUI(s)}
       <h3>${tr('나의 기록')}</h3>
       <p>${countInfo(data)}</p>
+      ${!s.demo&&canUndo?`<div class="undo-merge"><span>${tr('다음 변경이나 새로고침 전까지 합치기를 취소할 수 있어요.')}</span>${btn('merge-undo',tr('합치기 취소'),'small')}</div>`:''}
       ${s.demo?`<p>${tr('체험에서는 실제 기록과 백업 파일에 영향을 주지 않아요. 실제 데이터를 관리하려면 체험을 끝내세요.')}</p>`:
         `<div class="row-buttons">${btn('backup',icon('save')+tr('백업 받기'),'primary')}${btn('restore-file',icon('reset')+tr('백업 복원'),'secondary')}</div>
+        ${btn('merge-file',icon('layers')+tr('백업 파일과 합치기'),'secondary wide','',blocked?'disabled':'')}
         <input type="file" id="json-file" accept=".json,application/json" hidden><p class="error" role="alert"></p>
-        <p class="hint">${blocked?tr('자동 저장이 중지됐어요. 중요한 기록을 파일로 백업하세요.'):tr('기록은 이 기기의 현재 브라우저에 저장됩니다. 파일을 옮기거나 브라우저를 바꾸기 전에 JSON 백업을 받아 두세요.')}</p>
+        <p class="hint">${blocked?tr('자동 저장이 중지됐어요. 중요한 기록을 파일로 백업하세요.'):tr('현재 브라우저에만 저장되며 자동 동기화되지 않아요.')+' '+tr('파일의 기록과 합치거나 전체 복원으로 교체할 수 있어요. 휴대폰을 바꾸기 전에는 백업 파일을 받아 두세요.')}</p>
         ${btn('csv',icon('save')+tr('실천 내역 CSV 내보내기'),'secondary wide','',data.goals.length?'':'disabled')}
         ${btn('print',icon('printer')+tr('인쇄용 플래너 · PDF'),'secondary wide')}`}
       ${document.documentElement.dataset.offline?'<p class="hint" role="status" id="offline-note">'+esc(document.documentElement.dataset.offline)+'</p>':''}
@@ -211,6 +230,7 @@ const Records=(()=>{
       <dl><div><dt>${tr('현재 기록')}</dt><dd>${countInfo(current)}</dd></div><div><dt>${tr('백업 파일')}</dt><dd>${countInfo(next)}</dd></div></dl>
       <p class="hint">${tr('복원하면 현재 브라우저에 저장된 모든 목표와 회고, 화면 설정이 파일 내용으로 바뀝니다. 다른 기기와 자동으로 동기화되지 않습니다.')}</p>
       ${btn('backup',icon('save')+tr('현재 기록 먼저 백업'),'secondary wide')}
+      ${btn('merge-preview',icon('layers')+tr('이 기기 기록을 유지한 채 합치기'),'secondary wide')}
       <div class="row-buttons">${btn('settings',tr('취소'))}${btn('apply-file',tr('복원하기'),'primary')}</div><p class="error" role="alert"></p></div>`;
   }
   return {themes,themeOf,applyTheme,parse,download,backup,csv,dump,ics,calendarForm,exportCalendar,settings,restoreUI};

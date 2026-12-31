@@ -46,7 +46,7 @@ const Library=(()=>{
          s.savedOnly&&!s.data.favorites.length?tr('마음에 드는 카드 위의 책갈피를 눌러 보세요.'):tr('검색어를 짧게 입력하거나 다른 분야를 선택해 보세요.'),btn('clear-filters',tr('전체 챌린지 보기'),'secondary')));
   }
   function explore(s){
-    return head(tr('챌린지 찾기'),tr('관심 있는 목표를 골라 나만의 실천 계획을 세워 보세요.'),add(tr('직접 만들기')))+
+    return head(tr('챌린지 찾기'),tr('관심 있는 목표를 골라 나만의 실천 계획을 세워 보세요.'),'<div class="routine-links">'+Routine.launch(true)+add(tr('직접 만들기'))+'</div>')+
       `<div class="catalog-tools"><label class="library-search">${icon('search')}<input id="library-q" type="search" maxlength="60" aria-label="${tr('챌린지 검색')}" placeholder="${tr('걷기, 독서, 5분 등으로 검색')}" value="${esc(s.query||'')}"></label>
       ${btn('only-saved',likes(s),'secondary','', 'aria-pressed="'+!!s.savedOnly+'"')}</div>
       <div class="filters" role="group" aria-label="${tr('분야 선택')}">${[tr('전체'),...cats.map(c=>c[0])].map((t,i)=>btn('cat',t,'chip',i-1,'aria-pressed="'+(s.cat===i-1)+'"')).join('')}</div>

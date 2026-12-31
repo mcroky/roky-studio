@@ -8,11 +8,20 @@
   const KEY='haru.daily.2027';
   let real=Year.fresh(),lastRaw=null,writeBlock=false,toastTimer,pending=null,editing='',previous;
   const state={data:real,page:'home',demo:false,cat:-1,deck:0,day:0,now:Year.today(),month:0,filter:'',view:'year',plot:0};
-  let earned=[],prizeTimeout,staged=null,cardHandle=null;
+  let mergeSnapshot=null;
+  let rewardKeys=[],earned=[],prizeTimeout,staged=null,cardHandle=null;
   function trackAwards(silent=false){
     const list=Growth.progress(state.data,state.now).filter(b=>b.earned);
     const gained=list.filter(b=>!earned.includes(b.i));
-    if(!silent&&gained.length){
+    const available=Trail.rewards(state.data,state.now);
+    const gift=available.find(item=>!rewardKeys.includes(item.key));
+    rewardKeys=available.map(item=>item.key);
+    if(!silent&&gift){
+      $('#prize').innerHTML=Trail.notice(gift);
+      $('#prize').hidden=false;
+      clearTimeout(prizeTimeout);
+      prizeTimeout=setTimeout(()=>$('#prize').hidden=true,5500);
+    }else if(!silent&&gained.length){
       const b=gained.at(-1);
       const label=`<span><small>${tr('새 배지를 받았어요')}</small><strong>`+b.name+(gained.length>1?` ${tr('외')} `+(gained.length-1)+tr('개'):'')+'</strong></span>';
       $('#prize').innerHTML=btn('badge',Growth.patch(b.i)+label,'',b.i)+Kit.ib('hide-prize','close',tr('배지 알림 닫기'));
@@ -20,7 +29,8 @@
       clearTimeout(prizeTimeout);
       prizeTimeout=setTimeout(()=>$('#prize').hidden=true,4100);
     }
-    if(silent)$('#prize').hidden=true;
+    const giftLink=$('#prize [data-act=trail]');
+    if(silent||giftLink&&!available.some(item=>item.id===giftLink.dataset.v))$('#prize').hidden=true;
     earned=list.map(b=>b.i);
   }
   function warn(text){
@@ -28,6 +38,7 @@
     $('#warning').textContent=text;
   }
   function load(){
+    mergeSnapshot=null;
     try{
       lastRaw=localStorage.getItem(KEY);
       real=lastRaw?Records.parse(lastRaw):Year.fresh();
@@ -41,6 +52,7 @@
   function save(){
     trackAwards();
     if(state.demo)return;
+    mergeSnapshot=null;
     real=state.data;
     real.updated=new Date().toISOString();
     if(writeBlock)return;
@@ -113,7 +125,7 @@
   }
   function close(){
     if(dlg.open){
-      cardHandle?.clear();cardHandle=null;staged=null;
+      cardHandle?.clear();cardHandle=null;staged=null;merge.clear();
       dlg.close();pane.replaceChildren();pending=null;
       previous?.focus?.({preventScroll:true});
     }
@@ -126,10 +138,12 @@
     close();
     const a=location.hash.slice(1);
     const joining=a.startsWith('join/');
-    if(joining)history.replaceState(null,'',location.pathname+location.search+'#home');
+    if(a==='quick')setDay(state.now);
+    if(joining||a==='quick')history.replaceState(null,'',location.pathname+location.search+'#home');
     state.page=Object.hasOwn(Views.routes,a)?a:'home';
     draw();window.scrollTo(0,0);
     if(joining)invites.receive('#'+a);
+    if(a==='quick')quick.open(state.day);
   }
   function go(hash){
     if(location.hash==='#'+hash)showPage();
@@ -157,7 +171,7 @@
       b.disabled=n<365&&(start<0||start+n>365);
       b.setAttribute('aria-pressed',String(n===365?end===364:end<364&&duration===n));
     }
-    const goal={start,end,week,breaks:editing?find(editing)?.breaks:[],rest:editing?find(editing)?.rest:[]};
+    const goal={start,end,week,breaks:editing?find(editing)?.breaks:[],rest:editing?find(editing)?.rest:[],moves:editing?find(editing)?.moves:[]};
     const count=start>=0&&end>=start?days.filter(d=>Year.scheduled(goal,d.i)).length:0;
     const unit=x.get('unit').trim(),total=+x.get('amount')*count;
     $('.plan-hint').textContent=count?
@@ -184,6 +198,8 @@
     const g={...(editing?find(editing):Year.create()),start:index(v.start),end:index(v.end),week:fd.getAll('week').sort().join(''),
       amount:+v.amount,cat:+v.cat};
     for(const field of ['cue','title','unit','first','why','time'])g[field]=v[field].trim();
+    if(editing&&g.moves.some(([,i])=>g.week.includes(days[i].w)!==find(editing).week.includes(days[i].w)))
+      throw Error(tr('옮긴 날짜의 요일은 변경할 수 없어요. 달력에서 원래 일정으로 돌린 후 바꿔 주세요.'));
     g.rest=g.rest.filter(i=>Year.plannedDay(g,i));
     Year.validateGoal(g);
     if(editing&&state.data.timer?.id===editing&&(!Year.scheduled(g,state.data.timer.i)||!Year.isMinute(g.unit)))throw Error(tr('진행 중인 타이머를 마친 다음 날짜나 단위를 바꿔 주세요.'));
@@ -244,7 +260,7 @@
   }
   function settings(){
     staged=null;
-    modal(tr('설정과 데이터'),Records.settings(state,writeBlock));
+    modal(tr('설정과 데이터'),Records.settings(state,writeBlock,!!mergeSnapshot));
   }
   function styleChoice(field,v){
     const pos=pane.scrollTop;
@@ -260,18 +276,29 @@
       const next=Records.parse(await file.text());
       if(input!==$('#json-file'))return;
       staged=next;
-      modal(tr('백업 복원'),Records.restoreUI(real,next));
+      if(input.dataset.mode==='merge')previewMerge();
+      else modal(tr('백업 복원'),Records.restoreUI(real,next));
     }catch(err){if(input===$('#json-file')){error(err);input.value='';}}
   }
-  function replaceData(next,msg){
+  function previewMerge(){
+    if(!staged||state.demo)return;
+    if(writeBlock)throw Error(tr('저장할 수 없는 상태예요. 먼저 현재 기록을 백업해 주세요.'));
+    merge.open(real,staged);
+  }
+  function undoMerge(){
+    if(!mergeSnapshot||state.demo)return;
+    try{replaceData(mergeSnapshot,tr('합치기 전으로 돌렸어요.'));}catch(err){error(err);}
+  }
+  function replaceData(next,msg,merging=false){
     if(state.demo||!next)return;
     if(localStorage.getItem(KEY)!==lastRaw)throw Error(tr('다른 창에서 데이터가 변경됐어요. 새로고침 후 다시 시도해 주세요.'));
     next.updated=new Date().toISOString();
     const raw=JSON.stringify(next);
     localStorage.setItem(KEY,raw);
+    mergeSnapshot=merging?real:null;
     lastRaw=raw;writeBlock=false;warn('');
     state.data=real=next;
-    close();state.filter='';resetDate();trackAwards(true);go('home');toast(msg);
+    close();state.filter='';resetDate();trackAwards(true);go('home');toast(msg,merging?undoMerge:null);
   }
   function handle(button){
     const {act,v=''}=button.dataset;
@@ -284,7 +311,13 @@
       case 'appearance':styleChoice('appearance',v);break;
       case 'theme':styleChoice('theme',v);break;
       case 'backup':Records.backup(real);break;
-      case 'restore-file':$('#json-file').click();break;
+      case 'restore-file':case 'merge-file':{
+        const input=$('#json-file');input.value='';input.dataset.mode=act==='merge-file'?'merge':'replace';
+        input.click();break;
+      }
+      case 'merge-preview':previewMerge();break;
+      case 'merge-all':case 'merge-more':merge.action(act,v);break;
+      case 'merge-undo':undoMerge();break;
       case 'apply-file':replaceData(staged,tr('백업을 복원했어요.'));break;
       case 'reset-all':
         confirm(tr('모든 기록을 지울까요?'),tr('이 브라우저의 목표, 실천, 타이머, 회고와 설정까지 모두 삭제합니다. 필요한 경우 먼저 백업을 받아 두세요.'),tr('모두 삭제'),()=>replaceData(Year.fresh(),tr('모든 기록을 지웠어요.')),true);break;
@@ -300,10 +333,13 @@
       case 'exit':setMode(false);break;
       case 'add':form(Year.create({},state.now));break;
       case 'add-date':form(Year.create({},+v));break;
+      case 'quick':case 'quick-fill':case 'quick-reset':case 'quick-delta':case 'quick-toggle':quick.action(act,v,button);break;
+      case 'routine':case 'routine-cat':case 'routine-level':case 'routine-week':case 'routine-day':case 'routine-back':routine.action(act,v,button);break;
       case 'like':case 'only-saved':case 'clear-filters':case 'pack':library.action(act,v,button);break;
       case 'task-filter':state.taskFilter=v;draw('[data-act="task-filter"][data-v="'+v+'"]');break;
       case 'task-order':state.byTime=!state.byTime;draw('[data-act="task-order"]');break;
       case 'clear-time':$('#goal-time').value='';$('#goal-time').focus();break;
+      case 'move-open':case 'move-pick':case 'move-month':case 'move-suggest':case 'move-jump':moves.action(act,v);break;
       case 'rest-days':agenda.open(v||state.filter);break;
       case 'agenda-mode':state.calendarMode=v;draw('[data-act="agenda-mode"][data-v="'+v+'"]');break;
       case 'template':form(Year.create(Year.templates[+v],state.now));break;
@@ -316,6 +352,7 @@
       case 'arrange':modal(tr('목표 순서 변경'),Views.arrange(state));break;
       case 'raise':sortGoals(g,-1);break;
       case 'lower':sortGoals(g,1);break;
+      case 'trail':case 'reward-edit':case 'reward-claim':case 'reward-delete':trail.action(act,g,+date||0);break;
       case 'detail':modal(tr('목표 상세'),Views.detail(g,state.now));break;
       case 'preset':
         for(const input of pane.querySelectorAll('[name="week"]'))input.checked=v.includes(input.value);
@@ -421,7 +458,12 @@
     e.preventDefault();
     try{
       if(e.target.id==='goal-form')submitGoal(e.target);
+      else if(e.target.id==='quick-form')quick.submit();
+      else if(e.target.id==='routine-form')routine.submit(e.target);
       else if(e.target.id==='pack-form')library.submit(e.target);
+      else if(e.target.id==='merge-form')merge.submit();
+      else if(e.target.id==='reward-form')trail.submit(e.target);
+      else if(e.target.id==='move-form')moves.submit();
       else if(e.target.id==='rest-form')agenda.submit(e.target);
       else if(e.target.id==='month-form')recap.submit(e.target);
       else if(e.target.id==='invite-form'||e.target.id==='join-form')invites.submit(e.target);
@@ -469,7 +511,12 @@
   $('[data-act="settings"]').innerHTML=icon('settings');
   $('[data-act="close"]').innerHTML=icon('close');
   const practice=Practice.bind({$,s:state,save,draw,modal,toast,close,confirm,find,setDay,logAmount});
+  const quick=Quick.bind({$,s:state,save,draw,toast,modal,close,find});
+  const routine=Routine.bind({$,s:state,modal,addGoals,toast});
   const library=Library.bind({$,s:state,save,draw,modal,toast,addGoals});
+  const merge=Merge.bind({$,modal,apply:next=>replaceData(next,tr('기록을 합쳤어요.'),true)});
+  const trail=Trail.bind({s:state,find,save,draw,modal,toast,confirm});
+  const moves=Moves.bind({$,s:state,save,modal,draw,close,find,toast,setDay});
   const agenda=Agenda.bind({$,s:state,save,draw,modal,toast,close,setDay});
   const recap=Recap.bind({s:state,save,draw,modal,toast,close,confirm});
   const invites=Invite.bind({$,s:state,modal,library,toast,error});

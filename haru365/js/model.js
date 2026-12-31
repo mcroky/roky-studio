@@ -55,10 +55,10 @@ const Year = (() => {
       [tr('감사 일기 쓰기'),3,tr('줄'),tr('잠자리에 들기 전에'),'0123456',tr('오늘 웃었던 순간 하나 떠올리기')],
       [tr('오늘의 사진 남기기'),1,tr('장'),tr('해가 지기 전에'),'0123456',tr('올해의 사진 앨범 만들기')],
       [tr('아침 자유 글쓰기'),10,tr('분'),tr('아침 첫 잔을 마실 때'),'12345',tr('빈 문서에 오늘 날짜 쓰기')],
-      [tr('한 주의 성취 적기'),3,tr('개'),tr('금요일 일과가 끝날 때'),'5',tr('완료한 일 중 하나에 별표 그리기')]
+      [tr('한 주의 성취 적기'),3,tr('개')||tr('항목'),tr('금요일 일과가 끝날 때'),'5',tr('완료한 일 중 하나에 별표 그리기')]
     ],
     [
-      [tr('외국어 단어 외우기'),5,tr('개'),tr('아침에 커피가 내려지는 동안'),'12345',tr('자주 쓰고 싶은 단어 고르기')],
+      [tr('외국어 단어 외우기'),5,tr('개')||tr('단어'),tr('아침에 커피가 내려지는 동안'),'12345',tr('자주 쓰고 싶은 단어 고르기')],
       [tr('코딩 문제 풀기'),1,tr('문제'),tr('수업이나 업무가 끝나면'),'135',tr('쉬운 문제 하나를 골라 열어두기')],
       [tr('온라인 강의 듣기'),20,tr('분'),tr('저녁 8시 책상 앞에서'),'246',tr('강의 목록에서 배울 주제 하나 선택하기')],
       [tr('공부한 것 복습하기'),15,tr('분'),tr('저녁 식사 후'),'12345',tr('어제 읽은 부분 제목만 다시 보기')]
@@ -71,7 +71,7 @@ const Year = (() => {
     ],
     [
       [tr('책상 정리하기'),5,tr('분'),tr('일을 마치기 직전'),'12345',tr('펜 한 자루 제자리에 꽂기')],
-      [tr('안 쓰는 물건 비우기'),1,tr('개'),tr('토요일 청소 후'),'6',tr('비울 물건을 담을 상자 준비하기')],
+      [tr('안 쓰는 물건 비우기'),1,tr('개')||tr('항목'),tr('토요일 청소 후'),'6',tr('비울 물건을 담을 상자 준비하기')],
       [tr('사진 정리하기'),10,tr('장'),tr('돌아오는 지하철 안에서'),'12345',tr('남겨둘 사진에 하트 누르기')],
       [tr('내일 입을 옷 꺼내기'),1,'',tr('밤에 씻고 나서'),'01234',tr('내일 날씨를 확인하기')]
     ],
@@ -85,13 +85,24 @@ const Year = (() => {
   const templates=suggestions.flatMap((list,cat)=>list.map(([title,amount,unit,cue,week,first],idx)=>({
     cat,title,amount,unit,cue,week,first,tid:cat*4+idx
   })));
-  const fresh=()=>({format:'haru-2027',version:1,goals:[],notes:{},reviews:{},months:{},favorites:[],timer:null,theme:'sunrise',appearance:'light',updated:''});
+  const fresh=()=>({format:'haru-2027',version:2,goals:[],notes:{},reviews:{},months:{},favorites:[],timer:null,theme:'sunrise',appearance:'light',updated:''});
   const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9);
   function create(t={},now=today()){
     const {cat=0,title='',amount=1,unit='',cue='',week='0123456',first='',time=''}=t;
-    return {id:uid(),cat,title,amount,unit,cue,week,first,time,why:'',ready:false,start:clamp(now),end:364,marks:{},archived:null,breaks:[],rest:[]};
+    return {id:uid(),cat,title,amount,unit,cue,week,first,time,why:'',ready:false,start:clamp(now),end:364,marks:{},archived:null,breaks:[],rest:[],moves:[],rewards:[]};
   }
-  const plannedDay=(g,i)=>Boolean(days[i] && i>=g.start && i<=g.end && (g.archived==null||i<=g.archived) && g.week.includes(days[i].w)&&!g.breaks?.some(([a,b])=>i>=a&&i<=b));
+  const inPeriod=(g,i)=>Boolean(days[i]&&i>=g.start&&i<=g.end&&(g.archived==null||i<=g.archived)&&!g.breaks?.some(([a,b])=>i>=a&&i<=b));
+  function plannedDay(g,i){
+    if(!inPeriod(g,i))return false;
+    // One-off changes never rewrite the recurring weekday pattern.
+    if(g.moves?.length){
+      for(const [from,to] of g.moves){
+        if(i===from)return false;
+        if(i===to)return true;
+      }
+    }
+    return g.week.includes(days[i].w);
+  }
   const scheduled=(g,i)=>plannedDay(g,i)&&!g.rest?.includes(i);
   function duplicate(g,now){
     const copy=create(g,Math.max(now,g.start));
@@ -143,6 +154,14 @@ const Year = (() => {
     if(!g.week)throw Error(tr('실천할 요일을 하나 이상 선택해 주세요.'));
     if(g.time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(g.time))throw Error(tr('실천 시각을 확인해 주세요.'));
     if(g.start<0||g.end<0||g.start>g.end)throw Error(tr('2027년 안에서 시작일과 종료일을 확인해 주세요.'));
+    if(g.moves?.length){
+      const used=new Set();
+      for(const [a,b] of g.moves){
+        if(a===b||used.has(a)||used.has(b)||a<g.start||b<g.start||a>g.end||b>g.end||!g.week.includes(days[a].w)||g.rest?.includes(a))
+          throw Error(tr('옮긴 일정의 원래 요일과 두 날짜를 유지해 주세요. 먼저 달력에서 원래 일정으로 돌릴 수 있어요.'));
+        used.add(a);used.add(b);
+      }
+    }
     if(!days.some(d=>plannedDay(g,d.i)))throw Error(tr('이 기간에 선택한 요일이 없어요. 기간이나 요일을 바꿔 보세요.'));
     if(!Number.isSafeInteger(g.amount)||g.amount<1||g.amount>999999999)throw Error(tr('하루 목표량은 1부터 999,999,999까지 정수로 적어 주세요.'));
     if(g.amount>1&&!g.unit)throw Error(tr('몇 분, 몇 쪽처럼 단위를 입력해 주세요.'));
@@ -166,6 +185,7 @@ const Year = (() => {
       if(tid===4)g.marks[now]=g.amount;
       data.goals.push(g);
     }
+    data.goals[0].rewards=[{at:30,text:tr('좋아하는 카페에서 책 읽기'),claimed:true}];
     data.notes[71]={mood:4,text:tr('산책 초반에는 바람이 셌는데, 돌아오는 길에 매화를 발견했다.')};
     data.notes[72]={mood:5,text:tr('책을 다 읽었다. 다음에는 마음에 든 문장을 세 개 옮겨 적어야지.')};
     data.notes[73]={mood:3,text:tr('약속이 있던 날도 아침에 먼저 해 두니 여유가 생겼다.')};
@@ -174,6 +194,6 @@ const Year = (() => {
     return data;
   }
   return {tr,lang,isMinute,dateText,monthToken,year,size,days,months,weekdays,weekNames,monday,weekOf,pad,today,index,range,clamp,cats,templates,
-    fresh,create,duplicate,plannedDay,scheduled,canResume,resume,on,amount,done,tally,stats,validateGoal,mark,value,sample};
+    fresh,create,duplicate,inPeriod,plannedDay,scheduled,canResume,resume,on,amount,done,tally,stats,validateGoal,mark,value,sample};
 })();
 if(typeof module!=='undefined' && module.exports)module.exports=Year;

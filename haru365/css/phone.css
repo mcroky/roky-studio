@@ -52,6 +52,8 @@ footer .wrap.studio-links{padding:10px 0 28px;border-top:1px solid var(--line);g
 #studio-support details>summary{cursor:pointer;font-weight:650;padding-block:12px;color:var(--main)}
 #studio-support input{letter-spacing:.07em;text-align:center;margin:0 0 10px}
 .release-panel li{margin:10px 0 0 18px}
+.release-panel+.release-panel{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+.release-panel time{font-size:14px;color:var(--muted)}
 @media(max-width:670px){
  .phone-menu{gap:12px}
  .studio-bar,#language select{font-size:13px}

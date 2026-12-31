@@ -15,6 +15,7 @@ const Views=(()=>{
         <div class="hero-actions">${btn('add',icon('plus')+tr('첫 목표 만들기'),'primary large')}${btn('demo',icon('play')+tr('미리 체험하기'),'try')}</div>
       </div>
     </section>
+    ${Routine.launch()}
     <section class="featured">${title(tr('추천 챌린지'),'<div class="more-choices">'+btn('shuffle',icon('reset')+tr('다른 추천'),'link')+link('explore',tr('전체 보기'))+'</div>')}${Library.grid(s,featured(s.deck))}</section>
     ${Library.collections(s)}
     ${Invite.banner(s)}
@@ -64,6 +65,7 @@ const Views=(()=>{
     const portion=Focus.filtered(s,i,list);
     const flag=future?total+tr('개 예정'):count+' / '+total+` ${tr('완료')}`;
     return `<div class="task-title"><h3>${i===s.now?tr('오늘'):Year.dateText(days[i].m,days[i].d)}${tr('의 실천')}</h3><span>${flag}</span></div>`+
+      Moves.lines(s,s.data.goals,i)+
     (!list.length?empty('calendar',tr('예정된 목표가 없어요'),tr('이날 실천할 목표를 추가하거나 가볍게 쉬어 가세요.'),btn('add-date',icon('plus')+tr('이날부터 시작'),'secondary',i)) :
       Focus.filters(s,i,list)+(!portion.length?Focus.noTasks():`<div class="tasks">${portion.map(g=>{
         const complete=done(g,i),key=g.id+':'+i;
@@ -93,12 +95,12 @@ const Views=(()=>{
     const desc=now<0?tr('1월 1일부터 첫 실천을 기록할 수 있어요.'):now>364?tr('지난 한 해의 기록을 돌아보세요.'):a.all?tr('한 칸씩 쌓인 변화를 기록해 보세요.'):day>now?tr('이날의 일정을 미리 확인하세요.'):a.total?(a.total-a.count)+tr('개 남았어요. 하나씩 채워 보세요.'):tr('편안하게 쉬어 가는 하루를 보내세요.');
     return `<section class="hero compact">${scene()}<div class="intro"><div class="kicker">${icon('flag')} 2027 · ${now<0?tr('시작 전'):now>364?tr('365일'):'DAY '+(now+1)}</div>
       <h1>${heading}</h1><p>${desc}</p>
-      ${a.total&&day<=now&&now<365?'<div class="day-progress">'+indicate(a.count,a.total)+'<b>'+a.count+' / '+a.total+'</b></div>':''}</div></section>
+      ${a.total&&day<=now&&now<365?'<div class="day-progress">'+indicate(a.count,a.total)+'<b>'+a.count+' / '+a.total+'</b></div>':''}${Quick.launch(s,day)}</div></section>
       <div class="dashboard"><div class="side-stack daily-stack"><section class="panel tracker">
       ${title(monthLabel(days[day].m),dayNav(s))}
       ${week(s)}
       <div id="task-list">${tasks(s,day)}</div>
-      <div class="task-add">${btn('add',icon('plus')+tr('목표 추가'),'link')}</div></section>${Practice.weekBoard(s)}</div>
+      <div class="task-add">${Moves.launch(s,data.goals,day)}${btn('add',icon('plus')+tr('목표 추가'),'link')}</div></section>${Practice.weekBoard(s)}</div>
       <aside class="side-stack"><section class="panel brief">${title(tr('나의 기록'),link('growth',tr('자세히')))}
         ${ring(z.count,z.total,'<b>'+z.rate+`<small>%</small></b><span>${tr('누적 실천율')}</span>`)}
         <dl><div><dt>${tr('실천한 날')}</dt><dd>${z.active}${tr('일')}</dd></div><div><dt>${tr('연속 달성')}</dt><dd>${z.streak}${tr('일')}</dd></div><div><dt>${tr('완료한 실천')}</dt><dd>${value(z.count)}${tr('회')}</dd></div></dl>
@@ -113,6 +115,7 @@ const Views=(()=>{
       <div class="goal-heading">${box(g.cat)}<div><small>${cats[g.cat][0]} · ${g.archived!=null?tr('보관'):now<g.start?tr('시작 전'):now>g.end?tr('종료'):tr('진행 중')}</small><h3>${esc(g.title)}</h3></div>${ib('detail','next',tr('상세 보기'),g.id)}</div>
       <p>${Focus.time(g)}${weekly(g)} <span>·</span> ${spanOf(g)}</p>
       ${indicate(z.count,z.planned)}<div class="meta"><span>${tr('기간 전체')}</span><b>${z.count} / ${z.planned}${tr('회')}</b></div>
+      ${Trail.launch(g,now)}
       <div class="row-buttons">${btn('detail',tr('상세 보기'),'secondary',g.id)}
         ${g.archived!=null?restart(g,now,'secondary'):btn('edit',icon('edit')+tr('수정'),'secondary',g.id)}</div>
     </div>`;
@@ -136,6 +139,7 @@ const Views=(()=>{
     if(g.first)items.push([tr('첫걸음'),esc(g.first)+(g.ready?` ${tr('· 준비 완료')}`:'')]);
     if(g.why)items.push([tr('나의 다짐'),esc(g.why)]);
     return `<div class="goal-heading">${box(g.cat)}<h3>${esc(g.title)}</h3></div>
+      ${Trail.launch(g,now)}
       <dl>${items.map(([l,v])=>`<div><dt>${l}</dt><dd>${v}</dd></div>`).join('')}</dl>
       <div class="row-buttons">${g.archived!=null?restart(g,now,'primary'):btn('edit',icon('edit')+tr('목표 수정'),'primary',g.id)}
       ${btn('see-calendar',icon('calendar')+tr('달력 보기'),'secondary',g.id)}</div>
@@ -168,12 +172,14 @@ const Views=(()=>{
         ${z.daily.map(a=>{
           const {i}=a,d=days[i];
           const rest=Agenda.rests(goals,i);
-          return btn('calday',`<strong>${d.d}</strong>${a.total?'<small>'+(i<=s.now?a.count+'/'+a.total:a.total+tr('개'))+'</small>':rest.length?icon('leaf'):''}${s.data.notes[i]?`<i aria-label="${tr('회고 있음')}"></i>`:''}`,'cal-day '+status(a,s.now)+(i===s.now?' today':'')+(rest.length&&!a.total?' resting':''),i,
+          return btn('calday',`${Moves.marker(goals,i)}<strong>${d.d}</strong>${a.total?'<small>'+(i<=s.now?a.count+'/'+a.total:a.total+tr('개'))+'</small>':rest.length?icon('leaf'):''}${s.data.notes[i]?`<i aria-label="${tr('회고 있음')}"></i>`:''}`,'cal-day '+status(a,s.now)+(i===s.now?' today':'')+(rest.length&&!a.total?' resting':''),i,
             'aria-label="'+d.name+' '+a.total+`${tr('개 중')} `+a.count+tr('개 완료')+(rest.length?` ${tr('· 휴식')} `+rest.length+tr('개'):'')+'" aria-pressed="'+(i===s.day)+'"');
         }).join('')}
       </div>
       <div class="legend"><span><i class="filled"></i>${tr('모두 완료')}</span><span><i class="part"></i>${tr('일부 실천')}</span><span><i class="miss"></i>${tr('미완료')}</span><span><i class="later"></i>${tr('예정')}</span></div>`}</div>
       <section class="panel day-tasks">${Agenda.restLine(s,goals)}${tasks({...s,data:{...s.data,goals}},s.day)}
+      ${Moves.launch(s,goals,s.day)}
+      ${tally(goals,s.day).total>1?Quick.launch({...s,data:{...s.data,goals}},s.day):''}
       ${indicate(z.count,z.total)}<div class="meta"><span>${tr('이달 누적 실천율')}</span><b>${z.rate}%</b></div></section></div>`;
   }
   function status(a,now){
@@ -184,10 +190,15 @@ const Views=(()=>{
     return `<div class="guide"><h3>${tr('1. 목표를 정해요')}</h3><p>${tr('직접 쓰거나 추천 목표를 선택하세요. 실천할 요일과 기간, 하루 목표량을 정할 수 있어요.')}</p>
       <h3>${tr('2. 하루에 한 칸씩')}</h3><p>${tr('2027년 1월 1일부터 매일 목표 오른쪽 동그라미를 눌러 실천을 표시해요. 다시 누르면 취소됩니다. 달력에서 지난 날짜를 기록할 수 있어요.')}</p>
       <h3>${tr('3. 꾸준함을 확인해요')}</h3><p>${tr('성장 기록에서 실천율과 연속 달성을 확인하세요. 하루를 놓쳐도 이전의 기록은 그대로 남습니다.')}</p>
+      <h3>${tr('맞춤 루틴 만들기')}</h3><p>${tr('맞춤 루틴에서 분야와 강도를 고르고 실천량을 조정해요.')}</p>
+      <h3>${tr('한 번에 기록')}</h3><p>${tr('홈에서 여러 목표를 한 번에 기록하고 함께 되돌릴 수 있어요.')}</p>
+      <h3>${tr('일정 옮기기')}</h3><p>${tr('달력에서 하루 일정을 빈날이나 휴식일로 옮겨요.')} ${tr('옮긴 날의 일정 옮기기에서 원래 일정을 선택하면 복구됩니다. 기록한 날과 타이머 사용 중인 일정은 옮길 수 없어요.')}</p>
+      <h3>${tr('나의 이정표')}</h3><p>${tr('나의 목표에서 이정표마다 나에게 줄 보상을 정해요.')} ${tr('하루 목표량을 채운 날을 세요. 보상은 나에게 주는 약속으로, 공유 카드나 초대에 담기지 않아요.')}</p>
       <h3>${tr('조금만 실천한 날')}</h3><p>${tr('목표 오른쪽 연필을 눌러 그날의 총량을 입력하세요. 단위를 ‘분’으로 설정하면 실천일의 홈에서 집중 타이머도 쓸 수 있습니다. 시간이 끝나면 기록하기를 눌러 주세요.')}</p>
       <h3>${tr('한 주를 한눈에')}</h3><p>${tr('홈의 주간 실천표에서 날짜별로 실천을 표시하세요. 반만 채운 동그라미는 일부 실천, 점선은 예정일, 가로줄은 쉬는 날입니다. 실수로 표시했다면 바로 되돌릴 수 있어요.')}</p>
       <h3>${tr('날짜와 실천율')}</h3><p>${tr('월 이름을 누르면 다른 달로 이동할 수 있어요. 오늘까지의 예정 횟수에서 완료한 횟수를 나누어 실천율을 표시해요. 쉬는 날은 연속 달성에 영향을 주지 않아요.')}</p>
       <h3>${tr('공유 카드와 달력 앱')}</h3><p>${tr('나의 목표에서 상세 보기를 누르면 실천 일정을 달력 앱으로 내보내거나 목표 카드를 만들 수 있어요. 성장 기록에서 전체 기록 카드도 만들 수 있습니다. 공유하기 전에 미리보기를 확인하세요.')}</p>
+      <h3>${tr('기록 합치기')}</h3><p>${tr('설정에서 백업과 내 기록을 비교하고 원하는 내용을 합쳐요.')} ${tr('다음 변경이나 새로고침 전까지 합치기를 취소할 수 있어요.')}</p>
       <h3>${tr('백업과 개인정보')}</h3><p>${tr('같은 브라우저, 같은 주소에서 열어 주세요. 비공개 창이나 사이트 데이터를 지울 경우 기록이 사라질 수 있어요. 설정에서 백업 파일을 저장해 두세요. 파일에는 회고와 개인 메모가 포함되니 본인만 보관해 주세요.')}</p></div>`;
   }
   const render=s=>({home:s.data.goals.length?dashboard:freshHome,goals,calendar,growth,explore})[s.page](s);

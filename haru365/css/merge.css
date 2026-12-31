@@ -1,0 +1,57 @@
+.merge-guide,.merge-new,.merge-head,.merge-choice label>span,.merge-kept summary,.undo-merge{display:flex;align-items:center}
+.merge-guide{align-items:flex-start;gap:13px;background:var(--soft);padding:17px;border-radius:15px;color:var(--main)}
+.merge-guide>svg{width:26px;height:26px;margin-top:1px}
+.merge-guide p{font-size:14px;margin-top:6px}
+#merge-counts{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;padding:14px 2px;gap:3px;margin:13px 0 22px}
+#merge-counts span{font-size:14px;display:flex;flex-direction:column;justify-content:space-between;color:var(--muted);text-align:center;gap:4px}
+#merge-counts span+span{border-left:1px solid var(--line)}
+#merge-counts b{color:var(--main);font-size:21px;line-height:1.2}
+.merge-new{cursor:pointer;gap:12px;border-bottom:1px solid var(--line);padding:13px 0}
+.merge-new>span:nth-child(2){flex:1;min-width:0}
+.merge-new .artbox{width:45px}
+.merge-new small,.merge-new em{display:block;color:var(--muted);font-size:14px;font-style:normal}
+.merge-new em{color:var(--rust);font-size:13px}
+.merge-new input,.merge-choice input{margin:0;accent-color:#145b47;width:20px;height:20px;flex:none}
+.merge-choice :is(input[type=radio]){height:18px;width:18px}
+.merge-head{gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:18px}
+.merge-head .segments button{flex-basis:auto;padding:0 12px;font-size:14px;min-height:38px;white-space:nowrap}
+.merge-choice{margin:18px 0;border-bottom:1px solid var(--line);padding-bottom:16px}
+.merge-choice legend{max-width:100%;overflow-wrap:anywhere}
+.merge-choice>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.merge-choice label{display:flex;flex-direction:column;padding:12px;gap:6px;border-radius:12px;border:1px solid var(--line);font-size:14px;font-weight:580;cursor:pointer}
+.merge-choice label:has(:checked){color:var(--main);border-color:var(--main);background:var(--soft)}
+.merge-choice label>span{gap:7px}
+.merge-choice label small{display:block;line-height:1.55;white-space:pre-line;overflow-wrap:anywhere;font-weight:500;word-break:normal}
+.merge-choice label.merge-both{grid-column:1/-1}
+.merge-kept{font-size:14px;margin:14px 0}
+.merge-kept summary{font-weight:640;color:var(--main);min-height:44px;gap:8px;justify-content:space-between}
+.merge-kept ul{padding-left:20px;margin-top:7px}
+#merge-form>.hint{margin:12px 0}
+#merge-form .form-end{margin-top:12px}
+#merge-form .form-end .plan-hint{font-size:14px}
+#merge-form .form-end button{min-width:35%}
+#merge-form button[data-act=backup]{font-size:14px;color:var(--main)}
+#pane .settings button[data-act=merge-file]{border:none;background:var(--soft);color:var(--main)}
+.undo-merge{gap:8px;padding:10px 12px;margin-bottom:14px;font-size:14px;border-radius:12px;background:var(--soft);color:var(--main)}
+.undo-merge span{flex:1}
+#pane .undo-merge button{margin:0;min-height:43px}
+@media(max-width:670px){
+ .merge-guide{padding:15px 13px;gap:10px}
+ .merge-guide>svg{width:22px;height:22px}
+ #merge-counts span{font-size:12px;line-height:1.35}
+ #merge-counts b{font-size:18px}
+ #merge-counts{padding:11px 2px}
+ .merge-new .artbox{width:40px}
+ .merge-new small{font-size:13px}
+ .merge-head .segments{width:100%}
+ .merge-head .segments button{white-space:normal}
+ .merge-choice label{padding:10px}
+ .merge-choice label small{font-size:14px}
+}
+@media(max-width:359px){
+ .merge-choice>div{grid-template-columns:1fr}
+ .merge-choice label{padding:12px}
+ #merge-form .form-end{display:flex}
+ #merge-form .form-end button{width:auto}
+ #merge-form .plan-hint{margin:0;text-align:left}
+}

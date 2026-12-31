@@ -1,0 +1,63 @@
+.trail-open,.trail-tools,.trail-info,.trail-note,.trail-option,.trail-bar,.trail-hero>div:first-child,.gift-icon{display:flex;align-items:center}
+.trail-open{background:var(--soft);color:var(--main);border-radius:12px;gap:8px;padding:12px 13px;font-size:14px;width:100%;margin-top:16px;min-height:48px;line-height:1.32;text-align:left}
+.trail-open:hover{box-shadow:inset 0 0 0 1px var(--main)}
+.trail-open span{flex:1;text-align:right;font-weight:550;min-width:0}
+.trail-open svg{width:19px}
+.trail-open svg:last-child{width:15px}
+.trail-open.prize-ready,.gift-icon{background:#ffedc4;color:#864109}
+.gift-icon{width:58px;height:58px;border-radius:50%;justify-content:center;font-size:25px}
+.trail-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:17px;background:var(--sky);padding:21px}
+.trail-hero:before{content:"";z-index:-1;position:absolute;inset:0;background:linear-gradient(98deg,var(--sky) 14%,color-mix(in srgb,var(--sky),transparent 6%) 38%,transparent 85%),var(--scene) 90% center/cover no-repeat}
+.trail-hero>div:first-child{gap:9px;font-weight:700;font-size:14px;color:#13402e;line-height:1.3;max-width:72%}
+.trail-hero>div:first-child span:not(.artbox,.art){padding:3px 7px;border-radius:7px;background:#fffef38c}
+.trail-hero .artbox{width:36px;border-radius:11px;background:#fffaf1db}
+#pane .trail-hero h3{color:#15372b;margin:13px 0 4px;font-size:23px;line-height:1.28;max-width:78%}
+.trail-hero p{font-size:14px;font-weight:540;line-height:1.46;color:#203b31;max-width:62%;text-wrap:balance}
+.trail-bar{gap:9px;margin-top:15px;width:64%;color:#103e32;font-size:14px}
+.trail-bar b{background:#fffff1da;border-radius:7px;padding:3px 8px;font-size:13px;flex-shrink:0}
+.trail-bar .bar{background:#fffdf2e0;height:10px;flex:1;margin:0}
+.trail .trail-bar .bar span{background:#176247}
+.trail-tools{gap:10px;justify-content:space-between;margin:19px 0 8px}
+.trail-tools strong{font-size:18px}
+.trail-tools .small{min-height:44px;font-size:14px;padding-inline:11px}
+.trail-list{list-style:none;isolation:isolate;margin:0}
+.trail-step{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:5px 13px;position:relative;align-items:center;padding:10px 0 12px;scroll-margin-block:12px 66px}
+.trail-step:not(:last-child):before{position:absolute;content:"";background:var(--line);width:2px;z-index:-1;left:19px;top:35px;bottom:-35px}
+.trail-step.arrived:not(:last-child):before{background:var(--main)}
+.trail-step>i{width:40px;height:40px;display:grid;place-items:center;background:var(--low);border-radius:50%;color:var(--muted)}
+.trail-step.arrived>i{background:#156247;color:white}
+.trail-step.close-by>i{background:#ffedcc;color:#ae4619;border:2px solid #ed9c60;box-shadow:0 0 0 3px #f7a96130}
+.trail-info{flex-wrap:wrap;gap:2px 12px}
+.trail-info b{color:var(--ink);font-size:16px}
+.trail-info small{color:var(--muted);font-size:14px}
+.trail-step.arrived .trail-info small{color:var(--main)}
+.trail-step.close-by .trail-info small{color:var(--rust);font-weight:650}
+.trail-option{color:var(--main);font-size:14px;min-height:44px;gap:5px;justify-content:flex-end;font-weight:600}
+.trail-option:hover{text-decoration:underline}
+.trail-option svg{width:16px}
+.trail-note{grid-column:2/-1;gap:9px;padding:11px 13px;border-radius:13px;background:var(--soft);font-size:15px;flex-wrap:wrap;color:var(--main)}
+.trail-note span{flex:1;font-weight:550;min-width:min(90px,65%)}
+.trail-note button{margin-left:auto;min-height:41px}
+.trail-note button[aria-pressed=false]{color:white;background:#145b47;border-color:#145b47}
+.trail-note button[aria-pressed=true]{background:transparent;border-color:var(--main);color:var(--main)}
+#reward-form .error{margin:9px 0 0}
+@media(max-width:670px){
+ .trail-hero{padding:16px}
+ #pane .trail-hero h3{font-size:20px}
+ .trail-hero p{font-size:13px}
+ .trail-hero:before{background-position:center,79% center}
+ .trail-bar{margin-top:10px}
+ .trail-step{gap:5px 9px}
+ .trail-info{align-items:flex-start;flex-direction:column}
+ .trail-option{font-size:13px}
+ .trail-note{font-size:14px;gap:7px;padding:10px}
+ .trail-note button{padding-inline:10px}
+ .trail-tools strong{font-size:17px}
+ .trail-option{max-width:110px}
+ .trail-open{font-size:14px;gap:6px}
+}
+@media(max-width:359px){
+ .trail-open{font-size:13px;padding-inline:8px}
+ .trail-option{max-width:82px}
+ .trail-info b{font-size:15px}.trail-info small{font-size:13px}
+}

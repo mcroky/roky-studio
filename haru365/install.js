@@ -13,7 +13,7 @@
   status(tr('오프라인 사용을 준비하고 있어요.'));
   window.addEventListener('load',async()=>{
     try{
-      const worker=await navigator.serviceWorker.register('./sw.js',{scope:'./'});
+      const worker=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
       if(worker.installing)worker.installing.addEventListener('statechange',e=>{
         if(e.target.state==='redundant'&&!worker.active)status(tr('오프라인 파일 준비에 실패했어요. 연결 상태를 확인한 뒤 다시 열어 주세요.'));
       });
