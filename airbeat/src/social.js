@@ -8,7 +8,11 @@
   const stars=bits=>[1,2,4].filter(bit=>bits&bit).length;
   const commas=num=>num.toLocaleString('en-US');
   function today(key=dayKey()){
-    const song=tracks[(key*3+2)%tracks.length],level=[1,0,1,2,0,1,1][key%7];
+    // Rotate every song once before repeating. Seven is coprime to the 30-track library.
+    const epoch=dayKey(Date.UTC(2027,0,1));
+    const slot=key-epoch;
+    const song=slot<0?tracks[(key*3+2)%5]:tracks[(slot*7+5)%tracks.length];
+    const level=slot<0?[1,0,1,2,0,1,1][key%7]:[1,0,2][(slot+Math.floor(slot/tracks.length))%3];
     const n=chart(song,level).length;
     return {type:'daily',key,song,level,targets:[600000,Math.min(40,Math.ceil(n*.21)),Math.ceil(n*.64)]};
   }
@@ -26,17 +30,30 @@
     while(clear(i--))streak++;
     return {total,streak};
   }
-  function earned(records,days){
-    const list=Object.entries(records);
+  function milestones(records,days){
+    const list=Object.entries(records),rows=list.map(([,r])=>r);
+    const scores=(id,i)=>Math.max(records[id+'_'+i+'_manual']?.score||0,records[id+'_'+i+'_cam']?.score||0);
+    const clears=tracks.filter(t=>levels.some((_,i)=>scores(t.id,i)>=600000));
+    const camera=list.filter(([k])=>k.endsWith('_cam')).map(([,r])=>r);
+    const styles=new Set(clears.map(t=>t.style));
+    const classic=tracks.slice(0,5).filter(t=>list.some(([k,s])=>k.startsWith(t.id+'_')&&s.accuracy>=75));
+    const combos=rows=>Math.max(0,...rows.map(s=>s.maxCombo||0));
     return [
-      list.some(([,s])=>s.score>=600000),
-      list.some(([k,s])=>k.endsWith('_cam')&&s.maxCombo>=20),
-      list.some(([,s])=>s.maxCombo>=50),
-      tracks.every(t=>list.some(([k,s])=>k.startsWith(t.id+'_')&&s.accuracy>=75)),
-      list.some(([,s])=>s.full),
-      progress(days).total>=3
+      [Number(clears.length>0),1],
+      [combos(camera),20],
+      [combos(rows),50],
+      [classic.length,5],
+      [Number(rows.some(r=>r.full)),1],
+      [progress(days).total,3],
+      [styles.size,new Set(tracks.map(t=>t.style)).size],
+      [Math.max(...tracks.map(t=>levels.filter((_,i)=>scores(t.id,i)>=600000).length)),3],
+      [Number(camera.some(r=>r.full)),1],
+      [Object.values(days).filter(d=>d.mask===7).length,7],
+      [tracks.filter(t=>scores(t.id,2)>=930000).length,5],
+      [clears.length,tracks.length]
     ];
   }
+  function earned(records,days){return milestones(records,days).map(([n,goal])=>n>=goal);}
   function invite(song,level,points){
     if(!tracks.includes(song))return base;
     return base+'?t='+song.id+'&l='+level+'&s='+points;
@@ -73,11 +90,15 @@
   }
   function badgesHTML(){
     const {t,icon,pref}=A;
-    const badges=earned(pref.records,pref.days);
-    const symbols=['star','camera','equal','list','trophy','check'];
-    return '<div class="badgeGrid">'+badges.map((v,i)=>
-      '<div class="badge '+(v?'lit':'')+'">'+icon(symbols[i])+'<strong>'+t('badge'+i)+'</strong><span>'+t('rule'+i)+'</span>'+
-      (v?'<b aria-label="'+t('unlocked')+'">'+icon('check')+'</b>':'')+'</div>').join('')+'</div>';
+    const badges=milestones(pref.records,pref.days);
+    const symbols=['star','camera','equal','list','trophy','check','globe','queue','shield','timer','bolt','crown'];
+    return '<div class="badgeGrid">'+badges.map(([n,goal],i)=>{
+      const v=n>=goal;
+      const progress=goal===1?'':'<small class="medalProgress"><span><i style="width:'+Math.min(100,100*n/goal)+'%"></i></span>'+
+        Math.min(n,goal)+' / '+goal+'</small>';
+      return '<div class="badge '+(v?'lit':'')+'">'+icon(symbols[i])+'<strong>'+t('badge'+i)+'</strong><span>'+t('rule'+i)+'</span>'+
+        progress+(v?'<b aria-label="'+t('unlocked')+'">'+icon('check')+'</b>':'')+'</div>';
+    }).join('')+'</div>';
   }
 
   async function imageFrom(url){
@@ -128,6 +149,8 @@
     const left=c.measureText('AIR').width;
     write('BEAT',left-2,0,130,yellow);c.restore();
     write('ROKY STUDIO',60,218,29,'#cfe0ed','850');
+    const player=A.career.status(A.pref.career.xp);
+    write('LV '+player.level+'   /   '+player.title.toUpperCase(),60,263,28,yellow,'850','left',440);
     write(song.custom?'MY TRACK':song.title,60,645,112,'#fff','race','left',700);
     write(levels[level]+'   /   '+(mode==='cam'?'CAMERA':'KEY · TOUCH')+'   /   '+song.bpm+' BPM',65,702,31,aqua,'840','left',700);
     write(result.rating,990,728,237,'#08717b','race','right',223);
@@ -144,7 +167,7 @@
     drawCode(c,url,774,1032,244);
     return new Promise((ok,err)=>sheet.toBlob(blob=>blob?ok(blob):err(Error('PNG')),'image/png'));
   }
-  const api={base,dayKey,today,updateDay,progress,earned,invite,invitation,challengeHTML,badgesHTML,starRow,card};
+  const api={base,dayKey,stars,today,updateDay,progress,milestones,earned,invite,invitation,challengeHTML,badgesHTML,starRow,card};
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
   else A.social=api;
 })(globalThis);

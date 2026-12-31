@@ -8,18 +8,68 @@
   const keyLanes = {KeyW:0, KeyS:1, KeyI:2, KeyK:3, KeyD:0, KeyF:1, KeyJ:2, ArrowUp:2, ArrowDown:3};
   // A phrase occupies four bars. Block changes follow each track's arrangement.
   const tracks = [
-    {id:'rush', title:'Neon Rush', genre:'Electro House', bpm:128, duration:80.5, art:0, preview:7.47,
+    {id:'rush', style:'club', title:'Neon Rush', genre:'Electro House', bpm:128, duration:80.5, art:0, preview:7.47,
      offset:-.028, last:164, order:'0ABCB1DCECF', color:'#12f4ed', accent:'#ffee12'},
-    {id:'drive', title:'Sunset Drive', genre:'City Pop', bpm:100, duration:91.65, art:1, preview:28.76,
+    {id:'drive', style:'pop', title:'Sunset Drive', genre:'City Pop', bpm:100, duration:91.65, art:1, preview:28.76,
      offset:-.034, last:148, order:'0BA2CA2BD3', color:'#ff9ee1', accent:'#ffc863',
      bends:[[0,0],[48,0],[64,.022],[94,.026],[111,.058],[152,.073]]},
-    {id:'pixel', title:'Pixel Pop', genre:'Chiptune', bpm:144, duration:75.6, art:2, preview:13.31,
+    {id:'pixel', style:'world', title:'Pixel Pop', genre:'Chiptune', bpm:144, duration:75.6, art:2, preview:13.31,
      offset:-.026, last:178.5, order:'0C2D1C2D3EDF', color:'#64efff', accent:'#fa86ff',
      holes:[[138.5,145]], bends:[[0,0],[141,0],[145,.207],[179,.207]]},
-    {id:'pulse', title:'Deep Pulse', genre:'Breakbeat', bpm:116, duration:85.95, art:3, preview:33.07,
+    {id:'pulse', style:'beat', title:'Deep Pulse', genre:'Breakbeat', bpm:116, duration:85.95, art:3, preview:33.07,
      offset:-.028, last:160, order:'012B2BCE1D3', color:'#41faff', accent:'#aaaaff'},
-    {id:'red', title:'Redline', genre:'Electronic Rock', bpm:168, duration:90.96, art:4, preview:22.82,
-     offset:-.036, last:248, order:'0A2DCBCE112DEDF3', color:'#ff7643', accent:'#ff365d'}
+    {id:'red', style:'band', title:'Redline', genre:'Electronic Rock', bpm:168, duration:90.96, art:4, preview:22.82,
+     offset:-.036, last:248, order:'0A2DCBCE112DEDF3', color:'#ff7643', accent:'#ff365d'},
+    {id:'candy', title:'Candy Signal', genre:'K-Pop', style:'pop', bpm:122, duration:71.56, art:6, preview:15.708,
+     offset:-0.03, last:142, order:'0JGK2AGK3', color:'#ff74b6', accent:'#fde546'},
+    {id:'trot', title:'Lucky Night', genre:'Disco Trot', style:'world', bpm:132, duration:73.48, art:7, preview:21.787,
+     offset:-0.031, last:156, order:'0BLGJMGBLD', color:'#ff5064', accent:'#ffd95e'},
+    {id:'moon', title:'Moon Rabbit', genre:'Gugak Fusion', style:'world', bpm:112, duration:59.88, art:8, preview:17.651,
+     offset:-0.028, last:104, order:'0HM2CJ3', color:'#ecabff', accent:'#ffe271'},
+    {id:'skate', title:'Kickflip', genre:'Pop Punk', style:'band', bpm:164, duration:71.04, art:9, preview:17.53,
+     offset:-0.031, last:188, order:'0GDNCHLLGAN3', color:'#bdfa4b', accent:'#e399ff'},
+    {id:'lofi', title:'Rain Check', genre:'Lo-Fi', style:'chill', bpm:84, duration:60.68, art:10, preview:11.397,
+     offset:-0.032, last:80, order:'0HIJ3F', color:'#65f7e3', accent:'#a3b5ff'},
+    {id:'phonk', title:'Night Shift', genre:'Drift Phonk', style:'beat', bpm:136, duration:61.34, art:11, preview:14.086,
+     offset:-0.032, last:134, order:'0KMBKNCG3', color:'#d681ff', accent:'#ff4169'},
+    {id:'ocean', title:'Coral Bay', genre:'Tropical House', style:'club', bpm:106, duration:57.96, art:12, preview:9.028,
+     offset:-0.029, last:96, order:'0IJGID3', color:'#00ffdc', accent:'#ff984a'},
+    {id:'disco', title:'Mirrorball', genre:'Nu Disco', style:'pop', bpm:118, duration:56.68, art:13, preview:8.106,
+     offset:-0.03, last:106, order:'0JGLMK3', color:'#fefa2b', accent:'#c678ff'},
+    {id:'trance', title:'Skybound', genre:'Trance', style:'club', bpm:138, duration:59.24, art:14, preview:34.779,
+     offset:-0.004, last:128, order:'0KDKNPEF3', color:'#53deff', accent:'#fd91ff'},
+    {id:'boom', title:'Block Party', genre:'Boom Bap', style:'beat', bpm:94, duration:72.26, art:15, preview:20.396,
+     offset:-0.03, last:108, order:'0MIJBHG', color:'#ffd552', accent:'#35f7ff'},
+    {id:'bossa', title:'Café Sol', genre:'Bossa Nova', style:'chill', bpm:96, duration:70.56, art:16, preview:9.97,
+     offset:-0.03, last:108, order:'0HIJGI3', color:'#ffad82', accent:'#65ffc5'},
+    {id:'sakura', title:'Petal Chase', genre:'J-Rock', style:'band', bpm:176, duration:59.22, art:17, preview:21.788,
+     offset:-0.03, last:166, order:'0AGCNLKDEF3', color:'#ffa9c5', accent:'#8edfff'},
+    {id:'jazz', title:'Blue Hour', genre:'Swing Jazz', style:'chill', bpm:132, duration:70.12, art:18, preview:14.513,
+     offset:-0.032, last:144, order:'0ILGIMBQ33', color:'#fadd56', accent:'#5fbfff', swing:.155},
+    {id:'trap', title:'Ice Blink', genre:'Trap', style:'beat', bpm:148, duration:72.02, art:19, preview:25.912,
+     offset:-0.034, last:172, order:'0MHDC1KBC2M', color:'#86deff', accent:'#b8acff', holes:[[145,152]]},
+    {id:'arena', title:'Boss Bloom', genre:'Symphonic Game', style:'world', bpm:152, duration:64.95, art:20, preview:18.922,
+     offset:-0.025, last:156, order:'0HNGPDCEPF', color:'#ffa222', accent:'#ff5c76'},
+    {id:'funk', title:'Limewire', genre:'Funk Rock', style:'band', bpm:110, duration:58.78, art:21, preview:8.699,
+     offset:-0.028, last:100, order:'0GJMKL3', color:'#adff48', accent:'#15ffe8'},
+    {id:'drum', title:'Afterburn', genre:'Drum & Bass', style:'club', bpm:174, duration:59.12, art:22, preview:16.52,
+     offset:-0.032, last:160, order:'0KNBPLDGFN3', color:'#ffa636', accent:'#91eeff'},
+    {id:'velvet', title:'Velvet Steps', genre:'R&B', style:'chill', bpm:90, duration:66.26, art:23, preview:21.301,
+     offset:-0.032, last:94, order:'0IHIM3', color:'#ff6498', accent:'#d28bff'},
+    {id:'metal', title:'Iron Howl', genre:'Metal', style:'band', bpm:156, duration:66.2, art:24, preview:12.275,
+     offset:-0.033, last:164, order:'0NPGLKNCDF3', color:'#ff6c5a', accent:'#d7e9ff'},
+    {id:'future', title:'Cloud Nine', genre:'Future Bass', style:'pop', bpm:150, duration:70.72, art:25, preview:6.37,
+     offset:-0.03, last:168, order:'0CB2JNKCAM3', color:'#ff9ae6', accent:'#67eeff'},
+    {id:'salsa', title:'Fuego', genre:'Salsa', style:'world', bpm:168, duration:64.18, art:26, preview:11.4,
+     offset:-0.029, last:172, order:'0GLJADLBGN3', color:'#ff724d', accent:'#f9ff52'},
+    {id:'pulsewave', title:'Laser Court', genre:'Techno', style:'club', bpm:142, duration:75.06, art:27, preview:20.249,
+     offset:-0.033, last:174, order:'0KNGKPLM2H3', color:'#52ff73', accent:'#50f3ff'},
+    {id:'cocoa', title:'Sunday Walk', genre:'Acoustic Pop', style:'chill', bpm:102, duration:60.3, art:28, preview:9.381,
+     offset:-0.031, last:96, order:'0HIGJQ3', color:'#ffce63', accent:'#72ffcc'},
+    {id:'garage', title:'Loopline', genre:'UK Garage', style:'pop', bpm:130, duration:74.45, art:29, preview:14.739,
+     offset:-0.03, last:156, order:'0IGLCHKBJ3', holes:[[129,132]], color:'#64fff1', accent:'#fe6b88'},
+    {id:'afro', title:'Mango Club', genre:'Afrobeats', style:'beat', bpm:104, duration:61.2, art:30, preview:18.458,
+     offset:-0.004, last:96, order:'0JI1LG3', color:'#ffe82d', accent:'#3dffc9'}
   ];
   // Patterns are played left to right. 0/1 = upper/lower left, 2/3 = upper/lower right.
   // u, d, x, y are two-hand chords. A dash sustains the preceding note.
@@ -34,6 +84,16 @@
     C:   ['0312130u', '0312.1.30312.0u.', '0.3.12..0.3.y...1.2.03..1.2.x...'],
     D:   ['1203120d', '1.2.031.2.130.d.', '1.2.0.3.120.3...2.1.3.0.213.0...'],
     E:   ['u.1302d.', 'u.13.02.d.20.31.', 'u...1.3.0.2.d...0.21..3.1.2.u...'],
+    G:   ['20312031', '203.120.312.01u.', '2.031.2.0.3.1.2.3.10.2.3.0.1.d..'],
+    H:   ['0.3.1.20', '0-3.1-2.0.3.1-2.', '0---3.1.2.0.3--.1---2.0.3.1.2--.'],
+    I:   ['130.213.', '1.30.2-13.0.21-.', '1.30..2.1.3.0--.2.13..0.3.1.2--.'],
+    J:   ['31203.02', '312.031.203.120.', '3.1.2..03.1.2.0.2.0.3..12.0.3.1.'],
+    K:   ['0312u.13', '0.3.120.3.12.0d.', '0.3.1.2.031.2.0.3.1.2.0.312.0.3.'],
+    L:   ['2031021u', '2.03.12.031.20u.', '2.03..1.2.03..1.0.21..3.0.21..u.'],
+    M:   ['1.3.0.12', '1-3.0.2.1.3.0-2.', '1---3.0.2..13.0.1.3.0---2..03.1.'],
+    N:   ['0213d.02', '0213.0213.0.2.d.', '0.2.1.3.0.213.0.2.0.3.1.2.031.d.'],
+    P:   ['u.03d.12', 'u.0312..d.1203..', 'u...0.3.1.2.03..d...1.2.0.3.12..'],
+    Q:   ['120.312.', '1.20.3.12.03.1u.', '1.20..3.1.2.03..2.03..1.2.0.31..'],
     F:   ['u.d.0312', 'u.d.0312x.y.0312', 'u...d...0.3.1.2.x...y...0.3.1.2.']
   };
   const chords = {u:[0,2],d:[1,3],x:[0,3],y:[1,2]};
@@ -77,7 +137,9 @@
         const beat=section*16+pos*step, c=pattern[pos];
         if(!c || c==='.'||c==='-'||beat<4||beat>end)continue;
         if(t.holes?.some(([a,b])=>beat>=a&&beat<b))continue;
-        const when=beatTime(t,beat);
+        // Swing the off-beats of the sax chart while keeping each downbeat fixed.
+        const position=beat+(t.swing&&beat%1?t.swing:0);
+        const when=beatTime(t,position);
         if(when<.8 || when>t.duration-.48)continue;
         const lanes=chords[c]||[Number(c)];
         if(lanes.some(lane=>when-gap[lane>>1]<.23))continue;
@@ -87,7 +149,7 @@
         if (when+len>t.duration-.4 || beat+span*step>end) len=0;
         if(t.holes?.some(([a])=>beat<a&&beat+span*step>=a))len=0;
         for(const lane of lanes){
-          out.push({time:when, lane, len, pair:lanes.length===2, beat});
+          out.push({time:when, lane, len, pair:lanes.length===2, beat:position});
           gap[lane>>1]=when+len;
         }
       }

@@ -1,13 +1,27 @@
 /* Only files inside this game's directory are eligible. No automatic bulk downloads.
    package.py stamps this list with the exact release assets and a content identifier. */
 'use strict';
-const edition='8508e89ca50c24c5f8';
-const files=["index.html", "src/engine.js", "src/locale.js", "src/ui.js", "src/audio.js", "src/analyze.js", "src/library.js", "src/motion.js", "src/field.js", "src/practice.js", "src/lesson.js", "vendor/qrcode.js", "src/social.js", "src/offline.js", "src/device.js", "src/app.js", "style.css", "stage.css", "extras.css", "icon.svg", "manifest.webmanifest", "src/pose-worker.js", "assets/art/covers.webp", "assets/art/hero.webp", "assets/art/icon-192.png", "assets/art/icon-512.png", "assets/art/stage.webp", "assets/fonts/Barlow-LICENSE.txt", "assets/fonts/BarlowCondensed-ExtraBoldItalic.woff2", "assets/fonts/Pretendard-LICENSE.txt", "assets/fonts/PretendardVariable.woff2", "assets/music/drive.mp3", "assets/music/pixel.mp3", "assets/music/pulse.mp3", "assets/music/red.mp3", "assets/music/rush.mp3", "vendor/LICENSE-qrcode.txt", "vendor/LICENSE.txt", "vendor/NOTICE", "vendor/pose_landmarker_lite.task", "vendor/vision_bundle.mjs", "vendor/wasm/vision_wasm_internal.js", "vendor/wasm/vision_wasm_internal.wasm"];
+const edition='b4c51cbcba13d08860';
+const files=["index.html", "src/engine.js", "src/locale.js", "src/career.js", "src/ui.js", "src/audio.js", "src/analyze.js", "src/library.js", "src/motion.js", "src/field.js", "src/practice.js", "src/lesson.js", "vendor/qrcode.js", "src/social.js", "src/offline.js", "src/device.js", "src/transfer.js", "src/profile.js", "src/picker.js", "src/app.js", "style.css", "stage.css", "extras.css", "career.css", "icon.svg", "manifest.webmanifest", "src/pose-worker.js", "assets/art/covers.webp", "assets/art/hero.webp", "assets/art/icon-192.png", "assets/art/icon-512.png", "assets/art/singles.webp", "assets/art/stage.webp", "assets/art/venues-1.webp", "assets/art/venues-2.webp", "assets/art/venues-3.webp", "assets/fonts/Barlow-LICENSE.txt", "assets/fonts/BarlowCondensed-ExtraBoldItalic.woff2", "assets/fonts/Pretendard-LICENSE.txt", "assets/fonts/PretendardVariable.woff2", "assets/music/afro.mp3", "assets/music/arena.mp3", "assets/music/boom.mp3", "assets/music/bossa.mp3", "assets/music/candy.mp3", "assets/music/cocoa.mp3", "assets/music/disco.mp3", "assets/music/drive.mp3", "assets/music/drum.mp3", "assets/music/funk.mp3", "assets/music/future.mp3", "assets/music/garage.mp3", "assets/music/jazz.mp3", "assets/music/lofi.mp3", "assets/music/metal.mp3", "assets/music/moon.mp3", "assets/music/ocean.mp3", "assets/music/phonk.mp3", "assets/music/pixel.mp3", "assets/music/pulse.mp3", "assets/music/pulsewave.mp3", "assets/music/red.mp3", "assets/music/rush.mp3", "assets/music/sakura.mp3", "assets/music/salsa.mp3", "assets/music/skate.mp3", "assets/music/trance.mp3", "assets/music/trap.mp3", "assets/music/trot.mp3", "assets/music/velvet.mp3", "vendor/LICENSE-qrcode.txt", "vendor/LICENSE.txt", "vendor/NOTICE", "vendor/pose_landmarker_lite.task", "vendor/vision_bundle.mjs", "vendor/wasm/vision_wasm_internal.js", "vendor/wasm/vision_wasm_internal.wasm"];
 // End of package manifest
 const root=self.registration.scope;
 const prefix='roky.airbeat@'+root+'#';
 const name=prefix+edition;
 const flag=root+'__airbeat_ready__';
+// A connection may return between a cached navigation and its script requests.
+// Pin versioned JS / CSS to the HTML that named them to avoid mixing releases.
+let manifestKey='',manifest;
+function cachedReferences(key){
+  if(manifestKey!==key){
+    manifestKey=key;
+    manifest=caches.match(root+'index.html',{cacheName:key}).then(async response=>{
+      if(!response)return new Set();
+      const html=await response.text();
+      return new Set(Array.from(html.matchAll(/(?:src|href)="([^"]+\?v=[0-9a-f]+)"/g),m=>m[1]));
+    }).catch(()=>new Set());
+  }
+  return manifest;
+}
 const allowed=new Set(files);
 const packs=async()=>(await caches.keys()).filter(k=>k.startsWith(prefix));
 let selection=null,processing=false;
@@ -87,12 +101,19 @@ async function mediaRange(response,range){
 self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET'||!request.url.startsWith(root))return;
-  const path=new URL(request.url).pathname.slice(new URL(root).pathname.length)||'index.html';
+  const url=new URL(request.url);
+  const path=url.pathname.slice(new URL(root).pathname.length)||'index.html';
   if(!allowed.has(path))return;
   event.respondWith((async()=>{
     const key=await stored();
     if(!key)return fetch(request);
     const read=()=>caches.match(root+path,{cacheName:key}).then(res=>mediaRange(res,request.headers.get('range'))).catch(()=>null);
+    if(url.searchParams.has('v')){
+      const refs=await cachedReferences(key);
+      if(refs.size&&!refs.has(path+'?v='+url.searchParams.get('v')))return fetch(request);
+      const saved=await read();
+      if(saved)return saved;
+    }
     if(key===name){
       const cached=await read();
       if(cached)return cached;

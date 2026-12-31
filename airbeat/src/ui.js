@@ -4,6 +4,14 @@
   const all=(s,n=document)=>Array.from(n.querySelectorAll(s));
   const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const paths={
+    heart:'M12 21S2 15 2 8.5C2 3.1 8.5 1 12 6c3.5-5 10-2.9 10 2.5C22 15 12 21 12 21Z',
+    disc:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0M12 5a7 7 0 0 0-7 7m14 0a7 7 0 0 1-7 7',
+    shuffle:'M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3M18 3l3 3-3 3',
+    queue:'M3 5h14M3 10h10M3 15h8M15 13l7 4-7 4Z',
+    find:'M16 10a6.7 6.7 0 1 1-13.4 0A6.7 6.7 0 1 1 16 10ZM14.3 15 21 21',
+    lock:'M5 10h14v11H5ZM8 10V7a4 4 0 1 1 8 0v3m-4 5v2',
+    bolt:'M14 2 4 14h7l-1 8 10-13h-7Z',
+    crown:'M3 7l5 4 4-8 4 8 5-4-2 11H5ZM6 21h12',
     back:'M20 12H4m7-7-7 7 7 7',
     globe:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20Z',
     sound:'M3 9h4l5-4v14l-5-4H3ZM16 8q4 4 0 8m3-11q7 7 0 14',
@@ -39,7 +47,7 @@
   const icon=name=>'<i aria-hidden="true" data-icon="'+name+'">'+svg(name)+'</i>';
   function initIcons(node=document){for(const i of all('[data-icon]',node))i.innerHTML=svg(i.dataset.icon);}
   const timeText=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
-  const cover=n=>'--col:'+((n%3)*50)+'%;--row:'+(n>=3?100:0)+'%';
+  const cover=n=>n>=6?'--skinArt:var(--singles);--grid:500% 500%;--col:'+((n-6)%5*25)+'%;--row:'+(Math.floor((n-6)/5)*25)+'%':'--col:'+((n%3)*50)+'%;--row:'+(n>=3?100:0)+'%';
   const scoreText=n=>String(Math.round(n)).padStart(7,'0');
   let toastId;
   function toast(message,ms=3000){
@@ -47,17 +55,18 @@
     $('toast').textContent=message;$('toast').hidden=false;
     toastId=setTimeout(()=>$('toast').hidden=true,ms);
   }
-  const storageKey='roky.airbeat.v1';
-  const defaults=()=>({version:1,lang:'ko',level:1,track:'rush',volume:85,fx:68,mute:false,latency:0,
-    reach:1,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,hideCam:false,haptics:false,records:{},days:{},plays:0});
+  // A tab (or an offline pack) still on 1.0 can only write v1. Keep new progress independent.
+  const storageKey='roky.airbeat.v2',legacyKey='roky.airbeat.v1';
+  const defaults=()=>({version:2,lang:'ko',level:1,track:'rush',volume:85,fx:68,mute:false,latency:0,
+    reach:1,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,hideCam:false,haptics:false,records:{},days:{},plays:0,career:A.career.restore(),favorites:[]});
   const state={notice:null, readOnly:false};
-  function parseSave(raw){
+  function parseSave(raw,version=2){
     if(!raw)return null;
     const o=JSON.parse(raw);
-    if(o?.version>1){state.readOnly=true;throw Error('version');}
-    if(o?.version!==1||!o.records||typeof o.records!=='object')throw Error('shape');
+    if(o?.version>version){if(version<2)return null;state.readOnly=true;throw Error('version');}
+    if(o?.version!==version||!o.records||Array.isArray(o.records)||typeof o.records!=='object')throw Error('shape');
     const d=defaults();
-    for(const k of Object.keys(d))if(typeof o[k]===typeof d[k] && !['records','days'].includes(k))d[k]=o[k];
+    for(const k of Object.keys(d))if(typeof o[k]===typeof d[k] && !['version','records','days','career','favorites'].includes(k))d[k]=o[k];
     if(!['ko','en','ja','zh'].includes(d.lang))d.lang='ko';
     if(![0,1,2].includes(d.level))d.level=1;
     if(![0,1,2].includes(d.reach))d.reach=1;
@@ -65,8 +74,8 @@
     for(const k of ['volume','fx'])d[k]=A.clamp(d[k],0,100);
     d.latency=A.clamp(d.latency,-300,300);
     for(const [key,r] of Object.entries(o.records)){
-      if(!/^[a-z]+_[012]_(cam|manual)$/.test(key) || !r || !Number.isFinite(r.score) || r.score<0 || r.score>1000000||!['SS','S','A','B','C','D'].includes(r.rating))continue;
-      d.records[key]={score:r.score,rating:r.rating,accuracy:+r.accuracy||0,maxCombo:+r.maxCombo||0,full:!!r.full};
+      if(!/^[a-z]+_[012]_(cam|manual)$/.test(key)||!A.tracks.some(s=>s.id===key.split('_')[0]) || !r || !Number.isInteger(r.score) || r.score<0 || r.score>1000000||!['SS','S','A','B','C','D'].includes(r.rating))continue;
+      d.records[key]={score:r.score,rating:r.rating,accuracy:A.clamp(+r.accuracy||0,0,100),maxCombo:A.clamp(Math.floor(+r.maxCombo)||0,0,9999),full:!!r.full};
     }
     if(o.days && typeof o.days==='object'){
       for(const [key,day] of Object.entries(o.days)){
@@ -75,24 +84,52 @@
         d.days[key]={mask:day.mask,score:day.score};
       }
     }
+    d.plays=Number.isSafeInteger(d.plays)?Math.max(0,d.plays):0;
+    d.career=A.career.restore(o.career,d.records);
+    if(Array.isArray(o.favorites)){
+      d.favorites=[...new Set(o.favorites.filter(id=>A.tracks.some(t=>t.id===id)))];
+    }
     return d;
+  }
+  function readSlot(key,version){
+    const raw=localStorage.getItem(key);
+    try{
+      const parsed=parseSave(raw,version);
+      if(parsed)return parsed;
+    }catch{
+      if(state.readOnly)return null;
+      state.notice='recovered';
+      try{localStorage.setItem(key+'.damaged',raw);}catch{}
+    }
+    try{return parseSave(localStorage.getItem(key+'.bak'),version);}
+    catch{return null;}
   }
   function loadSave(){
     try{
-      const raw=localStorage.getItem(storageKey);
-      try{
-        const parsed=parseSave(raw);
-        if(parsed)return parsed;
-        return parseSave(localStorage.getItem(storageKey+'.bak'))||defaults();
-      }catch(e){
-        if(state.readOnly){state.notice='noSave';return defaults();}
-        if(raw)localStorage.setItem(storageKey+'.damaged',raw);
-        state.notice='recovered';
-        return parseSave(localStorage.getItem(storageKey+'.bak'))||defaults();
-      }
+      const current=readSlot(storageKey,2);
+      if(state.readOnly){state.notice='noSave';return defaults();}
+      const previous=readSlot(legacyKey,1);
+      if(!current)return previous||defaults();
+      // Offline 1.0 scores may have improved since migration. Never award legacy XP twice.
+      if(previous)Object.assign(current,A.career.combine(current,previous));
+      return current;
     }catch{state.notice='noSave';return defaults();}
   }
   const pref=loadSave();
+  window.addEventListener('storage',e=>{
+    if(!e.newValue||![storageKey,legacyKey].includes(e.key))return;
+    try{
+      const fresh=parseSave(e.newValue,e.key===storageKey?2:1);
+      if(!fresh)return;
+      Object.assign(pref,A.career.combine(pref,fresh));
+      if(e.key===storageKey&&fresh.career.xp>=pref.career.xp){
+        pref.career=fresh.career;pref.favorites=fresh.favorites;
+        A.profile?.sync();
+      }
+    }catch{
+      if(state.readOnly)toast(A.t('noSave'));
+    }
+  });
   function save(){
     if(state.readOnly)return false;
     try{

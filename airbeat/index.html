@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#051020">
-<meta name="version" content="1.0.0">
-<meta name="description" content="양손으로 비트를 터뜨려 보세요. 카메라로 즐기는 에어비트, 5곡과 3단계 난이도에 도전하세요. 키보드와 터치도 지원합니다.">
+<meta name="version" content="1.1.0">
+<meta name="description" content="양손으로 비트를 터뜨려 보세요. 카메라로 즐기는 에어비트, 취향별 오리지널 30곡과 90개 채보에 도전하고 50레벨까지 무대를 모으세요. 키보드와 터치도 지원합니다.">
 <meta property="og:title" content="에어비트 · AIRBEAT">
-<meta property="og:description" content="카메라 앞이 나만의 리듬 스테이지! 양손을 뻗어 비트를 받아내세요.">
+<meta property="og:description" content="국악·트로트부터 K-Pop과 록까지 30곡. 양손으로 비트를 치고 레벨을 올려 10개의 무대를 모으세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mcroky.github.io/roky-studio/airbeat/">
 <meta property="og:image:width" content="1200">
@@ -20,9 +20,10 @@
 <link rel="icon" href="icon.svg?v=8a492d619bcb">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/art/icon-192.png">
-<link rel="stylesheet" href="style.css?v=d07766e6b6f1">
-<link rel="stylesheet" href="stage.css?v=8eaac7a11968">
+<link rel="stylesheet" href="style.css?v=975e323bc078">
+<link rel="stylesheet" href="stage.css?v=46d732be59b2">
 <link rel="stylesheet" href="extras.css?v=7773114b1197">
+<link rel="stylesheet" href="career.css?v=1ed7afbacb8c">
 
 </head>
 <body data-scene="home">
@@ -31,6 +32,7 @@
     <div class="quick">
       <a class="studio" id="studio" href="https://mcroky.github.io/roky-studio/" target="_blank" rel="noopener noreferrer"><i data-icon="back"></i><span>Roky Studio</span></a>
       <button class="tool" id="daily" data-panel="daily"><i data-icon="star"></i><span data-i="daily"></span></button>
+      <button id="player" data-panel="profile" class="tool"></button>
     </div>
     <nav>
       <button class="tool lng" id="language" data-panel="language" data-label="language"><i data-icon="globe"></i><span id="languageCode">KO</span></button>
@@ -73,7 +75,8 @@
               <strong id="trackName" dir="auto">Neon Rush</strong>
               <span class="trackMeta"><span id="genre"></span><b></b><span id="tempo"></span><b></b><span id="duration"></span></span>
             </button>
-            <button id="openSongs" data-panel="songs" data-label="songs"><i data-icon="list"></i><span data-i="songs"></span></button>
+            <button id="openSongs" data-panel="songs" data-label="songs"><i data-icon="list"></i><span id="songTotal"></span></button>
+            <button id="exitMix" hidden></button>
           </div>
           <div id="levels" class="levels" role="group" data-label="difficulty">
             <button data-level="0"><i class="bars"><b></b><b></b><b></b></i>EASY</button>
@@ -93,7 +96,7 @@
           <button data-panel="records"><i data-icon="trophy"></i><span data-i="records"></span></button>
         </div>
       </div>
-      <button class="version" data-panel="about" data-label="about">v1.0.0</button>
+      <button class="version" data-panel="about" data-label="about">v1.1.0</button>
     </section>
     <section id="setup" class="scene" hidden aria-labelledby="setupHead">
       <div class="sheet booth">
@@ -172,6 +175,8 @@
         <div id="plot"></div>
         <p id="timing"></p>
         <div id="extraResult" hidden></div>
+        <div id="xpResult" hidden></div>
+        <div id="encore" hidden></div>
         <div class="resultTools">
           <button class="flat" id="coach"><i data-icon="timer"></i><span data-i="coach"></span></button>
           <button class="flat" id="share" data-panel="share"><i data-icon="share"></i><span data-i="share"></span></button>
@@ -187,9 +192,10 @@
     </section>
   </main>
 </div>
+<input id="restoreFile" type="file" accept="application/json,.json" hidden>
 <input id="musicFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" hidden>
 <dialog class="sheet" id="panel" aria-labelledby="panelTitle">
-  <div class="top"><h2 id="panelTitle"></h2><button class="tool close" id="close" data-label="close" autofocus><i data-icon="close"></i></button></div>
+  <div class="top"><h2 id="panelTitle"></h2><button class="flat" data-panel="sets" id="showSets" hidden><i data-icon="disc"></i><span data-i="sets"></span></button><button class="tool close" id="close" data-label="close" autofocus><i data-icon="close"></i></button></div>
   <div id="content"></div>
   <footer>
     <a href="https://mcroky.github.io/roky-studio/#feedback" target="_blank" rel="noopener noreferrer" data-i="feedback"></a>
@@ -202,19 +208,23 @@
 <div role="status" id="toast" hidden></div>
 <noscript>JavaScript가 필요합니다. Please enable JavaScript.</noscript>
 <!-- packaged assets -->
-<script src="src/engine.js?v=39ab15182d52"></script>
-<script src="src/locale.js?v=8ffbaede0ce2"></script>
-<script src="src/ui.js?v=d7168ba80e13"></script>
+<script src="src/engine.js?v=acb73b1bff66"></script>
+<script src="src/locale.js?v=07d226716482"></script>
+<script src="src/career.js?v=67a5dd34cfac"></script>
+<script src="src/ui.js?v=9f869f0ace9f"></script>
 <script src="src/audio.js?v=675964cfa208"></script>
 <script src="src/analyze.js?v=759ffb8ee72f"></script>
 <script src="src/library.js?v=58948de5e2e3"></script>
 <script src="src/motion.js?v=decab22c6a42"></script>
-<script src="src/field.js?v=c5febc5107f8"></script>
+<script src="src/field.js?v=2cd496521d48"></script>
 <script src="src/practice.js?v=67b0e473175b"></script>
 <script src="src/lesson.js?v=17311d6b7dd8"></script>
 <script src="vendor/qrcode.js?v=18ae399f8118"></script>
-<script src="src/social.js?v=5de0535e7a11"></script>
+<script src="src/social.js?v=2c25d7918a9d"></script>
 <script src="src/offline.js?v=855c97ef7f2d"></script>
 <script src="src/device.js?v=017a5c2f7b9e"></script>
-<script src="src/app.js?v=4ba6d36e31d1"></script>
+<script src="src/transfer.js?v=fe95176f4e5e"></script>
+<script src="src/profile.js?v=6cd8bd2df9a1"></script>
+<script src="src/picker.js?v=8e46d61e9165"></script>
+<script src="src/app.js?v=14b811692530"></script>
 </body></html>
