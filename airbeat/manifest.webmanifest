@@ -1,0 +1,18 @@
+{
+  "name": "에어비트 · AIRBEAT",
+  "short_name": "AIRBEAT",
+  "id": "./",
+  "lang": "ko",
+  "description": "카메라로 양손의 움직임을 인식하는 리듬 게임. 키보드와 터치도 지원합니다.",
+  "scope": "./",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05101b",
+  "theme_color": "#051020",
+  "categories": ["games", "music"],
+  "icons": [
+    {"src":"assets/art/icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+    {"src":"assets/art/icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+    {"src":"assets/art/icon-512.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+  ]
+}

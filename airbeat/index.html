@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#051020">
+<meta name="version" content="1.0.0">
+<meta name="description" content="양손으로 비트를 터뜨려 보세요. 카메라로 즐기는 에어비트, 5곡과 3단계 난이도에 도전하세요. 키보드와 터치도 지원합니다.">
+<meta property="og:title" content="에어비트 · AIRBEAT">
+<meta property="og:description" content="카메라 앞이 나만의 리듬 스테이지! 양손을 뻗어 비트를 받아내세요.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mcroky.github.io/roky-studio/airbeat/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://mcroky.github.io/roky-studio/airbeat/assets/art/poster.jpg">
+<meta property="og:image:alt" content="노란 헤드폰을 쓴 댄서가 서울 야경 앞에서 손을 뻗는 에어비트 일러스트">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data:; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<title>에어비트 · AIRBEAT — Roky Studio</title>
+<link rel="icon" href="icon.svg?v=8a492d619bcb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/art/icon-192.png">
+<link rel="stylesheet" href="style.css?v=d07766e6b6f1">
+<link rel="stylesheet" href="stage.css?v=8eaac7a11968">
+<link rel="stylesheet" href="extras.css?v=7773114b1197">
+
+</head>
+<body data-scene="home">
+<div id="app">
+  <header id="bar">
+    <div class="quick">
+      <a class="studio" id="studio" href="https://mcroky.github.io/roky-studio/" target="_blank" rel="noopener noreferrer"><i data-icon="back"></i><span>Roky Studio</span></a>
+      <button class="tool" id="daily" data-panel="daily"><i data-icon="star"></i><span data-i="daily"></span></button>
+    </div>
+    <nav>
+      <button class="tool lng" id="language" data-panel="language" data-label="language"><i data-icon="globe"></i><span id="languageCode">KO</span></button>
+      <button class="tool" id="volume" data-label="mute"><i data-icon="sound"></i></button>
+      <button class="tool" id="fullscreen" data-label="fullscreen"><i data-icon="expand"></i></button>
+      <button class="tool" id="settings" data-panel="settings" data-label="settings"><i data-icon="settings"></i></button>
+      <button class="tool" id="pause" data-label="pause" hidden><i data-icon="pause"></i></button>
+    </nav>
+  </header>
+  <main>
+    <section class="scene" id="home" aria-labelledby="gameLogo">
+      <div class="keyart" aria-hidden="true"></div>
+      <div class="motes" aria-hidden="true"></div>
+      <div class="menu">
+        <div class="brand">
+          <h1 id="gameLogo" aria-label="AIRBEAT">
+            <svg viewBox="0 0 690 150" role="img" aria-label="AIRBEAT">
+              <defs>
+                <g id="word" transform="translate(79 18) skewX(-14)" fill-rule="evenodd">
+                  <path d="M-10 111 23 0H97L100 111H63L63 90H35L29 111ZM42 64H63L62 25H53ZM108 0H146V111H108ZM154 0H239L254 15V59L240 73 258 111H217L204 78H190V111H154ZM190 27V53H215L219 49V31L215 27Z"/>
+                  <path class="boltWord" d="M263 0H348L362 14V43L351 53 364 64V96L349 111H263ZM299 25V44H322L325 41V28L322 25ZM299 66V86H324L327 83V69L324 66ZM372 0H461L454 27H409V42H450L444 68H409V84H443L436 111H372ZM443 111 477 0H549L554 111H517V90H488L482 111ZM495 64H517L516 25H506ZM557 0H630V28H612V111H574V28H557Z"/>
+                </g>
+              </defs>
+              <g transform="rotate(-3 345 72) translate(-6 0)">
+                <g fill="#15f9f4"><path d="M6 128H34L48 80H29ZM28 62H55L66 28H51ZM50 22H85L77 46H39Z"/><path d="M48 135 530 134 250 142Z"/></g>
+                <use href="#word" fill="#030913" stroke="#030913" stroke-width="12" stroke-linejoin="bevel"/>
+                <use href="#word" fill="#08dcd9" transform="translate(-4 6)"/>
+                <use href="#word" fill="white" class="frontWord"/>
+                <path d="M5 101 122 97 102 104H4Z M415 117 625 111 632 116Z M16 56 121 54 119 59Z" fill="#041224"/>
+              </g>
+            </svg>
+          </h1>
+          <p class="tagline"><b></b><span data-i="tagline"></span><b></b></p>
+        </div>
+        <div class="picker">
+          <div class="track">
+            <button id="listen" class="cover" data-label="listen"><span id="previewIcon"><i data-icon="play"></i></span></button>
+            <button id="pick" data-panel="songs" data-label="songs">
+              <span class="overline"><i data-icon="equal"></i><b id="trackNumber">TRACK 01</b></span>
+              <strong id="trackName" dir="auto">Neon Rush</strong>
+              <span class="trackMeta"><span id="genre"></span><b></b><span id="tempo"></span><b></b><span id="duration"></span></span>
+            </button>
+            <button id="openSongs" data-panel="songs" data-label="songs"><i data-icon="list"></i><span data-i="songs"></span></button>
+          </div>
+          <div id="levels" class="levels" role="group" data-label="difficulty">
+            <button data-level="0"><i class="bars"><b></b><b></b><b></b></i>EASY</button>
+            <button data-level="1"><i class="bars"><b></b><b></b><b></b></i>NORMAL</button>
+            <button data-level="2"><i class="bars"><b></b><b></b><b></b></i>HARD</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="cameraStart" class="ticket primary"><i data-icon="camera"></i><span data-i="camera"></span><i data-icon="fast"></i></button>
+          <button id="manualStart" class="ticket secondary"><i data-icon="pad"></i><span data-i="manual"></span><i data-icon="fast"></i></button>
+        </div>
+        <div class="subnav">
+          <button data-panel="help"><i data-icon="help"></i><span data-i="help"></span></button>
+          <em></em>
+          <button data-panel="practice"><i data-icon="timer"></i><span data-i="practice"></span></button>
+          <em></em>
+          <button data-panel="records"><i data-icon="trophy"></i><span data-i="records"></span></button>
+        </div>
+      </div>
+      <button class="version" data-panel="about" data-label="about">v1.0.0</button>
+    </section>
+    <section id="setup" class="scene" hidden aria-labelledby="setupHead">
+      <div class="sheet booth">
+        <div class="boothText">
+          <div class="eyebrow"><i data-icon="camera"></i> MOTION CHECK</div>
+          <h2 id="setupHead" data-i="setup"></h2>
+          <p data-i="stance"></p>
+          <div class="choices rangeChoices" id="reachOptions" role="group" data-label="reach">
+            <button data-reach="0" data-i="compact"></button><button data-reach="1" data-i="adaptive"></button><button data-reach="2" data-i="wide"></button>
+          </div>
+          <p class="explain" data-i="calInfo"></p>
+          <p class="explain" data-i="space"></p>
+          <div class="safety"><i data-icon="shield"></i><span data-i="cameraPrivacy"></span></div>
+        </div>
+        <div class="lensBox">
+          <div id="setupMount"></div>
+          <div class="handCheck" hidden id="handsReady"><span data-i="leftReady"></span><span data-i="rightReady"></span></div>
+          <div class="meter"><b id="readyMeter"></b></div>
+          <p role="status" id="signal"></p>
+        </div>
+        <div class="smallActions">
+          <button class="flat" data-home><i data-icon="back"></i><span data-i="home"></span></button>
+          <button class="flat" id="retry" hidden><i data-icon="again"></i><span data-i="retry"></span></button>
+          <button class="flat" id="switch"><i data-icon="pad"></i><span data-i="manual"></span></button>
+        </div>
+      </div>
+    </section>
+    <div id="lens" hidden><video id="video" muted playsinline disablepictureinpicture></video><canvas id="bones" aria-hidden="true"></canvas></div>
+    <section id="stage" class="scene" hidden tabindex="-1" data-label="game">
+      <div id="backdrop"></div>
+      <canvas id="field" aria-hidden="true"></canvas>
+      <div id="zones">
+        <button data-lane="0" data-label="topLeft">W</button>
+        <button data-lane="1" data-label="bottomLeft">S</button>
+        <button data-lane="2" data-label="topRight">I</button>
+        <button data-lane="3" data-label="bottomRight">K</button>
+      </div>
+      <div class="hud">
+        <div class="hudSong"><div class="cover" id="hudArt"></div><div><strong id="hudTitle" dir="auto"></strong><small id="hudDetail"></small></div></div>
+        <div class="hudScore"><strong id="score">0000000</strong><span id="accuracy">100%</span></div>
+      </div>
+      <div class="countdown" id="counter" hidden></div>
+      <div class="progress"><div><b id="elapsed"></b></div><span id="remain"></span></div>
+      <div id="camMount"></div>
+      <button id="viewCam" data-label="hide" hidden><i data-icon="eye"></i></button>
+      <p id="status" role="status" hidden></p>
+      <div class="guide" id="guide"></div>
+    </section>
+    <section class="shade" id="paused" hidden aria-labelledby="pauseHead">
+      <div class="sheet mini">
+        <div class="eyebrow">PAUSE</div><h2 id="pauseHead" data-i="paused"></h2>
+        <p id="pauseInfo"></p><p id="handResume" hidden></p>
+        <button class="btn primary" id="resume"><i data-icon="play"></i><span data-i="resume"></span></button>
+        <button class="btn ghost" id="calibrateAgain" hidden><i data-icon="camera"></i><span data-i="restartCam"></span></button>
+        <button class="btn ghost" id="restart"><i data-icon="again"></i><span data-i="restart"></span></button>
+        <button class="flat" data-home><i data-icon="home"></i><span data-i="home"></span></button>
+      </div>
+    </section>
+    <section id="finish" class="shade" hidden aria-labelledby="resultTitle">
+      <div class="sheet mini" id="graduated" hidden>
+        <div class="eyebrow"><i data-icon="star"></i> 6 / 6</div>
+        <h2 id="graduationTitle" data-i="learnDone"></h2>
+        <p data-i="learnNext"></p>
+        <div id="lessonTrack"></div>
+        <button id="goSong" class="btn primary"><i data-icon="play"></i><span data-i="goSong"></span></button>
+        <button id="learnBack" class="btn ghost"><i data-icon="again"></i><span data-i="learnBack"></span></button>
+        <button class="flat" id="learnHome"><i data-icon="home"></i><span data-i="home"></span></button>
+      </div>
+      <div class="sheet result" id="summary">
+        <div class="eyebrow" id="resultTag">TRACK COMPLETE</div>
+        <h2 id="resultTitle" dir="auto"></h2>
+        <p class="resultSub" id="resultSub"></p>
+        <div class="resultHero"><b id="rating"></b><div><span id="resultBadge"></span><strong id="resultScore"></strong></div></div>
+        <div class="stats"><div><span data-i="accuracy"></span><b id="resultAcc"></b></div><div><span data-i="maxCombo"></span><b id="resultCombo"></b></div></div>
+        <div id="counts"></div>
+        <div id="plot"></div>
+        <p id="timing"></p>
+        <div id="extraResult" hidden></div>
+        <div class="resultTools">
+          <button class="flat" id="coach"><i data-icon="timer"></i><span data-i="coach"></span></button>
+          <button class="flat" id="share" data-panel="share"><i data-icon="share"></i><span data-i="share"></span></button>
+        </div>
+        <div class="duo">
+          <button class="btn ghost" data-home><i data-icon="home"></i><span data-i="home"></span></button>
+          <button class="btn primary" id="again"><i data-icon="again"></i><span data-i="again"></span></button>
+        </div>
+      </div>
+    </section>
+    <section id="loading" class="shade" hidden>
+      <div class="sheet mini"><div class="loader"></div><h2 data-i="loading"></h2><button class="flat" data-home data-i="cancel"></button></div>
+    </section>
+  </main>
+</div>
+<input id="musicFile" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac" hidden>
+<dialog class="sheet" id="panel" aria-labelledby="panelTitle">
+  <div class="top"><h2 id="panelTitle"></h2><button class="tool close" id="close" data-label="close" autofocus><i data-icon="close"></i></button></div>
+  <div id="content"></div>
+  <footer>
+    <a href="https://mcroky.github.io/roky-studio/#feedback" target="_blank" rel="noopener noreferrer" data-i="feedback"></a>
+    <a href="https://x.com/loki60542" target="_blank" rel="me noopener noreferrer">X</a>
+    <a href="https://www.threads.com/@loki60542" target="_blank" rel="me noopener noreferrer">Threads</a>
+    <a href="https://litt.ly/roky.studio" target="_blank" rel="noopener noreferrer" data-web-only-commerce data-i="books"></a>
+    <button data-panel="about" data-i="about"></button>
+  </footer>
+</dialog>
+<div role="status" id="toast" hidden></div>
+<noscript>JavaScript가 필요합니다. Please enable JavaScript.</noscript>
+<!-- packaged assets -->
+<script src="src/engine.js?v=39ab15182d52"></script>
+<script src="src/locale.js?v=8ffbaede0ce2"></script>
+<script src="src/ui.js?v=d7168ba80e13"></script>
+<script src="src/audio.js?v=675964cfa208"></script>
+<script src="src/analyze.js?v=759ffb8ee72f"></script>
+<script src="src/library.js?v=58948de5e2e3"></script>
+<script src="src/motion.js?v=decab22c6a42"></script>
+<script src="src/field.js?v=c5febc5107f8"></script>
+<script src="src/practice.js?v=67b0e473175b"></script>
+<script src="src/lesson.js?v=17311d6b7dd8"></script>
+<script src="vendor/qrcode.js?v=18ae399f8118"></script>
+<script src="src/social.js?v=5de0535e7a11"></script>
+<script src="src/offline.js?v=855c97ef7f2d"></script>
+<script src="src/device.js?v=017a5c2f7b9e"></script>
+<script src="src/app.js?v=4ba6d36e31d1"></script>
+</body></html>

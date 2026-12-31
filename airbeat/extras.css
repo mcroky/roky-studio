@@ -1,0 +1,104 @@
+.storagePanel{border-top:1px solid var(--edge);margin-top:.9em;padding-top:.3em}
+.packActions{display:flex;flex-wrap:wrap;gap:7px}
+.packActions .flat{font-size:.87em}
+#saveOffline{color:var(--ice);border-color:#1bfff38a}
+#offlineStatus{overflow-wrap:anywhere}
+/* Learning flow uses the same targets and tracking path as the stage. */
+[data-learn=manual]{margin-top:.6em}
+#lessonTrack{padding:.7em;background:#081527;border-radius:8px;overflow-wrap:anywhere;color:var(--ice)}
+#graduated .eyebrow{color:var(--gold)}
+.lesson #remain,.lesson #accuracy,.lesson #hudArt{display:none}
+.lesson #score{color:var(--gold)}
+.lesson .guide{line-height:1.38;border:1px solid #6cdbee7a;background:#0a152bec;max-width:min(90%,520px)}
+#status:not([hidden])~.guide{display:none}
+@media(orientation:portrait) and (min-aspect-ratio:4/5){
+  .keyart{background-size:auto 75vh;background-position:72% top}
+  .keyart::after{background:linear-gradient(0deg,#05101b 0,#05101b 34%,#05101b95 52%,transparent 69%,transparent 84%,#0207177f)}
+}
+@media(max-width:740px){
+  .problem #setupMount{display:none}
+  .problem #signal{margin-top:0}
+  .smallActions button{font-size:.89em}
+}
+@media(orientation:portrait) and (max-height:740px){
+  #setup .booth{padding:14px;gap:.6em}
+  #setup .boothText .eyebrow,#setup [data-i=calInfo]{display:none}
+  #setup .boothText p{line-height:1.35;font-size:.86em}
+  #setup .rangeChoices{margin:.5em 0}
+  #setup .safety{font-size:.8em}
+  #setupMount{max-width:min(100%,37vh);min-height:100px}
+  #setupMount #lens{max-width:calc(var(--camera-ratio,1.33) * 28vh)}
+  #setup .smallActions{padding-top:.55em}
+  #signal{margin-top:.42em;font-size:.91em;line-height:1.3}
+  .resultHero{padding:.3em 0 .64em}
+  #finish .result{padding:14px 16px}
+  #finish .eyebrow{margin-bottom:.25em}
+}
+@media(max-width:360px){
+  #setup .smallActions button{padding:.45em;font-size:.83em}
+  .smallActions #switch{flex-grow:1}
+  .resultTools .flat i{display:none}
+}
+@media(orientation:landscape) and (max-height:400px){
+  #setup [data-i=calInfo],#setup .boothText .eyebrow{display:none}
+  #setup .rangeChoices{margin:.5em 0}
+  #setupMount{max-width:min(100%,48vh);min-height:88px}
+  #setupMount #lens{max-width:calc(var(--camera-ratio,1.33) * 35vh)}
+  .booth .smallActions .flat{min-height:37px}
+  #signal{margin:.35em 0 0;line-height:1.25}
+}
+/* Daily challenge, awards, score card. */
+.quick{display:flex;align-items:center;gap:12px}
+#daily{color:var(--gold);font-size:14px;font-weight:800;padding:0 14px;border-color:#fff32c65;letter-spacing:-.02em}
+#daily svg,.stars .lit svg,.goalList .lit i:first-child svg,.awardRow i:first-child svg{fill:currentColor}
+body:not([data-scene=home]) #daily{display:none}
+.todayRow{display:flex;gap:1em;margin:.2em 0 1em;align-items:center}
+.todayRow .cover{width:5.9em;border-radius:16px}
+#content .todayRow h3{font-size:1.7em;margin:.07em 0 .16em;letter-spacing:-.04em}
+.todayRow small{color:var(--muted);font-weight:780;letter-spacing:.045em}
+.todayRow strong{font-size:.85em;color:var(--ice)}
+.goalList{display:grid;gap:6px;margin:.7em 0}
+.goalList>div,.miniStats{display:flex;gap:.75em;align-items:center}
+.goalList>div{padding:.72em 1em;background:#152538;border-radius:11px}
+.goalList>div i{color:#90a0b4}
+.goalList>.lit{background:#ffe22012}
+.goalList>.lit i,.awardRow i:first-child,.stars .lit,#content .target{color:var(--gold)}
+.goalList>div i:last-child:not(:first-child),.awardRow b{margin-left:auto}
+.miniStats{flex-wrap:wrap;color:var(--ice);font-size:.91em;margin:.95em 0}
+[data-contest=manual]{margin-top:.5em}
+.awardRow{display:flex;width:100%;margin-bottom:.9em}
+.awardRow b{color:var(--gold)}
+.badgeGrid{display:grid;gap:.66em;grid-template-columns:repeat(2,minmax(0,1fr));margin:0 0 1.15em}
+.badge{display:grid;justify-items:center;text-align:center;gap:6px;padding:1.2em .55em;border-radius:15px;
+  background:#102436;color:#c3d6ed;position:relative;border:1px solid #c0d8fd20;align-content:start}
+.badge>i{font-size:1.6em;margin-bottom:.1em;color:#96aabc}
+.badge span{font-size:.78em;font-weight:600;line-height:1.4}
+.badge.lit{color:white;background:linear-gradient(145deg,#424128,#293234);border-color:#fae33088}
+.badge.lit>i,.badge b{color:var(--gold)}
+.badge b{position:absolute;right:.55em;top:.5em;font-size:.87em}
+.resultTools,.cardActions{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:10px}
+.resultTools .flat{padding:.55em .35em}
+#extraResult{display:grid;place-items:center;gap:.15em;color:var(--gold);margin:.3em 0 .8em}
+#extraResult button{min-height:34px;font-size:.85em;font-weight:780}
+.stars{display:flex;gap:.3em;color:#8ba3b0;font-size:1.25em}
+.cardFrame{display:grid;place-items:center;margin:0 0 1em;min-height:140px}
+#scoreCard{width:min(100%,38vh,352px);height:auto;display:block;box-shadow:0 10px 32px #0006;border-radius:12px}
+.cardActions .btn{font-size:.92em;padding:.45em .4em}
+#scoreLink{padding:10px;width:100%;border-radius:8px;background:var(--bg);border:1px solid var(--edge)}
+@media(max-width:640px) and (orientation:portrait){
+  #daily{position:absolute;top:calc(100% + 7px);font-size:12px;padding:0 11px;min-height:36px}
+}
+@media(max-width:720px) and (orientation:landscape){
+  .quick{gap:5px}
+  #daily{font-size:12px;padding:0 .65em}
+}
+@media(max-width:540px) and (orientation:landscape){
+  #daily span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  #daily i{font-size:16px}
+}
+@media(max-width:360px){
+  .resultTools .flat,.cardActions .btn{font-size:.85em}
+}
+@media(orientation:landscape) and (max-height:600px){
+  #scoreCard{width:min(100%,51vh)}
+}
