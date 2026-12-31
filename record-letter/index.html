@@ -95,6 +95,7 @@
       <div class="track-info">
         <button data-do="music" id="trackName" title="음악 고르기"><span></span><i data-icon="chevronDown"></i></button>
         <span class="track-genre" id="genre"></span>
+        <button id="listen" data-do="listen" aria-label="감상실 열기" title="감상실 열기"><i data-icon="phones"></i><span>감상실</span></button>
       </div>
       <div class="scrub">
         <time id="elapsed">0:00</time>
@@ -137,7 +138,8 @@
             <div class="photos" id="photos" aria-label="커버 사진 선택"></div>
           </div>
           <div class="photo-import">
-            <button class="textbtn" data-do="camera"><i data-icon="camera"></i>카메라</button>
+            <button class="textbtn" data-do="camera" title="카메라" aria-label="카메라"><i data-icon="camera"></i><span>카메라</span></button>
+            <button class="textbtn" data-do="collage" id="mixPhotos"><i data-icon="grid"></i>콜라주</button>
             <button class="textbtn" data-do="adjust"><i data-icon="sliders"></i>사진 조정</button>
             <button class="textbtn" data-do="stickers"><i data-icon="sticker"></i>스티커<span id="stickerCount" hidden></span></button>
           </div>
@@ -205,6 +207,7 @@
           <div class="duo letter-shortcuts">
             <button class="light" data-do="write"><i data-icon="pen"></i>크게 쓰기</button>
             <button class="light" data-do="stamp"><i data-icon="stamp"></i>손그림 우표</button>
+            <button class="light" data-do="wrap" id="wrapLetter"><i data-icon="gift"></i>선물 포장</button>
           </div>
           <div class="names">
             <label><span class="label-row">받는 사람</span><input type="text" id="to" data-field="to" maxlength="20" placeholder="누구에게" autocomplete="off"></label>
@@ -214,6 +217,7 @@
             <textarea id="message" data-field="message" maxlength="360" placeholder="음악이 흐르는 동안 읽을 편지를 남겨 보세요."></textarea>
           </label>
           <p class="notice" id="longLetter" hidden></p>
+          <button class="cue-entry" data-do="cues" id="setCues"><i data-icon="pulse"></i><span>노래에 맞춰 읽기</span><b id="cueState"></b><i data-icon="chevron"></i></button>
         </div>
         <div class="group">
           <div class="group-head"><h2>편지지</h2></div>
