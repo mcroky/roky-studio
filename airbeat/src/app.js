@@ -6,6 +6,7 @@
   const version=document.querySelector('[name=version]').content;
   let track=tracks.find(o=>o.id===pref.track)||tracks[0];
   let scene='home',mode='manual',run=null,buffer=null,frameId=0,session=0,readySince=0,lastSeen=0;
+  let recovery=null,lastSample=-Infinity,interruptions=[];
   let counter='',resumeAt=null,freeze=0,previewId=null,panelName='',recordMode='cam',recordLevel=pref.level;
   let cameraStatus='',cameraFault=false,preparing=false;
   let previousPanelFocus=null,reconnecting=false,pauseArmed=false;
@@ -214,7 +215,7 @@
         '<h3>'+icon('pad')+t('manual')+'</h3><p>'+t('how3')+'</p>'+
         '<div class="keys">'+[['W','topLeft'],['I','topRight'],['S','bottomLeft'],['K','bottomRight']].map(([k,v])=>'<span><kbd>'+k+'</kbd>'+t(v)+'</span>').join('')+
         '</div><p class="note story">'+t('space')+'</p>';
-      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('release')+'</p><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
+      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('patchRelease')+'</p><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
         '<p class="note story">'+t('cameraPrivacy')+' '+t('storage')+'</p><p class="note">MediaPipe Pose Landmarker · Pretendard · Barlow Condensed · QR Code Generator</p>';
       default:return '';
     }
@@ -312,6 +313,7 @@
   }
   function dispose(){
     session++;cancelAnimationFrame(frameId);tracker.stop();deck.stop();deck.stopPreview();
+    recovery=null;interruptions=[];lastSample=-Infinity;
     activeInputs.clear();field.reset();run=null;buffer=null;resumeAt=null;
     readySince=0;cameraStatus='';cameraFault=false;preparing=false;
     reconnecting=false;pauseArmed=false;resumeHolds.clear();
@@ -341,8 +343,37 @@
     $('signal').textContent=t(key);$('retry').hidden=!error;
     if(error){readySince=0;$('readyMeter').style.width='0%';$('setup').scrollTop=0;}
   }
+  // Check both render frames and arriving poses. Either callback can run first after a stall.
+  function protectPlay(now,pos){
+    if(recovery||learning||resumeAt!==null||now-lastSeen<300)return;
+    const checkpoint=run.recover(pos,pref.latency/1000,60/liveTrack.bpm);
+    if(checkpoint===null)return;
+    deck.pause();freeze=checkpoint;deck.pausedTime=freeze;
+    field.reset();activeInputs.clear();resumeHolds.clear();setCounter('');
+    interruptions=interruptions.filter(at=>now-at<15000);interruptions.push(now);
+    recovery={start:now,previous:0,samples:0};
+    $('status').hidden=false;$('status').textContent=t('recovering');
+  }
+  function reacquire(now,visible){
+    if(!visible||now-recovery.previous>230)recovery.samples=0;
+    if(!visible||interruptions.length>3)return;
+    recovery.previous=now;lastSeen=now;
+    if(++recovery.samples<3)return;
+    recovery=null;lastSample=freeze;resumeAt=freeze;
+    $('status').hidden=true;
+    deck.start(buffer,freeze,1.05,practice);
+  }
   function readPose(pose){
-    if(pose.body&&pose.hands.some(h=>h.visible))lastSeen=performance.now();
+    const now=performance.now();
+    const seen=pose.body&&pose.hands.some(h=>h.visible);
+    if(scene==='play'&&mode==='cam'&&!learning&&run){
+      const pos=deck.position(),age=now-pose.stamp;
+      protectPlay(now,pos);
+      if(recovery){reacquire(now,seen&&age<280);return;}
+      if(!seen||age>=280)return;
+      lastSample=pos-clamp(age/1000,0,.13)-.032;
+    }
+    if(seen)lastSeen=now;
     if(scene==='paused' && mode==='cam' && !$('panel').open && !document.hidden){
       if(pose.body&&pose.hands.every(h=>h.visible&&h.y>.03))pauseArmed=true;
       if(pose.raised&&pauseArmed){
@@ -376,6 +407,11 @@
       const time=deck.position();
       field.hand(pose,time);
       const adjusted=time-clamp((performance.now()-pose.stamp)/1000,0,.13)-.032-pref.latency/1000;
+      // Reconcile a release that occurred during a short occlusion. Only an
+      // observed outward edge can start a new strike.
+      for(const [id,lane] of activeInputs){
+        if(id==='c'+lane&&!pose.hands.some(h=>h.visible&&h.lane===lane))trigger(id,lane,false,adjusted);
+      }
       for(const [lane,down] of pose.edges)trigger('c'+lane,lane,down,adjusted);
     }
   }
@@ -455,12 +491,13 @@
     updateHud();screen('play');
     const step=60/liveTrack.bpm;
     setCounter('');lastSeen=performance.now();
+    recovery=null;lastSample=-Infinity;interruptions=[];
     if(learning)deck.startLesson();
     else deck.start(buffer,-Math.min(3.6,4*step),0,practice);
     preparing=false;frame();
   }
   function trigger(id,lane,down,stamp=deck.position()-pref.latency/1000){
-    if(scene!=='play'||!run)return;
+    if(scene!=='play'||!run||recovery)return;
     if(resumeAt!==null){
       if(down)resumeHolds.set(id,lane);else resumeHolds.delete(id);
       return;
@@ -490,9 +527,18 @@
   function frame(){
     if(scene!=='play'||!run)return;
     const pos=deck.position(),step=60/liveTrack.bpm;
-    // When a slow frame crosses the end, commit results before checking for a lost camera.
-    if(!learning&&resumeAt===null&&pos>=liveTrack.duration+.04){complete();return;}
     const now=performance.now();
+    if(mode==='cam'){
+      protectPlay(now,pos);
+      if(recovery){
+        if(interruptions.length>3){pauseGame(t('repeatedLag'));return;}
+        if(now-lastSeen>2800||now-recovery.start>2800){pauseGame(t('lost'));return;}
+        field.render(run,liveTrack,freeze,null);
+        frameId=requestAnimationFrame(frame);return;
+      }
+    }
+    // A completed chart can exit normally even if the camera dropped during the outro.
+    if(!learning&&resumeAt===null&&pos>=liveTrack.duration+.04){complete();return;}
     if(mode==='cam'){
       if(now-lastSeen>2800){pauseGame(t('lost'));return;}
       $('status').hidden=now-lastSeen<1000;
@@ -530,8 +576,8 @@
     setCounter(pos<0?String(Math.min(4,Math.ceil(-pos/step))):pos<step*.9?'GO!':'');
     if(pos>1.05){if($('guide').textContent)$('guide').textContent='';}
     else if(mode==='cam'&&pos>-.7&&$('guide').textContent!==t('guideCam'))$('guide').textContent=t('guideCam');
-    const wait=mode==='cam'?.14:0;
-    run.update(time-wait);
+    // Do not expire a note while waiting for the corresponding camera frame.
+    run.update(mode==='cam'?Math.min(time-.14,lastSample-pref.latency/1000):time);
     field.render(run,liveTrack,pos,deck.spectrum());
     $('elapsed').style.transform='scaleX('+clamp(pos/liveTrack.duration,0,1)+')';
     const remaining=timeText(Math.ceil(Math.max(0,liveTrack.duration-Math.max(0,pos))));
@@ -541,6 +587,7 @@
   function pauseGame(reason=''){
     if(scene!=='play')return;
     cancelAnimationFrame(frameId);
+    recovery=null;
     if(resumeAt===null)freeze=deck.pause();
     else deck.stop();
     resumeAt=null;resumeHolds.clear();pauseArmed=false;readySince=0;
@@ -558,6 +605,7 @@
     try{await deck.unlock();}catch{toast(t('noAudio'));return;}
     if(scene!=='paused'||id!==session)return;
     lastSeen=performance.now();
+    recovery=null;lastSample=freeze;interruptions=[];
     resumeAt=freeze;
     if(learning)deck.startLesson(freeze,1.61);
     else deck.start(buffer,freeze,1.61,practice);

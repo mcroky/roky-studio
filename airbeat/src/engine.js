@@ -242,6 +242,20 @@
       }
     }
     update(time) {for(let i=0;i<4;i++)this.updateLane(i,time);}
+    // A camera gap never creates an input. Preserve every settled judgment and
+    // require a fresh stroke for any unfinished hold after the new lead-in.
+    recover(pos,latency,step) {
+      const pending=this.notes[this.first];
+      if(this.mode!=='cam'||this.settled||!pending||pos<0||pending.time+latency>pos+.12)return null;
+      for(let lane=0;lane<4;lane++){
+        this.down[lane]=false;
+        const n=this.next(lane);
+        if(n?.state===1){
+          n.state=0;delete n.rank;delete n.diff;delete n.off;
+        }
+      }
+      return Math.max(0,Math.min(pos,pending.time+Math.min(0,latency))-clamp(step*2,.86,1.35));
+    }
     summary(){
       const sorted=this.errors.slice().sort((x,y)=>x-y);
       const median=sorted.length?Math.round(sorted[Math.floor(sorted.length/2)]*1000):null;
