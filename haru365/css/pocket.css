@@ -1,0 +1,88 @@
+.pocket-tools,.pocket-link,.pocket-option,.pocket-preview>div{display:flex;align-items:center}
+.pocket-tools{margin-top:14px;gap:7px;flex-wrap:wrap}
+.pocket-tools .quick-open{margin:0}
+.pocket-link,.pocket-tools .icon{background:#fffcf2e8;justify-content:center;min-height:44px;border:1px solid #193c2221;box-shadow:0 2px 3px #3b29110a;color:#174a39;border-radius:13px}
+.pocket-link{font-weight:680;font-size:15px;gap:6px;padding:8px 14px;line-height:1.3}
+.pocket-tools .icon{width:44px}
+.pocket-tools .icon:hover,.pocket-link:hover{background:white;color:#184c37}
+.pocket-preview{border-radius:18px;background:var(--low);padding:12px 18%;display:grid;gap:4px}
+.pocket-preview>div{background:var(--card);border-radius:8px;height:30px;gap:10px;padding-inline:10px;transition:height .2s}
+.pocket-preview>div:first-child{background:var(--sky) var(--scene) center 45%/cover no-repeat;height:54px}
+.pocket-preview b{width:17px;height:17px;border-radius:5px;background:#ffdbab}
+.pocket-preview span{height:6px;width:57%;background:var(--line);border-radius:9px}
+.pocket-preview i{width:16px;height:16px;border-radius:50%;background:#17644b;color:white;display:grid;place-items:center;margin-left:auto}
+.pocket-preview svg{width:12px;height:12px}
+.pocket-preview>div:nth-child(3) b{background:#aadbbf}
+.pocket-preview>div:nth-child(4) b{background:#c8dafa}
+.pocket-preview>div:nth-child(2) i{background:transparent;color:transparent;border:1.5px solid var(--line)}
+#pocket-form:has([name=dense]:checked) .pocket-preview>div:first-child{height:30px}
+#pocket-form:has([name=left]:checked) .pocket-preview i{order:-1;margin-left:0}
+#pocket-form:has([name=pending]:checked) .pocket-preview>div:nth-child(n+3){visibility:hidden}
+#pocket-form:has([name=time]:checked) .pocket-preview b{background:#98bfcd}
+.pocket-option{cursor:pointer;gap:14px;padding:15px 1px;border-bottom:1px solid var(--line);text-align:left}
+.pocket-option span{display:grid;gap:3px;flex:1}
+.pocket-option small{font-size:14px;color:var(--muted);line-height:1.4}
+.pocket-option svg{color:var(--main)}
+#pocket-form .pocket-option input{flex:none;cursor:pointer;appearance:none;padding:3px;width:48px;height:28px;background:#78887f;border:0;border-radius:30px;min-height:0}
+#pocket-form .pocket-option input:checked{background:#167352}
+.pocket-option input:before{content:"";display:block;width:22px;height:22px;border-radius:50%;background:white;box-shadow:0 1px 3px #131f1138;transition:transform .18s}
+.pocket-option input:checked:before{transform:translateX(20px)}
+#pocket-form p{margin:14px 0 0}
+#pocket-form .form-end button{width:100%}
+.settings .pocket-entry{margin-top:10px}
+@media(max-width:820px){
+  main .hero.compact{border-radius:0;background:transparent;overflow:visible;padding:0;min-height:0}
+  main .hero.compact .intro,main .hero.compact:has(.quick-open) .intro{width:100%;padding:0;margin:0}
+  main .hero.compact .daily-summary{border-radius:18px;background:var(--sky);background-image:linear-gradient(95deg,var(--sky) 9%,transparent 82%),var(--scene);background-image:linear-gradient(95deg,var(--sky) 9%,color-mix(in srgb,var(--sky) 85%,transparent) 34%,transparent 79%),var(--scene);background-position:center,73% center;background-size:cover;overflow:hidden;padding:16px 0}
+  main .hero.compact .daily-summary>*{margin-inline:18px;width:68%}
+  main .hero.compact .intro h1{font-size:clamp(21px,5.8vw,29px);line-height:1.22}
+  main .hero.compact .landscape{display:none}
+  .pocket-tools{flex-wrap:nowrap;margin-top:10px;gap:7px}
+  .pocket-link,.pocket-tools .icon{background:var(--card);border:1px solid var(--line);color:var(--main)}
+  .pocket-link,.pocket-tools .quick-open{flex:auto;padding:7px;justify-content:center;gap:5px;font-size:14px;min-height:44px}
+  .pocket-tools .quick-open svg:last-child{display:none}
+  .pocket-tools .icon:hover,.pocket-link:hover{background:var(--low);color:var(--main)}
+  .pocket-tools svg{width:18px;height:18px}
+  main.dense .hero.compact .daily-summary{padding-top:14px}
+  main.dense .hero.compact:has(.day-progress) p{display:none}
+  .dense .compact .day-progress .bar{width:min(46%,134px)}
+  .dense .dashboard:not(.cal-view){margin-top:12px}
+  .dense .tracker>.section-heading{margin:0 0 8px}
+  .dense .tracker{padding:12px 14px}
+  .dense .tracker .week .date{padding-block:5px}
+  .dense .tracker .task-tools{margin-top:10px}
+  .dense .tracker:has(.task-tools>div) .task-title{position:absolute;clip-path:inset(100%);height:1px;width:max-content;max-width:calc(100% - 52px);overflow:hidden;pointer-events:none;margin:0;padding:0}
+  .dense .tracker .task-title{margin:12px 0 0}
+  .dense .task,.dense .day-tasks .task{padding-block:10px;min-height:68px}
+  .tracker .task-tools button,.tracker .task-tools [data-act=task-order]{min-height:38px}
+  #main :is(.tracker,.cal) .day-nav .icon{width:42px;height:44px}
+  #main .task .task-check{width:44px;height:44px}
+  .left-hand .task .task-check{order:-1}
+  .left-hand .task:has(.task-check) .artbox{order:1}
+}
+@media(max-width:670px){
+  .left-hand .task:has(.task-check){grid-template-columns:44px minmax(0,1fr) 42px}
+  .left-hand .task:has(.task-check) .artbox{grid-column:3}
+  .left-hand .task:has(.task-check) .task-check{grid-column:1}
+  .task-body{grid-column:2}
+  .dense .task .adjust{margin-top:3px;min-height:40px}
+}
+@media(pointer:coarse) and (max-width:820px){
+  .tracker .task-tools button,.tracker .task-tools [data-act=task-order]{min-height:44px}
+  .task-body,.task .adjust{min-height:44px}
+}
+@media(max-width:420px){
+  html:not(:lang(ko)) .pocket-tools:has(.quick-open) .pocket-link svg{display:none}
+  html:not(:lang(ko)) .pocket-tools button{font-size:13px;padding-inline:6px}
+}
+@media(max-width:380px){
+  .pocket-tools{gap:5px}
+  .pocket-link,.pocket-tools .quick-open{gap:4px;font-size:13px;padding-inline:5px}
+  .dense .tracker{padding:10px 11px}
+  #main :is(.tracker,.cal) .day-nav .icon{width:39px}
+  .tracker .task-tools button,.tracker .task-tools [data-act=task-order]{padding-inline:6px}
+}
+@media(max-width:360px){
+  .pocket-tools:has(.quick-open) .pocket-link svg,.pocket-tools .quick-open svg{display:none}
+  .pocket-option{gap:9px}
+}

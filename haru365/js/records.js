@@ -47,6 +47,7 @@ const Records=(()=>{
       if(g.time!==undefined)valid(str(g.time,5));
       const copy={id:g.id,title:g.title,cat:g.cat,week:[...new Set(g.week)].sort().join(''),start:g.start,end:g.end,
         archived:g.archived,amount:g.amount,unit:g.unit,cue:g.cue,why:g.why,first:g.first,time:g.time||'',ready:g.ready===true,breaks:[],rest:[],marks:{},moves:[],rewards:[]};
+      if(g.increment!==undefined){valid(int(g.increment,1,999999999)&&!!g.unit);copy.increment=g.increment;}
       if(g.rewards!==undefined){
         valid(Array.isArray(g.rewards)&&g.rewards.length<=365);
         const targets=new Set();
@@ -205,6 +206,7 @@ const Records=(()=>{
     const data=s.data;
     return `<div class="settings">
       ${btn('install',icon('phone')+tr('앱 설치와 오프라인 사용'),'secondary wide')}
+      ${Pocket.entry()}
       <h3>${tr('화면 모드')}</h3>
       <div class="segments" role="group" aria-label="${tr('화면 모드')}">${Object.entries(modes).map(([k,name])=>btn('appearance',name,'',k,'aria-pressed="'+(k===(data.appearance||'light'))+'"')).join('')}</div>
       <h3>${tr('홈 배경')}</h3>${themesUI(s)}
@@ -228,7 +230,7 @@ const Records=(()=>{
   function restoreUI(current,next){
     return `<div class="restore"><h3>${tr('불러올 기록을 확인하세요')}</h3>
       <dl><div><dt>${tr('현재 기록')}</dt><dd>${countInfo(current)}</dd></div><div><dt>${tr('백업 파일')}</dt><dd>${countInfo(next)}</dd></div></dl>
-      <p class="hint">${tr('복원하면 현재 브라우저에 저장된 모든 목표와 회고, 화면 설정이 파일 내용으로 바뀝니다. 다른 기기와 자동으로 동기화되지 않습니다.')}</p>
+      <p class="hint">${tr('복원하면 현재 브라우저에 저장된 모든 목표와 회고, 화면 설정이 파일 내용으로 바뀝니다. 다른 기기와 자동으로 동기화되지 않습니다.')} ${tr('기존 임시글과 홈 맞춤 설정은 이 기기에 남습니다.')}</p>
       ${btn('backup',icon('save')+tr('현재 기록 먼저 백업'),'secondary wide')}
       ${btn('merge-preview',icon('layers')+tr('이 기기 기록을 유지한 채 합치기'),'secondary wide')}
       <div class="row-buttons">${btn('settings',tr('취소'))}${btn('apply-file',tr('복원하기'),'primary')}</div><p class="error" role="alert"></p></div>`;

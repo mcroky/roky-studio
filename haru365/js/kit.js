@@ -1,6 +1,7 @@
 const Kit=(()=>{
   const {tr}=Year;
   const p={
+    expand:'M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5',shrink:'M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5',
     gift:'M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8Q10 1 6 3C3 5 6 8 12 8ZM12 8q2-7 6-5c3 2 0 5-6 5Z',
     swap:'M3 7h17m-4-4 4 4-4 4M21 17H4l4-4m-4 4 4 4',
     phone:'M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2ZM10 18h4',

@@ -85,7 +85,7 @@
   }
   function resetDate(){
     state.now=state.demo?74:Year.today();
-    state.day=clamp(state.now);
+    state.day=clamp(state.now);state.monthAnchor=null;
     state.month=days[state.day].m;
     state.plot=state.month;state.view='year';
   }
@@ -100,7 +100,9 @@
     const now=new Date();
     $('#header-context').innerHTML=state.data.goals.length?add():icon('calendar')+
       '<time>'+now.getFullYear()+'. '+Year.pad(now.getMonth()+1)+'. '+Year.pad(now.getDate())+'. '+(Year.lang==='zh'?'星期':'')+Year.weekdays[now.getDay()]+(['en','zh'].includes(Year.lang)?'':tr('요일'))+'</time>';
+    Pocket.apply(state,main);
     main.innerHTML=Views.render(state);
+    drafts.decorate();
     const selected=$('.agenda-row[aria-pressed=true]');
     if(selected){
       const list=selected.parentElement;
@@ -115,18 +117,19 @@
     $('#prize').hidden=true;
     $('#dialog-title').textContent=label;
     pane.innerHTML=html;
+    drafts.mount();
     dlg.classList.toggle('broad',wide);
     if(!dlg.open){
       previous=document.activeElement;
       dlg.showModal();
     }
     $('[data-act="close"]').focus({preventScroll:true});
-    pane.scrollTop=0;
+    pane.scrollTop=0;session.sync();
   }
   function close(){
     if(dlg.open){
       cardHandle?.clear();cardHandle=null;staged=null;merge.clear();
-      dlg.close();pane.replaceChildren();pending=null;
+      dlg.close();pane.replaceChildren();pending=null;session.sync();
       previous?.focus?.({preventScroll:true});
     }
   }
@@ -138,18 +141,29 @@
     close();
     const a=location.hash.slice(1);
     const joining=a.startsWith('join/');
-    if(a==='quick')setDay(state.now);
-    if(joining||a==='quick')history.replaceState(null,'',location.pathname+location.search+'#home');
+    const shortcut=['quick','focus','reflect'].includes(a);
+    if(shortcut)setDay(state.now);
+    if(joining||shortcut)history.replaceState(null,'',location.pathname+location.search+'#home');
     state.page=Object.hasOwn(Views.routes,a)?a:'home';
     draw();window.scrollTo(0,0);
     if(joining)invites.receive('#'+a);
     if(a==='quick')quick.open(state.day);
+    if(a==='reflect'){
+      if(state.now>=0&&state.now<365)practice.action('note',String(state.day));
+      else if(state.now>=365)practice.action('journal','');
+      else toast(tr('1월 1일부터 첫 실천을 기록할 수 있어요.'));
+    }
+    if(a==='focus'){
+      if(state.data.timer||days[state.now]&&Year.on(state.data.goals,state.now).some(g=>Year.isMinute(g.unit)))practice.action('timer','');
+      else if(state.now>=365)toast(tr('지난 한 해의 기록을 돌아보세요.'));
+      else modal(tr('집중 타이머'),Kit.empty('timer',tr('오늘 실천할 분 단위 목표가 없어요.'),tr('시간을 정하고 싶은 목표는 단위를 ‘분’으로 지정해 주세요.'),btn('add-timed',icon('plus')+tr('분 단위 목표 만들기'),'primary')));
+    }
   }
   function go(hash){
     if(location.hash==='#'+hash)showPage();
     else location.hash=hash;
   }
-  function setDay(i){state.day=clamp(i);state.month=days[state.day].m;state.taskFilter='all';}
+  function setDay(i){state.monthAnchor=null;state.day=clamp(i);state.month=days[state.day].m;state.taskFilter=state.pocket.pending?'left':'all';}
   function form(g,edit=false){
     editing=edit?g.id:'';
     modal(edit?tr('목표 수정'):tr('새 목표 만들기'),Views.goalForm(g,edit));
@@ -165,6 +179,7 @@
     const form=$('#goal-form');
     if(!form)return;
     const x=new FormData(form),start=index(x.get('start')),end=index(x.get('end')),week=x.getAll('week').join('');
+    Counter.choices(form);
     const duration=end-start+1;
     for(const b of pane.querySelectorAll('[data-act="duration"]')){
       const n=+b.dataset.v;
@@ -198,6 +213,7 @@
     const g={...(editing?find(editing):Year.create()),start:index(v.start),end:index(v.end),week:fd.getAll('week').sort().join(''),
       amount:+v.amount,cat:+v.cat};
     for(const field of ['cue','title','unit','first','why','time'])g[field]=v[field].trim();
+    if(editing&&g.unit!==find(editing).unit)delete g.increment;
     if(editing&&g.moves.some(([,i])=>g.week.includes(days[i].w)!==find(editing).week.includes(days[i].w)))
       throw Error(tr('옮긴 날짜의 요일은 변경할 수 없어요. 달력에서 원래 일정으로 돌린 후 바꿔 주세요.'));
     g.rest=g.rest.filter(i=>Year.plannedDay(g,i));
@@ -227,10 +243,11 @@
   function setMode(demo){
     close();
     notice.hidden=true;
+    drafts.leaveDemo();
     state.demo=demo;
     state.data=demo?Year.sample():real;
     if(demo){state.data.theme=real.theme;state.data.appearance=real.appearance;}
-    state.filter='';state.cat=-1;state.query='';state.savedOnly=false;state.taskFilter='all';
+    state.filter='';state.cat=-1;state.query='';state.savedOnly=false;Pocket.init(state);
     resetDate();
     trackAwards(true);
     go('home');
@@ -241,12 +258,13 @@
     Year.mark(g,i,n,state.now);
     save();close();
     if(fromWeek)draw('[data-act="week-log"][data-v="'+g.id+':'+i+'"]');
+    else if(viaButton==='step')draw('[data-act="count-add"][data-v="'+g.id+':'+i+'"]');
     else if(viaButton)draw('[data-act="toggle"][data-v="'+g.id+':'+i+'"]');
     else draw();
     const complete=Year.done(g,i);
     if(viaButton&&complete)document.activeElement?.classList.add('just');
     const all=Year.tally(state.data.goals,i).all;
-    const msg=complete?(all?tr('이날의 목표를 모두 채웠어요!'):tr('한 칸 채웠어요!')):n?Year.value(n)+g.unit+` ${tr('기록했어요.')}`:tr('실천 표시를 취소했어요.');
+    const msg=viaButton==='step'?I18n.format('{0} 추가 · 총 {1}',Year.value(n-previous)+g.unit,Year.value(n)+g.unit):complete?(all?tr('이날의 목표를 모두 채웠어요!'):tr('한 칸 채웠어요!')):n?Year.value(n)+g.unit+` ${tr('기록했어요.')}`:tr('실천 표시를 취소했어요.');
     toast((fromWeek&&i!==state.now?Year.dateText(days[i].m,days[i].d)+' · ':'')+msg,previous===n?null:()=>{
       if(state.data!==collection||find(g.id)!==g||Year.amount(g,i)!==n||i>state.now){
         toast(tr('이후 변경된 기록이 있어 되돌릴 수 없어요.'));return;
@@ -307,6 +325,10 @@
       case 'close':close();break;
       case 'confirm':{const run=pending;close();run?.();break;}
       case 'settings':settings();break;
+      case 'draft-discard':case 'draft-cancel':case 'draft-confirm':drafts.discard(button,act);break;
+      case 'pocket':modal(tr('홈 맞춤 설정'),Pocket.editor(state));break;
+      case 'timer-wake':case 'timer-size':session.toggle(act);break;
+      case 'target-choice':Counter.target($('#goal-form'),v);planPreview();break;
       case 'install':case 'install-now':case 'phone-os':case 'install-file':case 'copy-app-url':phone.action(act,v);break;
       case 'appearance':styleChoice('appearance',v);break;
       case 'theme':styleChoice('theme',v);break;
@@ -320,7 +342,7 @@
       case 'merge-undo':undoMerge();break;
       case 'apply-file':replaceData(staged,tr('백업을 복원했어요.'));break;
       case 'reset-all':
-        confirm(tr('모든 기록을 지울까요?'),tr('이 브라우저의 목표, 실천, 타이머, 회고와 설정까지 모두 삭제합니다. 필요한 경우 먼저 백업을 받아 두세요.'),tr('모두 삭제'),()=>replaceData(Year.fresh(),tr('모든 기록을 지웠어요.')),true);break;
+        confirm(tr('모든 기록을 지울까요?'),tr('이 브라우저의 목표, 실천, 타이머, 회고, 임시글과 설정을 모두 삭제합니다. 필요한 경우 먼저 백업을 받아 두세요.'),tr('모두 삭제'),()=>{replaceData(Year.fresh(),tr('모든 기록을 지웠어요.'));Pocket.clear(state);drafts.reset();draw();},true);break;
       case 'csv':Records.download(new Blob([Records.csv(real)],{type:'text/csv;charset=utf-8'}),tr('하루한칸-2027.csv'));break;
       case 'schedule':modal(tr('달력 앱에 추가'),Records.calendarForm(g,state));break;
       case 'print':modal(tr('인쇄용 플래너'),Paper.choose(state,g));break;
@@ -331,17 +353,18 @@
       case 'updates':case 'support':case 'copy-account':Studio.action(act,modal,toast);break;
       case 'demo':setMode(true);break;
       case 'exit':setMode(false);break;
+      case 'add-timed':form(Year.create({unit:tr('분'),amount:25},state.now));break;
       case 'add':form(Year.create({},state.now));break;
       case 'add-date':form(Year.create({},+v));break;
       case 'quick':case 'quick-fill':case 'quick-reset':case 'quick-delta':case 'quick-toggle':quick.action(act,v,button);break;
       case 'routine':case 'routine-cat':case 'routine-level':case 'routine-week':case 'routine-day':case 'routine-back':routine.action(act,v,button);break;
       case 'like':case 'only-saved':case 'clear-filters':case 'pack':library.action(act,v,button);break;
       case 'task-filter':state.taskFilter=v;draw('[data-act="task-filter"][data-v="'+v+'"]');break;
-      case 'task-order':state.byTime=!state.byTime;draw('[data-act="task-order"]');break;
+      case 'task-order':state.byTime=!state.byTime;Pocket.store(state,{time:state.byTime});draw('[data-act="task-order"]');break;
       case 'clear-time':$('#goal-time').value='';$('#goal-time').focus();break;
       case 'move-open':case 'move-pick':case 'move-month':case 'move-suggest':case 'move-jump':moves.action(act,v);break;
       case 'rest-days':agenda.open(v||state.filter);break;
-      case 'agenda-mode':state.calendarMode=v;draw('[data-act="agenda-mode"][data-v="'+v+'"]');break;
+      case 'agenda-mode':state.calendarMode=v;Pocket.store(state,{list:v==='list'});draw('[data-act="agenda-mode"][data-v="'+v+'"]');break;
       case 'template':form(Year.create(Year.templates[+v],state.now));break;
       case 'shuffle':
         state.deck=(state.deck+1)%8;draw('[data-act="shuffle"]');break;
@@ -373,12 +396,9 @@
       case 'cat':
         state.cat=+v;draw('[data-act="cat"][data-v="'+v+'"]');break;
       case 'today':setDay(state.now);draw('[data-act="today"]');break;
-      case 'months':modal(tr('2027년 월 선택'),Views.chooseMonth(state));break;
-      case 'jump-month':{
-        const m=Year.months[+v];
-        setDay(m[Math.min(m.length,days[state.day].d)-1].i);
-        close();draw('[data-act="months"]');break;
-      }
+      case 'months':modal(tr('날짜와 월 선택'),Views.chooseMonth(state));break;
+      case 'goto':dates.go(+v);break;
+      case 'jump-month':dates.month(+v,'[data-act="months"]');break;
       case 'shift':setDay(state.day+(+v));draw('[data-act="shift"][data-v="'+v+'"]');break;
       case 'day':
       case 'calday':
@@ -386,13 +406,15 @@
         if(act==='calday'&&innerWidth<=960&&$('.day-tasks').getBoundingClientRect().top>innerHeight-275)
           $('.day-tasks').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
         break;
-      case 'month':{
-        const month=Year.months[state.month+(+v)];
-        setDay(month[Math.min(month.length,days[state.day].d)-1].i);
-        draw('[data-act="month"][data-v="'+v+'"]');break;
-      }
-      case 'toggle':toggle(g,+date);break;
+      case 'month':dates.month(state.month+(+v),'[data-act="month"][data-v="'+v+'"]');break;
+      case 'count-add':
+      case 'toggle':
+        if(Counter.running(state,g,+date))practice.action('timer','',NaN,button);
+        else if(act==='count-add')logAmount(g,+date,Year.amount(g,+date)+Counter.delta(g),'step');
+        else toggle(g,+date);
+        break;
       case 'week-log':
+        if(Counter.running(state,g,+date)){practice.action('timer','',NaN,button);break;}
         if(g.unit){
           practice.action('quantity',id,+date,button);
           $('#amount-form').dataset.fromWeek='true';
@@ -450,6 +472,7 @@
   });
   document.addEventListener('change',e=>{
     if(e.target.name==='week')updatePreset();
+    if(e.target.name==='cat'&&e.target.form?.id==='goal-form')Counter.choices(e.target.form);
     if(e.target.id==='goal-filter'){state.filter=e.target.value;draw('#goal-filter');}
     if(e.target.id==='automatic')styleChoice('theme',e.target.checked?'auto':'sunrise');
     if(e.target.id==='json-file')stage(e.target.files[0]);
@@ -458,6 +481,11 @@
     e.preventDefault();
     try{
       if(e.target.id==='goal-form')submitGoal(e.target);
+      else if(e.target.id==='jump-date')dates.go(index(e.target.elements.date.value));
+      else if(e.target.id==='pocket-form'){
+        const stored=Pocket.submit(state,e.target);
+        close();draw();toast(stored?tr('홈 설정을 적용했어요.'):tr('이 창에서만 설정이 유지돼요.'));
+      }
       else if(e.target.id==='quick-form')quick.submit();
       else if(e.target.id==='routine-form')routine.submit(e.target);
       else if(e.target.id==='pack-form')library.submit(e.target);
@@ -470,6 +498,7 @@
       else if(e.target.id==='calendar-export'){Records.exportCalendar(e.target,state);close();toast(tr('일정 파일을 달력 앱에서 열어 주세요.'));}
       else if(e.target.id==='print-form')Paper.render(e.target,state,close).catch(error);
       else practice.submit(e.target);
+      drafts.finish(e.target);
     }catch(err){error(err);}
   });
   dlg.addEventListener('cancel',e=>{e.preventDefault();close();});
@@ -510,7 +539,10 @@
   $('nav').innerHTML=Views.picker();
   $('[data-act="settings"]').innerHTML=icon('settings');
   $('[data-act="close"]').innerHTML=icon('close');
-  const practice=Practice.bind({$,s:state,save,draw,modal,toast,close,confirm,find,setDay,logAmount});
+  const drafts=Drafts.bind({$,s:state,toast,blocked:()=>writeBlock});
+  const session=Session.bind({$,s:state,dlg});
+  const practice=Practice.bind({$,s:state,drafts,save,draw,modal,toast,close,confirm,find,setDay,logAmount});
+  const dates=Dates.bind({main,s:state,dlg,setDay,close,draw});
   const quick=Quick.bind({$,s:state,save,draw,toast,modal,close,find});
   const routine=Routine.bind({$,s:state,modal,addGoals,toast});
   const library=Library.bind({$,s:state,save,draw,modal,toast,addGoals});
@@ -518,12 +550,12 @@
   const trail=Trail.bind({s:state,find,save,draw,modal,toast,confirm});
   const moves=Moves.bind({$,s:state,save,modal,draw,close,find,toast,setDay});
   const agenda=Agenda.bind({$,s:state,save,draw,modal,toast,close,setDay});
-  const recap=Recap.bind({s:state,save,draw,modal,toast,close,confirm});
+  const recap=Recap.bind({s:state,drafts,save,draw,modal,toast,close,confirm});
   const invites=Invite.bind({$,s:state,modal,library,toast,error});
   const phone=Phone.bind({$,s:state,modal,toast,error});
   Studio.links();
   I18n.choose({icon,toast,blocked:()=>writeBlock,demo:()=>state.demo});
-  load();resetDate();trackAwards(true);
+  Pocket.init(state);load();resetDate();trackAwards(true);
   if(I18n.resumeDemo()&&!location.hash.startsWith('#join/')){
     state.demo=true;state.data=Year.sample();state.data.theme=real.theme;state.data.appearance=real.appearance;
     resetDate();trackAwards(true);

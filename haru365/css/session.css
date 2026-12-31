@@ -1,0 +1,78 @@
+.session-tools,.session-tools button,.session-controls{display:flex;align-items:center;justify-content:center}
+.session-tools{gap:6px;flex-wrap:wrap;width:100%;margin:14px 0 0}
+.session-tools button{border-radius:13px;font-size:14px;font-weight:650;padding:7px 11px;gap:6px;line-height:1.25;background:var(--low);color:var(--main);min-height:44px;border:1px solid transparent;flex:1}
+.session-tools button svg{width:17px;height:17px;flex:none}
+.session-tools button:hover{border-color:var(--main)}
+.session-tools button[aria-pressed=true][data-act=timer-wake]{background:#176749;color:#fff}
+.session-message{font-size:14px;color:var(--muted);margin-top:10px;text-align:center}
+.session-message:empty{display:none}
+.session-dial{width:100%}
+.session-end{margin-top:3px;line-height:1.5;color:var(--muted);font-size:15px}
+.session-controls{flex-direction:column;width:100%}
+.session-controls>.row-buttons{gap:10px}
+.session-controls .plain{min-height:44px}
+.timer-view .session-controls .row-buttons button{min-height:52px}
+.timer-view .session-controls .hint{margin-top:12px}
+#sheet.immersive{position:fixed;inset:0;margin:0;width:100%;max-width:none;max-height:none;height:100vh;height:100dvh;border-radius:0;color:#fdf9ed;background:#0d302a;--glow:#ffda8d;--glass:#ffffff14;--dull:#d1e4de;isolation:isolate}
+#sheet.immersive:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#06201cc9 0%,#0a302ab3 24%,#0c302cf2 56%,#0c302c 78%),var(--scene) 87% top/auto 80% no-repeat,#0c302c}
+.immersive .sheet-top{background:transparent;border:0;padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 6px max(20px,env(safe-area-inset-left));min-height:max-content}
+#sheet.immersive .sheet-top h2{font-size:16px;font-weight:640;color:#fff7df}
+#sheet.immersive .sheet-top .icon{color:#fff;background:var(--glass);border-color:#ffffff40}
+.immersive #pane{padding:8px max(18px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));flex:1;display:flex}
+.immersive .timer-view{flex:1;max-width:540px;margin:auto;justify-content:space-between;gap:6px;min-height:min(100%,935px);width:100%}
+.immersive .timer-view .focus-scene{background:none;color:var(--dull);text-align:center;padding:6px 0 0;max-width:100%}
+.immersive .focus-scene>div{justify-content:center;color:white}
+.immersive .focus-scene .artbox{width:30px}
+#sheet.immersive .focus-scene h3{margin:9px auto 4px;font-size:clamp(21px,5.8vw,32px);letter-spacing:-.035em;width:100%;color:#fff;text-shadow:0 1px 2px #13231f4d;overflow-wrap:anywhere}
+#sheet.immersive .focus-scene p{color:#ffedbf;font-size:15px;font-weight:600}
+.immersive .session-dial{width:100%}
+.immersive .focus-clock{position:relative;margin:16px auto 14px;width:min(84%,335px,38dvh);padding:8px;background:conic-gradient(var(--glow) var(--percent),#ffffff33 0);box-shadow:0 16px 55px #061d1938;outline:1px solid #ffffff35;outline-offset:7px}
+.immersive .focus-clock>div{background:#113931;gap:9px}
+.immersive .focus-clock small{font-size:17px;color:var(--glow)}
+.immersive .focus-clock b{font-size:clamp(38px,min(15vw,8.6dvh),76px);font-weight:690;letter-spacing:-.054em;color:#fff}
+.immersive .focus-clock span,.immersive .session-end,.immersive .session-message,#sheet.immersive .hint{color:var(--dull)}
+.immersive .session-end{margin-top:19px;font-weight:550;font-size:16px}
+.immersive .session-tools{margin:0}
+.immersive .session-tools button{color:#fff;background:var(--glass);border-color:#ffffff1c;font-size:14px;min-height:53px;flex-direction:column;gap:4px}
+.immersive .session-tools button[aria-pressed=true][data-act=timer-wake]{color:#104337;background:#adeacf}
+#sheet.immersive .session-controls .secondary{color:white;background:transparent;border-color:#ffffff47}
+#sheet.immersive .session-controls .primary{color:#173229;background:var(--glow)}
+#sheet.immersive .session-controls .plain{color:var(--glow)}
+.immersive .session-controls .row-buttons{margin-top:15px}
+.immersive .session-controls .row-buttons button{font-size:17px;min-height:58px}
+.immersive .session-controls [data-act=timer-part]{margin:4px 0 0}
+.immersive .session-controls .hint{margin-top:8px}
+@media(max-width:460px){
+  .session-tools button{flex-direction:column;gap:4px;padding:8px 4px;font-size:13px}
+  .session-controls .row-buttons button{font-size:15px}
+}
+@media(max-height:710px) and (orientation:portrait){
+  .immersive .focus-clock{width:min(83%,32dvh);margin-block:12px}
+  .immersive .focus-clock b{font-size:min(7.9dvh,13vw)}
+  .immersive .sheet-top{padding-top:calc(6px + env(safe-area-inset-top))}
+  #sheet.immersive .focus-scene h3{font-size:20px;margin-top:5px}
+  .immersive .timer-view .focus-scene{padding:0}
+  .immersive .focus-scene>div{font-size:13px}
+  .immersive .focus-scene .artbox{display:none}
+  .immersive .session-controls .row-buttons{margin-top:9px}
+  .immersive .session-tools button{font-size:13px}
+  .immersive .session-end{font-size:14px}
+  .immersive .session-controls .hint{display:none}
+}
+@media(orientation:landscape) and (min-width:570px) and (max-height:570px){
+  .immersive #pane{padding-top:2px;padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .immersive .timer-view{display:grid;max-width:890px;grid-template-columns:minmax(0,.98fr) minmax(0,1.1fr);grid-template-rows:auto auto;gap:6px 26px;align-content:center}
+  .immersive .session-dial{grid-column:1;grid-row:1/3}
+  .immersive .focus-scene,.immersive .session-controls{grid-column:2}
+  .immersive .focus-clock{width:min(100%,59dvh);margin-block:12px}
+  .immersive .focus-clock b{font-size:clamp(32px,13dvh,63px)}
+  .immersive .sheet-top{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:2px}
+  .immersive .timer-view .focus-scene{padding:0}
+  #sheet.immersive .focus-scene h3{font-size:20px;margin-top:0}
+  .immersive .session-controls .hint,.immersive .focus-scene>div{display:none}
+  .immersive .session-controls .row-buttons{margin-top:10px}
+  .immersive .session-controls .row-buttons button{padding:5px 7px;min-height:46px;font-size:15px}
+  .immersive .session-tools button{font-size:13px;padding:6px 3px}
+  .immersive .session-end{font-size:14px}
+}
+@media(min-aspect-ratio:1/1){#sheet.immersive:before{background-position:center,50% 22%,center;background-size:cover,cover,cover}}

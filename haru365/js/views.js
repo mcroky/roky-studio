@@ -41,6 +41,7 @@ const Views=(()=>{
         <div class="field"><label for="end">${tr('종료일')}</label><input id="end" type="date" min="2027-01-01" max="2027-12-31" required name="end" value="${days[g.end].iso}"></div></div>
       <div class="split"><div class="field"><label for="amt">${tr('하루 목표량')}</label><input id="amt" name="amount" min="1" max="999999999" type="number" inputmode="numeric" value="${g.amount}" required ${fixed?'readonly':''}></div>
         <div class="field"><label for="unit">${tr('단위')} <small>${tr('선택')}</small></label><input id="unit" name="unit" maxlength="6" placeholder="${tr('분, 쪽, 번 등')}" value="${esc(g.unit)}" ${fixed?'readonly':''}></div></div>
+      ${fixed?'':'<div id="target-choices" role="group" aria-label="'+tr('목표량 바로 선택')+'"></div>'}
       <p class="hint">${fixed?tr('실천 기록이 있어 목표량과 단위를 유지합니다.'):tr('체크만 할 목표는 목표량을 1로 두고 단위를 비워 두세요.')}</p>
       <div class="field"><label for="cue">${tr('언제 할까요?')} <small>${tr('선택')}</small></label><input id="cue" name="cue" maxlength="70" value="${esc(g.cue)}" placeholder="${tr('예) 자기 전 휴대폰을 내려놓고')}"></div>
       <div class="field time-field"><label for="goal-time">${tr('실천 시각')} <small>${tr('선택')}</small></label><div><input id="goal-time" name="time" type="time" value="${esc(g.time)}">${btn('clear-time',tr('시각 지우기'),'small')}</div></div>
@@ -72,7 +73,7 @@ const Views=(()=>{
         return `<div class="task ${complete?'complete':''}" style="${vars(g.cat)}">
           ${box(g.cat)}
           <button class="task-body" data-act="detail" data-v="${g.id}"><strong>${esc(g.title)}</strong><small>${Focus.time(g)}${esc(g.cue)||weekly(g)}</small></button>
-          ${Practice.quantity(g,i,future)}
+          ${Practice.quantity(s,g,i,future)}
           ${future?btn('detail',icon('next'),'icon',g.id,`aria-label="${tr('목표 상세')}"`):
             btn('toggle',icon('check'),'task-check',key,'aria-pressed="'+complete+'" aria-label="'+esc(g.title)+` ${tr('실천 완료')}"`)}
         </div>`;
@@ -85,17 +86,17 @@ const Views=(()=>{
   function chooseMonth(s){
     const selected=days[s.day].m;
     const byMonth=Growth.monthly(s.page==='calendar'?filtered(s):s.data.goals,s.now);
-    return '<div class="month-pick">'+byMonth.map((a,m)=>btn('jump-month','<strong>'+Year.monthToken(m)+`${tr('월')}</strong><small>`+
-      (a.total?a.count+'/'+a.total+tr('회 완료'):a.planned?a.planned+tr('회 예정'):tr('일정 없음'))+'</small>','',m,'aria-pressed="'+(m===selected)+'"')).join('')+'</div>';
+    return Dates.jump(s,s.page==='calendar'?filtered(s):s.data.goals)+'<div class="month-pick">'+byMonth.map((a,m)=>btn('jump-month','<strong>'+Year.monthToken(m)+`${tr('월')}</strong><small>`+
+      (a.total?a.count+'/'+a.total+tr('회 완료'):a.planned?a.planned+tr('회 예정'):tr('일정 없음'))+'</small>','',m,'aria-pressed="'+(m===selected)+'"')).join('')+'</div><p class="date-tip">'+icon('swap')+tr('홈 배너는 하루씩, 날짜 줄은 한 주씩, 달력은 한 달씩 좌우로 밀어 보세요.')+'</p>';
   }
   function dashboard(s){
     const {data,now,day}=s;
     const a=tally(data.goals,day),z=stats(data.goals,now);
     const heading=now<0?tr('새해를 준비하고 있어요'):now>364?tr('나의 2027년'):day!==now?days[day].name:a.all?tr('오늘의 목표를 다 채웠어요!'):tr('오늘의 한 칸');
     const desc=now<0?tr('1월 1일부터 첫 실천을 기록할 수 있어요.'):now>364?tr('지난 한 해의 기록을 돌아보세요.'):a.all?tr('한 칸씩 쌓인 변화를 기록해 보세요.'):day>now?tr('이날의 일정을 미리 확인하세요.'):a.total?(a.total-a.count)+tr('개 남았어요. 하나씩 채워 보세요.'):tr('편안하게 쉬어 가는 하루를 보내세요.');
-    return `<section class="hero compact">${scene()}<div class="intro"><div class="kicker">${icon('flag')} 2027 · ${now<0?tr('시작 전'):now>364?tr('365일'):'DAY '+(now+1)}</div>
+    return `<section class="hero compact">${scene()}<div class="intro"><div class="daily-summary"><div class="kicker">${icon('flag')} 2027 · ${now<0?tr('시작 전'):now>364?tr('365일'):'DAY '+(day+1)}</div>
       <h1>${heading}</h1><p>${desc}</p>
-      ${a.total&&day<=now&&now<365?'<div class="day-progress">'+indicate(a.count,a.total)+'<b>'+a.count+' / '+a.total+'</b></div>':''}${Quick.launch(s,day)}</div></section>
+      ${a.total&&day<=now&&now<365?'<div class="day-progress">'+indicate(a.count,a.total)+'<b>'+a.count+' / '+a.total+'</b></div>':''}</div>${Pocket.tools(s,day)}</div></section>
       <div class="dashboard"><div class="side-stack daily-stack"><section class="panel tracker">
       ${title(monthLabel(days[day].m),dayNav(s))}
       ${week(s)}
@@ -188,8 +189,12 @@ const Views=(()=>{
   function growth(s){return Growth.render(s,{filtered,filter,status});}
   function help(){
     return `<div class="guide"><h3>${tr('1. 목표를 정해요')}</h3><p>${tr('직접 쓰거나 추천 목표를 선택하세요. 실천할 요일과 기간, 하루 목표량을 정할 수 있어요.')}</p>
-      <h3>${tr('2. 하루에 한 칸씩')}</h3><p>${tr('2027년 1월 1일부터 매일 목표 오른쪽 동그라미를 눌러 실천을 표시해요. 다시 누르면 취소됩니다. 달력에서 지난 날짜를 기록할 수 있어요.')}</p>
+      <h3>${tr('2. 하루에 한 칸씩')}</h3><p>${tr('2027년 1월 1일부터 매일 목표 옆 동그라미를 눌러 실천을 표시해요. 다시 누르면 취소됩니다. 달력에서 지난 날짜를 기록할 수 있어요.')}</p>
       <h3>${tr('3. 꾸준함을 확인해요')}</h3><p>${tr('성장 기록에서 실천율과 연속 달성을 확인하세요. 하루를 놓쳐도 이전의 기록은 그대로 남습니다.')}</p>
+      <h3>${tr('홈 맞춤 설정')}</h3><p>${tr('홈을 간결하게 바꾸고 왼손으로 체크하거나 남은 실천부터 봐요.')} ${tr('홈 배너는 하루씩, 날짜 줄은 한 주씩, 달력은 한 달씩 좌우로 밀어 보세요.')}</p>
+      <h3>${tr('한 번에 더할 양')}</h3><p>${tr('목표 옆 더하기 버튼을 누르면 정해 둔 실천량만큼 쌓여요.')} ${tr('목표 아래 숫자를 누르면 한 번에 더할 양과 그날의 총량을 바꿀 수 있어요.')}</p>
+      <h3>${tr('집중 타이머')}</h3><p>${tr('집중 타이머를 큰 화면으로 보고 5분씩 연장해요.')} ${tr('지원 기기에서 화면 켜두기를 누르면 집중하는 동안 화면이 꺼지지 않아요. 일시 정지하거나 창을 닫으면 해제됩니다.')}</p>
+      <h3>${tr('이어서 쓰기')}</h3><p>${tr('설정의 임시 회고 이어 쓰기에서 저장하지 않은 글을 찾아요.')} ${tr('임시글은 이 기기에만 남고 백업이나 공유에는 포함되지 않아요.')}</p>
       <h3>${tr('맞춤 루틴 만들기')}</h3><p>${tr('맞춤 루틴에서 분야와 강도를 고르고 실천량을 조정해요.')}</p>
       <h3>${tr('한 번에 기록')}</h3><p>${tr('홈에서 여러 목표를 한 번에 기록하고 함께 되돌릴 수 있어요.')}</p>
       <h3>${tr('일정 옮기기')}</h3><p>${tr('달력에서 하루 일정을 빈날이나 휴식일로 옮겨요.')} ${tr('옮긴 날의 일정 옮기기에서 원래 일정을 선택하면 복구됩니다. 기록한 날과 타이머 사용 중인 일정은 옮길 수 없어요.')}</p>

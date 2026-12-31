@@ -1,0 +1,20 @@
+.date-announcement{position:fixed;width:1px;height:1px;clip-path:inset(100%);overflow:hidden;white-space:nowrap;pointer-events:none}
+.tracker .week,.cal-days,.agenda-list,.compact .intro,.day-tasks .task-title{touch-action:pan-y pinch-zoom}
+.tracker .week,.cal-days,.agenda-list{user-select:none;-webkit-user-select:none}
+#jump-date{margin-bottom:18px}
+#jump-date>label{display:block;font-weight:720;font-size:16px;margin-bottom:9px}
+#jump-date>div,.last-missed{display:flex;align-items:center;gap:9px}
+#jump-date input{min-width:0;flex:1;font:inherit;font-size:16px;padding-inline:10px}
+#jump-date .primary{min-height:46px;padding-inline:14px;gap:6px}
+#jump-date .date-links:not(:empty){margin-top:9px}
+.date-links .small{flex:1;justify-content:center;min-height:42px;font-size:15px}
+.last-missed{width:100%;background:var(--soft);color:var(--main);min-height:50px;border-radius:12px;font-weight:630;padding:10px 12px;margin-top:12px;text-align:left}
+.last-missed span{flex:1;font-size:15px}
+.last-missed b{white-space:nowrap}
+.date-tip{display:flex;gap:8px;align-items:flex-start;margin-top:17px;color:var(--muted);font-size:14px;line-height:1.55}
+.date-tip svg{color:var(--main);margin-top:1px}
+@media(max-width:520px){
+ .month-pick button{min-height:64px}
+ #jump-date .primary{padding-inline:10px;font-size:15px}
+ #jump-date .primary svg{display:none}
+}

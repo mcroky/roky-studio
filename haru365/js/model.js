@@ -107,6 +107,7 @@ const Year = (() => {
   function duplicate(g,now){
     const copy=create(g,Math.max(now,g.start));
     copy.why=g.why;
+    if(g.increment)copy.increment=g.increment;
     if(g.end<364)copy.end=clamp(copy.start+g.end-g.start);
     return copy;
   }
@@ -164,6 +165,7 @@ const Year = (() => {
     }
     if(!days.some(d=>plannedDay(g,d.i)))throw Error(tr('이 기간에 선택한 요일이 없어요. 기간이나 요일을 바꿔 보세요.'));
     if(!Number.isSafeInteger(g.amount)||g.amount<1||g.amount>999999999)throw Error(tr('하루 목표량은 1부터 999,999,999까지 정수로 적어 주세요.'));
+    if(g.increment!==undefined&&(!g.unit||!Number.isSafeInteger(g.increment)||g.increment<1||g.increment>999999999))throw Error(tr('한 번에 더할 양은 1부터 999,999,999까지의 정수로 적어 주세요.'));
     if(g.amount>1&&!g.unit)throw Error(tr('몇 분, 몇 쪽처럼 단위를 입력해 주세요.'));
     if(Object.keys(g.marks).some(i=>!scheduled(g,+i)))throw Error(tr('기록한 날짜가 제외됩니다. 이전에 실천한 날을 포함하거나 새 목표로 만들어 주세요.'));
   }

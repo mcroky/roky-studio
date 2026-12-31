@@ -164,7 +164,7 @@ details[open] summary svg{transform:rotate(180deg)}
 .categories label>span,.day-picker span{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px;border-radius:11px;font-size:13px;font-weight:560;color:var(--muted);border:1px solid var(--line);padding:6px 0;isolation:isolate}
 .categories .art{width:min(81%,39px)}
 .categories input:checked+span{color:var(--ink);font-weight:700;background:var(--wash);border-color:var(--color)}
-input:focus-visible+span{outline:2px solid var(--sun);outline-offset:2px}
+input:is([type=checkbox],[type=radio]):focus-visible+span{outline:2px solid var(--sun);outline-offset:2px}
 .day-picker{grid-template-columns:repeat(7,1fr);gap:8px;margin-top:9px}
 .day-picker span{font-size:15px;border-radius:9px;min-height:40px}
 .day-picker input:checked+span{background:var(--main);color:white;border-color:var(--main)}

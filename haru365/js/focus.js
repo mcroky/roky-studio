@@ -34,12 +34,14 @@ const Focus=(()=>{
     const canSave=elapsed(t,remaining)>0;
     return `<div class="timer-view">
       ${header(g,t.i)}
-      <div class="focus-clock" style="--percent:${fraction}%"><div><small>${state}</small><b data-clock>${clock(t)}</b>
+      <div class="session-dial"><div class="focus-clock" style="--percent:${fraction}%"><div><small>${state}</small><b data-clock>${clock(t)}</b>
       <span>${t.minutes}${tr('분 타이머')}</span></div></div>
+      <p class="session-end">${Session.status(t,left)}</p></div>
+      <div class="session-controls">${Session.tools(t,left)}
       <div class="row-buttons">${btn('timer-stop',tr('종료'),'secondary')}
       ${left?btn('timer-pause',t.start==null?icon('play')+tr('계속하기'):icon('pause')+tr('일시 정지'),'primary'):btn('timer-log',icon('check')+t.minutes+tr('분 기록하기'),'primary')}</div>
       ${left?btn('timer-part',`${tr('지금까지')} `+elapsed(t,remaining)+tr('분 기록하고 종료'),'plain','',canSave?'':'hidden'):''}
-      <p class="hint">${tr('기록할 때 해당 날짜의 실천량에 더해집니다.')}</p></div>`;
+      <p class="hint">${tr('기록할 때 해당 날짜의 실천량에 더해집니다.')}</p></div></div>`;
   }
   const elapsed=(t,remaining)=>Math.max(0,Math.floor(t.minutes-remaining(t)/60000+1e-8));
   function tick(t,remaining){

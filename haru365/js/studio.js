@@ -26,7 +26,13 @@ const Studio=(()=>{
         <p class="hint">${tr('자동 복사가 안 되면 번호를 길게 눌러 복사해 주세요.')}</p></details>
       ${btn('copy-account',icon('copy')+tr('카카오뱅크 계좌번호 복사'),'secondary wide')}</div>`;
   }
-  const release=()=>`<article class="release-panel"><h3>${tr('하루한칸')} v1.1.0</h3><time datetime="2026-12-31">2026.12.31</time>
+  const release=()=>`<article class="release-panel"><h3>${tr('하루한칸')} v1.2.0</h3><time datetime="2026-12-31">2026.12.31</time>
+    <ul><li>${tr('홈을 간결하게 바꾸고 왼손으로 체크하거나 남은 실천부터 봐요.')}</li>
+    <li>${tr('날짜를 밀어 옮기고, 월을 눌러 놓친 날을 찾아요.')}</li>
+    <li>${tr('목표 옆 더하기 버튼을 누르면 정해 둔 실천량만큼 쌓여요.')}</li>
+    <li>${tr('집중 타이머를 큰 화면으로 보고 5분씩 연장해요.')}</li>
+    <li>${tr('하루·주간·월간 회고를 임시저장하고 이어 써요.')}</li></ul></article>
+    <article class="release-panel"><h3>${tr('하루한칸')} v1.1.0</h3><time datetime="2026-12-31">2026.12.31</time>
     <ul><li>${tr('맞춤 루틴에서 분야와 강도를 고르고 실천량을 조정해요.')}</li>
     <li>${tr('홈에서 여러 목표를 한 번에 기록하고 함께 되돌릴 수 있어요.')}</li>
     <li>${tr('달력에서 하루 일정을 빈날이나 휴식일로 옮겨요.')}</li>

@@ -70,7 +70,7 @@ const Recap=(()=>{
       <p class="hint">${tr('월간 회고는 이 브라우저에 저장됩니다. 공유 카드와 인쇄물에서는 제외됩니다.')}</p>
       <p class="error" role="alert"></p><div class="row-buttons">${answer?btn('remove-month',tr('삭제'),'secondary danger',m):''}<button class="primary">${tr('회고 저장')}</button></div></form>`;
   }
-  function bind({s,modal,close,save,draw,toast,confirm}){
+  function bind({s,drafts,modal,close,save,draw,toast,confirm}){
     function open(m){modal(Year.monthToken(m)+tr('월의 회고'),form(s,m));}
     function submit(f){
       const m=+f.dataset.m,d=new FormData(f);
@@ -82,7 +82,7 @@ const Recap=(()=>{
     }
     function remove(m){
       confirm(tr('이달의 회고를 지울까요?'),tr('하루 회고와 실천 내역은 유지합니다.'),tr('회고 삭제'),()=>{
-        delete s.data.months[m];save();draw();toast(tr('회고를 삭제했어요.'));
+        delete s.data.months[m];save();drafts.removed('month',m);draw();toast(tr('회고를 삭제했어요.'));
       },true);
     }
     return {open,submit,remove};

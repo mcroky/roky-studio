@@ -15,11 +15,12 @@ const Practice=(()=>{
   ];
   const face=n=>`<svg class="face smile-${n}" aria-hidden="true" viewBox="0 0 36 36"><circle cx="18" cy="18" r="17" fill="var(--face)"/>
      <path fill="none" stroke="#37453d" stroke-width="2.2" stroke-linecap="round" d="${n===5?'M8 15q4-5 7 0m6 0q4-5 7 0':'M12 14v1.6M24 14v1.6'} ${['','M10 25q8-10 16 0','M12 24q6-6 12 0','M12 22h12','M11 21q7 8 14 0','M9 20Q18 34 27 20Z'][n]}"/></svg>`;
-  function quantity(g,i,future){
+  function quantity(s,g,i,future){
     if(!g.unit)return '';
     const current=amount(g,i),label=value(current)+' / '+value(g.amount)+esc(g.unit);
     if(future)return '<span class="qty">'+value(g.amount)+esc(g.unit)+'</span>';
-    return btn('quantity',label+icon('edit'),'qty adjust',g.id+':'+i,'aria-label="'+esc(g.title)+` ${tr('실천량 입력,')} `+label+'"');
+    const adjust=btn('quantity',label+icon('edit'),'qty adjust',g.id+':'+i,'aria-label="'+esc(g.title)+` ${tr('실천량 입력,')} `+label+'"');
+    return Counter.controls(s,g,i,adjust);
   }
   function dayTools(s,i){
     const active=tally(s.data.goals,i).list;
@@ -30,7 +31,9 @@ const Practice=(()=>{
         btn('ready',icon('check')+'<span>'+esc(g.first)+'</span>','ready',g.id,'aria-pressed="'+Boolean(g.ready)+'"')).join('')+'</div>';
     }
     const n=s.data.notes[i];
-    const timer=i===s.now&&active.some(g=>Year.isMinute(g.unit))?btn('timer',icon('timer')+tr('집중 타이머'),'plain'):'';
+    const hasShortcuts=s.page==='home'&&active.length<=2;
+    if(hasShortcuts&&!n)return '';
+    const timer=!hasShortcuts&&i===s.now&&active.some(g=>Year.isMinute(g.unit))?btn('timer',icon('timer')+tr('집중 타이머'),'plain'):'';
     return `<div class="day-tools">
       ${n?`<button class="note-link" data-act="note" data-v="${i}">${n.mood?face(n.mood):icon('note')}<span><b>${n.mood?moods[n.mood]:tr('하루 회고')}</b>${esc(n.text)}</span>${icon('edit')}</button>`:''}
       <div>${n?btn('journal',icon('note')+tr('회고 모아보기'),'plain'):btn('note',icon('note')+tr('하루 회고 쓰기'),'plain',i)}${timer}</div>
@@ -82,6 +85,7 @@ const Practice=(()=>{
         <p id="target-label" data-max="${g.amount}">${tr('하루 목표')} ${value(g.amount)}${esc(g.unit)}</p>
       </div>
       <div class="quick-amounts">${[...new Set([Math.max(1,Math.round(g.amount/4)), Math.max(1,Math.round(g.amount/2))])].map(n=>btn('step','+'+value(n),'small',n)).join('')}${btn('amount-to',tr('목표만큼'),'small',g.amount)}${btn('amount-to',tr('초기화'),'small',0)}</div>
+      ${Counter.choice(g)}
       <p class="hint">${tr('목표보다 적게 실천해도 기록할 수 있어요. 목표량을 채우면 완료로 표시됩니다.')}</p>
       <p class="error" role="alert"></p><button class="wide primary">${tr('실천량 저장')}</button></form>`;
   }
@@ -141,7 +145,7 @@ const Practice=(()=>{
     return Focus.timerView(g,t,remaining,clock);
   }
 
-  function bind({$,s,save,draw,modal,toast,close,confirm,find,setDay,logAmount}){
+  function bind({$,s,drafts,save,draw,modal,toast,close,confirm,find,setDay,logAmount}){
     const displayTimer=()=>modal(tr('집중 타이머'),timerView(s));
     function tick(){
       const t=s.data.timer;
@@ -157,6 +161,7 @@ const Practice=(()=>{
     const runSearch=()=>$('#journal-list').innerHTML=query(s,$('#journal-search').value,$('#journal-mood').value);
     $('#pane').addEventListener('input',e=>{
       if(['journal-search','journal-mood'].includes(e.target.id))runSearch();
+      if(e.target.id==='increment-value'||e.target.id==='number')Counter.refresh(e.target.form,find(e.target.form.dataset.goal));
       if(e.target.id==='timer-select'){
         const g=find(e.target.value);
         $('#minutes').value=Focus.leftFor(g,s.now);
@@ -168,11 +173,19 @@ const Practice=(()=>{
       const n=+id, g=find(id),t=s.data.timer;
       switch(act){
         case 'quantity':modal(tr('실천량 입력'),amountForm(g,i));break;
-        case 'step':$('#number').value=Math.min(999999999,Math.max(0,Number($('#number').value)+n));break;
-        case 'amount-to':$('#number').value=n;break;
+        case 'count-auto':{
+          const field=$('#increment-value');field.value='';Counter.refresh(field.form,find(field.form.dataset.goal));break;
+        }
+        case 'step':
+        case 'amount-to':{
+          const input=$('#number');
+          input.value=act==='step'?Math.min(999999999,Math.max(0,Number(input.value)+n)):n;
+          Counter.refresh(input.form,find(input.form.dataset.goal));break;
+        }
         case 'mood':{
           const on=el.getAttribute('aria-pressed')!=='true';
           $('#pane').querySelectorAll('[data-act="mood"]').forEach(b=>b.setAttribute('aria-pressed',String(b===el&&on)));
+          drafts.capture(el.form);
           break;
         }
         case 'note':modal(tr('하루 회고'),noteForm(s,n));break;
@@ -180,7 +193,7 @@ const Practice=(()=>{
         case 'remove-note':
         case 'remove-review':{
           const collection=act==='remove-note'?s.data.notes:s.data.reviews;
-          confirm(tr('이 회고를 삭제할까요?'),tr('실천한 기록은 그대로 남습니다.'),tr('회고 삭제'),()=>{delete collection[n];commit(tr('회고를 삭제했어요.'));},true);
+          confirm(tr('이 회고를 삭제할까요?'),tr('실천한 기록은 그대로 남습니다.'),tr('회고 삭제'),()=>{delete collection[n];commit(tr('회고를 삭제했어요.'));drafts.removed(act==='remove-note'?'note':'review',n);},true);
           break;
         }
         case 'journal':modal(tr('회고 모아보기'),journal());runSearch();break;
@@ -188,6 +201,14 @@ const Practice=(()=>{
         case 'timer':displayTimer();break;
         case 'set-time':$('#minutes').value=n;break;
         case 'timer-stop':confirm(tr('타이머를 종료할까요?'),tr('이번 집중 시간은 기록에 더해지지 않습니다.'),tr('종료'),()=>{s.data.timer=null;commit(tr('타이머를 종료했어요.'));},true);break;
+        case 'timer-plus':{
+          if(!t||t.minutes>=180)break;
+          const extra=Math.min(5,180-t.minutes),left=remaining(t);
+          if(amount(find(t.id),t.i)+t.minutes+extra>999999999)throw Error(tr('지금까지 기록한 양과 합치면 입력 범위를 넘어요.'));
+          t.minutes+=extra;t.left=left+extra*60000;
+          if(!left||t.start!=null)t.start=Date.now();
+          save();draw();displayTimer();break;
+        }
         case 'timer-pause':
           t.left=remaining(t);
           t.start=t.start==null?Date.now():null;
@@ -211,6 +232,9 @@ const Practice=(()=>{
       switch(form.getAttribute('id')){
         case 'amount-form':{
           const g=find(form.dataset.goal),n=Number(fd.get('n'));
+          if(!g||!Year.scheduled(g,i)||i>s.now)throw Error(tr('실천일이 아닌 날짜에는 기록할 수 없어요.'));
+          if(!Number.isSafeInteger(n)||n<0||n>999999999)throw Error(tr('0부터 999,999,999까지 정수로 입력해 주세요.'));
+          if(Counter.configure(form,g)&&n===amount(g,i)){commit(tr('버튼으로 더할 양을 바꿨어요.'));break;}
           logAmount(g,i,n);
           break;
         }
@@ -230,6 +254,7 @@ const Practice=(()=>{
         case 'timer-form':{
           const minutes=Number(fd.get('minutes')),id=fd.get('id');
           if(!Year.scheduled(find(id),s.now))throw Error(tr('오늘 일정이 바뀌었어요. 새로 시작해 주세요.'));
+          if(amount(find(id),s.now)+minutes>999999999)throw Error(tr('지금까지 기록한 양과 합치면 입력 범위를 넘어요.'));
           s.data.timer={i:s.now,minutes,left:minutes*60000,start:Date.now(),id};
           save();draw();displayTimer();break;
         }
