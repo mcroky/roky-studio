@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fff0d5">
 <meta name="description" content="로봇 6대와 겨루는 챔피언 로드. 훅으로 가드를 깨고 어퍼컷으로 반격하세요. 웹캠, 키보드 또는 터치로 60초 승부에 도전하세요.">
-<meta name="version" content="1.2.0">
+<meta name="version" content="1.3.0">
 <meta property="og:title" content="로보 복싱 · ROBO BOXING">
 <meta property="og:description" content="웹캠으로 펀치와 가드, 회피를 직접 해 보세요.">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; img-src 'self' data: blob:; connect-src 'self' blob: data:; worker-src 'self' blob:; base-uri 'none'; form-action 'none'">
 <title>로보 복싱 · ROBO BOXING</title>
 <link rel="icon" href="icon.svg">
-<link rel="stylesheet" href="style.css?v=29a2c616bbc5">
+<link rel="stylesheet" href="style.css?v=31f93a4fcd52">
 </head>
 <body data-page="home">
 <div id="app">
@@ -44,10 +44,11 @@
         </div>
         <div class="textLinks">
           <button data-open="how"><i data-icon="CircleHelp"></i><span data-t="how"></span></button>
+          <button id="faceEntry" data-open="photo" aria-haspopup="dialog"><i data-icon="ScanFace"></i><canvas width="64" height="64" id="faceThumb" hidden></canvas><span data-t="faceEntry"></span></button>
           <button data-open="history"><i data-icon="Trophy"></i><span data-t="record"></span></button>
         </div>
       </div>
-      <button class="version" data-open="about" data-a="about">v1.2.0</button>
+      <button class="version" data-open="about" data-a="about">v1.3.0</button>
     </section>
     <section id="ring" tabindex="-1" hidden data-a="match">
       <div id="stands" aria-hidden="true"></div>
@@ -160,6 +161,36 @@
   <div class="panelTop"><h2 id="panelName"></h2><button id="close" class="icon" data-a="close" autofocus><i data-icon="X"></i></button></div>
   <div id="contents"></div>
 </dialog>
+<template id="photoTools">
+  <div id="faceEditor" aria-busy="false">
+    <div class="faceStage">
+      <div class="helmet">
+        <canvas id="facePreview" width="384" height="384" role="img" data-a="faceMove"></canvas>
+        <div id="faceEmpty"><i data-icon="ScanFace"></i></div>
+      </div>
+    </div>
+    <div class="photoTools">
+      <p id="faceStatus" role="status" aria-live="polite"></p>
+      <input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <button id="choosePhoto"><i data-icon="ImagePlus"></i><span></span></button>
+      <div id="faceControls" hidden>
+        <label for="faceZoom"><span data-t="faceZoom"></span><output id="zoomValue"></output></label>
+        <input type="range" id="faceZoom" min="-100" max="400" step="1" value="0">
+        <label for="faceAngle"><span data-t="faceAngle"></span><output id="angleValue"></output></label>
+        <input type="range" id="faceAngle" min="-180" max="180" value="0" step="1">
+        <div class="photoMini"><button id="resetFace"><i data-icon="RotateCcw"></i><span data-t="faceReset"></span></button>
+          <button id="nextFace" hidden></button></div>
+      </div>
+    </div>
+    <div class="photoBottom">
+      <div class="faceActions">
+        <button id="clearFace" hidden data-t="faceClear"></button>
+        <button class="ticket primary" id="applyFace" disabled><span data-t="faceApply"></span></button>
+      </div>
+      <p data-t="photoPrivacy"></p>
+    </div>
+  </div>
+</template>
 <template id="more">
   <footer>
     <a href="https://mcroky.github.io/roky-studio/#feedback" target="_blank" rel="noopener noreferrer" data-t="feedback"></a>
@@ -171,6 +202,6 @@
 </template>
 <div class="toast" hidden role="status"></div>
 <noscript>JavaScript가 필요합니다. Please enable JavaScript.</noscript>
-<script src="app.js?v=5fa36be4a093"></script>
+<script src="app.js?v=3cbeb48d3e90"></script>
 </body>
 </html>
