@@ -1,0 +1,167 @@
+.hero.compact{min-height:193px;border-radius:22px}
+.compact .intro{margin:26px 0 30px 4%}
+.compact h1{font-size:clamp(27px,2.7vw,38px);letter-spacing:-.05em}
+.compact .landscape{background-position:center,center 49%;background-image:linear-gradient(100deg,#ffebcd 8%,#ffebcda6 33%,transparent 58%),var(--sunrise)}
+.compact .kicker{font-size:15px;margin-bottom:7px}
+.compact p{font-size:16px;margin-top:6px}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(287px,1fr);gap:23px;align-items:start;margin-top:24px}
+.dashboard h2,.yearly h2,.breakdown h2{font-size:22px}
+.day-nav,.week .date,.task-title,.task,.task-check,.qty,.goal-heading,.legend,.legend span,.metrics .panel,.breakdown button,.task-add{display:flex;align-items:center}
+.day-nav{gap:6px}
+.day-nav .icon{font-size:16px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.week .date{border:1px solid transparent;flex-direction:column;gap:3px;border-radius:15px;padding:11px 0;background:#f7f8f4;color:var(--muted)}
+.date strong{font-size:20px;font-weight:650}
+.date i{border-radius:50%;width:6px;height:6px;background:#dce2dc}
+.date.filled i{background:#289877}.date.part i{background:#f3a145}
+.date.today:not([aria-pressed=true]){border-color:#589b83}
+.date:not([aria-pressed=true]):hover{background:var(--low);border-color:#aac5b9}
+.date[aria-pressed=true]{background:var(--main);color:#cbeadf}
+.date[aria-pressed=true] strong{color:white}
+.date[aria-pressed=true] i{background:#ffca78}
+.task-title{margin:26px 0 6px;justify-content:space-between;gap:14px}
+.task-title span{font-size:14px;color:var(--main);font-weight:650}
+.task{gap:15px;min-height:80px;padding:17px 0}
+.task+.task{border-top:1px solid var(--line)}
+.task-body{text-align:left;display:flex;align-items:flex-start;flex-direction:column;gap:4px;min-width:0;flex:1}
+.task-body strong,.task-body small{max-width:100%}
+.task-body strong{font-size:18px;font-weight:700}
+.task-body:hover strong{text-decoration:underline}
+.task-body small{color:var(--muted)}
+.task .qty{font-size:14px;color:var(--muted);white-space:nowrap;font-weight:540}
+.task.complete strong,.task.complete .qty{color:var(--main)}
+.task-check{border-radius:50%;width:39px;height:39px;justify-content:center;flex:none;color:transparent;border:2px solid #d2dcd5}
+.task-check svg{stroke-width:2.5;width:21px;height:21px}
+.task-check:hover{border-color:#79a495;color:#79a495}
+.task-check[aria-pressed=true]{background:var(--main);border-color:var(--main);color:white}
+.task-check[aria-pressed=true] svg{animation:pop .28s ease-out}
+@keyframes pop{0%{transform:scale(.4) rotate(-8deg)}72%{transform:scale(1.22) rotate(3deg)}100%{transform:scale(1)}}
+.task-add{justify-content:center;border-top:1px solid var(--line);padding:12px 0 0}
+.task-add .link{gap:6px;color:var(--main);font-weight:640}
+.brief .ring{margin:16px auto 23px;width:158px}
+.brief .wide{margin-top:19px}
+.ring{aspect-ratio:1;width:120px;color:var(--main);position:relative}
+.ring>svg{height:100%;width:100%}
+.ring>div{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.ring b{color:var(--ink);font-size:36px;line-height:1.25;font-weight:800}
+.ring b small{font-size:20px;margin-left:2px}
+.ring span{font-size:14px;font-weight:530;color:var(--muted)}
+.goal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.goal-row{display:flex;flex-direction:column}
+.goal-heading{gap:15px}
+.goal-heading>div{flex:1;min-width:0}
+.goal-heading .icon{margin-right:0}
+.goal-heading small{color:var(--muted);color:color-mix(in srgb,var(--color,var(--muted)) 84%,#11271c);font-size:14px;font-weight:600}
+.goal-heading h3{margin-top:2px;letter-spacing:-.03em}
+.goal-row p{margin:20px 0;font-size:15px;color:#516259}
+.goal-row p span{margin:0 4px}
+.bar{border-radius:20px;background:#eef1ec;height:9px;overflow:hidden;margin-top:auto}
+.bar span{height:100%;display:block;background:var(--color,var(--main));border-radius:20px}
+.meta{justify-content:space-between;color:var(--muted);font-size:14px;margin-top:10px;gap:12px}
+.meta b{color:var(--ink);white-space:nowrap;font-weight:650}
+.archived{margin-top:40px}
+#goal-filter{width:238px;flex:none;text-overflow:ellipsis;background:white}
+.cal-view{grid-template-columns:1.35fr 1fr}
+.cal-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal-days>span{text-align:center;padding:5px 0;font-size:15px;font-weight:600;color:var(--muted)}
+.cal-days>span:first-child{color:#c55332}
+.cal-days>span:nth-child(7){color:#3f67a8}
+.cal-day{aspect-ratio:1.04;width:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;border-radius:13px;background:#f8f9f6;position:relative}
+.cal-day strong{color:inherit;font-size:17px;font-weight:650}
+.cal-day small{font-size:13px}
+.cal-day.off{color:#69766d}
+.cal-day.today:before{content:"";position:absolute;top:8%;right:10%;width:6px;height:6px;border-radius:50%;background:var(--sun)}
+.cal-day:hover{box-shadow:inset 0 0 0 1px #559177}
+.cal-day[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.cal-day.filled[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink), inset 0 0 0 4px #ffffffa8}
+.day-tasks .task-title{margin-top:4px}
+.day-tasks .task{gap:11px}
+.day-tasks .artbox{width:47px}
+.day-tasks .task-body strong{font-size:17px}
+.day-tasks .bar{margin-top:28px}
+.legend{justify-content:center;gap:14px;margin:20px auto 0;font-size:13px;color:var(--muted);flex-wrap:wrap}
+.legend span{gap:5px}
+.legend i{height:12px;width:12px;border-radius:3px}
+.filled{background:#268064;color:#fff}
+.part{background:#bce4cc;color:#1b533d}
+.miss{background:#fbe3c6;color:#76451f}
+.later{background:#e8eeef;color:#415357}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.metrics .panel{gap:10px;padding:22px;flex-wrap:wrap}
+.metrics svg{color:var(--main)}
+.metrics span{font-weight:620;color:#53685c}
+.metrics b{font-size:32px;font-weight:790;color:var(--ink);flex-basis:100%}
+.yearly,.breakdown{margin-top:23px}
+.yearly-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.month-cell{padding:7px;border-radius:11px;text-align:left}
+.month-cell:hover{background:var(--low)}
+.month-cell b{font-size:15px;color:#465e52}
+.month-cell span{display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(6,1fr);gap:4px;margin-top:10px}
+.month-cell i{display:block;aspect-ratio:1;border-radius:4px}
+.month-cell i.off{background:#f5f6f3}
+.breakdown button{gap:14px;width:100%;padding:13px 0;text-align:left}
+.breakdown button+button{border-top:1px solid var(--line)}
+.breakdown button>div{flex:1}
+.breakdown button:hover strong{text-decoration:underline}
+.breakdown .meta{margin:0 0 9px}
+.breakdown .meta strong{font-size:17px;letter-spacing:-.01em}
+.breakdown .meta span{white-space:nowrap}
+.breakdown .hint{padding:16px 0 0;border-top:1px solid var(--line)}
+@media(max-width:1140px){
+ .dashboard{gap:17px;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr)}
+ .dashboard.cal-view{grid-template-columns:minmax(0,1.2fr) minmax(360px,1fr)}
+ .day-tasks .task-body small{font-size:13px}
+ .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .yearly-grid{gap:10px}
+ .task{gap:12px}
+}
+@media(max-width:960px){
+ .dashboard,.dashboard.cal-view{grid-template-columns:minmax(0,1fr)}
+ .brief{display:grid;grid-template-columns:1fr 1.3fr;gap:12px}
+ .brief .section-heading,.brief a.wide{grid-column:1/-1;margin:0}
+ .brief .ring{margin:0 auto;align-self:center;width:137px}
+ .yearly-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .cal-day{aspect-ratio:1.3}
+ .metrics{gap:12px}.metrics .panel{padding:18px}
+}
+@media(max-width:670px){
+ .hero.compact{min-height:170px;padding:0;border-radius:17px;display:flex;align-items:center}
+ .compact .landscape{height:100%;mask-image:none;background-position:center,75% center;background-image:linear-gradient(90deg,#ffebcd 0%,#ffebcdf5 23%,#ffebcdae 50%,transparent 75%),var(--sunrise)}
+ .compact .intro{padding:0;margin:20px;width:64%}
+ .compact h1{font-size:clamp(21px,5.9vw,29px);letter-spacing:-.05em}
+ .compact .kicker{font-size:13px}
+ .compact p{font-size:14px;max-width:85%}
+ .dashboard{margin-top:16px}.dashboard h2,.yearly h2,.breakdown h2{font-size:19px}
+ .tracker,.day-tasks,.cal{padding:16px}
+ .week{gap:4px}.week .date{padding:7px 0;gap:1px;border-radius:11px}
+ .date small{font-size:12px}.date strong{font-size:17px}
+ .day-nav{gap:0}.day-nav .icon{width:33px;height:35px}.small{padding:0 10px;font-size:13px;min-height:33px}
+ .task-title{margin-top:20px}.task-title h3{font-size:18px}
+ .task,.day-tasks .task{gap:10px;display:grid;grid-template-columns:42px minmax(0,1fr) auto;grid-template-rows:auto auto;row-gap:1px;padding:14px 0}
+ .task .artbox,.day-tasks .artbox{width:42px;align-self:start;border-radius:12px;grid-row:1/3}
+ .task .qty{font-size:13px;grid-column:2;justify-self:start}
+ .task .task-check,.task>.icon{grid-column:3;grid-row:1/3;width:36px;height:36px}
+ .task-body{gap:1px}.task-body strong,.day-tasks .task-body strong{font-size:16px}.task-body small{font-size:13px}
+ .task-add{padding-top:7px}
+ .brief{gap:10px;grid-template-columns:minmax(0,1fr) 1.35fr}
+ .brief .ring{width:min(122px,100%)}.ring b{font-size:27px}.ring b small{font-size:15px}.ring span{font-size:12px}
+ .brief dl{font-size:14px}.brief dl>div{gap:5px}
+ .goal-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+ #goal-filter{width:100%;margin-top:15px}
+ .cal-days{gap:4px}.cal-day{min-height:49px;aspect-ratio:auto;gap:0;border-radius:9px}
+ .cal-day strong{font-size:15px}.cal-day small{font-size:11px}
+ .legend{gap:6px 12px;margin-top:16px;font-size:12px}.legend i{width:10px;height:10px}.legend span{gap:3px}
+ .metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metrics .panel{padding:15px 17px;gap:6px}
+ .metrics svg{font-size:14px}.metrics span{font-size:14px}.metrics b{font-size:26px}
+ .yearly,.breakdown{margin-top:15px}.yearly-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+ .month-cell{padding:0}.month-cell span{gap:2px;margin-top:5px}.month-cell i{border-radius:2px}
+ .month-cell b{font-size:13px}
+ .breakdown .artbox{width:42px}.breakdown .meta strong{font-size:15px}.breakdown .meta span{font-size:13px}
+ .breakdown .hint{font-size:14px}.breakdown button{gap:10px}.breakdown .meta{gap:8px}
+}
+@media(max-width:360px){
+ .compact .intro{margin:15px}
+ .tracker,.day-tasks,.cal{padding:13px}
+ .compact h1{font-size:20px}
+ .legend{gap:5px 7px}
+}

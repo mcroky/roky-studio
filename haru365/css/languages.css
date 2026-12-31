@@ -1,0 +1,63 @@
+/* Room for translated controls and non-Latin system fonts. */
+html:lang(ja) body,html:lang(zh) body{word-break:normal;letter-spacing:0;line-break:strict}
+html:lang(ja){--body:Haru,"Hiragino Sans","Yu Gothic",Meiryo,sans-serif}
+html:lang(zh){--body:Haru,"PingFang SC","Microsoft Yahei",sans-serif}
+html:lang(en) body{letter-spacing:-.012em;word-break:normal}
+html:not(:lang(ko)) :is(.hero h1,.page-head,.section-heading,.row-buttons,.grow-tools,.form-end,.goal-tools,.invite-actions,.day-tools,.week-info,.plan-hint){text-wrap:balance}
+html:not(:lang(ko)) :is(.primary,.secondary,.small,.plain,.chip){padding-block:7px}
+html:not(:lang(ko)) :is(.hero-actions,.row-buttons,.more-choices,.day-tools,.goal-tools,.invite-actions){flex-wrap:wrap}
+html:not(:lang(ko)) :is(.primary,.secondary,.plain,.small,.link){min-width:0;white-space:normal;overflow-wrap:anywhere}
+html:not(:lang(ko)) :is(.row-buttons,.invite-actions)>button{flex-basis:115px}
+html:not(:lang(ko)) .hero-actions .primary{flex-shrink:0}
+html:not(:lang(ko)) .intro h1{font-size:clamp(46px,4.75vw,69px)}
+html:not(:lang(ko)) .intro p{max-width:31em;text-wrap:pretty}
+html:not(:lang(ko)) .more-choices{gap:8px}
+html:not(:lang(ko)) .day-picker label span{letter-spacing:-.04em}
+html:not(:lang(ko)) .categories label span{font-size:13px;line-height:1.2}
+html:not(:lang(ko)) .week-board thead th{font-size:12px}
+html:not(:lang(ko)) dl dt{flex-shrink:1}
+html:not(:lang(ko)) dl dd{min-width:0}
+html:not(:lang(ko)) .studio-links{row-gap:4px}
+html:not(:lang(ko)) .phone-steps{word-break:normal}
+@media(min-width:921px) and (max-width:1180px){
+ html:not(:lang(ko)) nav{gap:19px}
+ html:not(:lang(ko)) #header-context time,html:not(:lang(ko)) #header-context>svg{display:none}
+}
+@media(max-width:930px){
+ html:not(:lang(ko)) .intro h1{font-size:clamp(37px,5.15vw,49px)}
+ html:not(:lang(ko)) .intro p{max-width:24em}
+}
+@media(max-width:670px){
+ html:not(:lang(ko)) .hero .intro h1{font-size:clamp(26px,8.2vw,44px);line-height:1.3}
+ html:not(:lang(ko)) .hero .intro p{font-size:14px;max-width:95%}
+ html:not(:lang(ko)) .intro .hero-actions{gap:10px}
+ html:not(:lang(ko)) .hero .intro .large{gap:5px;padding-inline:12px}
+ html:not(:lang(ko)) .studio-bar .wrap{width:94%}
+ html:not(:lang(ko)) .studio-bar,html:not(:lang(ko)) #language select{font-size:13px}
+ html:not(:lang(ko)) .phone-menu{gap:9px}
+ html:not(:lang(ko)) .brand{font-size:19px}
+ html:not(:lang(ko)) #header-context .primary{font-size:13px;padding-inline:8px}
+ html:not(:lang(ko)) .grow-tools{flex-wrap:wrap}
+ html:not(:lang(ko)) .task .adjust{font-size:13px}
+ html:not(:lang(ko)) .page-head .goal-tools .primary{margin-top:0}
+ html:not(:lang(ko)) .row-buttons{gap:8px}
+ html:not(:lang(ko)) .row-buttons button{font-size:14px;padding-inline:8px}
+ html:not(:lang(ko)) .invite-actions button{flex-basis:auto}
+ html:not(:lang(ko)) .section-heading h2{font-size:19px}
+ html:not(:lang(ko)) .section-heading .link{font-size:13px}
+ html:not(:lang(ko)) #language select{max-width:97px}
+ html:not(:lang(ko)) .install-identity p{max-width:14em}
+}
+@media(max-width:376px){
+ html:not(:lang(ko)) .studio-home{font-size:12px}
+ html:not(:lang(ko)) #phone-button{font-size:12px}
+ html:not(:lang(ko)) #language select{padding-left:1px;max-width:76px}
+ html:not(:lang(ko)) #language svg:first-child{display:none}
+ html:not(:lang(ko)) .hero .intro .try{font-size:13px}
+ html:not(:lang(ko)) .hero .intro .large{font-size:13px;padding-inline:10px}
+ html:not(:lang(ko)) .hero .intro .hero-actions{gap:8px}
+ html:not(:lang(ko)) .section-heading h2{font-size:18px}
+ html:not(:lang(ko)) .brand{font-size:17px}
+ html:not(:lang(ko)) nav a{font-size:11px}
+ html:not(:lang(ko)) .phone-link button{padding-inline:8px}
+}

@@ -1,0 +1,42 @@
+.time-field>div,.task-tools,.task-tools>div,.task-tools button,.time-chip,.filter-end,.focus-scene>div{display:flex;align-items:center}
+.time-field>div,.task-tools,.filter-end{gap:12px}
+.time-field input{flex:1;min-height:46px;width:auto}
+.time-field button{min-height:44px}
+.time-chip{display:inline-flex;white-space:nowrap;color:var(--main);font-variant-numeric:tabular-nums;font-size:14px;gap:4px;margin-right:8px;font-weight:660;vertical-align:baseline}
+.time-chip svg{width:15px;align-self:center}
+.task-tools{margin-top:13px;justify-content:space-between;align-items:flex-start;margin-bottom:3px;flex-wrap:wrap}
+.task-tools>div{gap:3px;background:var(--low);padding:3px;border-radius:11px;flex-wrap:wrap}
+.task-tools button{color:var(--muted);font-size:14px;min-height:36px;gap:5px;font-weight:570;padding:4px 13px;border-radius:9px}
+.task-tools button[aria-pressed=true]{background:var(--card);color:var(--main);font-weight:720;box-shadow:0 1px 5px #152c1b14}
+.task-tools button:hover{color:var(--main)}
+.task-tools [data-act=task-order]{margin:3px 0 0 auto;padding-inline:7px}
+.task-tools [data-act=task-order][aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--main);background:var(--soft)}
+.filter-end{margin-top:12px;background:var(--paper);border-radius:14px;padding:20px 12px;justify-content:center;font-size:15px;flex-wrap:wrap}
+.filter-end .link{color:var(--main)}
+.focus-scene{padding:18px 23px;background:linear-gradient(95deg,var(--sky) 13%,#fff5e0dd 51%,#fff5e0b3 69%,transparent 92%),var(--scene) 82% 55%/cover no-repeat,var(--sky);width:100%;text-align:left;border-radius:17px;color:#1d4334}
+[data-mode=dark] .focus-scene{background:linear-gradient(96deg,#123427 17%,#123427ee 49%,#123427bf 69%,transparent 96%),var(--scene) 82% 55%/cover no-repeat,#123427}
+[data-mode=dark] .focus-scene,[data-mode=dark] .focus-scene :is(h3,p){color:#faf8ef}
+#timer-form .label-first{margin-top:18px}
+.focus-scene>div{gap:9px;font-size:14px;font-weight:630}
+.focus-scene .artbox{width:37px;margin:0;border-radius:50%}
+.focus-scene h3{font-size:23px;color:#163f2f;width:77%;margin:8px 0 3px;line-height:1.26;text-wrap:balance}
+.focus-scene p{color:#244533;font-size:15px}
+.focus-clock{width:min(273px,40dvh,84%);min-width:168px;aspect-ratio:1;display:grid;place-items:stretch;padding:12px;margin:27px auto 8px;border-radius:50%;background:conic-gradient(var(--main) var(--percent),var(--low) 0)}
+.focus-clock>div{background:var(--card);display:flex;align-items:center;justify-content:center;flex-direction:column;border-radius:50%;gap:6px}
+.focus-clock small{font-size:16px;color:var(--main);font-weight:650}
+.focus-clock b{color:var(--ink);font-size:clamp(32px,min(12vw,8.2dvh),59px);line-height:1.12;letter-spacing:-.058em;font-variant-numeric:tabular-nums}
+.focus-clock span{font-size:15px;color:var(--muted)}
+.timer-view [data-act=timer-part]{font-size:15px;color:var(--main);margin-top:12px}
+.timer-view .row-buttons .primary{flex:1.8}
+@media(max-width:670px){
+ .task-tools{margin-top:10px;gap:5px}
+ .task-tools button,.task-tools [data-act=task-order]{font-size:14px;padding-inline:9px;min-height:35px}
+ .time-chip{font-size:13px;margin-right:6px}
+ .focus-clock{padding:10px;margin-top:18px}
+ .focus-scene{padding:15px 17px}
+ .focus-scene h3{font-size:20px}
+}
+@media(max-width:360px){
+ .task-tools button,.task-tools [data-act=task-order]{font-size:13px;padding-inline:7px}
+ .task-tools [data-act=task-order] svg{display:none}
+}

@@ -1,0 +1,27 @@
+{
+  "id": "./",
+  "name": "하루한칸 · 2027년 365일 챌린지",
+  "short_name": "하루한칸",
+  "description": "목표를 정하고 2027년 한 해의 작은 실천을 기록해요.",
+  "lang": "ko",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "prefer_related_applications": false,
+  "dir": "ltr",
+  "background_color": "#fafaf6",
+  "theme_color": "#145b47",
+  "categories": ["productivity", "lifestyle"],
+  "icons": [
+    {"src":"./assets/app-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"./assets/app-512.png","sizes":"512x512","type":"image/png"},
+    {"src":"./assets/app-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}
+  ],
+  "shortcuts": [
+    {"name":"나의 목표","url":"./index.html#goals"},
+    {"name":"실천 달력","url":"./index.html#calendar"},
+    {"name":"성장 기록","url":"./index.html#growth"}
+  ]
+}

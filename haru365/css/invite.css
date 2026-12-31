@@ -1,0 +1,40 @@
+.invite-box,.invite-copy,.invite-actions,.invite-design,.invite-links,.shared-goals p{display:flex;align-items:center}
+.invite-box{background:var(--soft);border-radius:var(--radius);padding:26px 3%;margin:38px 0 0;gap:20px;justify-content:space-between;flex-wrap:wrap}
+.invite-copy{gap:24px}
+.invite-copy h2{font-size:22px;margin-bottom:3px}
+.invite-copy p{font-size:16px;color:var(--text)}
+.invite-design .patch{width:75px;transform:rotate(-10deg)}
+.invite-design .patch+.patch{margin-left:-17px;transform:rotate(11deg)}
+.invite-actions{gap:9px}
+.invite-actions button{padding-inline:14px}
+.invite-picks{max-height:min(38dvh,350px);overflow-y:auto}
+#invite-form .wide,#join-form .wide{margin-top:19px}
+#invite-form .hint{margin-top:14px}
+.invite-sunset{border-radius:15px;background:linear-gradient(90deg,#ffebcd 4%,#ffebcde8 43%,#ffebcdad 65%,transparent 83%),var(--sunrise) 86% 58%/cover,#ffebcd;min-height:105px;padding:19px 5%;display:flex;flex-direction:column;justify-content:center}
+.invite-sunset h3{font-size:22px;color:#15372b}
+.invite-sunset p{color:#345746;margin-top:4px}
+#join-qr{width:min(246px,32dvh,90%);aspect-ratio:1;display:block;margin:13px auto;image-rendering:pixelated}
+.invite-preview .public-link{font-size:14px;margin-top:12px}
+.invite-links{justify-content:center;gap:14px;margin-top:11px}
+.invite-links button{font-size:15px}
+.shared-goals p{gap:8px;justify-content:space-between;padding:7px 0}
+.shared-goals b{font-weight:650}
+.shared-goals span{color:var(--muted);font-size:14px;white-space:nowrap}
+.page-head .grow-tools .primary{margin-top:0}
+.grow-tools select,.page-head #goal-filter{background-repeat:no-repeat;padding-right:34px}
+@media(max-width:670px){
+ .invite-box{margin-top:24px;padding:18px;gap:17px}
+ .invite-design .patch{width:52px}
+ .invite-copy{gap:12px}
+ .invite-box h2{font-size:18px}
+ .invite-copy p{font-size:14px}
+ .invite-actions{width:100%;flex-wrap:wrap}
+ .invite-actions button{flex:auto;font-size:14px;padding-inline:7px}
+ .invite-preview .row-buttons{gap:6px}
+ .invite-preview .row-buttons button{font-size:14px;padding-inline:8px}
+ .shared-goals p{flex-wrap:wrap}
+}
+@media(max-width:360px){
+ .invite-actions svg{display:none}
+ .invite-design .patch{width:44px}
+}

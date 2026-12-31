@@ -1,0 +1,82 @@
+/* Safe areas belong to the browser viewport, not to the desktop grid. */
+header{padding-top:env(safe-area-inset-top)}
+.studio-bar{background:color-mix(in srgb,var(--soft) 47%,var(--paper));border-bottom:1px solid var(--line);color:var(--main);font-size:14px;font-weight:660}
+.studio-bar .wrap,.studio-home,.phone-menu,#phone-button,#language,.install-tabs,.scan-card,.phone-steps li,.phone-link,.phone-tip,.studio-links,.studio-links a{display:flex;align-items:center}
+.studio-bar .wrap{justify-content:space-between}
+.phone-menu{gap:16px}
+.studio-home,#phone-button{gap:6px;min-height:44px}
+.studio-home span{width:8px;height:8px;border:solid currentColor;border-width:0 0 1.7px 1.7px;transform:rotate(45deg);margin-left:3px}
+.studio-home:hover,#phone-button:hover,.studio-links a:hover{text-decoration:underline}
+#language{position:relative}
+#language select{background:none;min-height:44px;border:0;width:auto;font-size:14px;font-weight:550;appearance:none;cursor:pointer;text-align:center;padding:0 16px 0 21px;border-radius:7px}
+#language svg{position:absolute;left:0;pointer-events:none;width:16px}
+#language svg:last-child{left:auto;right:0;width:15px}
+#language option{background-color:var(--paper);color:var(--ink)}
+html[data-mode] #language select#language-choice{background:transparent;color:var(--main)}
+.install-identity{min-height:88px;padding:13px 4%;flex-direction:row;align-items:center;justify-content:flex-start;gap:13px}
+.install-identity img{width:48px;filter:drop-shadow(0 2px 3px #b4813345)}
+.install-identity p{font-size:14px;font-weight:550}
+.install-identity p,.install-identity h3{text-shadow:0 0 5px #fff3d6}
+#native-install,.open-haru,.phone-tip{margin-top:14px;min-height:47px}
+.phone-tip{gap:8px;color:var(--main);background:var(--soft);border-radius:13px;padding:12px 15px}
+.install-qr{margin-top:10px}
+.ios-more summary{cursor:pointer;padding:10px 0;color:var(--main);font-size:15px;min-height:44px;font-weight:625}
+.ios-more{margin-top:-10px}
+.phone-tip p{font-size:14px;margin-top:5px}
+.install-qr summary{line-height:1.4;padding:11px 0;cursor:pointer;color:var(--main);font-weight:630}
+.scan-card{gap:17px;padding:10px 4%;background:var(--low);border-radius:15px}
+.scan-card>div{flex:1}
+.scan-card p{font-size:15px}
+.scan-card button{font-size:14px;min-height:44px;color:var(--main)}
+#install-canvas{width:min(39%,165px);height:auto;aspect-ratio:1;image-rendering:pixelated;border-radius:8px}
+.install-tabs{background:var(--low);margin:15px 0 14px;gap:5px;padding:4px;border-radius:14px}
+.install-tabs button{border-radius:11px;min-height:44px;flex:1;font-weight:620;color:var(--muted);font-size:15px}
+.install-tabs [aria-pressed=true]{background:var(--card,#fff);box-shadow:0 1px 5px #19362615;color:var(--main)}
+.phone-steps{counter-reset:install;display:grid;gap:10px;font-size:15px;margin-bottom:19px}
+.phone-steps li{align-items:flex-start;gap:10px}
+.phone-steps li:before{counter-increment:install;content:counter(install);background:var(--soft);color:var(--main);font-size:13px;margin-top:1px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;flex:none;font-weight:700}
+.phone-steps svg{display:inline-block;width:18px;height:18px;vertical-align:text-bottom}
+.phone-steps b{color:var(--main);font-weight:670}
+.phone-link{gap:8px;margin:15px 0}
+.phone-link input{width:0;flex:1;font-size:14px}
+.phone-link button{font-size:14px;padding-inline:12px}
+#install-panel #offline-note{background:var(--soft);padding:10px 13px;border-radius:12px;color:var(--ink);margin-top:14px}
+footer .wrap>div{flex-wrap:wrap;justify-content:center;gap:5px 18px}
+footer .wrap>div>*{min-height:44px;min-width:44px;justify-content:center}
+footer .wrap.studio-links{padding:10px 0 28px;border-top:1px solid var(--line);gap:0 19px;justify-content:center;flex-direction:row;flex-wrap:wrap}
+.studio-links a,.studio-links button{min-height:44px;min-width:44px;justify-content:center;gap:3px;font-size:14px;font-weight:580}
+.studio-links a svg{width:14px}
+.studio-links [data-act=support]{color:var(--main)}
+#studio-support>*,.release-panel ul{margin-top:15px}
+#studio-support .primary{margin-top:0}
+#studio-support details>summary{cursor:pointer;font-weight:650;padding-block:12px;color:var(--main)}
+#studio-support input{letter-spacing:.07em;text-align:center;margin:0 0 10px}
+.release-panel li{margin:10px 0 0 18px}
+@media(max-width:670px){
+ .phone-menu{gap:12px}
+ .studio-bar,#language select{font-size:13px}
+ .studio-bar .wrap{width:92%}
+ #phone-button{gap:3px}
+ .scan-card{gap:12px}
+ .scan-card p{font-size:14px}
+ .install-tabs{margin-top:7px}
+ .phone-link input{font-size:16px}
+ header .tools>.icon,.sheet-top .icon{min-width:44px;min-height:44px}
+}
+@media(max-width:360px){
+ .phone-menu{gap:9px}
+ #language svg:first-child{display:none}
+ #language select{padding-left:1px}
+ .install-identity img{width:37px}
+ .install-identity p{font-size:13px}
+}
+@media(orientation:landscape){
+ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+}
+@media(display-mode:standalone){#phone-button{display:none}}
+@media(pointer:coarse){
+ .tools>.icon,.sheet-top .icon,.save-pick{min-width:44px;min-height:44px}
+ .save-pick{top:3px;right:3px}
+ #header-context .primary,.task-tools button,.task-tools [data-act=task-order],.agenda-controls>.small,.segments button,.small,.try,.plain,.invite-actions button,.day-tools button{min-height:44px}
+ input:not([type=checkbox],[type=radio]),textarea,select:not(#language-choice){font-size:max(16px,1em)}
+}
