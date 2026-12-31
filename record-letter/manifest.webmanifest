@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Record Letter · 레코드레터",
+  "short_name": "Record Letter",
+  "lang": "ko",
+  "description": "사진과 음악으로 만드는 레코드 모양의 편지",
+  "display": "standalone",
+  "background_color": "#f2f0eb",
+  "theme_color": "#fffefa",
+  "start_url": "./",
+  "scope": "./",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,7392 @@
+(()=>{
+"use strict";
+const media={"thumbs":{"blossom":"assets/thumbs/blossom.webp","coast":"assets/thumbs/coast.webp","grove":"assets/thumbs/grove.webp","headlights":"assets/thumbs/headlights.webp","snow":"assets/thumbs/snow.webp","window":"assets/thumbs/window.webp"},"photos":{"blossom":"assets/images/blossom.webp","coast":"assets/images/coast.webp","grove":"assets/images/grove.webp","headlights":"assets/images/headlights.webp","snow":"assets/images/snow.webp","window":"assets/images/window.webp"},"music":{"headlights":"assets/music/headlights.mp3","petals":"assets/music/petals.mp3","picnic":"assets/music/picnic.mp3","snow":"assets/music/snow.mp3","tide":"assets/music/tide.mp3","window":"assets/music/window.mp3"},"waves":{"tide":{"duration":50,"peaks":[69,75,64,58,88,35,66,61,72,93,79,73,43,70,62,45,66,47,57,97,74,66,48,94,46,70,57,56,78,80,66,54,53,70,38,63,38,68,91,87,81,49,85,63,61,64,59,68,96,74,64,46,84,23,59,49,65,89,84,70,53,83,79,54,75,49,61,99,72,62,42,77,39,59,71,66,82,85,77,68,85,98,62,86,66,77,100,81,71,54,75,59,55,65,54,69,100,91,80,66,100,56,87,69,75,92,79,64,55,73,64,50,61,46,66,91,80,73,61,100,57,84,74,78,82,78,70,66,70,77,44,66,48,63,94,87,79,63,96,75,78,84,66,71,100,75,67,53,89,27,58,58,84,83,82,86,64,93,81,69,90,69,69,100,83,71,58,81,39,62,67,60,75,94,76,70,81,95,54,82,55,63,74,49,40,22,30,24,12,11,4,4]},"window":{"duration":30,"peaks":[4,38,25,18,14,45,70,48,35,23,27,30,18,11,8,86,92,57,34,22,29,23,15,29,26,100,77,33,22,26,28,24,22,9,52,83,39,28,34,76,72,42,21,13,99,100,45,47,45,34,22,15,10,9,67,37,25,31,43,33,24,15,10,73,97,34,22,18,15,13,24,39,23,100,100,69,40,29,26,34,33,52,74,100,81,44,22,12,9,7,6,19,87,28,12,48,27,10,4,4,4,35,100,84,42,20,17,17,13,33,34,70,38,26,19,15,52,30,16,10,32,84,49,37,34,48,46,30,18,12,53,47,30,22,16,31,22,16,11,8,90,76,49,34,25,19,13,10,8,7,6,5,5,5,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4]},"headlights":{"duration":52,"peaks":[79,90,88,91,84,79,73,70,73,96,94,90,94,88,82,82,80,76,93,84,78,79,66,63,65,96,90,90,81,79,76,66,65,65,64,90,94,89,91,85,80,75,72,66,91,93,89,95,91,87,77,94,57,100,90,82,81,71,66,58,88,72,100,86,79,81,68,68,64,65,72,99,92,96,94,86,85,83,80,81,98,99,90,97,90,85,85,81,90,98,92,88,92,83,75,82,98,93,95,89,88,81,75,68,73,73,96,97,100,96,92,86,83,91,74,100,97,93,100,96,89,86,96,67,100,98,88,88,78,76,72,93,85,100,92,82,82,73,68,62,63,78,94,90,85,88,81,79,73,71,82,92,89,81,99,86,79,86,72,87,88,82,76,72,61,55,72,89,92,89,80,73,71,65,61,54,31,33,38,39,41,41,43,44,46,48,45,39,26,18,5,4]},"snow":{"duration":54,"peaks":[100,100,100,98,67,78,98,51,25,16,12,11,43,22,77,40,56,46,50,92,37,22,14,15,11,48,35,64,84,48,28,72,44,18,12,10,10,9,7,5,4,5,6,6,5,4,4,4,6,7,100,66,75,80,47,47,66,54,25,12,8,7,35,43,36,47,100,83,46,100,53,34,24,19,13,57,39,54,71,54,62,54,47,22,17,11,8,8,6,5,5,7,8,7,6,5,4,4,4,4,28,19,14,51,81,60,58,83,37,23,21,16,11,8,16,18,14,15,20,17,12,19,19,17,18,37,29,54,84,87,37,69,55,24,21,19,15,17,11,9,8,7,7,7,43,17,43,97,96,68,97,88,48,32,27,23,24,18,22,24,18,25,32,39,48,43,42,40,35,95,66,51,66,96,56,48,47,24,18,17,18,19,13,9,9,7,6,6,4,4,4,4]},"petals":{"duration":46,"peaks":[65,59,32,86,38,100,53,23,44,33,10,60,7,88,67,37,28,39,16,62,36,29,54,28,85,51,19,45,43,15,97,13,93,66,38,35,78,18,47,32,47,65,29,98,61,56,62,76,61,76,68,81,52,46,59,60,30,58,31,53,58,28,79,69,45,64,70,50,52,28,55,41,31,30,29,7,48,14,36,85,88,87,65,65,63,66,60,100,100,100,100,76,48,17,11,48,64,67,58,97,94,63,55,52,57,69,79,79,74,83,72,52,29,18,57,14,47,40,35,30,20,11,68,52,30,28,33,34,54,19,38,21,22,38,21,45,32,55,56,48,36,63,60,67,49,36,38,40,42,56,35,30,52,17,60,41,82,65,45,30,72,58,62,39,81,100,55,36,41,29,23,57,39,28,24,21,18,15,13,11,9,7,6,5,4,4,4,4,4,4,4,4]},"picnic":{"duration":49,"peaks":[27,55,39,22,40,42,32,25,18,24,49,34,28,22,27,52,30,32,38,37,49,38,30,32,25,28,30,26,55,50,37,37,27,32,27,27,31,21,31,56,37,22,28,36,58,36,27,30,43,53,34,21,24,50,41,31,36,28,37,38,33,24,22,30,34,31,40,37,38,39,32,25,21,24,18,13,6,87,45,61,90,63,83,62,86,68,69,100,72,100,71,66,85,64,97,75,91,82,74,88,72,93,60,52,100,89,89,63,97,79,73,94,62,94,69,64,100,75,99,68,93,68,59,95,64,93,68,69,89,65,100,63,87,50,53,100,58,93,66,64,96,73,96,66,87,78,67,94,68,100,60,64,88,63,87,69,100,65,70,97,71,80,76,64,97,68,93,61,92,69,59,74,57,59,58,48,39,29,21,15,12,9,8,6,4,4,4,4,4,4,4,4]}},"fullFonts":[["Pretendard","assets/fonts/PretendardVariable.woff2","100 900"],["SerifKR","assets/fonts/NotoSerifKR.woff2","100 900"],["Pen","assets/fonts/Pen.woff2","400"]],"glyphs":"가각간갈감같개갱거건걷걸것게겠겨견결경계고곡골공과관구국권그근글금기긴길까깐깨꺼께껴꼴꽂꽃꾸꿈꿔뀌뀝끊끌끝나난날남났내낼너널넣네넬넷녀녁념노녹농놓누눈눌뉴는늘능니닌다단닫달담대더덕던데도돌동돼됐되된될됨됩두둔둘뒤뒷드득든듣들등디딕따때떤또뛰뜻라락람랐랑래랙랜량러런럼럽렇레려력로록론료루뤄르른를름리릭린릴림립링마막만많말맙맞매맨머먹먼멀메며면명모목몬몰못무문물미민밀바반받밝밤방배백뱅버번범법벚벽변별보복본볼봐봤부분불붙브블비뽑사삭산상새색생서석섞선설성세션셜소속손송쇄수순숨쉬스습시식신실싶썼쓰쓴쓸씨아악안않았앞애앨앰앱야양어억언업없었에엔여역연열엽영옆예오올옮와완외요용우운울움웃워원위유율으은을음응의이인일읽잃임입있자작잖잘잠잡장재저적전절접정제져졌조족종좋좌주준줄중줘즈즉즐즘지직진짐집짜짧쪽찍차착참창찾채책처천첫체초최추축출충춰취치친카커켜켰코크클키타탐태택탭터테토튜트튼파패편포폰표프플피필핑하한할함합항해했행향허헤현형호혼홍화확환활회후휴흐흑흘흰히힌"};
+"use strict";
+var Mp4Muxer = (() => {
+  var __defProp = Object.defineProperty;
+  var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  var __export = (target, all) => {
+    for (var name in all)
+      __defProp(target, name, { get: all[name], enumerable: true });
+  };
+  var __copyProps = (to, from, except, desc) => {
+    if (from && typeof from === "object" || typeof from === "function") {
+      for (let key of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key) && key !== except)
+          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+    }
+    return to;
+  };
+  var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
+  var __accessCheck = (obj, member, msg) => {
+    if (!member.has(obj))
+      throw TypeError("Cannot " + msg);
+  };
+  var __privateGet = (obj, member, getter) => {
+    __accessCheck(obj, member, "read from private field");
+    return getter ? getter.call(obj) : member.get(obj);
+  };
+  var __privateAdd = (obj, member, value) => {
+    if (member.has(obj))
+      throw TypeError("Cannot add the same private member more than once");
+    member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+  };
+  var __privateSet = (obj, member, value, setter) => {
+    __accessCheck(obj, member, "write to private field");
+    setter ? setter.call(obj, value) : member.set(obj, value);
+    return value;
+  };
+  var __privateWrapper = (obj, member, setter, getter) => ({
+    set _(value) {
+      __privateSet(obj, member, value, setter);
+    },
+    get _() {
+      return __privateGet(obj, member, getter);
+    }
+  });
+  var __privateMethod = (obj, member, method) => {
+    __accessCheck(obj, member, "access private method");
+    return method;
+  };
+
+  // src/index.ts
+  var src_exports = {};
+  __export(src_exports, {
+    ArrayBufferTarget: () => ArrayBufferTarget,
+    FileSystemWritableFileStreamTarget: () => FileSystemWritableFileStreamTarget,
+    Muxer: () => Muxer,
+    StreamTarget: () => StreamTarget
+  });
+
+  // src/misc.ts
+  var bytes = new Uint8Array(8);
+  var view = new DataView(bytes.buffer);
+  var u8 = (value) => {
+    return [(value % 256 + 256) % 256];
+  };
+  var u16 = (value) => {
+    view.setUint16(0, value, false);
+    return [bytes[0], bytes[1]];
+  };
+  var i16 = (value) => {
+    view.setInt16(0, value, false);
+    return [bytes[0], bytes[1]];
+  };
+  var u24 = (value) => {
+    view.setUint32(0, value, false);
+    return [bytes[1], bytes[2], bytes[3]];
+  };
+  var u32 = (value) => {
+    view.setUint32(0, value, false);
+    return [bytes[0], bytes[1], bytes[2], bytes[3]];
+  };
+  var i32 = (value) => {
+    view.setInt32(0, value, false);
+    return [bytes[0], bytes[1], bytes[2], bytes[3]];
+  };
+  var u64 = (value) => {
+    view.setUint32(0, Math.floor(value / 2 ** 32), false);
+    view.setUint32(4, value, false);
+    return [bytes[0], bytes[1], bytes[2], bytes[3], bytes[4], bytes[5], bytes[6], bytes[7]];
+  };
+  var fixed_8_8 = (value) => {
+    view.setInt16(0, 2 ** 8 * value, false);
+    return [bytes[0], bytes[1]];
+  };
+  var fixed_16_16 = (value) => {
+    view.setInt32(0, 2 ** 16 * value, false);
+    return [bytes[0], bytes[1], bytes[2], bytes[3]];
+  };
+  var fixed_2_30 = (value) => {
+    view.setInt32(0, 2 ** 30 * value, false);
+    return [bytes[0], bytes[1], bytes[2], bytes[3]];
+  };
+  var ascii = (text, nullTerminated = false) => {
+    let bytes2 = Array(text.length).fill(null).map((_, i) => text.charCodeAt(i));
+    if (nullTerminated)
+      bytes2.push(0);
+    return bytes2;
+  };
+  var last = (arr) => {
+    return arr && arr[arr.length - 1];
+  };
+  var lastPresentedSample = (samples) => {
+    let result = void 0;
+    for (let sample of samples) {
+      if (!result || sample.presentationTimestamp > result.presentationTimestamp) {
+        result = sample;
+      }
+    }
+    return result;
+  };
+  var intoTimescale = (timeInSeconds, timescale, round = true) => {
+    let value = timeInSeconds * timescale;
+    return round ? Math.round(value) : value;
+  };
+  var rotationMatrix = (rotationInDegrees) => {
+    let theta = rotationInDegrees * (Math.PI / 180);
+    let cosTheta = Math.cos(theta);
+    let sinTheta = Math.sin(theta);
+    return [
+      cosTheta,
+      sinTheta,
+      0,
+      -sinTheta,
+      cosTheta,
+      0,
+      0,
+      0,
+      1
+    ];
+  };
+  var IDENTITY_MATRIX = rotationMatrix(0);
+  var matrixToBytes = (matrix) => {
+    return [
+      fixed_16_16(matrix[0]),
+      fixed_16_16(matrix[1]),
+      fixed_2_30(matrix[2]),
+      fixed_16_16(matrix[3]),
+      fixed_16_16(matrix[4]),
+      fixed_2_30(matrix[5]),
+      fixed_16_16(matrix[6]),
+      fixed_16_16(matrix[7]),
+      fixed_2_30(matrix[8])
+    ];
+  };
+  var deepClone = (x) => {
+    if (!x)
+      return x;
+    if (typeof x !== "object")
+      return x;
+    if (Array.isArray(x))
+      return x.map(deepClone);
+    return Object.fromEntries(Object.entries(x).map(([key, value]) => [key, deepClone(value)]));
+  };
+  var isU32 = (value) => {
+    return value >= 0 && value < 2 ** 32;
+  };
+
+  // src/box.ts
+  var box = (type, contents, children) => ({
+    type,
+    contents: contents && new Uint8Array(contents.flat(10)),
+    children
+  });
+  var fullBox = (type, version, flags, contents, children) => box(
+    type,
+    [u8(version), u24(flags), contents ?? []],
+    children
+  );
+  var ftyp = (details) => {
+    let minorVersion = 512;
+    if (details.fragmented)
+      return box("ftyp", [
+        ascii("iso5"),
+        // Major brand
+        u32(minorVersion),
+        // Minor version
+        // Compatible brands
+        ascii("iso5"),
+        ascii("iso6"),
+        ascii("mp41")
+      ]);
+    return box("ftyp", [
+      ascii("isom"),
+      // Major brand
+      u32(minorVersion),
+      // Minor version
+      // Compatible brands
+      ascii("isom"),
+      details.holdsAvc ? ascii("avc1") : [],
+      ascii("mp41")
+    ]);
+  };
+  var mdat = (reserveLargeSize) => ({ type: "mdat", largeSize: reserveLargeSize });
+  var free = (size) => ({ type: "free", size });
+  var moov = (tracks, creationTime, fragmented = false) => box("moov", null, [
+    mvhd(creationTime, tracks),
+    ...tracks.map((x) => trak(x, creationTime)),
+    fragmented ? mvex(tracks) : null
+  ]);
+  var mvhd = (creationTime, tracks) => {
+    let duration = intoTimescale(Math.max(
+      0,
+      ...tracks.filter((x) => x.samples.length > 0).map((x) => {
+        const lastSample = lastPresentedSample(x.samples);
+        return lastSample.presentationTimestamp + lastSample.duration;
+      })
+    ), GLOBAL_TIMESCALE);
+    let nextTrackId = Math.max(...tracks.map((x) => x.id)) + 1;
+    let needsU64 = !isU32(creationTime) || !isU32(duration);
+    let u32OrU64 = needsU64 ? u64 : u32;
+    return fullBox("mvhd", +needsU64, 0, [
+      u32OrU64(creationTime),
+      // Creation time
+      u32OrU64(creationTime),
+      // Modification time
+      u32(GLOBAL_TIMESCALE),
+      // Timescale
+      u32OrU64(duration),
+      // Duration
+      fixed_16_16(1),
+      // Preferred rate
+      fixed_8_8(1),
+      // Preferred volume
+      Array(10).fill(0),
+      // Reserved
+      matrixToBytes(IDENTITY_MATRIX),
+      // Matrix
+      Array(24).fill(0),
+      // Pre-defined
+      u32(nextTrackId)
+      // Next track ID
+    ]);
+  };
+  var trak = (track, creationTime) => box("trak", null, [
+    tkhd(track, creationTime),
+    mdia(track, creationTime)
+  ]);
+  var tkhd = (track, creationTime) => {
+    let lastSample = lastPresentedSample(track.samples);
+    let durationInGlobalTimescale = intoTimescale(
+      lastSample ? lastSample.presentationTimestamp + lastSample.duration : 0,
+      GLOBAL_TIMESCALE
+    );
+    let needsU64 = !isU32(creationTime) || !isU32(durationInGlobalTimescale);
+    let u32OrU64 = needsU64 ? u64 : u32;
+    let matrix;
+    if (track.info.type === "video") {
+      matrix = typeof track.info.rotation === "number" ? rotationMatrix(track.info.rotation) : track.info.rotation;
+    } else {
+      matrix = IDENTITY_MATRIX;
+    }
+    return fullBox("tkhd", +needsU64, 3, [
+      u32OrU64(creationTime),
+      // Creation time
+      u32OrU64(creationTime),
+      // Modification time
+      u32(track.id),
+      // Track ID
+      u32(0),
+      // Reserved
+      u32OrU64(durationInGlobalTimescale),
+      // Duration
+      Array(8).fill(0),
+      // Reserved
+      u16(0),
+      // Layer
+      u16(0),
+      // Alternate group
+      fixed_8_8(track.info.type === "audio" ? 1 : 0),
+      // Volume
+      u16(0),
+      // Reserved
+      matrixToBytes(matrix),
+      // Matrix
+      fixed_16_16(track.info.type === "video" ? track.info.width : 0),
+      // Track width
+      fixed_16_16(track.info.type === "video" ? track.info.height : 0)
+      // Track height
+    ]);
+  };
+  var mdia = (track, creationTime) => box("mdia", null, [
+    mdhd(track, creationTime),
+    hdlr(track.info.type === "video" ? "vide" : "soun"),
+    minf(track)
+  ]);
+  var mdhd = (track, creationTime) => {
+    let lastSample = lastPresentedSample(track.samples);
+    let localDuration = intoTimescale(
+      lastSample ? lastSample.presentationTimestamp + lastSample.duration : 0,
+      track.timescale
+    );
+    let needsU64 = !isU32(creationTime) || !isU32(localDuration);
+    let u32OrU64 = needsU64 ? u64 : u32;
+    return fullBox("mdhd", +needsU64, 0, [
+      u32OrU64(creationTime),
+      // Creation time
+      u32OrU64(creationTime),
+      // Modification time
+      u32(track.timescale),
+      // Timescale
+      u32OrU64(localDuration),
+      // Duration
+      u16(21956),
+      // Language ("und", undetermined)
+      u16(0)
+      // Quality
+    ]);
+  };
+  var hdlr = (componentSubtype) => fullBox("hdlr", 0, 0, [
+    ascii("mhlr"),
+    // Component type
+    ascii(componentSubtype),
+    // Component subtype
+    u32(0),
+    // Component manufacturer
+    u32(0),
+    // Component flags
+    u32(0),
+    // Component flags mask
+    ascii("mp4-muxer-hdlr", true)
+    // Component name
+  ]);
+  var minf = (track) => box("minf", null, [
+    track.info.type === "video" ? vmhd() : smhd(),
+    dinf(),
+    stbl(track)
+  ]);
+  var vmhd = () => fullBox("vmhd", 0, 1, [
+    u16(0),
+    // Graphics mode
+    u16(0),
+    // Opcolor R
+    u16(0),
+    // Opcolor G
+    u16(0)
+    // Opcolor B
+  ]);
+  var smhd = () => fullBox("smhd", 0, 0, [
+    u16(0),
+    // Balance
+    u16(0)
+    // Reserved
+  ]);
+  var dinf = () => box("dinf", null, [
+    dref()
+  ]);
+  var dref = () => fullBox("dref", 0, 0, [
+    u32(1)
+    // Entry count
+  ], [
+    url()
+  ]);
+  var url = () => fullBox("url ", 0, 1);
+  var stbl = (track) => {
+    const needsCtts = track.compositionTimeOffsetTable.length > 1 || track.compositionTimeOffsetTable.some((x) => x.sampleCompositionTimeOffset !== 0);
+    return box("stbl", null, [
+      stsd(track),
+      stts(track),
+      stss(track),
+      stsc(track),
+      stsz(track),
+      stco(track),
+      needsCtts ? ctts(track) : null
+    ]);
+  };
+  var stsd = (track) => fullBox("stsd", 0, 0, [
+    u32(1)
+    // Entry count
+  ], [
+    track.info.type === "video" ? videoSampleDescription(
+      VIDEO_CODEC_TO_BOX_NAME[track.info.codec],
+      track
+    ) : soundSampleDescription(
+      AUDIO_CODEC_TO_BOX_NAME[track.info.codec],
+      track
+    )
+  ]);
+  var videoSampleDescription = (compressionType, track) => box(compressionType, [
+    Array(6).fill(0),
+    // Reserved
+    u16(1),
+    // Data reference index
+    u16(0),
+    // Pre-defined
+    u16(0),
+    // Reserved
+    Array(12).fill(0),
+    // Pre-defined
+    u16(track.info.width),
+    // Width
+    u16(track.info.height),
+    // Height
+    u32(4718592),
+    // Horizontal resolution
+    u32(4718592),
+    // Vertical resolution
+    u32(0),
+    // Reserved
+    u16(1),
+    // Frame count
+    Array(32).fill(0),
+    // Compressor name
+    u16(24),
+    // Depth
+    i16(65535)
+    // Pre-defined
+  ], [
+    VIDEO_CODEC_TO_CONFIGURATION_BOX[track.info.codec](track),
+    track.info.decoderConfig.colorSpace ? colr(track) : null
+  ]);
+  var COLOR_PRIMARIES_MAP = {
+    "bt709": 1,
+    // ITU-R BT.709
+    "bt470bg": 5,
+    // ITU-R BT.470BG
+    "smpte170m": 6
+    // ITU-R BT.601 525 - SMPTE 170M
+  };
+  var TRANSFER_CHARACTERISTICS_MAP = {
+    "bt709": 1,
+    // ITU-R BT.709
+    "smpte170m": 6,
+    // SMPTE 170M
+    "iec61966-2-1": 13
+    // IEC 61966-2-1
+  };
+  var MATRIX_COEFFICIENTS_MAP = {
+    "rgb": 0,
+    // Identity
+    "bt709": 1,
+    // ITU-R BT.709
+    "bt470bg": 5,
+    // ITU-R BT.470BG
+    "smpte170m": 6
+    // SMPTE 170M
+  };
+  var colr = (track) => box("colr", [
+    ascii("nclx"),
+    // Colour type
+    u16(COLOR_PRIMARIES_MAP[track.info.decoderConfig.colorSpace.primaries]),
+    // Colour primaries
+    u16(TRANSFER_CHARACTERISTICS_MAP[track.info.decoderConfig.colorSpace.transfer]),
+    // Transfer characteristics
+    u16(MATRIX_COEFFICIENTS_MAP[track.info.decoderConfig.colorSpace.matrix]),
+    // Matrix coefficients
+    u8((track.info.decoderConfig.colorSpace.fullRange ? 1 : 0) << 7)
+    // Full range flag
+  ]);
+  var avcC = (track) => track.info.decoderConfig && box("avcC", [
+    // For AVC, description is an AVCDecoderConfigurationRecord, so nothing else to do here
+    ...new Uint8Array(track.info.decoderConfig.description)
+  ]);
+  var hvcC = (track) => track.info.decoderConfig && box("hvcC", [
+    // For HEVC, description is a HEVCDecoderConfigurationRecord, so nothing else to do here
+    ...new Uint8Array(track.info.decoderConfig.description)
+  ]);
+  var vpcC = (track) => {
+    if (!track.info.decoderConfig) {
+      return null;
+    }
+    let decoderConfig = track.info.decoderConfig;
+    if (!decoderConfig.colorSpace) {
+      throw new Error(`'colorSpace' is required in the decoder config for VP9.`);
+    }
+    let parts = decoderConfig.codec.split(".");
+    let profile = Number(parts[1]);
+    let level = Number(parts[2]);
+    let bitDepth = Number(parts[3]);
+    let chromaSubsampling = 0;
+    let thirdByte = (bitDepth << 4) + (chromaSubsampling << 1) + Number(decoderConfig.colorSpace.fullRange);
+    let colourPrimaries = 2;
+    let transferCharacteristics = 2;
+    let matrixCoefficients = 2;
+    return fullBox("vpcC", 1, 0, [
+      u8(profile),
+      // Profile
+      u8(level),
+      // Level
+      u8(thirdByte),
+      // Bit depth, chroma subsampling, full range
+      u8(colourPrimaries),
+      // Colour primaries
+      u8(transferCharacteristics),
+      // Transfer characteristics
+      u8(matrixCoefficients),
+      // Matrix coefficients
+      u16(0)
+      // Codec initialization data size
+    ]);
+  };
+  var av1C = () => {
+    let marker = 1;
+    let version = 1;
+    let firstByte = (marker << 7) + version;
+    return box("av1C", [
+      firstByte,
+      0,
+      0,
+      0
+    ]);
+  };
+  var soundSampleDescription = (compressionType, track) => box(compressionType, [
+    Array(6).fill(0),
+    // Reserved
+    u16(1),
+    // Data reference index
+    u16(0),
+    // Version
+    u16(0),
+    // Revision level
+    u32(0),
+    // Vendor
+    u16(track.info.numberOfChannels),
+    // Number of channels
+    u16(16),
+    // Sample size (bits)
+    u16(0),
+    // Compression ID
+    u16(0),
+    // Packet size
+    fixed_16_16(track.info.sampleRate)
+    // Sample rate
+  ], [
+    AUDIO_CODEC_TO_CONFIGURATION_BOX[track.info.codec](track)
+  ]);
+  var esds = (track) => {
+    let description = new Uint8Array(track.info.decoderConfig.description);
+    return fullBox("esds", 0, 0, [
+      // https://stackoverflow.com/a/54803118
+      u32(58753152),
+      // TAG(3) = Object Descriptor ([2])
+      u8(32 + description.byteLength),
+      // length of this OD (which includes the next 2 tags)
+      u16(1),
+      // ES_ID = 1
+      u8(0),
+      // flags etc = 0
+      u32(75530368),
+      // TAG(4) = ES Descriptor ([2]) embedded in above OD
+      u8(18 + description.byteLength),
+      // length of this ESD
+      u8(64),
+      // MPEG-4 Audio
+      u8(21),
+      // stream type(6bits)=5 audio, flags(2bits)=1
+      u24(0),
+      // 24bit buffer size
+      u32(130071),
+      // max bitrate
+      u32(130071),
+      // avg bitrate
+      u32(92307584),
+      // TAG(5) = ASC ([2],[3]) embedded in above OD
+      u8(description.byteLength),
+      // length
+      ...description,
+      u32(109084800),
+      // TAG(6)
+      u8(1),
+      // length
+      u8(2)
+      // data
+    ]);
+  };
+  var dOps = (track) => {
+    let preskip = 3840;
+    let gain = 0;
+    const description = track.info.decoderConfig?.description;
+    if (description) {
+      if (description.byteLength < 18) {
+        throw new TypeError("Invalid decoder description provided for Opus; must be at least 18 bytes long.");
+      }
+      const view2 = ArrayBuffer.isView(description) ? new DataView(description.buffer, description.byteOffset, description.byteLength) : new DataView(description);
+      preskip = view2.getUint16(10, true);
+      gain = view2.getInt16(14, true);
+    }
+    return box("dOps", [
+      u8(0),
+      // Version
+      u8(track.info.numberOfChannels),
+      // OutputChannelCount
+      u16(preskip),
+      u32(track.info.sampleRate),
+      // InputSampleRate
+      fixed_8_8(gain),
+      // OutputGain
+      u8(0)
+      // ChannelMappingFamily
+    ]);
+  };
+  var stts = (track) => {
+    return fullBox("stts", 0, 0, [
+      u32(track.timeToSampleTable.length),
+      // Number of entries
+      track.timeToSampleTable.map((x) => [
+        // Time-to-sample table
+        u32(x.sampleCount),
+        // Sample count
+        u32(x.sampleDelta)
+        // Sample duration
+      ])
+    ]);
+  };
+  var stss = (track) => {
+    if (track.samples.every((x) => x.type === "key"))
+      return null;
+    let keySamples = [...track.samples.entries()].filter(([, sample]) => sample.type === "key");
+    return fullBox("stss", 0, 0, [
+      u32(keySamples.length),
+      // Number of entries
+      keySamples.map(([index]) => u32(index + 1))
+      // Sync sample table
+    ]);
+  };
+  var stsc = (track) => {
+    return fullBox("stsc", 0, 0, [
+      u32(track.compactlyCodedChunkTable.length),
+      // Number of entries
+      track.compactlyCodedChunkTable.map((x) => [
+        // Sample-to-chunk table
+        u32(x.firstChunk),
+        // First chunk
+        u32(x.samplesPerChunk),
+        // Samples per chunk
+        u32(1)
+        // Sample description index
+      ])
+    ]);
+  };
+  var stsz = (track) => fullBox("stsz", 0, 0, [
+    u32(0),
+    // Sample size (0 means non-constant size)
+    u32(track.samples.length),
+    // Number of entries
+    track.samples.map((x) => u32(x.size))
+    // Sample size table
+  ]);
+  var stco = (track) => {
+    if (track.finalizedChunks.length > 0 && last(track.finalizedChunks).offset >= 2 ** 32) {
+      return fullBox("co64", 0, 0, [
+        u32(track.finalizedChunks.length),
+        // Number of entries
+        track.finalizedChunks.map((x) => u64(x.offset))
+        // Chunk offset table
+      ]);
+    }
+    return fullBox("stco", 0, 0, [
+      u32(track.finalizedChunks.length),
+      // Number of entries
+      track.finalizedChunks.map((x) => u32(x.offset))
+      // Chunk offset table
+    ]);
+  };
+  var ctts = (track) => {
+    return fullBox("ctts", 0, 0, [
+      u32(track.compositionTimeOffsetTable.length),
+      // Number of entries
+      track.compositionTimeOffsetTable.map((x) => [
+        // Time-to-sample table
+        u32(x.sampleCount),
+        // Sample count
+        u32(x.sampleCompositionTimeOffset)
+        // Sample offset
+      ])
+    ]);
+  };
+  var mvex = (tracks) => {
+    return box("mvex", null, tracks.map(trex));
+  };
+  var trex = (track) => {
+    return fullBox("trex", 0, 0, [
+      u32(track.id),
+      // Track ID
+      u32(1),
+      // Default sample description index
+      u32(0),
+      // Default sample duration
+      u32(0),
+      // Default sample size
+      u32(0)
+      // Default sample flags
+    ]);
+  };
+  var moof = (sequenceNumber, tracks) => {
+    return box("moof", null, [
+      mfhd(sequenceNumber),
+      ...tracks.map(traf)
+    ]);
+  };
+  var mfhd = (sequenceNumber) => {
+    return fullBox("mfhd", 0, 0, [
+      u32(sequenceNumber)
+      // Sequence number
+    ]);
+  };
+  var fragmentSampleFlags = (sample) => {
+    let byte1 = 0;
+    let byte2 = 0;
+    let byte3 = 0;
+    let byte4 = 0;
+    let sampleIsDifferenceSample = sample.type === "delta";
+    byte2 |= +sampleIsDifferenceSample;
+    if (sampleIsDifferenceSample) {
+      byte1 |= 1;
+    } else {
+      byte1 |= 2;
+    }
+    return byte1 << 24 | byte2 << 16 | byte3 << 8 | byte4;
+  };
+  var traf = (track) => {
+    return box("traf", null, [
+      tfhd(track),
+      tfdt(track),
+      trun(track)
+    ]);
+  };
+  var tfhd = (track) => {
+    let tfFlags = 0;
+    tfFlags |= 8;
+    tfFlags |= 16;
+    tfFlags |= 32;
+    tfFlags |= 131072;
+    let referenceSample = track.currentChunk.samples[1] ?? track.currentChunk.samples[0];
+    let referenceSampleInfo = {
+      duration: referenceSample.timescaleUnitsToNextSample,
+      size: referenceSample.size,
+      flags: fragmentSampleFlags(referenceSample)
+    };
+    return fullBox("tfhd", 0, tfFlags, [
+      u32(track.id),
+      // Track ID
+      u32(referenceSampleInfo.duration),
+      // Default sample duration
+      u32(referenceSampleInfo.size),
+      // Default sample size
+      u32(referenceSampleInfo.flags)
+      // Default sample flags
+    ]);
+  };
+  var tfdt = (track) => {
+    return fullBox("tfdt", 1, 0, [
+      u64(intoTimescale(track.currentChunk.startTimestamp, track.timescale))
+      // Base Media Decode Time
+    ]);
+  };
+  var trun = (track) => {
+    let allSampleDurations = track.currentChunk.samples.map((x) => x.timescaleUnitsToNextSample);
+    let allSampleSizes = track.currentChunk.samples.map((x) => x.size);
+    let allSampleFlags = track.currentChunk.samples.map(fragmentSampleFlags);
+    let allSampleCompositionTimeOffsets = track.currentChunk.samples.map((x) => intoTimescale(x.presentationTimestamp - x.decodeTimestamp, track.timescale));
+    let uniqueSampleDurations = new Set(allSampleDurations);
+    let uniqueSampleSizes = new Set(allSampleSizes);
+    let uniqueSampleFlags = new Set(allSampleFlags);
+    let uniqueSampleCompositionTimeOffsets = new Set(allSampleCompositionTimeOffsets);
+    let firstSampleFlagsPresent = uniqueSampleFlags.size === 2 && allSampleFlags[0] !== allSampleFlags[1];
+    let sampleDurationPresent = uniqueSampleDurations.size > 1;
+    let sampleSizePresent = uniqueSampleSizes.size > 1;
+    let sampleFlagsPresent = !firstSampleFlagsPresent && uniqueSampleFlags.size > 1;
+    let sampleCompositionTimeOffsetsPresent = uniqueSampleCompositionTimeOffsets.size > 1 || [...uniqueSampleCompositionTimeOffsets].some((x) => x !== 0);
+    let flags = 0;
+    flags |= 1;
+    flags |= 4 * +firstSampleFlagsPresent;
+    flags |= 256 * +sampleDurationPresent;
+    flags |= 512 * +sampleSizePresent;
+    flags |= 1024 * +sampleFlagsPresent;
+    flags |= 2048 * +sampleCompositionTimeOffsetsPresent;
+    return fullBox("trun", 1, flags, [
+      u32(track.currentChunk.samples.length),
+      // Sample count
+      u32(track.currentChunk.offset - track.currentChunk.moofOffset || 0),
+      // Data offset
+      firstSampleFlagsPresent ? u32(allSampleFlags[0]) : [],
+      track.currentChunk.samples.map((_, i) => [
+        sampleDurationPresent ? u32(allSampleDurations[i]) : [],
+        // Sample duration
+        sampleSizePresent ? u32(allSampleSizes[i]) : [],
+        // Sample size
+        sampleFlagsPresent ? u32(allSampleFlags[i]) : [],
+        // Sample flags
+        // Sample composition time offsets
+        sampleCompositionTimeOffsetsPresent ? i32(allSampleCompositionTimeOffsets[i]) : []
+      ])
+    ]);
+  };
+  var mfra = (tracks) => {
+    return box("mfra", null, [
+      ...tracks.map(tfra),
+      mfro()
+    ]);
+  };
+  var tfra = (track, trackIndex) => {
+    let version = 1;
+    return fullBox("tfra", version, 0, [
+      u32(track.id),
+      // Track ID
+      u32(63),
+      // This specifies that traf number, trun number and sample number are 32-bit ints
+      u32(track.finalizedChunks.length),
+      // Number of entries
+      track.finalizedChunks.map((chunk) => [
+        u64(intoTimescale(chunk.startTimestamp, track.timescale)),
+        // Time
+        u64(chunk.moofOffset),
+        // moof offset
+        u32(trackIndex + 1),
+        // traf number
+        u32(1),
+        // trun number
+        u32(1)
+        // Sample number
+      ])
+    ]);
+  };
+  var mfro = () => {
+    return fullBox("mfro", 0, 0, [
+      // This value needs to be overwritten manually from the outside, where the actual size of the enclosing mfra box
+      // is known
+      u32(0)
+      // Size
+    ]);
+  };
+  var VIDEO_CODEC_TO_BOX_NAME = {
+    "avc": "avc1",
+    "hevc": "hvc1",
+    "vp9": "vp09",
+    "av1": "av01"
+  };
+  var VIDEO_CODEC_TO_CONFIGURATION_BOX = {
+    "avc": avcC,
+    "hevc": hvcC,
+    "vp9": vpcC,
+    "av1": av1C
+  };
+  var AUDIO_CODEC_TO_BOX_NAME = {
+    "aac": "mp4a",
+    "opus": "Opus"
+  };
+  var AUDIO_CODEC_TO_CONFIGURATION_BOX = {
+    "aac": esds,
+    "opus": dOps
+  };
+
+  // src/target.ts
+  var isTarget = Symbol("isTarget");
+  var Target = class {
+  };
+  isTarget;
+  var ArrayBufferTarget = class extends Target {
+    constructor() {
+      super(...arguments);
+      this.buffer = null;
+    }
+  };
+  var StreamTarget = class extends Target {
+    constructor(options) {
+      super();
+      this.options = options;
+      if (typeof options !== "object") {
+        throw new TypeError("StreamTarget requires an options object to be passed to its constructor.");
+      }
+      if (options.onData) {
+        if (typeof options.onData !== "function") {
+          throw new TypeError("options.onData, when provided, must be a function.");
+        }
+        if (options.onData.length < 2) {
+          throw new TypeError(
+            "options.onData, when provided, must be a function that takes in at least two arguments (data and position). Ignoring the position argument, which specifies the byte offset at which the data is to be written, can lead to broken outputs."
+          );
+        }
+      }
+      if (options.chunked !== void 0 && typeof options.chunked !== "boolean") {
+        throw new TypeError("options.chunked, when provided, must be a boolean.");
+      }
+      if (options.chunkSize !== void 0 && (!Number.isInteger(options.chunkSize) || options.chunkSize < 1024)) {
+        throw new TypeError("options.chunkSize, when provided, must be an integer and not smaller than 1024.");
+      }
+    }
+  };
+  var FileSystemWritableFileStreamTarget = class extends Target {
+    constructor(stream, options) {
+      super();
+      this.stream = stream;
+      this.options = options;
+      if (!(stream instanceof FileSystemWritableFileStream)) {
+        throw new TypeError("FileSystemWritableFileStreamTarget requires a FileSystemWritableFileStream instance.");
+      }
+      if (options !== void 0 && typeof options !== "object") {
+        throw new TypeError("FileSystemWritableFileStreamTarget's options, when provided, must be an object.");
+      }
+      if (options) {
+        if (options.chunkSize !== void 0 && (!Number.isInteger(options.chunkSize) || options.chunkSize <= 0)) {
+          throw new TypeError("options.chunkSize, when provided, must be a positive integer");
+        }
+      }
+    }
+  };
+
+  // src/writer.ts
+  var _helper, _helperView;
+  var Writer = class {
+    constructor() {
+      this.pos = 0;
+      __privateAdd(this, _helper, new Uint8Array(8));
+      __privateAdd(this, _helperView, new DataView(__privateGet(this, _helper).buffer));
+      /**
+       * Stores the position from the start of the file to where boxes elements have been written. This is used to
+       * rewrite/edit elements that were already added before, and to measure sizes of things.
+       */
+      this.offsets = /* @__PURE__ */ new WeakMap();
+    }
+    /** Sets the current position for future writes to a new one. */
+    seek(newPos) {
+      this.pos = newPos;
+    }
+    writeU32(value) {
+      __privateGet(this, _helperView).setUint32(0, value, false);
+      this.write(__privateGet(this, _helper).subarray(0, 4));
+    }
+    writeU64(value) {
+      __privateGet(this, _helperView).setUint32(0, Math.floor(value / 2 ** 32), false);
+      __privateGet(this, _helperView).setUint32(4, value, false);
+      this.write(__privateGet(this, _helper).subarray(0, 8));
+    }
+    writeAscii(text) {
+      for (let i = 0; i < text.length; i++) {
+        __privateGet(this, _helperView).setUint8(i % 8, text.charCodeAt(i));
+        if (i % 8 === 7)
+          this.write(__privateGet(this, _helper));
+      }
+      if (text.length % 8 !== 0) {
+        this.write(__privateGet(this, _helper).subarray(0, text.length % 8));
+      }
+    }
+    writeBox(box2) {
+      this.offsets.set(box2, this.pos);
+      if (box2.contents && !box2.children) {
+        this.writeBoxHeader(box2, box2.size ?? box2.contents.byteLength + 8);
+        this.write(box2.contents);
+      } else {
+        let startPos = this.pos;
+        this.writeBoxHeader(box2, 0);
+        if (box2.contents)
+          this.write(box2.contents);
+        if (box2.children) {
+          for (let child of box2.children)
+            if (child)
+              this.writeBox(child);
+        }
+        let endPos = this.pos;
+        let size = box2.size ?? endPos - startPos;
+        this.seek(startPos);
+        this.writeBoxHeader(box2, size);
+        this.seek(endPos);
+      }
+    }
+    writeBoxHeader(box2, size) {
+      this.writeU32(box2.largeSize ? 1 : size);
+      this.writeAscii(box2.type);
+      if (box2.largeSize)
+        this.writeU64(size);
+    }
+    measureBoxHeader(box2) {
+      return 8 + (box2.largeSize ? 8 : 0);
+    }
+    patchBox(box2) {
+      let endPos = this.pos;
+      this.seek(this.offsets.get(box2));
+      this.writeBox(box2);
+      this.seek(endPos);
+    }
+    measureBox(box2) {
+      if (box2.contents && !box2.children) {
+        let headerSize = this.measureBoxHeader(box2);
+        return headerSize + box2.contents.byteLength;
+      } else {
+        let result = this.measureBoxHeader(box2);
+        if (box2.contents)
+          result += box2.contents.byteLength;
+        if (box2.children) {
+          for (let child of box2.children)
+            if (child)
+              result += this.measureBox(child);
+        }
+        return result;
+      }
+    }
+  };
+  _helper = new WeakMap();
+  _helperView = new WeakMap();
+  var _target, _buffer, _bytes, _maxPos, _ensureSize, ensureSize_fn;
+  var ArrayBufferTargetWriter = class extends Writer {
+    constructor(target) {
+      super();
+      __privateAdd(this, _ensureSize);
+      __privateAdd(this, _target, void 0);
+      __privateAdd(this, _buffer, new ArrayBuffer(2 ** 16));
+      __privateAdd(this, _bytes, new Uint8Array(__privateGet(this, _buffer)));
+      __privateAdd(this, _maxPos, 0);
+      __privateSet(this, _target, target);
+    }
+    write(data) {
+      __privateMethod(this, _ensureSize, ensureSize_fn).call(this, this.pos + data.byteLength);
+      __privateGet(this, _bytes).set(data, this.pos);
+      this.pos += data.byteLength;
+      __privateSet(this, _maxPos, Math.max(__privateGet(this, _maxPos), this.pos));
+    }
+    finalize() {
+      __privateMethod(this, _ensureSize, ensureSize_fn).call(this, this.pos);
+      __privateGet(this, _target).buffer = __privateGet(this, _buffer).slice(0, Math.max(__privateGet(this, _maxPos), this.pos));
+    }
+  };
+  _target = new WeakMap();
+  _buffer = new WeakMap();
+  _bytes = new WeakMap();
+  _maxPos = new WeakMap();
+  _ensureSize = new WeakSet();
+  ensureSize_fn = function(size) {
+    let newLength = __privateGet(this, _buffer).byteLength;
+    while (newLength < size)
+      newLength *= 2;
+    if (newLength === __privateGet(this, _buffer).byteLength)
+      return;
+    let newBuffer = new ArrayBuffer(newLength);
+    let newBytes = new Uint8Array(newBuffer);
+    newBytes.set(__privateGet(this, _bytes), 0);
+    __privateSet(this, _buffer, newBuffer);
+    __privateSet(this, _bytes, newBytes);
+  };
+  var DEFAULT_CHUNK_SIZE = 2 ** 24;
+  var MAX_CHUNKS_AT_ONCE = 2;
+  var _target2, _sections, _chunked, _chunkSize, _chunks, _writeDataIntoChunks, writeDataIntoChunks_fn, _insertSectionIntoChunk, insertSectionIntoChunk_fn, _createChunk, createChunk_fn, _flushChunks, flushChunks_fn;
+  var StreamTargetWriter = class extends Writer {
+    constructor(target) {
+      super();
+      __privateAdd(this, _writeDataIntoChunks);
+      __privateAdd(this, _insertSectionIntoChunk);
+      __privateAdd(this, _createChunk);
+      __privateAdd(this, _flushChunks);
+      __privateAdd(this, _target2, void 0);
+      __privateAdd(this, _sections, []);
+      __privateAdd(this, _chunked, void 0);
+      __privateAdd(this, _chunkSize, void 0);
+      /**
+       * The data is divided up into fixed-size chunks, whose contents are first filled in RAM and then flushed out.
+       * A chunk is flushed if all of its contents have been written.
+       */
+      __privateAdd(this, _chunks, []);
+      __privateSet(this, _target2, target);
+      __privateSet(this, _chunked, target.options?.chunked ?? false);
+      __privateSet(this, _chunkSize, target.options?.chunkSize ?? DEFAULT_CHUNK_SIZE);
+    }
+    write(data) {
+      __privateGet(this, _sections).push({
+        data: data.slice(),
+        start: this.pos
+      });
+      this.pos += data.byteLength;
+    }
+    flush() {
+      if (__privateGet(this, _sections).length === 0)
+        return;
+      let chunks = [];
+      let sorted = [...__privateGet(this, _sections)].sort((a, b) => a.start - b.start);
+      chunks.push({
+        start: sorted[0].start,
+        size: sorted[0].data.byteLength
+      });
+      for (let i = 1; i < sorted.length; i++) {
+        let lastChunk = chunks[chunks.length - 1];
+        let section = sorted[i];
+        if (section.start <= lastChunk.start + lastChunk.size) {
+          lastChunk.size = Math.max(lastChunk.size, section.start + section.data.byteLength - lastChunk.start);
+        } else {
+          chunks.push({
+            start: section.start,
+            size: section.data.byteLength
+          });
+        }
+      }
+      for (let chunk of chunks) {
+        chunk.data = new Uint8Array(chunk.size);
+        for (let section of __privateGet(this, _sections)) {
+          if (chunk.start <= section.start && section.start < chunk.start + chunk.size) {
+            chunk.data.set(section.data, section.start - chunk.start);
+          }
+        }
+        if (__privateGet(this, _chunked)) {
+          __privateMethod(this, _writeDataIntoChunks, writeDataIntoChunks_fn).call(this, chunk.data, chunk.start);
+          __privateMethod(this, _flushChunks, flushChunks_fn).call(this);
+        } else {
+          __privateGet(this, _target2).options.onData?.(chunk.data, chunk.start);
+        }
+      }
+      __privateGet(this, _sections).length = 0;
+    }
+    finalize() {
+      if (__privateGet(this, _chunked)) {
+        __privateMethod(this, _flushChunks, flushChunks_fn).call(this, true);
+      }
+    }
+  };
+  _target2 = new WeakMap();
+  _sections = new WeakMap();
+  _chunked = new WeakMap();
+  _chunkSize = new WeakMap();
+  _chunks = new WeakMap();
+  _writeDataIntoChunks = new WeakSet();
+  writeDataIntoChunks_fn = function(data, position) {
+    let chunkIndex = __privateGet(this, _chunks).findIndex((x) => x.start <= position && position < x.start + __privateGet(this, _chunkSize));
+    if (chunkIndex === -1)
+      chunkIndex = __privateMethod(this, _createChunk, createChunk_fn).call(this, position);
+    let chunk = __privateGet(this, _chunks)[chunkIndex];
+    let relativePosition = position - chunk.start;
+    let toWrite = data.subarray(0, Math.min(__privateGet(this, _chunkSize) - relativePosition, data.byteLength));
+    chunk.data.set(toWrite, relativePosition);
+    let section = {
+      start: relativePosition,
+      end: relativePosition + toWrite.byteLength
+    };
+    __privateMethod(this, _insertSectionIntoChunk, insertSectionIntoChunk_fn).call(this, chunk, section);
+    if (chunk.written[0].start === 0 && chunk.written[0].end === __privateGet(this, _chunkSize)) {
+      chunk.shouldFlush = true;
+    }
+    if (__privateGet(this, _chunks).length > MAX_CHUNKS_AT_ONCE) {
+      for (let i = 0; i < __privateGet(this, _chunks).length - 1; i++) {
+        __privateGet(this, _chunks)[i].shouldFlush = true;
+      }
+      __privateMethod(this, _flushChunks, flushChunks_fn).call(this);
+    }
+    if (toWrite.byteLength < data.byteLength) {
+      __privateMethod(this, _writeDataIntoChunks, writeDataIntoChunks_fn).call(this, data.subarray(toWrite.byteLength), position + toWrite.byteLength);
+    }
+  };
+  _insertSectionIntoChunk = new WeakSet();
+  insertSectionIntoChunk_fn = function(chunk, section) {
+    let low = 0;
+    let high = chunk.written.length - 1;
+    let index = -1;
+    while (low <= high) {
+      let mid = Math.floor(low + (high - low + 1) / 2);
+      if (chunk.written[mid].start <= section.start) {
+        low = mid + 1;
+        index = mid;
+      } else {
+        high = mid - 1;
+      }
+    }
+    chunk.written.splice(index + 1, 0, section);
+    if (index === -1 || chunk.written[index].end < section.start)
+      index++;
+    while (index < chunk.written.length - 1 && chunk.written[index].end >= chunk.written[index + 1].start) {
+      chunk.written[index].end = Math.max(chunk.written[index].end, chunk.written[index + 1].end);
+      chunk.written.splice(index + 1, 1);
+    }
+  };
+  _createChunk = new WeakSet();
+  createChunk_fn = function(includesPosition) {
+    let start = Math.floor(includesPosition / __privateGet(this, _chunkSize)) * __privateGet(this, _chunkSize);
+    let chunk = {
+      start,
+      data: new Uint8Array(__privateGet(this, _chunkSize)),
+      written: [],
+      shouldFlush: false
+    };
+    __privateGet(this, _chunks).push(chunk);
+    __privateGet(this, _chunks).sort((a, b) => a.start - b.start);
+    return __privateGet(this, _chunks).indexOf(chunk);
+  };
+  _flushChunks = new WeakSet();
+  flushChunks_fn = function(force = false) {
+    for (let i = 0; i < __privateGet(this, _chunks).length; i++) {
+      let chunk = __privateGet(this, _chunks)[i];
+      if (!chunk.shouldFlush && !force)
+        continue;
+      for (let section of chunk.written) {
+        __privateGet(this, _target2).options.onData?.(
+          chunk.data.subarray(section.start, section.end),
+          chunk.start + section.start
+        );
+      }
+      __privateGet(this, _chunks).splice(i--, 1);
+    }
+  };
+  var FileSystemWritableFileStreamTargetWriter = class extends StreamTargetWriter {
+    constructor(target) {
+      super(new StreamTarget({
+        onData: (data, position) => target.stream.write({
+          type: "write",
+          data,
+          position
+        }),
+        chunked: true,
+        chunkSize: target.options?.chunkSize
+      }));
+    }
+  };
+
+  // src/muxer.ts
+  var GLOBAL_TIMESCALE = 1e3;
+  var SUPPORTED_VIDEO_CODECS = ["avc", "hevc", "vp9", "av1"];
+  var SUPPORTED_AUDIO_CODECS = ["aac", "opus"];
+  var TIMESTAMP_OFFSET = 2082844800;
+  var FIRST_TIMESTAMP_BEHAVIORS = ["strict", "offset", "cross-track-offset"];
+  var _options, _writer, _ftypSize, _mdat, _videoTrack, _audioTrack, _creationTime, _finalizedChunks, _nextFragmentNumber, _videoSampleQueue, _audioSampleQueue, _finalized, _validateOptions, validateOptions_fn, _writeHeader, writeHeader_fn, _computeMoovSizeUpperBound, computeMoovSizeUpperBound_fn, _prepareTracks, prepareTracks_fn, _generateMpeg4AudioSpecificConfig, generateMpeg4AudioSpecificConfig_fn, _createSampleForTrack, createSampleForTrack_fn, _addSampleToTrack, addSampleToTrack_fn, _validateTimestamp, validateTimestamp_fn, _finalizeCurrentChunk, finalizeCurrentChunk_fn, _finalizeFragment, finalizeFragment_fn, _maybeFlushStreamingTargetWriter, maybeFlushStreamingTargetWriter_fn, _ensureNotFinalized, ensureNotFinalized_fn;
+  var Muxer = class {
+    constructor(options) {
+      __privateAdd(this, _validateOptions);
+      __privateAdd(this, _writeHeader);
+      __privateAdd(this, _computeMoovSizeUpperBound);
+      __privateAdd(this, _prepareTracks);
+      // https://wiki.multimedia.cx/index.php/MPEG-4_Audio
+      __privateAdd(this, _generateMpeg4AudioSpecificConfig);
+      __privateAdd(this, _createSampleForTrack);
+      __privateAdd(this, _addSampleToTrack);
+      __privateAdd(this, _validateTimestamp);
+      __privateAdd(this, _finalizeCurrentChunk);
+      __privateAdd(this, _finalizeFragment);
+      __privateAdd(this, _maybeFlushStreamingTargetWriter);
+      __privateAdd(this, _ensureNotFinalized);
+      __privateAdd(this, _options, void 0);
+      __privateAdd(this, _writer, void 0);
+      __privateAdd(this, _ftypSize, void 0);
+      __privateAdd(this, _mdat, void 0);
+      __privateAdd(this, _videoTrack, null);
+      __privateAdd(this, _audioTrack, null);
+      __privateAdd(this, _creationTime, Math.floor(Date.now() / 1e3) + TIMESTAMP_OFFSET);
+      __privateAdd(this, _finalizedChunks, []);
+      // Fields for fragmented MP4:
+      __privateAdd(this, _nextFragmentNumber, 1);
+      __privateAdd(this, _videoSampleQueue, []);
+      __privateAdd(this, _audioSampleQueue, []);
+      __privateAdd(this, _finalized, false);
+      __privateMethod(this, _validateOptions, validateOptions_fn).call(this, options);
+      options.video = deepClone(options.video);
+      options.audio = deepClone(options.audio);
+      options.fastStart = deepClone(options.fastStart);
+      this.target = options.target;
+      __privateSet(this, _options, {
+        firstTimestampBehavior: "strict",
+        ...options
+      });
+      if (options.target instanceof ArrayBufferTarget) {
+        __privateSet(this, _writer, new ArrayBufferTargetWriter(options.target));
+      } else if (options.target instanceof StreamTarget) {
+        __privateSet(this, _writer, new StreamTargetWriter(options.target));
+      } else if (options.target instanceof FileSystemWritableFileStreamTarget) {
+        __privateSet(this, _writer, new FileSystemWritableFileStreamTargetWriter(options.target));
+      } else {
+        throw new Error(`Invalid target: ${options.target}`);
+      }
+      __privateMethod(this, _prepareTracks, prepareTracks_fn).call(this);
+      __privateMethod(this, _writeHeader, writeHeader_fn).call(this);
+    }
+    addVideoChunk(sample, meta, timestamp, compositionTimeOffset) {
+      if (!(sample instanceof EncodedVideoChunk)) {
+        throw new TypeError("addVideoChunk's first argument (sample) must be of type EncodedVideoChunk.");
+      }
+      if (meta && typeof meta !== "object") {
+        throw new TypeError("addVideoChunk's second argument (meta), when provided, must be an object.");
+      }
+      if (timestamp !== void 0 && (!Number.isFinite(timestamp) || timestamp < 0)) {
+        throw new TypeError(
+          "addVideoChunk's third argument (timestamp), when provided, must be a non-negative real number."
+        );
+      }
+      if (compositionTimeOffset !== void 0 && !Number.isFinite(compositionTimeOffset)) {
+        throw new TypeError(
+          "addVideoChunk's fourth argument (compositionTimeOffset), when provided, must be a real number."
+        );
+      }
+      let data = new Uint8Array(sample.byteLength);
+      sample.copyTo(data);
+      this.addVideoChunkRaw(
+        data,
+        sample.type,
+        timestamp ?? sample.timestamp,
+        sample.duration,
+        meta,
+        compositionTimeOffset
+      );
+    }
+    addVideoChunkRaw(data, type, timestamp, duration, meta, compositionTimeOffset) {
+      if (!(data instanceof Uint8Array)) {
+        throw new TypeError("addVideoChunkRaw's first argument (data) must be an instance of Uint8Array.");
+      }
+      if (type !== "key" && type !== "delta") {
+        throw new TypeError("addVideoChunkRaw's second argument (type) must be either 'key' or 'delta'.");
+      }
+      if (!Number.isFinite(timestamp) || timestamp < 0) {
+        throw new TypeError("addVideoChunkRaw's third argument (timestamp) must be a non-negative real number.");
+      }
+      if (!Number.isFinite(duration) || duration < 0) {
+        throw new TypeError("addVideoChunkRaw's fourth argument (duration) must be a non-negative real number.");
+      }
+      if (meta && typeof meta !== "object") {
+        throw new TypeError("addVideoChunkRaw's fifth argument (meta), when provided, must be an object.");
+      }
+      if (compositionTimeOffset !== void 0 && !Number.isFinite(compositionTimeOffset)) {
+        throw new TypeError(
+          "addVideoChunkRaw's sixth argument (compositionTimeOffset), when provided, must be a real number."
+        );
+      }
+      __privateMethod(this, _ensureNotFinalized, ensureNotFinalized_fn).call(this);
+      if (!__privateGet(this, _options).video)
+        throw new Error("No video track declared.");
+      if (typeof __privateGet(this, _options).fastStart === "object" && __privateGet(this, _videoTrack).samples.length === __privateGet(this, _options).fastStart.expectedVideoChunks) {
+        throw new Error(`Cannot add more video chunks than specified in 'fastStart' (${__privateGet(this, _options).fastStart.expectedVideoChunks}).`);
+      }
+      let videoSample = __privateMethod(this, _createSampleForTrack, createSampleForTrack_fn).call(this, __privateGet(this, _videoTrack), data, type, timestamp, duration, meta, compositionTimeOffset);
+      if (__privateGet(this, _options).fastStart === "fragmented" && __privateGet(this, _audioTrack)) {
+        while (__privateGet(this, _audioSampleQueue).length > 0 && __privateGet(this, _audioSampleQueue)[0].decodeTimestamp <= videoSample.decodeTimestamp) {
+          let audioSample = __privateGet(this, _audioSampleQueue).shift();
+          __privateMethod(this, _addSampleToTrack, addSampleToTrack_fn).call(this, __privateGet(this, _audioTrack), audioSample);
+        }
+        if (videoSample.decodeTimestamp <= __privateGet(this, _audioTrack).lastDecodeTimestamp) {
+          __privateMethod(this, _addSampleToTrack, addSampleToTrack_fn).call(this, __privateGet(this, _videoTrack), videoSample);
+        } else {
+          __privateGet(this, _videoSampleQueue).push(videoSample);
+        }
+      } else {
+        __privateMethod(this, _addSampleToTrack, addSampleToTrack_fn).call(this, __privateGet(this, _videoTrack), videoSample);
+      }
+    }
+    addAudioChunk(sample, meta, timestamp) {
+      if (!(sample instanceof EncodedAudioChunk)) {
+        throw new TypeError("addAudioChunk's first argument (sample) must be of type EncodedAudioChunk.");
+      }
+      if (meta && typeof meta !== "object") {
+        throw new TypeError("addAudioChunk's second argument (meta), when provided, must be an object.");
+      }
+      if (timestamp !== void 0 && (!Number.isFinite(timestamp) || timestamp < 0)) {
+        throw new TypeError(
+          "addAudioChunk's third argument (timestamp), when provided, must be a non-negative real number."
+        );
+      }
+      let data = new Uint8Array(sample.byteLength);
+      sample.copyTo(data);
+      this.addAudioChunkRaw(data, sample.type, timestamp ?? sample.timestamp, sample.duration, meta);
+    }
+    addAudioChunkRaw(data, type, timestamp, duration, meta) {
+      if (!(data instanceof Uint8Array)) {
+        throw new TypeError("addAudioChunkRaw's first argument (data) must be an instance of Uint8Array.");
+      }
+      if (type !== "key" && type !== "delta") {
+        throw new TypeError("addAudioChunkRaw's second argument (type) must be either 'key' or 'delta'.");
+      }
+      if (!Number.isFinite(timestamp) || timestamp < 0) {
+        throw new TypeError("addAudioChunkRaw's third argument (timestamp) must be a non-negative real number.");
+      }
+      if (!Number.isFinite(duration) || duration < 0) {
+        throw new TypeError("addAudioChunkRaw's fourth argument (duration) must be a non-negative real number.");
+      }
+      if (meta && typeof meta !== "object") {
+        throw new TypeError("addAudioChunkRaw's fifth argument (meta), when provided, must be an object.");
+      }
+      __privateMethod(this, _ensureNotFinalized, ensureNotFinalized_fn).call(this);
+      if (!__privateGet(this, _options).audio)
+        throw new Error("No audio track declared.");
+      if (typeof __privateGet(this, _options).fastStart === "object" && __privateGet(this, _audioTrack).samples.length === __privateGet(this, _options).fastStart.expectedAudioChunks) {
+        throw new Error(`Cannot add more audio chunks than specified in 'fastStart' (${__privateGet(this, _options).fastStart.expectedAudioChunks}).`);
+      }
+      let audioSample = __privateMethod(this, _createSampleForTrack, createSampleForTrack_fn).call(this, __privateGet(this, _audioTrack), data, type, timestamp, duration, meta);
+      if (__privateGet(this, _options).fastStart === "fragmented" && __privateGet(this, _videoTrack)) {
+        while (__privateGet(this, _videoSampleQueue).length > 0 && __privateGet(this, _videoSampleQueue)[0].decodeTimestamp <= audioSample.decodeTimestamp) {
+          let videoSample = __privateGet(this, _videoSampleQueue).shift();
+          __privateMethod(this, _addSampleToTrack, addSampleToTrack_fn).call(this, __privateGet(this, _videoTrack), videoSample);
+        }
+        if (audioSample.decodeTimestamp <= __privateGet(this, _videoTrack).lastDecodeTimestamp) {
+          __privateMethod(this, _addSampleToTrack, addSampleToTrack_fn).call(this, __privateGet(this, _audioTrack), audioSample);
+        } else {
+          __privateGet(this, _audioSampleQueue).push(audioSample);
+        }
+      } else {
+        __privateMethod(this, _addSampleToTrack, addSampleToTrack_fn).call(this, __privateGet(this, _audioTrack), audioSample);
+      }
+    }
+    /** Finalizes the file, making it ready for use. Must be called after all video and audio chunks have been added. */
+    finalize() {
+      if (__privateGet(this, _finalized)) {
+        throw new Error("Cannot finalize a muxer more than once.");
+      }
+      if (__privateGet(this, _options).fastStart === "fragmented") {
+        for (let videoSample of __privateGet(this, _videoSampleQueue))
+          __privateMethod(this, _addSampleToTrack, addSampleToTrack_fn).call(this, __privateGet(this, _videoTrack), videoSample);
+        for (let audioSample of __privateGet(this, _audioSampleQueue))
+          __privateMethod(this, _addSampleToTrack, addSampleToTrack_fn).call(this, __privateGet(this, _audioTrack), audioSample);
+        __privateMethod(this, _finalizeFragment, finalizeFragment_fn).call(this, false);
+      } else {
+        if (__privateGet(this, _videoTrack))
+          __privateMethod(this, _finalizeCurrentChunk, finalizeCurrentChunk_fn).call(this, __privateGet(this, _videoTrack));
+        if (__privateGet(this, _audioTrack))
+          __privateMethod(this, _finalizeCurrentChunk, finalizeCurrentChunk_fn).call(this, __privateGet(this, _audioTrack));
+      }
+      let tracks = [__privateGet(this, _videoTrack), __privateGet(this, _audioTrack)].filter(Boolean);
+      if (__privateGet(this, _options).fastStart === "in-memory") {
+        let mdatSize;
+        for (let i = 0; i < 2; i++) {
+          let movieBox2 = moov(tracks, __privateGet(this, _creationTime));
+          let movieBoxSize = __privateGet(this, _writer).measureBox(movieBox2);
+          mdatSize = __privateGet(this, _writer).measureBox(__privateGet(this, _mdat));
+          let currentChunkPos = __privateGet(this, _writer).pos + movieBoxSize + mdatSize;
+          for (let chunk of __privateGet(this, _finalizedChunks)) {
+            chunk.offset = currentChunkPos;
+            for (let { data } of chunk.samples) {
+              currentChunkPos += data.byteLength;
+              mdatSize += data.byteLength;
+            }
+          }
+          if (currentChunkPos < 2 ** 32)
+            break;
+          if (mdatSize >= 2 ** 32)
+            __privateGet(this, _mdat).largeSize = true;
+        }
+        let movieBox = moov(tracks, __privateGet(this, _creationTime));
+        __privateGet(this, _writer).writeBox(movieBox);
+        __privateGet(this, _mdat).size = mdatSize;
+        __privateGet(this, _writer).writeBox(__privateGet(this, _mdat));
+        for (let chunk of __privateGet(this, _finalizedChunks)) {
+          for (let sample of chunk.samples) {
+            __privateGet(this, _writer).write(sample.data);
+            sample.data = null;
+          }
+        }
+      } else if (__privateGet(this, _options).fastStart === "fragmented") {
+        let startPos = __privateGet(this, _writer).pos;
+        let mfraBox = mfra(tracks);
+        __privateGet(this, _writer).writeBox(mfraBox);
+        let mfraBoxSize = __privateGet(this, _writer).pos - startPos;
+        __privateGet(this, _writer).seek(__privateGet(this, _writer).pos - 4);
+        __privateGet(this, _writer).writeU32(mfraBoxSize);
+      } else {
+        let mdatPos = __privateGet(this, _writer).offsets.get(__privateGet(this, _mdat));
+        let mdatSize = __privateGet(this, _writer).pos - mdatPos;
+        __privateGet(this, _mdat).size = mdatSize;
+        __privateGet(this, _mdat).largeSize = mdatSize >= 2 ** 32;
+        __privateGet(this, _writer).patchBox(__privateGet(this, _mdat));
+        let movieBox = moov(tracks, __privateGet(this, _creationTime));
+        if (typeof __privateGet(this, _options).fastStart === "object") {
+          __privateGet(this, _writer).seek(__privateGet(this, _ftypSize));
+          __privateGet(this, _writer).writeBox(movieBox);
+          let remainingBytes = mdatPos - __privateGet(this, _writer).pos;
+          __privateGet(this, _writer).writeBox(free(remainingBytes));
+        } else {
+          __privateGet(this, _writer).writeBox(movieBox);
+        }
+      }
+      __privateMethod(this, _maybeFlushStreamingTargetWriter, maybeFlushStreamingTargetWriter_fn).call(this);
+      __privateGet(this, _writer).finalize();
+      __privateSet(this, _finalized, true);
+    }
+  };
+  _options = new WeakMap();
+  _writer = new WeakMap();
+  _ftypSize = new WeakMap();
+  _mdat = new WeakMap();
+  _videoTrack = new WeakMap();
+  _audioTrack = new WeakMap();
+  _creationTime = new WeakMap();
+  _finalizedChunks = new WeakMap();
+  _nextFragmentNumber = new WeakMap();
+  _videoSampleQueue = new WeakMap();
+  _audioSampleQueue = new WeakMap();
+  _finalized = new WeakMap();
+  _validateOptions = new WeakSet();
+  validateOptions_fn = function(options) {
+    if (typeof options !== "object") {
+      throw new TypeError("The muxer requires an options object to be passed to its constructor.");
+    }
+    if (!(options.target instanceof Target)) {
+      throw new TypeError("The target must be provided and an instance of Target.");
+    }
+    if (options.video) {
+      if (!SUPPORTED_VIDEO_CODECS.includes(options.video.codec)) {
+        throw new TypeError(`Unsupported video codec: ${options.video.codec}`);
+      }
+      if (!Number.isInteger(options.video.width) || options.video.width <= 0) {
+        throw new TypeError(`Invalid video width: ${options.video.width}. Must be a positive integer.`);
+      }
+      if (!Number.isInteger(options.video.height) || options.video.height <= 0) {
+        throw new TypeError(`Invalid video height: ${options.video.height}. Must be a positive integer.`);
+      }
+      const videoRotation = options.video.rotation;
+      if (typeof videoRotation === "number" && ![0, 90, 180, 270].includes(videoRotation)) {
+        throw new TypeError(`Invalid video rotation: ${videoRotation}. Has to be 0, 90, 180 or 270.`);
+      } else if (Array.isArray(videoRotation) && (videoRotation.length !== 9 || videoRotation.some((value) => typeof value !== "number"))) {
+        throw new TypeError(`Invalid video transformation matrix: ${videoRotation.join()}`);
+      }
+      if (options.video.frameRate !== void 0 && (!Number.isInteger(options.video.frameRate) || options.video.frameRate <= 0)) {
+        throw new TypeError(
+          `Invalid video frame rate: ${options.video.frameRate}. Must be a positive integer.`
+        );
+      }
+    }
+    if (options.audio) {
+      if (!SUPPORTED_AUDIO_CODECS.includes(options.audio.codec)) {
+        throw new TypeError(`Unsupported audio codec: ${options.audio.codec}`);
+      }
+      if (!Number.isInteger(options.audio.numberOfChannels) || options.audio.numberOfChannels <= 0) {
+        throw new TypeError(
+          `Invalid number of audio channels: ${options.audio.numberOfChannels}. Must be a positive integer.`
+        );
+      }
+      if (!Number.isInteger(options.audio.sampleRate) || options.audio.sampleRate <= 0) {
+        throw new TypeError(
+          `Invalid audio sample rate: ${options.audio.sampleRate}. Must be a positive integer.`
+        );
+      }
+    }
+    if (options.firstTimestampBehavior && !FIRST_TIMESTAMP_BEHAVIORS.includes(options.firstTimestampBehavior)) {
+      throw new TypeError(`Invalid first timestamp behavior: ${options.firstTimestampBehavior}`);
+    }
+    if (typeof options.fastStart === "object") {
+      if (options.video) {
+        if (options.fastStart.expectedVideoChunks === void 0) {
+          throw new TypeError(`'fastStart' is an object but is missing property 'expectedVideoChunks'.`);
+        } else if (!Number.isInteger(options.fastStart.expectedVideoChunks) || options.fastStart.expectedVideoChunks < 0) {
+          throw new TypeError(`'expectedVideoChunks' must be a non-negative integer.`);
+        }
+      }
+      if (options.audio) {
+        if (options.fastStart.expectedAudioChunks === void 0) {
+          throw new TypeError(`'fastStart' is an object but is missing property 'expectedAudioChunks'.`);
+        } else if (!Number.isInteger(options.fastStart.expectedAudioChunks) || options.fastStart.expectedAudioChunks < 0) {
+          throw new TypeError(`'expectedAudioChunks' must be a non-negative integer.`);
+        }
+      }
+    } else if (![false, "in-memory", "fragmented"].includes(options.fastStart)) {
+      throw new TypeError(`'fastStart' option must be false, 'in-memory', 'fragmented' or an object.`);
+    }
+    if (options.minFragmentDuration !== void 0 && (!Number.isFinite(options.minFragmentDuration) || options.minFragmentDuration < 0)) {
+      throw new TypeError(`'minFragmentDuration' must be a non-negative number.`);
+    }
+  };
+  _writeHeader = new WeakSet();
+  writeHeader_fn = function() {
+    __privateGet(this, _writer).writeBox(ftyp({
+      holdsAvc: __privateGet(this, _options).video?.codec === "avc",
+      fragmented: __privateGet(this, _options).fastStart === "fragmented"
+    }));
+    __privateSet(this, _ftypSize, __privateGet(this, _writer).pos);
+    if (__privateGet(this, _options).fastStart === "in-memory") {
+      __privateSet(this, _mdat, mdat(false));
+    } else if (__privateGet(this, _options).fastStart === "fragmented") {
+    } else {
+      if (typeof __privateGet(this, _options).fastStart === "object") {
+        let moovSizeUpperBound = __privateMethod(this, _computeMoovSizeUpperBound, computeMoovSizeUpperBound_fn).call(this);
+        __privateGet(this, _writer).seek(__privateGet(this, _writer).pos + moovSizeUpperBound);
+      }
+      __privateSet(this, _mdat, mdat(true));
+      __privateGet(this, _writer).writeBox(__privateGet(this, _mdat));
+    }
+    __privateMethod(this, _maybeFlushStreamingTargetWriter, maybeFlushStreamingTargetWriter_fn).call(this);
+  };
+  _computeMoovSizeUpperBound = new WeakSet();
+  computeMoovSizeUpperBound_fn = function() {
+    if (typeof __privateGet(this, _options).fastStart !== "object")
+      return;
+    let upperBound = 0;
+    let sampleCounts = [
+      __privateGet(this, _options).fastStart.expectedVideoChunks,
+      __privateGet(this, _options).fastStart.expectedAudioChunks
+    ];
+    for (let n of sampleCounts) {
+      if (!n)
+        continue;
+      upperBound += (4 + 4) * Math.ceil(2 / 3 * n);
+      upperBound += 4 * n;
+      upperBound += (4 + 4 + 4) * Math.ceil(2 / 3 * n);
+      upperBound += 4 * n;
+      upperBound += 8 * n;
+    }
+    upperBound += 4096;
+    return upperBound;
+  };
+  _prepareTracks = new WeakSet();
+  prepareTracks_fn = function() {
+    if (__privateGet(this, _options).video) {
+      __privateSet(this, _videoTrack, {
+        id: 1,
+        info: {
+          type: "video",
+          codec: __privateGet(this, _options).video.codec,
+          width: __privateGet(this, _options).video.width,
+          height: __privateGet(this, _options).video.height,
+          rotation: __privateGet(this, _options).video.rotation ?? 0,
+          decoderConfig: null
+        },
+        // The fallback contains many common frame rates as factors
+        timescale: __privateGet(this, _options).video.frameRate ?? 57600,
+        samples: [],
+        finalizedChunks: [],
+        currentChunk: null,
+        firstDecodeTimestamp: void 0,
+        lastDecodeTimestamp: -1,
+        timeToSampleTable: [],
+        compositionTimeOffsetTable: [],
+        lastTimescaleUnits: null,
+        lastSample: null,
+        compactlyCodedChunkTable: []
+      });
+    }
+    if (__privateGet(this, _options).audio) {
+      __privateSet(this, _audioTrack, {
+        id: __privateGet(this, _options).video ? 2 : 1,
+        info: {
+          type: "audio",
+          codec: __privateGet(this, _options).audio.codec,
+          numberOfChannels: __privateGet(this, _options).audio.numberOfChannels,
+          sampleRate: __privateGet(this, _options).audio.sampleRate,
+          decoderConfig: null
+        },
+        timescale: __privateGet(this, _options).audio.sampleRate,
+        samples: [],
+        finalizedChunks: [],
+        currentChunk: null,
+        firstDecodeTimestamp: void 0,
+        lastDecodeTimestamp: -1,
+        timeToSampleTable: [],
+        compositionTimeOffsetTable: [],
+        lastTimescaleUnits: null,
+        lastSample: null,
+        compactlyCodedChunkTable: []
+      });
+      if (__privateGet(this, _options).audio.codec === "aac") {
+        let guessedCodecPrivate = __privateMethod(this, _generateMpeg4AudioSpecificConfig, generateMpeg4AudioSpecificConfig_fn).call(
+          this,
+          2,
+          // Object type for AAC-LC, since it's the most common
+          __privateGet(this, _options).audio.sampleRate,
+          __privateGet(this, _options).audio.numberOfChannels
+        );
+        __privateGet(this, _audioTrack).info.decoderConfig = {
+          codec: __privateGet(this, _options).audio.codec,
+          description: guessedCodecPrivate,
+          numberOfChannels: __privateGet(this, _options).audio.numberOfChannels,
+          sampleRate: __privateGet(this, _options).audio.sampleRate
+        };
+      }
+    }
+  };
+  _generateMpeg4AudioSpecificConfig = new WeakSet();
+  generateMpeg4AudioSpecificConfig_fn = function(objectType, sampleRate, numberOfChannels) {
+    let frequencyIndices = [96e3, 88200, 64e3, 48e3, 44100, 32e3, 24e3, 22050, 16e3, 12e3, 11025, 8e3, 7350];
+    let frequencyIndex = frequencyIndices.indexOf(sampleRate);
+    let channelConfig = numberOfChannels;
+    let configBits = "";
+    configBits += objectType.toString(2).padStart(5, "0");
+    configBits += frequencyIndex.toString(2).padStart(4, "0");
+    if (frequencyIndex === 15)
+      configBits += sampleRate.toString(2).padStart(24, "0");
+    configBits += channelConfig.toString(2).padStart(4, "0");
+    let paddingLength = Math.ceil(configBits.length / 8) * 8;
+    configBits = configBits.padEnd(paddingLength, "0");
+    let configBytes = new Uint8Array(configBits.length / 8);
+    for (let i = 0; i < configBits.length; i += 8) {
+      configBytes[i / 8] = parseInt(configBits.slice(i, i + 8), 2);
+    }
+    return configBytes;
+  };
+  _createSampleForTrack = new WeakSet();
+  createSampleForTrack_fn = function(track, data, type, timestamp, duration, meta, compositionTimeOffset) {
+    let presentationTimestampInSeconds = timestamp / 1e6;
+    let decodeTimestampInSeconds = (timestamp - (compositionTimeOffset ?? 0)) / 1e6;
+    let durationInSeconds = duration / 1e6;
+    let adjusted = __privateMethod(this, _validateTimestamp, validateTimestamp_fn).call(this, presentationTimestampInSeconds, decodeTimestampInSeconds, track);
+    presentationTimestampInSeconds = adjusted.presentationTimestamp;
+    decodeTimestampInSeconds = adjusted.decodeTimestamp;
+    if (meta?.decoderConfig) {
+      if (track.info.decoderConfig === null) {
+        track.info.decoderConfig = meta.decoderConfig;
+      } else {
+        Object.assign(track.info.decoderConfig, meta.decoderConfig);
+      }
+    }
+    let sample = {
+      presentationTimestamp: presentationTimestampInSeconds,
+      decodeTimestamp: decodeTimestampInSeconds,
+      duration: durationInSeconds,
+      data,
+      size: data.byteLength,
+      type,
+      // Will be refined once the next sample comes in
+      timescaleUnitsToNextSample: intoTimescale(durationInSeconds, track.timescale)
+    };
+    return sample;
+  };
+  _addSampleToTrack = new WeakSet();
+  addSampleToTrack_fn = function(track, sample) {
+    if (__privateGet(this, _options).fastStart !== "fragmented") {
+      track.samples.push(sample);
+    }
+    const sampleCompositionTimeOffset = intoTimescale(sample.presentationTimestamp - sample.decodeTimestamp, track.timescale);
+    if (track.lastTimescaleUnits !== null) {
+      let timescaleUnits = intoTimescale(sample.decodeTimestamp, track.timescale, false);
+      let delta = Math.round(timescaleUnits - track.lastTimescaleUnits);
+      track.lastTimescaleUnits += delta;
+      track.lastSample.timescaleUnitsToNextSample = delta;
+      if (__privateGet(this, _options).fastStart !== "fragmented") {
+        let lastTableEntry = last(track.timeToSampleTable);
+        if (lastTableEntry.sampleCount === 1) {
+          lastTableEntry.sampleDelta = delta;
+          lastTableEntry.sampleCount++;
+        } else if (lastTableEntry.sampleDelta === delta) {
+          lastTableEntry.sampleCount++;
+        } else {
+          lastTableEntry.sampleCount--;
+          track.timeToSampleTable.push({
+            sampleCount: 2,
+            sampleDelta: delta
+          });
+        }
+        const lastCompositionTimeOffsetTableEntry = last(track.compositionTimeOffsetTable);
+        if (lastCompositionTimeOffsetTableEntry.sampleCompositionTimeOffset === sampleCompositionTimeOffset) {
+          lastCompositionTimeOffsetTableEntry.sampleCount++;
+        } else {
+          track.compositionTimeOffsetTable.push({
+            sampleCount: 1,
+            sampleCompositionTimeOffset
+          });
+        }
+      }
+    } else {
+      track.lastTimescaleUnits = 0;
+      if (__privateGet(this, _options).fastStart !== "fragmented") {
+        track.timeToSampleTable.push({
+          sampleCount: 1,
+          sampleDelta: intoTimescale(sample.duration, track.timescale)
+        });
+        track.compositionTimeOffsetTable.push({
+          sampleCount: 1,
+          sampleCompositionTimeOffset
+        });
+      }
+    }
+    track.lastSample = sample;
+    let beginNewChunk = false;
+    if (!track.currentChunk) {
+      beginNewChunk = true;
+    } else {
+      let currentChunkDuration = sample.presentationTimestamp - track.currentChunk.startTimestamp;
+      if (__privateGet(this, _options).fastStart === "fragmented") {
+        let mostImportantTrack = __privateGet(this, _videoTrack) ?? __privateGet(this, _audioTrack);
+        const chunkDuration = __privateGet(this, _options).minFragmentDuration ?? 1;
+        if (track === mostImportantTrack && sample.type === "key" && currentChunkDuration >= chunkDuration) {
+          beginNewChunk = true;
+          __privateMethod(this, _finalizeFragment, finalizeFragment_fn).call(this);
+        }
+      } else {
+        beginNewChunk = currentChunkDuration >= 0.5;
+      }
+    }
+    if (beginNewChunk) {
+      if (track.currentChunk) {
+        __privateMethod(this, _finalizeCurrentChunk, finalizeCurrentChunk_fn).call(this, track);
+      }
+      track.currentChunk = {
+        startTimestamp: sample.presentationTimestamp,
+        samples: []
+      };
+    }
+    track.currentChunk.samples.push(sample);
+  };
+  _validateTimestamp = new WeakSet();
+  validateTimestamp_fn = function(presentationTimestamp, decodeTimestamp, track) {
+    const strictTimestampBehavior = __privateGet(this, _options).firstTimestampBehavior === "strict";
+    const noLastDecodeTimestamp = track.lastDecodeTimestamp === -1;
+    const timestampNonZero = decodeTimestamp !== 0;
+    if (strictTimestampBehavior && noLastDecodeTimestamp && timestampNonZero) {
+      throw new Error(
+        `The first chunk for your media track must have a timestamp of 0 (received DTS=${decodeTimestamp}).Non-zero first timestamps are often caused by directly piping frames or audio data from a MediaStreamTrack into the encoder. Their timestamps are typically relative to the age of thedocument, which is probably what you want.
+
+If you want to offset all timestamps of a track such that the first one is zero, set firstTimestampBehavior: 'offset' in the options.
+`
+      );
+    } else if (__privateGet(this, _options).firstTimestampBehavior === "offset" || __privateGet(this, _options).firstTimestampBehavior === "cross-track-offset") {
+      if (track.firstDecodeTimestamp === void 0) {
+        track.firstDecodeTimestamp = decodeTimestamp;
+      }
+      let baseDecodeTimestamp;
+      if (__privateGet(this, _options).firstTimestampBehavior === "offset") {
+        baseDecodeTimestamp = track.firstDecodeTimestamp;
+      } else {
+        baseDecodeTimestamp = Math.min(
+          __privateGet(this, _videoTrack)?.firstDecodeTimestamp ?? Infinity,
+          __privateGet(this, _audioTrack)?.firstDecodeTimestamp ?? Infinity
+        );
+      }
+      decodeTimestamp -= baseDecodeTimestamp;
+      presentationTimestamp -= baseDecodeTimestamp;
+    }
+    if (decodeTimestamp < track.lastDecodeTimestamp) {
+      throw new Error(
+        `Timestamps must be monotonically increasing (DTS went from ${track.lastDecodeTimestamp * 1e6} to ${decodeTimestamp * 1e6}).`
+      );
+    }
+    track.lastDecodeTimestamp = decodeTimestamp;
+    return { presentationTimestamp, decodeTimestamp };
+  };
+  _finalizeCurrentChunk = new WeakSet();
+  finalizeCurrentChunk_fn = function(track) {
+    if (__privateGet(this, _options).fastStart === "fragmented") {
+      throw new Error("Can't finalize individual chunks if 'fastStart' is set to 'fragmented'.");
+    }
+    if (!track.currentChunk)
+      return;
+    track.finalizedChunks.push(track.currentChunk);
+    __privateGet(this, _finalizedChunks).push(track.currentChunk);
+    if (track.compactlyCodedChunkTable.length === 0 || last(track.compactlyCodedChunkTable).samplesPerChunk !== track.currentChunk.samples.length) {
+      track.compactlyCodedChunkTable.push({
+        firstChunk: track.finalizedChunks.length,
+        // 1-indexed
+        samplesPerChunk: track.currentChunk.samples.length
+      });
+    }
+    if (__privateGet(this, _options).fastStart === "in-memory") {
+      track.currentChunk.offset = 0;
+      return;
+    }
+    track.currentChunk.offset = __privateGet(this, _writer).pos;
+    for (let sample of track.currentChunk.samples) {
+      __privateGet(this, _writer).write(sample.data);
+      sample.data = null;
+    }
+    __privateMethod(this, _maybeFlushStreamingTargetWriter, maybeFlushStreamingTargetWriter_fn).call(this);
+  };
+  _finalizeFragment = new WeakSet();
+  finalizeFragment_fn = function(flushStreamingWriter = true) {
+    if (__privateGet(this, _options).fastStart !== "fragmented") {
+      throw new Error("Can't finalize a fragment unless 'fastStart' is set to 'fragmented'.");
+    }
+    let tracks = [__privateGet(this, _videoTrack), __privateGet(this, _audioTrack)].filter((track) => track && track.currentChunk);
+    if (tracks.length === 0)
+      return;
+    let fragmentNumber = __privateWrapper(this, _nextFragmentNumber)._++;
+    if (fragmentNumber === 1) {
+      let movieBox = moov(tracks, __privateGet(this, _creationTime), true);
+      __privateGet(this, _writer).writeBox(movieBox);
+    }
+    let moofOffset = __privateGet(this, _writer).pos;
+    let moofBox = moof(fragmentNumber, tracks);
+    __privateGet(this, _writer).writeBox(moofBox);
+    {
+      let mdatBox = mdat(false);
+      let totalTrackSampleSize = 0;
+      for (let track of tracks) {
+        for (let sample of track.currentChunk.samples) {
+          totalTrackSampleSize += sample.size;
+        }
+      }
+      let mdatSize = __privateGet(this, _writer).measureBox(mdatBox) + totalTrackSampleSize;
+      if (mdatSize >= 2 ** 32) {
+        mdatBox.largeSize = true;
+        mdatSize = __privateGet(this, _writer).measureBox(mdatBox) + totalTrackSampleSize;
+      }
+      mdatBox.size = mdatSize;
+      __privateGet(this, _writer).writeBox(mdatBox);
+    }
+    for (let track of tracks) {
+      track.currentChunk.offset = __privateGet(this, _writer).pos;
+      track.currentChunk.moofOffset = moofOffset;
+      for (let sample of track.currentChunk.samples) {
+        __privateGet(this, _writer).write(sample.data);
+        sample.data = null;
+      }
+    }
+    let endPos = __privateGet(this, _writer).pos;
+    __privateGet(this, _writer).seek(__privateGet(this, _writer).offsets.get(moofBox));
+    let newMoofBox = moof(fragmentNumber, tracks);
+    __privateGet(this, _writer).writeBox(newMoofBox);
+    __privateGet(this, _writer).seek(endPos);
+    for (let track of tracks) {
+      track.finalizedChunks.push(track.currentChunk);
+      __privateGet(this, _finalizedChunks).push(track.currentChunk);
+      track.currentChunk = null;
+    }
+    if (flushStreamingWriter) {
+      __privateMethod(this, _maybeFlushStreamingTargetWriter, maybeFlushStreamingTargetWriter_fn).call(this);
+    }
+  };
+  _maybeFlushStreamingTargetWriter = new WeakSet();
+  maybeFlushStreamingTargetWriter_fn = function() {
+    if (__privateGet(this, _writer) instanceof StreamTargetWriter) {
+      __privateGet(this, _writer).flush();
+    }
+  };
+  _ensureNotFinalized = new WeakSet();
+  ensureNotFinalized_fn = function() {
+    if (__privateGet(this, _finalized)) {
+      throw new Error("Cannot add new video or audio chunks after the file has been finalized.");
+    }
+  };
+  return __toCommonJS(src_exports);
+})();
+if (typeof module === "object" && typeof module.exports === "object") Object.assign(module.exports, Mp4Muxer)
+;
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+;
+const uiDictionary={"오프라인 사용 준비":["Enable offline use","オフライン利用を準備","准备离线使用"],"오프라인 사용 가능":["Ready for offline use","オフラインで利用可能","可离线使用"],"오프라인 파일 준비 중…":["Saving offline files…","オフライン用に保存中…","正在准备离线文件…"],"오프라인 준비를 마치지 못했어요. 연결 상태와 저장 공간을 확인해 주세요.":["Couldn’t finish offline setup. Check your connection and available storage.","オフラインの準備に失敗しました。接続と空き容量を確認してください。","离线准备失败，请检查网络和剩余存储空间。"],"사진 한 장과 노래 한 곡, 마음을 담은 음악 엽서를 만들어 보세요.":["Make a musical postcard with a photo, a song and a note.","写真と音楽とひとことを、音楽のポストカードに。","用一张照片、一首歌和一封信，做一张音乐明信片。"],"레코드레터 · Record Letter":["Record Letter · Musical postcards","レコードレター · Record Letter","唱片来信 · Record Letter"],"앞면에는 사진 한 장, 뒷면에는 손편지. 레코드를 돌리면 음악이 흘러요.":["A photo on the front, a letter on the back. Spin the record to listen.","表は写真、裏は手紙。レコードを回すと音楽が流れます。","正面是照片，背面是信。转动唱片，让音乐响起。"],"Record Letter · 레코드레터":["Record Letter · Musical postcards","Record Letter · レコードレター","Record Letter · 唱片来信"],"받은 레코드":["A record for you","届いたレコード","收到的唱片"],"Roky Studio로 돌아가기":["Back to Roky Studio","Roky Studio に戻る","返回 Roky Studio"],"음악 엽서 저장":["Save postcard","音楽カードを保存","保存音乐明信片"],"나도 만들기":["Make my own","自分も作る","我也要做"],"레코드에 바늘을 올리고 있어요…":["Placing the needle on the record…","レコードに針を落としています…","正在放下唱针…"],"편집 도구로 건너뛰기":["Skip to the editor","編集ツールへ移動","跳转到编辑工具"],"레코드레터 메뉴":["Record Letter menu","レコードレターのメニュー","唱片来信菜单"],"언어 선택":["Language","言語を選択","选择语言"],"현재 레코드로 이동":["Go to this record","編集中のレコードへ","跳转到当前唱片"],"앞면 보기":["View front","表を見る","查看正面"],"재생":["Play","再生","播放"],"사용 방법":["How to use","使い方","使用说明"],"내 레코드":["My records","マイレコード","我的唱片"],"보관함에 저장":["Save to library","ライブラリに保存","保存到收藏库"],"저장":["Save","保存","保存"],"내보내기":["Export","書き出す","导出"],"레코드 미리보기":["Record preview","レコードのプレビュー","唱片预览"],"실행 취소":["Undo","元に戻す","撤销"],"실행 취소 (Ctrl+Z)":["Undo (Ctrl+Z)","元に戻す (Ctrl+Z)","撤销 (Ctrl+Z)"],"다시 실행":["Redo","やり直す","重做"],"다시 실행 (Ctrl+Y)":["Redo (Ctrl+Y)","やり直す (Ctrl+Y)","重做 (Ctrl+Y)"],"레코드 면":["Record side","レコードの面","唱片面"],"앞면":["Front","表面","正面"],"뒷면":["Back","裏面","背面"],"다른 조합 뽑기":["Try a new combination","別の組み合わせを試す","换个组合"],"받는 화면 미리보기":["Recipient preview","受け取り画面を確認","预览收信画面"],"레코드 재생":["Play record","レコードを再生","播放唱片"],"눌러서 재생 · 돌려서 재생 위치 변경":["Tap to play, spin to seek","タップで再生、回して再生位置を変更","轻点播放，转动调整播放位置"],"뒤집어서 편지 보기":["Flip to see the letter","裏返して手紙を見る","翻面查看信件"],"클릭해서 뒤집기":["Click to flip","クリックで裏返す","点击翻面"],"음악 플레이어":["Music player","音楽プレーヤー","音乐播放器"],"음악 고르기":["Choose music","曲を選ぶ","选择音乐"],"재생 위치":["Playback position","再生位置","播放位置"],"한 곡 반복":["Repeat track","1曲リピート","单曲循环"],"이전 곡":["Previous track","前の曲","上一首"],"재생 (Space)":["Play (Space)","再生 (Space)","播放 (Space)"],"다음 곡":["Next track","次の曲","下一首"],"음소거":["Mute","ミュート","静音"],"음량":["Volume","音量","音量"],"사진이나 음악을 여기에 놓으세요":["Drop a photo or song here","写真か音楽をここにドロップ","把照片或音乐拖到这里"],"레코드 편집 도구":["Record editor","レコード編集ツール","唱片编辑工具"],"편집 메뉴":["Editing tools","編集メニュー","编辑菜单"],"커버":["Cover","カバー","封面"],"음악":["Music","音楽","音乐"],"편지":["Letter","手紙","信件"],"커버 사진":["Cover photo","カバー写真","封面照片"],"테마 모음":["Themes","テーマ","主题"],"사진 조정":["Adjust","写真調整","调整照片"],"커버 사진 선택":["Select a cover photo","カバー写真を選択","选择封面照片"],"내 사진 올리기":["Upload my photo","自分の写真を追加","上传我的照片"],"앨범 제목":["Album title","アルバム名","专辑标题"],"제목 꾸미기":["Style title","タイトル調整","设计标题"],"기억하고 싶은 순간":["A moment to remember","覚えておきたい瞬間","想记住的一刻"],"한 줄 문구":["Caption","ひとこと","一句话"],"한 줄로 전하는 마음":["A line from the heart","伝えたいひとこと","一句心里话"],"글꼴":["Typeface","フォント","字体"],"커버 글자 색":["Cover text color","カバーの文字色","封面文字颜色"],"커버 글꼴":["Cover typeface","カバーのフォント","封面字体"],"레코드 색상":["Vinyl color","レコードの色","唱片颜色"],"레코드 색상 선택":["Select a vinyl color","レコードの色を選択","选择唱片颜色"],"레이아웃과 디테일":["Layout and details","レイアウトと装飾","版式与细节"],"커버 레이아웃":["Cover layout","カバーのレイアウト","封面版式"],"제목 위치":["Title position","タイトル位置","标题位置"],"스테레오 마크와 장식":["Stereo mark and flourishes","ステレオマークと飾り","立体声标记与装饰"],"커버에 날짜 표시":["Show date on cover","カバーに日付を表示","在封面显示日期"],"기념일":["Special date","記念日","纪念日"],"구간 편집":["Trim","区間編集","编辑片段"],"원곡으로 되돌리기":["Restore full track","元の曲に戻す","恢复原曲"],"오리지널 음악":["Original tracks","オリジナル曲","原创音乐"],"6곡":["6 tracks","6曲","6 首"],"나만의 소리":["My audio","自分の音声","我的声音"],"음악 올리기":["Upload audio","音楽を追加","上传音乐"],"목소리 녹음":["Record voice","声を録音","录制声音"],"공유할 수 있는 음악이나 직접 녹음한 목소리를 사용하세요. 오디오는 이 기기에서만 처리돼요.":["Choose audio you can share or record your voice. Audio is processed on this device.","共有できる音源や自分の声を使ってください。音声はこの端末で処理されます。","请使用可以分享的音乐，或录制自己的声音。音频仅在本机处理。"],"사진과 음악을 한 번에":["Match the cover to the song","曲に合うカバーを選ぶ","搭配封面和音乐"],"지금 고른 곡에 어울리는 커버로 바꿔 보세요. 편지와 직접 쓴 문구는 그대로 남아요.":["Try a cover that fits this track. Your own writing stays in place.","今の曲に合うカバーに変更します。自分で書いた文章は残ります。","试试与当前歌曲搭配的封面。你写的文字会保留。"],"추천 커버 적용":["Use matching cover","おすすめのカバーにする","使用推荐封面"],"레코드 뒷면에 쓸 편지":["On the back","裏面の手紙","唱片背面的信"],"문구 추천":["Ideas","文例","文案灵感"],"받는 사람":["To","宛先","收信人"],"누구에게":["Recipient","だれに","写给谁"],"보내는 사람":["From","差出人","寄信人"],"누가":["Sender","だれから","来自谁"],"편지 내용":["Your letter","手紙の本文","信件正文"],"음악이 흐르는 동안 읽을 편지를 남겨 보세요.":["Leave a note to read as the music plays.","音楽と一緒に読む手紙を書きましょう。","写封信，让对方在音乐中慢慢读。"],"편지지":["Letter paper","便せん","信纸"],"편지지 색상":["Paper color","便せんの色","信纸颜色"],"글씨체":["Lettering","書体","书写字体"],"편지 글씨체":["Letter typeface","手紙の書体","信件字体"],"사진 우표 붙이기":["Add photo stamp","写真の切手を貼る","添加照片邮票"],"닫기":["Close","閉じる","关闭"],"이 앱은 자바스크립트를 켜고 사용해 주세요.":["Enable JavaScript to use this app.","JavaScript を有効にしてください。","请启用 JavaScript 后使用。"],"앨범 뒤집기":["Flip the record sleeve","ジャケットを裏返す","翻转唱片封套"],"편지가 적힌 뒷면":["Back with your letter","手紙を書いた裏面","写有信件的背面"],"@@MAIL@@편지 읽기":["@@MAIL@@Read letter","@@MAIL@@手紙を読む","@@MAIL@@读信"],"앨범을 누르면 뒷면을 볼 수 있어요.":["Tap the cover to see the back.","カバーをタップすると裏面を見られます。","轻点封面查看背面。"],"편지 닫기":["Close letter","手紙を閉じる","关闭信件"],"일시 정지":["Pause","一時停止","暂停"],"재생하려면 이 파일을 Chrome 또는 Edge로 열어 주세요.":["Open this file in Chrome or Edge to play the audio.","再生できない場合は Chrome または Edge で開いてください。","请用 Chrome 或 Edge 打开此文件播放。"],"편지 읽기를 누르면 크게 볼 수 있어요.":["Tap Read letter for a larger view.","「手紙を読む」で大きく表示できます。","轻点“读信”即可放大查看。"],"30MB 이하의 사진을 골라 주세요.":["Choose a photo up to 30 MB.","30 MB 以下の写真を選んでください。","请选择不超过 30 MB 的照片。"],"JPG, PNG, WebP, GIF, AVIF, BMP 사진을 사용할 수 있어요.":["Use JPG, PNG, WebP, GIF, AVIF or BMP.","JPG、PNG、WebP、GIF、AVIF、BMP に対応しています。","支持 JPG、PNG、WebP、GIF、AVIF 和 BMP。"],"사진 해상도가 너무 커요. 7,200만 화소 이하의 사진을 골라 주세요.":["This photo is too large. Choose one up to 72 megapixels.","画像が大きすぎます。7,200 万画素以下の写真を選んでください。","照片分辨率太高，请选择不超过 7200 万像素的照片。"],"사진만":["Photo only","写真のみ","只看照片"],"커버로 보기":["With cover","カバー表示","预览封面"],"사진 위치를 방향키나 드래그로 조절하세요":["Drag the photo or move it with the arrow keys","写真をドラッグするか矢印キーで位置を調整","拖动或用方向键调整照片位置"],"사진을 드래그해 보이는 위치를 맞추세요.":["Drag the photo to position it.","写真をドラッグして位置を合わせます。","拖动照片调整位置。"],"오른쪽으로 90도 회전":["Rotate 90° clockwise","右に90度回転","顺时针旋转 90 度"],"사진 확대":["Zoom photo","写真を拡大","放大照片"],"초기화":["Reset","リセット","重置"],"사진 적용":["Apply photo","写真を適用","应用照片"],"가득 채움":["Full","全面","铺满"],"테두리":["Frame","フレーム","边框"],"즉석사진":["Instant","チェキ風","拍立得"],"위":["Top","上","顶部"],"가운데":["Center","中央","居中"],"아래":["Bottom","下","底部"],"명조":["Serif","明朝","宋体"],"고딕":["Sans","ゴシック","黑体"],"손글씨":["Handwritten","手書き","手写"],"내 사진":["My photo","自分の写真","我的照片"],"뒷면 보기":["View back","裏を見る","查看背面"],"뒤집어서 커버 보기":["Flip to see the cover","裏返してカバーを見る","翻面查看封面"],"한 곡 반복 켜짐":["Repeat on","リピートをオンにしました","已开启单曲循环"],"한 곡 반복 꺼짐":["Repeat off","リピートをオフにしました","已关闭单曲循环"],"곡에 어울리는 커버를 적용했어요.":["Applied a cover that fits the music.","曲に合うカバーに変更しました。","已应用与歌曲搭配的封面。"],"새해 인사":["New Year","新年の挨拶","新年问候"],"우리의 새로운 첫 장":["Our next first page","私たちの新しい一ページ","我们的崭新一页"],"새해를 맞는 너":["My New Year friend","新年を迎える君へ","迎接新年的你"],"생일 축하":["Birthday wishes","誕生日のお祝い","生日祝福"],"세상에서 가장 반가운 오늘":["The day I look forward to most","待ちに待った今日","最期待的日子"],"오늘의 주인공":["Star of the day","今日の主役","今天的主角"],"오래된 친구":["Old friends","昔からの友達","老朋友"],"우리 같은 사이":["Just Like Us","私たちらしく","像我们一样"],"길을 잃어도 웃을 수 있는":["Even lost, we can still laugh","迷っても笑い合える","迷路也会一起笑"],"나의 오랜 친구":["My old friend","大切な旧友へ","我的老朋友"],"따뜻한 응원":["A little lift","そっと応援","温暖鼓励"],"오늘 하루도 애썼어":["You gave today your best","今日もおつかれさま","今天也辛苦了"],"애쓴 너에게":["You did well","頑張った君へ","努力的你"],"마음 고백":["A confession","気持ちを伝える","表白"],"너를 생각한 밤":["Thinking of You","君を想った夜","想你的夜晚"],"자꾸만 네가 듣고 싶어":["I keep wanting to hear your voice","何度でも君の声が聞きたい","总想听见你的声音"],"내가 좋아하는 너":["My favorite person","大好きな君へ","喜欢的你"],"여름 안부":["Summer greetings","夏の便り","夏日问候"],"커버 디자인과 제목, 한 줄 문구, 음악을 함께 바꿔요.":["Change the cover, title, caption and music together.","カバー、タイトル、ひとこと、音楽をまとめて変更します。","一起更换封面、标题、文案和音乐。"],"미리 듣기":["Listen","試聴","试听"],"받는 사람과 편지 본문도 예시로 바꾸기":["Also use the sample recipient and letter","宛先と本文も例文に変更する","同时使用示例收信人和信件正文"],"취소":["Cancel","キャンセル","取消"],"이 테마 적용":["Apply theme","テーマを適用","应用主题"],"듣기 중지":["Stop","試聴を停止","停止试听"],"이 환경에서는 미리 들을 수 없어요. Chrome이나 Edge로 열어 주세요.":["Preview is unavailable here. Try Chrome or Edge.","試聴できません。Chrome または Edge をお試しください。","无法在此处试听，请使用 Chrome 或 Edge。"],"테마를 적용했어요.":["theme applied.","テーマを適用しました。","主题已应用。"],"원본":["Original","元の色","原图"],"노을":["Sunset","夕焼け","晚霞"],"새벽":["Dawn","夜明け","清晨"],"필름":["Film","フィルム","胶片"],"흑백":["Mono","モノクロ","黑白"],"이미지 또는 오디오 파일을 놓아 주세요.":["Drop an image or audio file.","画像か音声ファイルをドロップしてください。","请拖入图片或音频文件。"],"음악 엽서":["Postcard","音楽カード","音乐卡片"],"너에게":["You","あなたへ","给你"],"나":["Me","私","我"],"이전":["Back","戻る","返回"],"계속 편집":["Keep editing","編集に戻る","继续编辑"],"- 음악 엽서.html":["- Postcard.html","- 音楽カード.html","- 音乐卡片.html"],"새해":["New Year","新年","新年"],"해가 바뀌어도 우리":["Still Us, Another Year","年が変わっても私たち","新的一年，还是我们"],"올해 너랑 찍은 사진을 한 장 골라 봤어.":["I picked a photo we took this year.","今年ふたりで撮った写真を一枚選んだよ。","我选了一张我们今年拍的照片。"],"이날 우리, 참 많이 웃었더라.":["Look at us laughing that day.","あの日は本当によく笑ったね。","那天我们笑得真开心。"],"새해에도 멀리 여행을 갈 수 있으면 좋겠지만":["A big trip next year would be nice,","来年も遠くへ旅ができたらいいけれど、","明年要是能一起远行当然很好，"],"그보다 아무 일 없는 수요일에 자주 만나자.":["but I’d love more ordinary Wednesdays with you.","何もない水曜日にも、もっと会おうね。","但我更想在平常的周三也常常见你。"],"생일":["Birthday","誕生日","生日"],"네 생일을 달력에 적다가 생각했어.":["I just marked your birthday on my calendar.","カレンダーに君の誕生日を書き込んで思った。","在日历上写下你生日的时候，我突然想到，"],"우리가 처음 만났을 때는":["When we first met, I had no idea","初めて会ったときには、まさか","刚认识你的时候，我根本没想到，"],"이날이 내게도 기다려지는 날이 될 줄 몰랐는데.":["I’d come to look forward to this day, too.","私までこの日を待ち遠しく思うなんてね。","这一天也会成为我期待的日子。"],"생일 축하해. 오늘은 네가 좋아하는 걸로만 가득하길!":["Happy birthday! I hope today is full of things you love.","お誕生日おめでとう！大好きなものでいっぱいの一日を。","生日快乐！愿今天满是你喜欢的事物。"],"고마움":["Thanks","感謝","感谢"],"고맙다는 말 대신":["More Than Thank You","ありがとうの代わりに","不只是一声谢谢"],"그날 집에 도착할 때까지":["That night, you stayed on the phone","あの日、私が家に着くまで","那天你一直没有挂断电话，"],"전화 끊지 않고 같이 걸어 줘서 고마워.":["and walked me all the way home. Thank you.","電話を切らずに一緒に歩いてくれて、ありがとう。","陪着我走到家。谢谢你。"],"네 덕분에 혼자 걷던 길이 조금 짧아졌어.":["You made the walk feel a little shorter.","ひとりの帰り道が少し短く感じたよ。","有你陪伴，一个人的路也短了一点。"],"다음엔 내가 네 걸음에 맞출게.":["Next time I’ll walk at your pace.","次は私が君の歩幅に合わせるね。","下次换我配合你的步伐。"],"응원":["Support","応援","鼓励"],"잠깐 쉬어 가자":["Catch Your Breath","少し休もう","休息一下"],"다 잘될 거라는 말은 오늘 아껴 둘게.":["I’ll skip the pep talk today.","今日は「きっと大丈夫」はお休み。","今天我先不说“一切都会好起来的”。"],"대신 이 노래가 끝날 때까지만":["Just until the song ends,","この曲が終わるまでの間だけ、","就趁这首歌还没结束，"],"편하게 어깨를 내리고 숨을 쉬어 봐.":["let your shoulders drop and breathe.","肩の力を抜いて、ゆっくり息をしてみて。","放松肩膀，好好呼吸一下吧。"],"저녁은 먹었어? 같이 먹자.":["Have you eaten yet? Let’s get dinner.","晩ごはん食べた？一緒に食べよう。","吃过晚饭了吗？一起吃吧。"],"사랑":["Love","恋","喜欢"],"너에게 들려주고 싶어서":["A Song for You","君に聴かせたくて","想让你听"],"처음 듣는 노래가 마음에 들 때마다":["Every time I find a song I love,","初めて聴いた曲が気に入ると、","每当我听到一首喜欢的新歌，"],"네가 좋아할지부터 생각해.":["I wonder if you’d like it, too.","君も好きかなって、まず考えるんだ。","最先想到的是你会不会也喜欢。"],"내 하루에 네가 자주 등장한다는 말을":["This is my way of telling you","一日の中で何度も君を思い出すこと、","原来我的每一天里总有你的身影。"],"오늘은 이렇게 전해 봐.":["how often you cross my mind.","今日はこんなふうに伝えてみるね。","今天就用这首歌告诉你吧。"],"우정":["Friendship","友情","友情"],"우리의 B면":["Our B-Side","私たちのB面","我们的 B 面"],"우리 대화엔 맨날 결론이 없잖아.":["Our conversations never quite end.","私たちの話って、いつも結論が出ないね。","我们聊天总是没有结论。"],"그런데 난 그게 참 좋더라.":["That’s my favorite thing about them.","でも、そこが大好きなんだ。","可我偏偏最喜欢这一点。"],"할 말이 없어져도 먼저 일어나지 않는 사이.":["Even out of words, neither of us gets up to go.","話すことがなくなっても、先に席を立たない仲。","聊到没话说，也没人先起身离开。"],"나중에 흰 머리가 나도 그렇게 지내자.":["Let’s be like that when we’re gray.","白髪になっても、このままでいようね。","等我们白了头，也要这样啊。"],"나에게":["To myself","自分へ","给自己"],"오늘의 나에게":["Dear Me, Today","今日の私へ","给今天的我"],"요즘 나한테 너무 어려운 일만 시켰다.":["I’ve been asking too much of myself lately.","最近、自分に無理ばかりさせていたね。","最近我对自己的要求太高了。"],"오늘은 좋아하는 노래를 한 곡 다 듣고":["Today I’ll listen to a favorite song right to the end","今日は好きな曲を最後まで聴いて、","今天就好好听完一首喜欢的歌，"],"미뤄 둔 산책을 다녀오자.":["and go for that walk I keep putting off.","先延ばしにしていた散歩に行こう。","再去散个拖了很久的步。"],"그 정도면 충분한 하루야.":["That’s enough for one day.","それだけで十分な一日だよ。","这样的一天就足够好了。"],"한 장 더, 우리":["One More Picture","もう一枚、ふたりで","再拍一张吧"],"별것 아닌 사진인데도 자꾸 들여다보게 돼.":["I keep looking at this ordinary photo.","何げない写真なのに、何度も見返しちゃう。","这张照片明明很普通，我却总忍不住多看几眼。"],"방금 내 옆에서 네가 웃은 것처럼 생생해서.":["It feels like you just laughed right beside me.","さっき隣で君が笑ったみたいに鮮やかで。","就像你刚刚还在我身边笑。"],"우리의 다음 한 장은 어떤 모습일까?":["What will our next picture look like?","次の一枚には、どんな私たちが写るかな。","下一张照片里，我们会是什么模样？"],"천천히, 오래 같이 찍자.":["Let’s keep taking them for a long, long time.","ゆっくり、ずっと一緒に撮ろうね。","慢慢来，我们一直一起拍下去吧。"],"적용하면 편지 본문이 바뀝니다. 실행 취소로 원래 글을 되돌릴 수 있어요.":["This replaces your letter. Use Undo to bring back your original text.","本文を置き換えます。「元に戻す」で元の文章に戻せます。","将替换信件正文，可以撤销以恢复原文。"],"제목도 바꾸기":["Use title too","タイトルも変更","同时替换标题"],"편지에 쓰기":["Use letter","本文に使う","用于信件"],"어떤 마음을 전할까요?":["What do you want to say?","どんな気持ちを伝えますか？","想说些什么？"],"한 장을 커버로":["Start with a photo","一枚の写真から","从一张照片开始"],"사진을 고르거나 내 사진을 올려 보세요. 사진 조정에서 밝은 하늘에 글자를 놓을 여백을 만들 수 있어요.":["Choose a photo or add your own. Adjust the framing to leave room for your title in the sky.","写真を選ぶか追加します。「写真調整」で空に文字を置く余白を作れます。","选择照片或添加自己的照片，用“调整照片”在天空中为标题留出空间。"],"누르면 재생, 돌리면 탐색":["Tap to play, spin to seek","タップで再生、回して移動","轻点播放，转动定位"],"레코드를 잡고 돌려 노래의 원하는 부분으로 이동하세요. 음악 탭에서 곡을 고른 뒤 목소리를 녹음하면 그 곡을 배경으로 넣을 수 있어요.":["Spin the vinyl to find a moment in the song. Choose a track in Music before recording your voice to use it as backing music.","レコードを回すと好きな位置に移動できます。「音楽」で曲を選んでから録音すると、その曲をBGMにできます。","转动唱片跳到喜欢的部分。先在“音乐”中选曲再录音，就能把该曲作为背景音乐。"],"뒤집으면 편지":["Flip it for the letter","裏返すと手紙に","翻到背面读信"],"편지 탭에서 이름과 본문을 바꾸세요. 앨범을 누르거나 A와 B를 선택하면 앞뒷면을 볼 수 있어요.":["Edit the names and text in Letter. Tap the sleeve or choose A or B to see either side.","「手紙」で宛名と本文を編集します。ジャケットのタップ、またはA・Bで表裏を切り替えます。","在“信件”中编辑姓名和正文。轻点封套或选择 A、B 切换正反面。"],"내보내기로 선물":["Export a gift","書き出して贈る","导出礼物"],"음악 엽서 파일은 브라우저로 열면 사진과 편지, 음악을 함께 즐길 수 있어요. SNS에는 이미지나 짧은 영상으로 남겨 보세요.":["Open the postcard in a browser to enjoy the photo, letter and music. Save an image or short video for social media.","カードをブラウザで開くと写真、手紙、音楽を楽しめます。SNSには画像や短い動画をどうぞ。","在浏览器中打开音乐卡片，欣赏照片、信和音乐。也可导出图片或短视频发到社交平台。"],"레코드레터 사용법":["Using Record Letter","レコードレターの使い方","唱片来信使用指南"],"뒤집기":["Flip","裏返す","翻面"],"저장 위치와 개인정보":["Storage and privacy","保存とプライバシー","存储与隐私"],"완성한 레코드는 상단 저장 버튼으로 보관하세요. 보관함에서 열어 수정하고 저장하면 같은 레코드가 갱신됩니다. 별도로 남기려면 내 레코드에서 현재 작업 복사를 누르세요.":["Use Save to keep your record. Saving a record opened from the library updates it. Use Copy in My records for a separate version.","上の「保存」で保管します。開いたレコードを編集して保存すると上書きされます。別に残すにはマイレコードでコピーしてください。","使用顶部的保存按钮收藏唱片。从收藏库打开后再保存会更新原唱片。若要另存，请在“我的唱片”中复制当前作品。"],"편집 중인 작업 하나와 보관함은 이 기기의 브라우저 저장소에 남습니다. 브라우저 데이터 삭제, 비공개 창 종료, 실행 경로 변경으로 사라지거나 다르게 보일 수 있어요. 내 레코드에서 작업 파일을 따로 저장하면 다른 기기에서도 다시 편집할 수 있습니다.":["This browser stores one draft and your library locally. Clearing data, leaving private browsing or changing the file path may hide or erase work. Export a project file in My records to edit it on another device.","下書き1件とライブラリはこのブラウザに保存されます。データ削除、プライベートモードの終了、ファイルの移動で消えたり見えなくなる場合があります。マイレコードから作業ファイルを保存すると別の端末でも編集できます。","草稿和收藏库保存在本机浏览器。清除数据、关闭隐私窗口或更改路径都可能导致作品丢失或不可见。可在“我的唱片”保存项目文件，在其他设备继续编辑。"],"사진과 녹음은 외부로 전송되지 않아요. 작업 파일에는 자르기 전 사진 영역도 포함됩니다. 다른 사람과 함께 쓰는 기기에서는 민감한 내용을 넣지 마세요.":["Photos and recordings stay on this device. Project files include the uncropped photo. Avoid private content on shared devices.","写真と録音は端末外に送信されません。作業ファイルには切り抜き前の写真も含まれます。共用端末には個人情報を残さないでください。","照片和录音不会上传。项目文件包含裁剪前的照片区域。请勿在共用设备上输入敏感内容。"],"제작 정보와 글꼴 라이선스":["Credits and licenses","制作情報とライセンス","制作信息与许可"],"기본 커버는 image_gen으로 만든 가상 사진이며 음악은 Sound로 만든 오리지널 연주곡입니다. 직접 넣은 음원과 사진은 이용 가능한 범위에서만 공유하세요.":["The cover images were made with image_gen and the original instrumentals with Sound. Share your own files only as permitted.","標準の写真は image_gen、オリジナルの器楽曲は Sound で制作しました。追加した音楽や写真は利用できる範囲でのみ共有してください。","默认封面由 image_gen 生成，原创器乐曲由 Sound 制作。请在获准的范围内分享自己的照片和音乐。"],"계속 만들기":["Continue creating","制作を続ける","继续制作"],"인쇄할 때 줄바꿈을 줄여서 본문을 모두 담았어요. 원문은 음악 엽서에서 읽을 수 있어요.":["Line breaks were reduced to fit the full text in print. The postcard keeps your original formatting.","印刷用に改行を減らして全文を収めました。音楽カードでは原文を読めます。","已减少印刷版换行以容纳全文。音乐卡片会保留原文。"],"글이 길어 인쇄 글씨가 작아졌어요. 음악 엽서에서는 원문을 크게 읽을 수 있어요.":["The print text is smaller to fit your message. Read the full-size version in the postcard.","長文のため印刷の文字を小さくしました。音楽カードでは大きな文字で読めます。","信件较长，印刷文字已缩小。音乐卡片中可放大阅读。"],"제목 위치를 방향키나 드래그로 조절하세요":["Drag the title or use the arrow keys to position it","ドラッグまたは矢印キーでタイトルを移動","拖动或用方向键调整标题位置"],"크기":["Size","サイズ","大小"],"기울기":["Tilt","傾き","倾斜"],"배경 농도":["Shade","背景の濃さ","背景浓度"],"글자 색":["Text color","文字色","文字颜色"],"어울리는 색 찾기":["Pick a contrast color","見やすい色を選ぶ","自动配色"],"제목 적용":["Apply title","タイトルを適用","应用标题"],"즉석사진은 제목을 아래 여백에 맞춰요.":["Instant places the title in the bottom margin.","チェキ風では下の余白に配置されます。","拍立得版式会将标题置于底部留白处。"],"드래그하거나 방향키로 제목을 옮기세요.":["Drag or use the arrow keys to move the title.","ドラッグや矢印キーでタイトルを移動します。","拖动或使用方向键移动标题。"],"내 사진이나 음성은 음악 엽서 파일로 전달해 주세요.":["Send your photos and audio in a postcard file.","自分の写真や音声は音楽カードファイルで送ってください。","请用音乐卡片文件发送自己的照片和声音。"],"편지를 열 수 없어요. 전체 링크와 인터넷 연결을 확인하고 최신 브라우저에서 다시 열어 주세요.":["We couldn’t open the letter. Check the full link and your connection, then try again in an up-to-date browser.","手紙を開けません。リンク全体と接続を確認し、最新のブラウザで再度開いてください。","无法打开信件。请检查链接是否完整以及网络连接，然后用最新版浏览器重试。"],"다시 시도":["Try again","再試行","重试"],"카메라로 QR을 찍어 음악 편지를 여세요":["Scan to open your musical postcard","QRコードを読み取って音楽の手紙を開こう","扫码打开音乐来信"],"개인 파일이 들어 있어요":["This record has personal files","個人ファイルが含まれています","唱片中包含个人文件"],"직접 올린 사진과 음악, 녹음은 서버로 보내지 않아요. 지금 레코드는 음악 엽서 파일로 전달해 주세요.":["Your photos, audio and voice recordings stay on this device. Send this record as a postcard file.","追加した写真や音楽、録音はサーバーに送りません。音楽カードファイルで渡してください。","自己上传的照片、音乐和录音不会发送到服务器。请用音乐卡片文件传递这张唱片。"],"기본 커버와 오리지널 음악을 고르면 공유 링크와 QR을 만들 수 있어요.":["Choose a built-in photo and track to make a link and QR code.","内蔵の写真と曲を選ぶとリンクとQRコードを作れます。","使用内置照片和原创音乐即可创建分享链接和二维码。"],"음악 엽서로 이동":["Go to postcard","音楽カードへ","前往音乐卡片"],"공유 링크를 만들고 있어요…":["Making your link…","共有リンクを作成中…","正在创建分享链接…"],"음악 엽서 QR 코드":["Musical postcard QR code","音楽カードのQRコード","音乐卡片二维码"],"링크로 편지 보내기":["Send a link","リンクで手紙を送る","通过链接寄信"],"링크를 열면 음악과 편지가 함께 보여요. 기본 사진과 음악으로 만든 엽서에 쓸 수 있어요.":["Open the link to see the letter and play the music. Works with built-in photos and tracks.","リンクを開くと手紙と音楽を楽しめます。内蔵の写真と曲で使えます。","打开链接即可读信和听歌。适用于内置照片与原创音乐。"],"주소에 이름과 편지 내용이 들어 있어요. 링크나 QR을 가진 누구나 읽을 수 있으니 받는 사람을 확인하세요.":["Names and the letter are in the address. Anyone with the link or QR code can read them. Check the recipient before sharing.","名前と手紙がアドレスに含まれます。リンクかQRコードを知る人は誰でも読めます。送信先を確認してください。","网址中含姓名和正文，拥有链接或二维码的任何人都能阅读。请确认收件人。"],"음악 엽서 링크":["Musical postcard link","音楽カードへのリンク","音乐卡片链接"],"링크 복사":["Copy link","リンクをコピー","复制链接"],"링크 공유":["Share link","リンクを共有","分享链接"],"QR 카드 저장":["Save QR card","QRカードを保存","保存二维码卡片"],"QR에 담기에는 편지가 길어요. 링크를 복사해 주세요.":["This letter is too long for a QR code. Copy the link instead.","QRコードに収まらない長さです。リンクをコピーしてください。","信件过长，无法生成二维码。请复制链接。"],"링크를 복사했어요.":["Link copied.","リンクをコピーしました。","链接已复制。"],"주소를 직접 선택해 복사해 주세요.":["Select the address and copy it manually.","アドレスを選択してコピーしてください。","请选择并手动复制网址。"],"공유할 수 없어요. 링크를 복사해 주세요.":["Sharing is unavailable. Copy the link.","共有できません。リンクをコピーしてください。","无法直接分享，请复制链接。"],"나의 레코드":["My record","私のレコード","我的唱片"],"한여름 바다":["Midsummer sea","真夏の海","盛夏海边"],"그 여름, 우리가 좋아했던 바다":["That summer, by the sea we loved","あの夏、ふたりが好きだった海","那年夏天，我们喜欢的海"],"분홍 코스모스":["Pink cosmos","ピンクのコスモス","粉色波斯菊"],"네가 웃으면 꽃이 피어":["Flowers bloom when you smile","君が笑うと花が咲く","你一笑，花就开了"],"초록 언덕":["Green hills","緑の丘","青青山丘"],"우리, 길을 잃어도 좋아":["It’s okay to get lost together","一緒なら迷ってもいい","一起迷路也没关系"],"오후의 창가":["Afternoon window","午後の窓辺","午后窗边"],"잠깐 쉬어 가도 돼":["Take a moment to rest","少し休んでもいいよ","可以歇一会儿"],"비 내린 서울":["Seoul after rain","雨上がりのソウル","雨后的首尔"],"오늘 밤은 조금 더 천천히":["Let’s take it slow tonight","今夜はもう少しゆっくり","今晚慢一点"],"겨울 오두막":["Winter cabin","冬の小屋","冬日小屋"],"첫눈이 오면 만나자":["Meet me at the first snow","初雪が降ったら会おう","初雪时见吧"],"브러시":["Brush","ブラシ","笔刷"],"세리프":["Serif","セリフ","衬线"],"볼드":["Bold","太字","粗体"],"클래식 블랙":["Classic black","クラシックブラック","经典黑"],"체리 레드":["Cherry red","チェリーレッド","樱桃红"],"로즈 핑크":["Rose pink","ローズピンク","玫瑰粉"],"오션 블루":["Ocean blue","オーシャンブルー","海洋蓝"],"세이지 그린":["Sage green","セージグリーン","鼠尾草绿"],"라일락":["Lilac","ライラック","丁香紫"],"허니 앰버":["Honey amber","ハニーアンバー","蜂蜜琥珀"],"크림 화이트":["Cream white","クリームホワイト","奶油白"],"버터크림":["Buttercream","バタークリーム","浅奶油"],"벚꽃":["Cherry blossom","桜","樱花"],"파우더 블루":["Powder blue","パウダーブルー","粉蓝"],"민트":["Mint","ミント","薄荷绿"],"미드나이트":["Midnight","ミッドナイト","午夜蓝"],"아이보리":["Ivory","アイボリー","象牙白"],"먹색":["Ink","墨色","墨色"],"레몬":["Lemon","レモン","柠檬黄"],"음악 파일을 확인해 주세요.":["Check your audio file.","音楽ファイルを確認してください。","请检查音乐文件。"],"음악을 불러오지 못했어요. 연결을 확인해 주세요.":["Couldn’t load the music. Check your connection.","音楽を読み込めません。接続を確認してください。","无法加载音乐，请检查网络连接。"],"여름을 좋아하는 너":["My summer friend","夏が好きな君へ","喜欢夏天的你"],"기억나? 바다를 보러 가던 날,":["Remember our trip to the sea?","海を見に行った日、覚えてる？","还记得去看海那天吗？"],"버스를 잘못 타서 한참을 걸었잖아.":["We took the wrong bus and walked for ages.","バスを間違えて、ずいぶん歩いたね。","我们坐错车，走了好久。"],"이상하게 그날 제일 선명하게 남은 건":["What I remember most isn’t the waves.","今もいちばん鮮明に覚えているのは、","可我记得最清楚的不是海浪声，"],"파도 소리보다 길을 잃고 웃던 우리야.":["It’s the two of us laughing, totally lost.","波の音より、迷って笑っていたふたり。","而是我们迷了路还笑作一团。"],"이번 여름에도 같이 헤매자.":["Let’s get lost together again this summer.","今年の夏も一緒に迷おうね。","这个夏天，我们再一起迷路吧。"],"처리하지 못했어요. 파일과 브라우저 설정을 확인해 주세요.":["Something went wrong. Check your file and browser settings.","処理できません。ファイルとブラウザの設定を確認してください。","操作失败，请检查文件和浏览器设置。"],"파일을 읽을 수 없어요. 다시 선택해 주세요.":["We couldn’t read that file. Please select it again.","ファイルを読めません。選び直してください。","无法读取文件，请重新选择。"],"사진을 열지 못했어요. JPG 또는 PNG 사진을 골라 주세요.":["We couldn’t open that photo. Try a JPG or PNG.","写真を開けません。JPG か PNG を選んでください。","无法打开照片，请选择 JPG 或 PNG。"],"이미지를 만들 수 없어요.":["Couldn’t create the image.","画像を作成できません。","无法生成图片。"],"취소됨":["Canceled","キャンセルしました","已取消"],"화면이 가려져 영상 저장을 중단했어요. 이 창을 앞에 두고 다시 만들어 주세요.":["Video export stopped when the window was hidden. Keep it visible and try again.","画面が隠れたため録画を中断しました。画面を表示したままやり直してください。","窗口被遮挡，视频导出已中断。请保持窗口在前台后重试。"],"이 브라우저는 영상 내보내기를 지원하지 않아요. Chrome이나 Edge를 이용하세요.":["This browser can’t export video. Try Chrome or Edge.","このブラウザでは動画を書き出せません。Chrome か Edge をお試しください。","此浏览器不支持视频导出。请使用 Chrome 或 Edge。"],"로키스튜디오 전자책 새 탭에서 열기":["Open Roky Studio e-books in a new tab","Roky Studio の電子書籍を新しいタブで開く","在新标签页打开 Roky Studio 电子书"],"전자책":["E-books","電子書籍","电子书"],"더 좋은 앱을 위한 후원":["Support the studio","開発を応援する","支持应用开发"],"작업 메뉴":["Studio tools","作業メニュー","工作菜单"],"업데이트 내역":["What’s new","更新履歴","更新记录"],"개선 의견 보내기 새 탭에서 열기":["Send feedback in a new tab","新しいタブでご意見フォームを開く","在新标签页打开反馈表单"],"개선 의견 보내기":["Send feedback","ご意見を送る","发送反馈"],"Roky Studio 소셜 계정":["Roky Studio social profiles","Roky Studio のSNS","Roky Studio 社交账号"],"X @loki60542 새 탭에서 열기":["Open X @loki60542 in a new tab","X @loki60542 を新しいタブで開く","在新标签页打开 X @loki60542"],"Threads @loki60542 새 탭에서 열기":["Open Threads @loki60542 in a new tab","Threads @loki60542 を新しいタブで開く","在新标签页打开 Threads @loki60542"],"제목 없는 레코드":["Untitled record","無題のレコード","未命名唱片"],"레코드레터 첫 공개":["Record Letter launches","レコードレター初公開","唱片来信首次上线"],"사진과 음악을 고르고 레코드 뒷면에 편지를 쓸 수 있어요.":["Choose a photo and song, then write a letter on the back.","写真と曲を選び、レコードの裏に手紙を書けます。","选择照片和音乐，在唱片背面写信。"],"직접 녹음한 목소리와 배경 음악을 섞어 보세요.":["Mix your voice with background music.","録音した声にBGMを重ねられます。","可以将录音与背景音乐混合。"],"표지의 제목 위치와 크기, 음악의 시작과 끝을 조정할 수 있어요.":["Adjust the title size and position, and trim your song.","表紙のタイトルの位置やサイズと音楽の区間を調整できます。","可调整封面标题的位置和大小，以及音乐的起止点。"],"기본 사진과 음악을 사용하면 편지를 링크와 QR로 건넬 수 있어요.":["Use built-in photos and music to send a link or QR code.","内蔵の写真と音楽ならリンクやQRコードで渡せます。","使用内置照片与音乐，可通过链接和二维码传递信件。"],"음악 엽서, 이미지, 세로 영상으로 내보낼 수 있어요.":["Export a musical postcard, image or vertical video.","音楽カード、画像、縦型動画に書き出せます。","可导出音乐卡片、图片和竖屏视频。"],"메뉴로 돌아가기":["Back to menu","メニューに戻る","返回菜单"],"자율 후원은 누구나 쓸 수 있는 생활 도구를 만들고 꾸준히 관리하는 데 쓰입니다. 모든 기능은 후원 없이 사용할 수 있어요.":["Optional contributions help us build and maintain useful everyday tools. All features are free with or without your support.","任意のご支援は、暮らしに役立つツールの開発と運営に使われます。すべての機能を支援なしで利用できます。","自愿赞助将用于日常工具的开发与维护。所有功能均可免费使用。"],"Buy Me a Coffee로 후원 새 탭에서 열기":["Open Buy Me a Coffee in a new tab","Buy Me a Coffee での支援を新しいタブで開く","在新标签页打开 Buy Me a Coffee 赞助"],"Buy Me a Coffee로 후원":["Support via Buy Me a Coffee","Buy Me a Coffee で応援","通过 Buy Me a Coffee 支持"],"카카오뱅크":["KakaoBank","カカオバンク","KakaoBank"],"계좌번호 복사":["Copy account number","口座番号をコピー","复制银行账号"],"번호를 복사해도 송금되지 않아요.":["Copying the number does not send money.","番号のコピーだけで送金されることはありません。","复制账号不会发起转账。"],"계좌번호를 복사했습니다.":["Account number copied.","口座番号をコピーしました。","银行账号已复制。"],"계좌번호를 직접 선택해 복사해주세요.":["Select and copy the account number manually.","口座番号を選択して手動でコピーしてください。","请选择并手动复制银行账号。"],"레코드":["Record","レコード","唱片"],"전체 곡":["Full track","曲全体","完整曲目"],"음악을 재생하지 못했어요. 이 파일을 Chrome이나 Edge에서 열어 보세요.":["Couldn’t play this song. Open the file in Chrome or Edge.","再生できません。Chrome または Edge で開いてください。","无法播放，请用 Chrome 或 Edge 打开。"],"음소거 해제":["Unmute","ミュート解除","取消静音"],"이 브라우저에서는 내 음악과 녹음을 처리할 수 없어요. Chrome이나 Edge로 열어 주세요.":["This browser can’t process your audio or recordings. Open in Chrome or Edge.","このブラウザでは音楽の追加や録音ができません。Chrome または Edge で開いてください。","此浏览器无法处理个人音乐或录音，请用 Chrome 或 Edge 打开。"],"피드":["Feed","フィード","动态"],"스토리":["Story","ストーリー","故事"],"정사각형":["Square","正方形","正方形"],"커버만":["Cover only","表のみ","仅封面"],"편지만":["Letter only","手紙のみ","仅信件"],"작업 파일의 형식이 올바르지 않아요. 레코드레터에서 저장한 JSON 파일을 열어 주세요.":["Invalid project format. Open a JSON file saved by Record Letter.","形式が異なります。レコードレターで保存した JSON ファイルを開いてください。","项目格式不正确，请打开用唱片来信保存的 JSON 文件。"],"음성 편지":["Voice letter","声の手紙","语音信"],"내 음악":["My music","自分の音楽","我的音乐"],"44MB 이하의 작업 파일을 열어 주세요.":["Open a project file up to 44 MB.","44 MB 以下の作業ファイルを開いてください。","请打开不超过 44 MB 的项目文件。"],"백업 사진의 크기를 확인해 주세요.":["Check the dimensions of the photo in your backup.","バックアップ写真の大きさを確認してください。","请检查备份照片的尺寸。"],"작업 파일에 들어 있는 음악의 길이를 확인해 주세요.":["Check the track length in the project.","作業ファイルの曲の長さを確認してください。","请检查项目中的音乐时长。"],"작업 파일을 읽을 수 없어요. 레코드레터 작업 파일인지 확인해 주세요.":["We couldn’t read this project. Check that it’s a Record Letter file.","読み取れません。レコードレターの作業ファイルか確認してください。","无法读取，请确认这是唱片来信项目文件。"],"작업 파일을 열었어요. 저장하면 새 레코드가 됩니다.":["Project opened. Save it to create a new record.","作業ファイルを開きました。保存すると新しいレコードになります。","项目已打开。保存即可创建新唱片。"],"저장하고 열기":["Save and open","保存して開く","保存并打开"],"작업 파일을 열까요?":["Open project?","作業ファイルを開きますか？","打开项目吗？"],"’을 열면 현재 임시 작업이 바뀌어요. 보관함에 저장한 레코드는 그대로 남습니다.":["’ will replace your draft. Saved records will stay in your library.","’ を開くと下書きが置き換わります。ライブラリのレコードは残ります。","’ 将替换当前草稿。收藏库中的唱片不会改变。"],"저장 없이 열기":["Open without saving","保存せずに開く","直接打开"],"작업 파일로 보관하거나 옮기기":["Back up or move a project","作業のバックアップと移動","备份或转移项目"],"지금 편집 중인 레코드 한 장을 JSON으로 저장해요. 선택한 사진 원본 영역과 음성, 편지가 들어 있으니 개인적으로 보관하세요.":["Save this record as a JSON file. It contains your selected photo before cropping, audio and letter. Keep the file private.","編集中のレコードを JSON で保存します。切り抜き前の写真、音声、手紙を含むので、大切に保管してください。","将当前唱片保存为 JSON 文件。其中含裁剪前的照片、音频和信件，请妥善保管。"],"작업 파일 저장":["Save project","ファイル保存","保存项目"],"작업 파일 열기":["Open project","ファイルを開く","打开项目"],"이 브라우저에서는 음악 파일을 분석할 수 없어요.":["This browser can’t analyze audio files.","このブラウザでは音声ファイルを解析できません。","此浏览器无法分析音频文件。"],"소리가 거의 들리지 않아요. 마이크를 확인한 뒤 다시 녹음하세요.":["The recording is very quiet. Check your microphone and try again.","音が小さすぎます。マイクを確認し、録音し直してください。","声音太小，请检查麦克风后重新录制。"],"18MB 이하의 음악 파일을 골라 주세요.":["Choose audio up to 18 MB.","18 MB 以下の音楽を選んでください。","请选择不超过 18 MB 的音频。"],"오디오 파일을 선택해 주세요.":["Choose an audio file.","音声ファイルを選んでください。","请选择音频文件。"],"음악을 읽고 있어요…":["Reading audio…","音声を読み込み中…","正在读取音频…"],"이 브라우저가 읽을 수 없는 파일이에요. MP3 또는 WAV로 시도해 보세요.":["This browser can’t read this file. Try MP3 or WAV.","このファイルは読めません。MP3 か WAV をお試しください。","浏览器无法读取该文件，请尝试 MP3 或 WAV。"],"0.5초 이상, 10분 이하의 음악을 선택해 주세요.":["Choose a track between 0.5 seconds and 10 minutes.","0.5 秒以上、10 分以内の曲を選んでください。","请选择时长为 0.5 秒至 10 分钟的音频。"],"오디오 형식을 확인해 주세요.":["Check the audio format.","音声の形式を確認してください。","请检查音频格式。"],"파일을 재생할 수 없어요. 호환성이 좋은 MP3나 WAV 파일을 선택해 주세요.":["This file won’t play. Try a compatible MP3 or WAV.","再生できません。互換性の高い MP3 か WAV を選んでください。","无法播放，请选择兼容性较好的 MP3 或 WAV 文件。"],"나의 음악":["My track","私の音楽","个人音乐"],"내 음악을 레코드에 담았어요.":["Your audio is on the record.","音楽をレコードに追加しました。","音乐已加入唱片。"],"이 환경에서는 마이크를 쓸 수 없어요. 휴대폰이나 PC에서 녹음한 파일을 올려 주세요.":["The microphone is unavailable here. Upload a recording from your phone or computer.","ここではマイクを使えません。スマホやパソコンで録音した音声を追加してください。","此处无法使用麦克风，请上传手机或电脑上的录音文件。"],"녹음 파일 고르기":["Choose recording","録音を選ぶ","选择录音文件"],"녹음 끝내기":["Stop recording","録音を終了","停止录音"],"준비 중…":["Getting ready…","準備中…","准备中…"],"다시 녹음":["Record again","録り直す","重新录制"],"녹음 시작":["Start recording","録音開始","开始录音"],"목소리와":["Voice with","声と","声音与"],"너에게 남긴 목소리":["A voice note for you","君への声の手紙","留给你的声音"],"조금 더 길게 녹음해 주세요.":["Record a little longer.","もう少し長く録音してください。","请多录一会儿。"],"녹음을 읽지 못했어요. 다시 녹음하거나 파일을 올려 주세요.":["Couldn’t read the recording. Try again or upload an audio file.","録音を読めません。録り直すか、ファイルを追加してください。","无法读取录音，请重新录制或上传文件。"],"목소리를 레코드에 담았어요.":["Your voice is on the record.","声をレコードに追加しました。","录音已加入唱片。"],"마이크에 접근할 수 없어요. 권한과 연결 상태를 확인하거나 녹음 파일을 올려 주세요.":["Microphone unavailable. Check permissions and connection or upload a recording.","マイクにアクセスできません。権限と接続を確認するか録音ファイルを追加してください。","无法使用麦克风。请检查权限和连接，或上传录音文件。"],"배경 음악":["Background music","背景音楽","背景音乐"],"배경 음악을 넣으려면 오리지널 곡을 먼저 선택하세요.":["Choose an original track first to add background music.","BGMを使う場合は、先にオリジナル曲を選んでください。","添加背景音乐前，请先选择原创曲目。"],"최대 90초까지 녹음하고 들어본 뒤 적용하세요.":["Record up to 90 seconds and listen before applying.","最大90秒録音できます。確認してから適用してください。","最多录制 90 秒，试听后再应用。"],"이 녹음 사용":["Use recording","録音を使う","使用录音"],"링크·QR":["Link & QR","リンク・QR","链接·QR"],"이미지":["Image","画像","图片"],"동영상":["Video","動画","视频"],"듣고, 뒤집어 보는 엽서":["A postcard you can play and flip","聴いて裏返す音楽カード","能播放、能翻面的卡片"],"앨범과 음악, 편지 전체를 파일 하나에 담아요. 받은 사람은 저장한 파일을 브라우저에서 열고 재생을 누르면 돼요.":["The album, music and full letter travel in one file. Save it, open it in a browser and press Play.","写真、曲、手紙を一つのファイルにまとめます。受け取ったら保存し、ブラウザで開いて再生してください。","封面、音乐和整封信都保存在一个文件中。收件人保存后，用浏览器打开并点击播放即可。"],"HTML을 차단하는 메신저에서는 이미지나 동영상을 이용하세요.":["If your messaging app blocks HTML, use an image or video.","HTML を送れない場合は画像や動画を使ってください。","如果聊天工具不支持 HTML，请使用图片或视频。"],"영상 저장을 지원하지 않아요":["Video export unavailable","動画保存に対応していません","不支持保存视频"],"Chrome이나 Edge에서 열거나 이미지와 음악 엽서로 저장해 주세요.":["Open in Chrome or Edge, or save an image or postcard.","Chrome または Edge で開くか、画像や音楽カードで保存してください。","请用 Chrome 或 Edge 打开，或保存为图片和音乐卡片。"],"배경":["Background","背景","背景"],"사진 색감":["Photo tone","写真の色","照片色调"],"종이":["Paper","紙","纸张"],"밤":["Night","夜","夜晚"],"편지와 이름이 모두 포함됩니다.":["The letter and both names will be visible.","手紙と両方の名前が表示されます。","将包含信件正文和双方姓名。"],"앞면만 담아요. 편지 내용과 소리는 포함되지 않아요.":["Front only. No letter or audio.","表面のみです。手紙と音声は含まれません。","仅导出正面，不含信件正文和声音。"],"영상 길이":["Video length","動画の長さ","视频时长"],"전체":["Full","全体","全部"],"초":["s","秒","秒"],"음악 구간":["Music excerpt","曲の区間","音乐片段"],"선택 구간 듣기":["Listen to selection","選択区間を聴く","试听选段"],"음악 시작 위치":["Audio start","曲の開始位置","音乐起点"],"중간에 뒤집어 편지와 이름 공개":["Flip halfway to reveal letter and names","途中で裏返し、手紙と名前を表示","中途翻面显示信件与姓名"],"실시간 녹화 방식이에요. 저장하는 동안 이 창을 앞에 두세요.":["Real-time capture. Keep this window visible while it saves.","リアルタイム録画中は、この画面を表示しておいてください。","实时录制模式，请在保存过程中保持此窗口在前台。"],"긴 곡은 최대 60초까지 영상에 담을 수 있어요.":["Videos can include up to 60 seconds of a track.","動画に入れられる曲は最長60秒です。","视频最多可使用 60 秒的音乐。"],"만들기":["export","を作成","制作"],"PNG 저장":["Save PNG","PNG を保存","保存 PNG"],"이미지 공유":["Share image","画像を共有","分享图片"],"레코드를 영상으로 만드는 중":["Making your video","動画を作成中","正在制作视频"],"이 창을 열어 두세요.":["Keep this window open.","画面を開いたままにしてください。","请保持窗口打开。"],"실시간으로 녹화하고 있어요. 이 창을 앞에 두세요.":["Recording in real time. Keep this window visible.","リアルタイム録画中です。この画面を表示しておいてください。","正在实时录制，请保持此窗口在前台。"],"영상이 완성됐어요":["Your video is ready","動画ができました","视频已完成"],"편지 포함":["With letter","手紙あり","包含信件"],"앞면만":["Front only","表面のみ","仅正面"],"설정 다시 고르기":["Change settings","設定を変更","重新选择设置"],"영상 저장":["Save video","動画を保存","保存视频"],"영상 공유":["Share video","動画を共有","分享视频"],"영상을 만들지 못했어요. 더 짧은 길이나 다른 브라우저를 시도해 보세요.":["Couldn’t create the video. Try a shorter clip or a different browser.","動画を作成できません。短くするか別のブラウザで試してください。","无法制作视频。请缩短时长或更换浏览器。"],"이 기기에서 이 형식을 바로 공유할 수 없어요. 먼저 파일로 저장해 주세요.":["Sharing this format is unavailable on your device. Save the file first.","この端末では直接共有できない形式です。先に保存してください。","此设备无法直接分享这种格式。请先保存文件。"],"- 레코드.":["- Record.","- レコード.","- 唱片."],"이 브라우저에서는 저장이 제한돼요. 닫기 전에 엽서를 내보내세요.":["Storage is unavailable in this browser. Export your postcard before leaving.","このブラウザでは保存できません。閉じる前にカードを書き出してください。","浏览器限制存储，请在关闭前导出卡片。"],"보관함에 저장하지 못했어요. 기기의 여유 공간을 확인하거나 엽서를 내보내세요.":["Couldn’t save to your library. Check free space or export the postcard.","ライブラリに保存できません。空き容量を確認するかカードを書き出してください。","无法保存到收藏库。请检查剩余空间或导出卡片。"],"저장 중…":["Saving…","保存中…","正在保存…"],"자동 저장 꺼짐":["Autosave off","自動保存オフ","自动保存已关闭"],"이 기기에 자동 저장됨":["Saved locally","端末に保存済み","已保存到本机"],"이 기기에 자동 저장":["Autosave on","自動保存オン","本机自动保存"],"저장 실패 · 내보내기 권장":["Save failed · Export","保存失敗・書き出し推奨","保存失败，请导出"],"저장 공간이 부족하거나 쓰기가 차단됐어요. 내보내기로 파일을 보관해 주세요.":["Storage is full or blocked. Export a file to keep your work.","空き容量不足か書き込みが制限されています。ファイルに書き出して保管してください。","存储空间不足或写入受限。请导出文件以保留作品。"],"새 레코드로 복사했어요.":["Copied as a new record.","新しいレコードとしてコピーしました。","已复制为新唱片。"],"내 레코드에 저장했어요.":["Saved in My records.","マイレコードに保存しました。","已保存到我的唱片。"],"이 레코드를 찾지 못했어요.":["Record not found.","レコードが見つかりません。","未找到该唱片。"],"지금 작업을 남겨 둘까요?":["Save your work before opening?","今の作業を保存しますか？","要先保存当前作品吗？"],"다른 레코드를 열면 자동 저장된 작업이 바뀌어요. 지금 작업을 보관함에 먼저 저장할 수 있어요.":["Opening another record replaces the autosaved draft. You can save it to your library first.","別のレコードを開くと下書きが置き換わります。先にライブラリに保存できます。","打开其他唱片会替换自动保存的草稿。可以先保存到收藏库。"],"이 레코드를 삭제할까요?":["Delete this record?","このレコードを削除しますか？","要删除这张唱片吗？"],"보관함에서 ‘":["Delete ‘","ライブラリから「","从收藏库中删除“"],"’을 삭제해요. 삭제한 항목은 복구할 수 없어요.":["’ from your library? This cannot be undone.","」を削除します。元に戻せません。","”。此操作无法撤销。"],"편집 중인 내용은 임시 작업으로 남아요.":["Your current edits will remain as a draft.","編集中の内容は下書きに残ります。","正在编辑的内容将保留为草稿。"],"삭제":["Delete","削除","删除"],"삭제할 수 없어요.":["Couldn’t delete the record.","削除できません。","无法删除唱片。"],"새로 만들기":["New record","新規作成","新建唱片"],"현재 작업 복사":["Make a copy","コピーを作る","复制当前作品"],"같은 기기의 이 브라우저에서 볼 수 있어요. 중요한 엽서는 파일로도 내보내세요.":["Saved in this browser on this device. Export important records as files, too.","この端末のブラウザだけに保存されます。大切なカードはファイルにも書き出してください。","仅保存在本机当前浏览器。重要卡片也请导出为文件。"],"첫 레코드를 꽂아 보세요":["Your first record goes here","最初のレコードを並べよう","来收藏第一张唱片吧"],"사진과 편지를 꾸민 뒤 저장하면 여기에 모여요.":["Style your photo, write a letter and save it here.","写真と手紙を仕上げて保存すると、ここに並びます。","装饰照片、写好信并保存，就能在这里看到作品。"],"현재 작업 저장":["Save current record","今の作業を保存","保存当前作品"],"편집 중 ·":["Editing ·","編集中 ·","编辑中 ·"],"이 곡을 편집할 수 없어요. 다른 곡이나 MP3 파일을 사용해 주세요.":["Couldn’t edit this track. Try another song or MP3 file.","この曲は編集できません。別の曲か MP3 を試してください。","无法编辑该曲目，请尝试其他曲目或 MP3 文件。"],"편집할 구간을 다시 선택해 주세요.":["Select the excerpt again.","編集する区間を選び直してください。","请重新选择片段。"],"파형을 만들고 있어요…":["Building the waveform…","波形を作成中…","正在生成波形…"],"시작 위치":["Start position","開始位置","起点"],"끝 위치":["End position","終了位置","终点"],"시작 (초)":["Start (s)","開始（秒）","开始（秒）"],"끝 (초)":["End (s)","終了（秒）","结束（秒）"],"시작과 끝을 부드럽게":["Fade in and out","フェードイン・アウト","淡入淡出"],"양 끝을 끌어 길이를 바꾸거나 가운데를 밀어 구간을 옮기세요. 최대 90초까지 담을 수 있어요.":["Drag the ends to trim or slide the middle to move the selection. Choose up to 90 seconds.","両端をドラッグして長さを変え、中央をスライドして位置を移動します。最長90秒です。","拖动两端调整时长，拖动中间平移选段。最长 90 秒。"],"구간 적용":["Apply clip","区間を適用","使用片段"],"음악 구간 편집":["Trim audio","音楽の区間編集","编辑音乐片段"],"구간 듣기":["Listen","区間を聴く","试听片段"],"구간을 재생하지 못했어요. 다른 브라우저로 시도해 주세요.":["Can’t play this excerpt. Try a different browser.","この区間を再生できません。別のブラウザをお試しください。","无法播放此片段，请尝试其他浏览器。"],"선택한 구간을 레코드에 담았어요.":["Added the selected clip to your record.","選んだ区間をレコードに追加しました。","已将选段加入唱片。"]};
+// The language is chosen before the initial record and all template text.
+// The incoming letter's language never overwrites this device's preference.
+const uiLocales=['ko','en','ja','zh-CN'];
+const preferenceKey='recordletter.ui.v1';
+function startingLanguage(){
+  const fragment=/^#rl1=(ko|en|ja|zh|zh-CN)\./.exec(location.hash);
+  if(fragment)return fragment[1]==='zh'?'zh-CN':fragment[1];
+  try{
+    const saved=localStorage.getItem(preferenceKey);
+    if(uiLocales.includes(saved))return saved;
+  }catch{}
+  return 'ko';
+}
+let uiLang=startingLanguage(),initialRecord=null;
+const catalogUpdates=[],staticCopies=[];
+function uiString(source){
+  if(uiLang==='ko')return source;
+  return source.replace(/[^"<>\r\n]+/g,piece=>{
+    const key=piece.trim(),value=uiDictionary[key]?.[uiLocales.indexOf(uiLang)-1];
+    return typeof value==='string'?piece.replace(key,()=>value):piece;
+  });
+}
+function translateKnown(label){
+  for(const [key,alternatives] of Object.entries(uiDictionary)){
+    if(key===label||alternatives.includes(label))return uiString(key);
+  }
+  return label;
+}
+function translatedCatalog(get){
+  const obj=get();
+  catalogUpdates.push(()=>{
+    if(Array.isArray(obj))obj.splice(0,obj.length,...get());
+    else Object.assign(obj,get());
+  });
+  return obj;
+}
+function patchStatic(){
+  document.documentElement.lang=uiLang;
+  for(const update of staticCopies)update();
+  $('language').value=uiLang;
+  $('localeCode').textContent=uiLang.slice(0,2).toUpperCase();
+}
+function initLanguage(){
+  const nodes=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+  while(nodes.nextNode()){
+    const node=nodes.currentNode,original=node.data;
+    if(!node.parentElement?.matches('script,style,noscript,option')&&/[가-힣]/.test(original)){
+      staticCopies.push(()=>{if(node.isConnected)node.data=uiString(original)});
+    }
+  }
+  for(const el of $$('[title],[aria-label],[placeholder],meta[content]')){
+    for(const key of ['title','aria-label','placeholder','content']){
+      const src=el.getAttribute(key);
+      if(src&&/[가-힣]/.test(src))staticCopies.push(()=>el.setAttribute(key,uiString(src)));
+    }
+  }
+  patchStatic();
+  $('language').onchange=e=>{
+    const selected=e.target.value;
+    if(!uiLocales.includes(selected)||selected===uiLang)return;
+    uiLang=selected;
+    try{localStorage.setItem(preferenceKey,uiLang)}catch{}
+    for(const update of catalogUpdates)update();
+    patchStatic();
+    giftCache=null;
+    if(state()===initialRecord&&!model.canRedo&&!dirty&&!recordId){
+      initialRecord=defaults();model.reset(initialRecord);
+    }
+    const status=$('autosave').textContent;
+    if(status)saveStatus(translateKnown(status),$('autosave').dataset.mode==='saved');
+    renderOptions();
+    playedCustom=undefined;renderTracks();
+    refreshFields();repaint(true);showSide(side);
+    syncTrackDisplay();
+    volumeIcon();reflectPlayback();
+    $('toast').hidden=true;
+    const note=document.querySelector('#panel-music .duo + .note');
+    if($('trimStrip').hidden)note.textContent=translateKnown(note.textContent);
+  };
+}
+
+const recipientText=()=>["<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; media-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n<title>@@TITLE@@ · Record Letter</title>\n<link rel=\"icon\" href=\"@@MARK@@\">\n<style>\n:root{--paper:@@PAPER@@;--ink:@@INK@@;--accent:@@ACCENT@@;--desk:@@DESK@@;color-scheme:light;font:500 15px/1.4 \"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;letter-spacing:-.035em;color:#24221f}\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nbody,p,h1{margin:0}\nbody{background:radial-gradient(ellipse at 65% 15%,#fff9,transparent 74%),linear-gradient(155deg,#f8f5ef,var(--desk));min-height:100vh;min-height:100dvh}\nbody:before{content:\"\";position:fixed;inset:0;pointer-events:none;opacity:.45;background:radial-gradient(#736b582f .65px,transparent .9px) 0 0/17px 17px}\nbutton{padding:0;display:inline-flex;align-items:center;justify-content:center;color:inherit;cursor:pointer;border:none;background:none;font:inherit;letter-spacing:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}\nbutton:focus-visible,input:focus-visible{outline:3px solid #cc4728;outline-offset:4px}\nbutton svg{width:20px;height:20px}\nmain{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:100vh;min-height:100svh;gap:clamp(20px,4.6vh,60px);padding:clamp(27px,5svh,56px) 0;position:relative}\n.brand{display:flex;gap:8px;align-items:center;font:italic bold 22px/1 Georgia,serif;letter-spacing:-1px}\n.brand img{width:27px;height:27px}\n.head{text-align:center;display:grid;gap:10px;justify-items:center;max-width:90vw}\nh1{font-size:clamp(18px,2.6vw,25px);font-weight:700;letter-spacing:-.055em;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}\nem{font-family:Georgia,serif;font-weight:bold;color:#df482e;font-size:1.2em;margin-right:6px}\n.discbox{position:relative;width:min(82vw,77svh,720px);min-width:min(82vw,330px);aspect-ratio:1.55;margin:6px 0 12px;perspective:1800px;isolation:isolate;animation:appear .8s ease}\n.discbox img,#faces{display:block;position:absolute;width:100%;height:100%;inset:0;user-select:none;-webkit-user-drag:none}\n#disk,#flip{position:absolute;aspect-ratio:1;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,.8,.22,1)}\n#disk{right:0;top:1.5%;height:97%;border-radius:50%;box-shadow:1px 4px 4px #35230540,1px 15px 25px -9px #30200b61}\n#disk img{border-radius:50%}\n#spin{animation:turn 5.6s linear infinite;animation-play-state:paused}\n.playing #spin{animation-play-state:running}\n.playing #disk{transform:translateX(4%)}\n#flip{left:0;top:0;height:100%;z-index:1}\n#faces{transform-style:preserve-3d;border-radius:2px;transition:transform .75s cubic-bezier(.3,.14,.15,1);box-shadow:0 1px 3px #33200762,1px 5px 7px #372d1e29,0 22px 35px -10px #301e0447}\n#faces img{border-radius:2px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(.6px)}\n#faces img+img{transform:rotateY(180deg) translateZ(.6px)}\n.reversed #faces{transform:rotateY(-180deg)}\n.reversed #flip{transform:translateX(19%)}\n.reversed #disk{transform:translateX(-15%)}\n@keyframes turn{to{transform:rotate(1turn)}}\n@keyframes appear{from{opacity:.1;transform:translateY(12px)}}\n.player{width:min(86vw,435px);text-align:center;display:grid;justify-items:center;gap:15px}\n#song{font:700 19px/1.3 Arial,\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;letter-spacing:-.05em;max-width:min(86vw,410px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.seek{display:flex;align-items:center;gap:10px;width:100%;font:500 12px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#6a665e;letter-spacing:0}\ninput{flex:1;min-width:0;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,#ed5133 var(--p,0%),#29272128 var(--p,0%)) no-repeat center / 100% 4px;height:20px;margin:0;cursor:pointer}\ninput::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#ed5133}\ninput::-moz-range-thumb{border:0;width:12px;height:12px;border-radius:50%;background:#ed5133}\n.row{display:flex;align-items:center;gap:10px;justify-content:center}\n.row button,.pill{font-weight:700;font-size:14px;gap:8px;min-height:47px;min-width:112px;padding:0 20px;border-radius:45px;background:#fffdf8;box-shadow:0 1px 4px #22200c14}\n.row .toggle{background:#242320;color:#fffdf8}\n.row button:hover,.pill:hover{transform:translateY(-2px)}\nlabel,small{font-size:13px;color:#706e68}\n.hint{font-size:13px;color:#6e6c64;word-break:keep-all}\n.playing .playIcon,body:not(.playing) .pauseIcon{display:none}\ndialog{position:fixed;max-width:94vw;max-height:90svh;overflow:auto;width:525px;padding:clamp(22px,5vw,42px);border:0;background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 14px 58px #34231220}\ndialog[open]{animation:appear .32s ease}\ndialog::backdrop{background:#201b1260;backdrop-filter:blur(5px)}\n#close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#8d81782b}\n#body{font:400 clamp(16px,4.4vw,19px)/1.97 Batang,\"AppleMyungjo\",serif;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;letter-spacing:-.035em;margin:27px 0}\n.address{font:600 19px/1.45 Batang,\"AppleMyungjo\",serif;word-break:keep-all;overflow-wrap:anywhere;padding-right:20px}\n.address em{color:var(--accent)}\n.end{text-align:right;padding-right:0}\n.meta{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:12px}\n.meta time{color:var(--accent);font:italic bold 16px Georgia,serif;letter-spacing:0}\n.meta .toggle{background:#282622;color:white;border:1px solid #ffffff60}\n@media(max-width:580px){\n  main{gap:clamp(24px,5.6svh,52px);padding:34px 0}\n  .discbox{width:87vw;min-width:0}\n  .reversed #flip{transform:translateX(27.5%) scale(1.25)}\n  .reversed #disk{transform:translateX(-27%)}\n  .player{width:82vw;gap:13px}\n  .row button{min-width:0;min-height:45px;font-size:14px}\n  .hint{font-size:12px}\n}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n</style>\n</head>\n<body>\n<main>\n  <header class=\"head\">\n    <div class=\"brand\"><img src=\"@@MARK@@\" alt=\"\">Record Letter</div>\n    <h1><em>To.</em>@@TO@@</h1>\n  </header>\n  <div class=\"discbox\" id=\"deck\">\n    <button id=\"disk\" class=\"toggle\" aria-label=\"레코드 재생\" title=\"눌러서 재생 · 돌려서 재생 위치 변경\"><img id=\"spin\" src=\"@@VINYL@@\" alt=\"\"><img src=\"@@SHINE@@\" alt=\"\"></button>\n    <button id=\"flip\" aria-label=\"앨범 뒤집기\" aria-pressed=\"false\"><span id=\"faces\"><img src=\"@@COVER@@\" alt=\"@@TITLE@@\"><img src=\"@@LETTER@@\" alt=\"편지가 적힌 뒷면\"></span></button>\n  </div>\n  <div class=\"player\">\n    <strong id=\"song\">@@SONG@@</strong>\n    <div class=\"seek\"><time id=\"now\">0:00</time><input id=\"seek\" aria-label=\"재생 위치\" type=\"range\" value=\"0\" min=\"0\" max=\"@@DURATION@@\" step=\"0.05\"><time id=\"len\">@@TIME@@</time></div>\n    <div class=\"row\">\n      <button class=\"toggle\">@@CONTROLS@@</button>\n      <button id=\"read\">@@MAIL@@편지 읽기</button>\n    </div>\n    <span id=\"hint\" class=\"hint\" role=\"status\">앨범을 누르면 뒷면을 볼 수 있어요.</span>\n  </div>\n</main>\n<dialog id=\"page\" aria-labelledby=\"address\">\n  <button id=\"close\" aria-label=\"편지 닫기\">@@CLOSE@@</button>\n  <p class=\"address\" id=\"address\"><em>To.</em>@@TO@@</p>\n  <p id=\"body\">@@BODY@@</p>\n  <p class=\"address end\"><em>From.</em>@@FROM@@</p>\n  <div class=\"meta\"><time>@@DATE@@</time><button class=\"toggle pill\">@@CONTROLS@@</button></div>\n</dialog>\n<audio id=\"audio\" preload=\"auto\" src=\"@@AUDIO@@\"></audio>\n<script>\n'use strict';\nconst get=id=>document.getElementById(id),audio=get('audio'),page=get('page'),seek=get('seek');\n@@SCRUB@@\nconst time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');\nfunction progress(){\n const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:Number(seek.max);\n seek.max=duration;seek.value=audio.currentTime||0;\n get('now').textContent=time(Number(seek.value));get('len').textContent=time(Math.round(duration));\n seek.style.setProperty('--p',(100*Number(seek.value)/duration)+'%');\n}\nfunction status(){\n document.body.classList.toggle('playing',!audio.paused);\n document.querySelectorAll('.toggle').forEach(e=>e.setAttribute('aria-label',audio.paused?'재생':'일시 정지'));\n progress();\n}\nlet ticket=0;\nfunction unavailable(){get('hint').textContent='재생하려면 이 파일을 Chrome 또는 Edge로 열어 주세요.'}\nfunction toggle(){\n const attempt=++ticket;\n if(audio.paused){\n   if(audio.ended)audio.currentTime=0;\n   const timer=setTimeout(()=>{if(attempt===ticket&&!audio.paused&&audio.readyState<2){audio.pause();unavailable()}},5500);\n   audio.play().catch(e=>{if(e.name!=='AbortError')unavailable()}).finally(()=>clearTimeout(timer));\n }\n else audio.pause();\n}\naudio.volume=.8;\ndocument.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()});\ndiscGesture(get('disk'),get('spin'),audio,()=>{if(audio.paused)toggle()},progress);\naudio.addEventListener('error',unavailable);\nif(audio.error)unavailable();\nfor(const event of ['play','pause','ended','loadedmetadata','timeupdate','seeked'])audio.addEventListener(event,status);\ndocument.querySelectorAll('.toggle').forEach(e=>e.addEventListener('click',toggle));\nseek.oninput=()=>{if(audio.readyState)audio.currentTime=Number(seek.value);progress()};\nget('flip').onclick=()=>{\n const back=get('deck').classList.toggle('reversed');\n get('flip').setAttribute('aria-pressed',String(back));\n get('hint').textContent=back?'편지 읽기를 누르면 크게 볼 수 있어요.':'앨범을 누르면 뒷면을 볼 수 있어요.';\n};\nget('read').onclick=()=>{page.showModal();page.scrollTop=0};\nget('close').onclick=()=>page.close();\npage.addEventListener('click',e=>{\n if(e.target!==page)return;\n const r=page.getBoundingClientRect();\n if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)page.close();\n});\nwindow.addEventListener('keydown',ev=>{\n if(ev.key==='Escape'&&!page.open&&parent!==window)parent.postMessage('recordletter:close','*');\n if(ev.code==='Space'&&!ev.target.closest('button,input')){ev.preventDefault();if(!ev.repeat)toggle()}\n});\nstatus();\n</script>\n</body>\n</html>\n","<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; media-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n<title>@@TITLE@@ · Record Letter</title>\n<link rel=\"icon\" href=\"@@MARK@@\">\n<style>\n:root{--paper:@@PAPER@@;--ink:@@INK@@;--accent:@@ACCENT@@;--desk:@@DESK@@;color-scheme:light;font:500 15px/1.4 \"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;letter-spacing:-.035em;color:#24221f}\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nbody,p,h1{margin:0}\nbody{background:radial-gradient(ellipse at 65% 15%,#fff9,transparent 74%),linear-gradient(155deg,#f8f5ef,var(--desk));min-height:100vh;min-height:100dvh}\nbody:before{content:\"\";position:fixed;inset:0;pointer-events:none;opacity:.45;background:radial-gradient(#736b582f .65px,transparent .9px) 0 0/17px 17px}\nbutton{padding:0;display:inline-flex;align-items:center;justify-content:center;color:inherit;cursor:pointer;border:none;background:none;font:inherit;letter-spacing:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}\nbutton:focus-visible,input:focus-visible{outline:3px solid #cc4728;outline-offset:4px}\nbutton svg{width:20px;height:20px}\nmain{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:100vh;min-height:100svh;gap:clamp(20px,4.6vh,60px);padding:clamp(27px,5svh,56px) 0;position:relative}\n.brand{display:flex;gap:8px;align-items:center;font:italic bold 22px/1 Georgia,serif;letter-spacing:-1px}\n.brand img{width:27px;height:27px}\n.head{text-align:center;display:grid;gap:10px;justify-items:center;max-width:90vw}\nh1{font-size:clamp(18px,2.6vw,25px);font-weight:700;letter-spacing:-.055em;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}\nem{font-family:Georgia,serif;font-weight:bold;color:#df482e;font-size:1.2em;margin-right:6px}\n.discbox{position:relative;width:min(82vw,77svh,720px);min-width:min(82vw,330px);aspect-ratio:1.55;margin:6px 0 12px;perspective:1800px;isolation:isolate;animation:appear .8s ease}\n.discbox img,#faces{display:block;position:absolute;width:100%;height:100%;inset:0;user-select:none;-webkit-user-drag:none}\n#disk,#flip{position:absolute;aspect-ratio:1;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,.8,.22,1)}\n#disk{right:0;top:1.5%;height:97%;border-radius:50%;box-shadow:1px 4px 4px #35230540,1px 15px 25px -9px #30200b61}\n#disk img{border-radius:50%}\n#spin{animation:turn 5.6s linear infinite;animation-play-state:paused}\n.playing #spin{animation-play-state:running}\n.playing #disk{transform:translateX(4%)}\n#flip{left:0;top:0;height:100%;z-index:1}\n#faces{transform-style:preserve-3d;border-radius:2px;transition:transform .75s cubic-bezier(.3,.14,.15,1);box-shadow:0 1px 3px #33200762,1px 5px 7px #372d1e29,0 22px 35px -10px #301e0447}\n#faces img{border-radius:2px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(.6px)}\n#faces img+img{transform:rotateY(180deg) translateZ(.6px)}\n.reversed #faces{transform:rotateY(-180deg)}\n.reversed #flip{transform:translateX(19%)}\n.reversed #disk{transform:translateX(-15%)}\n@keyframes turn{to{transform:rotate(1turn)}}\n@keyframes appear{from{opacity:.1;transform:translateY(12px)}}\n.player{width:min(86vw,435px);text-align:center;display:grid;justify-items:center;gap:15px}\n#song{font:700 19px/1.3 Arial,\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;letter-spacing:-.05em;max-width:min(86vw,410px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.seek{display:flex;align-items:center;gap:10px;width:100%;font:500 12px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#6a665e;letter-spacing:0}\ninput{flex:1;min-width:0;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,#ed5133 var(--p,0%),#29272128 var(--p,0%)) no-repeat center / 100% 4px;height:20px;margin:0;cursor:pointer}\ninput::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#ed5133}\ninput::-moz-range-thumb{border:0;width:12px;height:12px;border-radius:50%;background:#ed5133}\n.row{display:flex;align-items:center;gap:10px;justify-content:center}\n.row button,.pill{font-weight:700;font-size:14px;gap:8px;min-height:47px;min-width:112px;padding:0 20px;border-radius:45px;background:#fffdf8;box-shadow:0 1px 4px #22200c14}\n.row .toggle{background:#242320;color:#fffdf8}\n.row button:hover,.pill:hover{transform:translateY(-2px)}\nlabel,small{font-size:13px;color:#706e68}\n.hint{font-size:13px;color:#6e6c64;word-break:keep-all}\n.playing .playIcon,body:not(.playing) .pauseIcon{display:none}\ndialog{position:fixed;max-width:94vw;max-height:90svh;overflow:auto;width:525px;padding:clamp(22px,5vw,42px);border:0;background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 14px 58px #34231220}\ndialog[open]{animation:appear .32s ease}\ndialog::backdrop{background:#201b1260;backdrop-filter:blur(5px)}\n#close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#8d81782b}\n#body{font:400 clamp(16px,4.4vw,19px)/1.97 Batang,\"AppleMyungjo\",serif;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;letter-spacing:-.035em;margin:27px 0}\n.address{font:600 19px/1.45 Batang,\"AppleMyungjo\",serif;word-break:keep-all;overflow-wrap:anywhere;padding-right:20px}\n.address em{color:var(--accent)}\n.end{text-align:right;padding-right:0}\n.meta{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:12px}\n.meta time{color:var(--accent);font:italic bold 16px Georgia,serif;letter-spacing:0}\n.meta .toggle{background:#282622;color:white;border:1px solid #ffffff60}\n@media(max-width:580px){\n  main{gap:clamp(24px,5.6svh,52px);padding:34px 0}\n  .discbox{width:87vw;min-width:0}\n  .reversed #flip{transform:translateX(27.5%) scale(1.25)}\n  .reversed #disk{transform:translateX(-27%)}\n  .player{width:82vw;gap:13px}\n  .row button{min-width:0;min-height:45px;font-size:14px}\n  .hint{font-size:12px}\n}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n</style>\n</head>\n<body>\n<main>\n  <header class=\"head\">\n    <div class=\"brand\"><img src=\"@@MARK@@\" alt=\"\">Record Letter</div>\n    <h1><em>To.</em>@@TO@@</h1>\n  </header>\n  <div class=\"discbox\" id=\"deck\">\n    <button id=\"disk\" class=\"toggle\" aria-label=\"Play record\" title=\"Tap to play, spin to seek\"><img id=\"spin\" src=\"@@VINYL@@\" alt=\"\"><img src=\"@@SHINE@@\" alt=\"\"></button>\n    <button id=\"flip\" aria-label=\"Flip the record sleeve\" aria-pressed=\"false\"><span id=\"faces\"><img src=\"@@COVER@@\" alt=\"@@TITLE@@\"><img src=\"@@LETTER@@\" alt=\"Back with your letter\"></span></button>\n  </div>\n  <div class=\"player\">\n    <strong id=\"song\">@@SONG@@</strong>\n    <div class=\"seek\"><time id=\"now\">0:00</time><input id=\"seek\" aria-label=\"Playback position\" type=\"range\" value=\"0\" min=\"0\" max=\"@@DURATION@@\" step=\"0.05\"><time id=\"len\">@@TIME@@</time></div>\n    <div class=\"row\">\n      <button class=\"toggle\">@@CONTROLS@@</button>\n      <button id=\"read\">@@MAIL@@Read letter</button>\n    </div>\n    <span id=\"hint\" class=\"hint\" role=\"status\">Tap the cover to see the back.</span>\n  </div>\n</main>\n<dialog id=\"page\" aria-labelledby=\"address\">\n  <button id=\"close\" aria-label=\"Close letter\">@@CLOSE@@</button>\n  <p class=\"address\" id=\"address\"><em>To.</em>@@TO@@</p>\n  <p id=\"body\">@@BODY@@</p>\n  <p class=\"address end\"><em>From.</em>@@FROM@@</p>\n  <div class=\"meta\"><time>@@DATE@@</time><button class=\"toggle pill\">@@CONTROLS@@</button></div>\n</dialog>\n<audio id=\"audio\" preload=\"auto\" src=\"@@AUDIO@@\"></audio>\n<script>\n'use strict';\nconst get=id=>document.getElementById(id),audio=get('audio'),page=get('page'),seek=get('seek');\n@@SCRUB@@\nconst time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');\nfunction progress(){\n const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:Number(seek.max);\n seek.max=duration;seek.value=audio.currentTime||0;\n get('now').textContent=time(Number(seek.value));get('len').textContent=time(Math.round(duration));\n seek.style.setProperty('--p',(100*Number(seek.value)/duration)+'%');\n}\nfunction status(){\n document.body.classList.toggle('playing',!audio.paused);\n document.querySelectorAll('.toggle').forEach(e=>e.setAttribute('aria-label',audio.paused?\"Play\":\"Pause\"));\n progress();\n}\nlet ticket=0;\nfunction unavailable(){get('hint').textContent=\"Open this file in Chrome or Edge to play the audio.\"}\nfunction toggle(){\n const attempt=++ticket;\n if(audio.paused){\n   if(audio.ended)audio.currentTime=0;\n   const timer=setTimeout(()=>{if(attempt===ticket&&!audio.paused&&audio.readyState<2){audio.pause();unavailable()}},5500);\n   audio.play().catch(e=>{if(e.name!=='AbortError')unavailable()}).finally(()=>clearTimeout(timer));\n }\n else audio.pause();\n}\naudio.volume=.8;\ndocument.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()});\ndiscGesture(get('disk'),get('spin'),audio,()=>{if(audio.paused)toggle()},progress);\naudio.addEventListener('error',unavailable);\nif(audio.error)unavailable();\nfor(const event of ['play','pause','ended','loadedmetadata','timeupdate','seeked'])audio.addEventListener(event,status);\ndocument.querySelectorAll('.toggle').forEach(e=>e.addEventListener('click',toggle));\nseek.oninput=()=>{if(audio.readyState)audio.currentTime=Number(seek.value);progress()};\nget('flip').onclick=()=>{\n const back=get('deck').classList.toggle('reversed');\n get('flip').setAttribute('aria-pressed',String(back));\n get('hint').textContent=back?\"Tap Read letter for a larger view.\":\"Tap the cover to see the back.\";\n};\nget('read').onclick=()=>{page.showModal();page.scrollTop=0};\nget('close').onclick=()=>page.close();\npage.addEventListener('click',e=>{\n if(e.target!==page)return;\n const r=page.getBoundingClientRect();\n if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)page.close();\n});\nwindow.addEventListener('keydown',ev=>{\n if(ev.key==='Escape'&&!page.open&&parent!==window)parent.postMessage('recordletter:close','*');\n if(ev.code==='Space'&&!ev.target.closest('button,input')){ev.preventDefault();if(!ev.repeat)toggle()}\n});\nstatus();\n</script>\n</body>\n</html>\n","<!doctype html>\n<html lang=\"ja\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; media-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n<title>@@TITLE@@ · Record Letter</title>\n<link rel=\"icon\" href=\"@@MARK@@\">\n<style>\n:root{--paper:@@PAPER@@;--ink:@@INK@@;--accent:@@ACCENT@@;--desk:@@DESK@@;color-scheme:light;font:500 15px/1.4 \"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;letter-spacing:-.035em;color:#24221f}\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nbody,p,h1{margin:0}\nbody{background:radial-gradient(ellipse at 65% 15%,#fff9,transparent 74%),linear-gradient(155deg,#f8f5ef,var(--desk));min-height:100vh;min-height:100dvh}\nbody:before{content:\"\";position:fixed;inset:0;pointer-events:none;opacity:.45;background:radial-gradient(#736b582f .65px,transparent .9px) 0 0/17px 17px}\nbutton{padding:0;display:inline-flex;align-items:center;justify-content:center;color:inherit;cursor:pointer;border:none;background:none;font:inherit;letter-spacing:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}\nbutton:focus-visible,input:focus-visible{outline:3px solid #cc4728;outline-offset:4px}\nbutton svg{width:20px;height:20px}\nmain{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:100vh;min-height:100svh;gap:clamp(20px,4.6vh,60px);padding:clamp(27px,5svh,56px) 0;position:relative}\n.brand{display:flex;gap:8px;align-items:center;font:italic bold 22px/1 Georgia,serif;letter-spacing:-1px}\n.brand img{width:27px;height:27px}\n.head{text-align:center;display:grid;gap:10px;justify-items:center;max-width:90vw}\nh1{font-size:clamp(18px,2.6vw,25px);font-weight:700;letter-spacing:-.055em;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}\nem{font-family:Georgia,serif;font-weight:bold;color:#df482e;font-size:1.2em;margin-right:6px}\n.discbox{position:relative;width:min(82vw,77svh,720px);min-width:min(82vw,330px);aspect-ratio:1.55;margin:6px 0 12px;perspective:1800px;isolation:isolate;animation:appear .8s ease}\n.discbox img,#faces{display:block;position:absolute;width:100%;height:100%;inset:0;user-select:none;-webkit-user-drag:none}\n#disk,#flip{position:absolute;aspect-ratio:1;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,.8,.22,1)}\n#disk{right:0;top:1.5%;height:97%;border-radius:50%;box-shadow:1px 4px 4px #35230540,1px 15px 25px -9px #30200b61}\n#disk img{border-radius:50%}\n#spin{animation:turn 5.6s linear infinite;animation-play-state:paused}\n.playing #spin{animation-play-state:running}\n.playing #disk{transform:translateX(4%)}\n#flip{left:0;top:0;height:100%;z-index:1}\n#faces{transform-style:preserve-3d;border-radius:2px;transition:transform .75s cubic-bezier(.3,.14,.15,1);box-shadow:0 1px 3px #33200762,1px 5px 7px #372d1e29,0 22px 35px -10px #301e0447}\n#faces img{border-radius:2px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(.6px)}\n#faces img+img{transform:rotateY(180deg) translateZ(.6px)}\n.reversed #faces{transform:rotateY(-180deg)}\n.reversed #flip{transform:translateX(19%)}\n.reversed #disk{transform:translateX(-15%)}\n@keyframes turn{to{transform:rotate(1turn)}}\n@keyframes appear{from{opacity:.1;transform:translateY(12px)}}\n.player{width:min(86vw,435px);text-align:center;display:grid;justify-items:center;gap:15px}\n#song{font:700 19px/1.3 Arial,\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;letter-spacing:-.05em;max-width:min(86vw,410px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.seek{display:flex;align-items:center;gap:10px;width:100%;font:500 12px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#6a665e;letter-spacing:0}\ninput{flex:1;min-width:0;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,#ed5133 var(--p,0%),#29272128 var(--p,0%)) no-repeat center / 100% 4px;height:20px;margin:0;cursor:pointer}\ninput::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#ed5133}\ninput::-moz-range-thumb{border:0;width:12px;height:12px;border-radius:50%;background:#ed5133}\n.row{display:flex;align-items:center;gap:10px;justify-content:center}\n.row button,.pill{font-weight:700;font-size:14px;gap:8px;min-height:47px;min-width:112px;padding:0 20px;border-radius:45px;background:#fffdf8;box-shadow:0 1px 4px #22200c14}\n.row .toggle{background:#242320;color:#fffdf8}\n.row button:hover,.pill:hover{transform:translateY(-2px)}\nlabel,small{font-size:13px;color:#706e68}\n.hint{font-size:13px;color:#6e6c64;word-break:keep-all}\n.playing .playIcon,body:not(.playing) .pauseIcon{display:none}\ndialog{position:fixed;max-width:94vw;max-height:90svh;overflow:auto;width:525px;padding:clamp(22px,5vw,42px);border:0;background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 14px 58px #34231220}\ndialog[open]{animation:appear .32s ease}\ndialog::backdrop{background:#201b1260;backdrop-filter:blur(5px)}\n#close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#8d81782b}\n#body{font:400 clamp(16px,4.4vw,19px)/1.97 Batang,\"AppleMyungjo\",serif;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;letter-spacing:-.035em;margin:27px 0}\n.address{font:600 19px/1.45 Batang,\"AppleMyungjo\",serif;word-break:keep-all;overflow-wrap:anywhere;padding-right:20px}\n.address em{color:var(--accent)}\n.end{text-align:right;padding-right:0}\n.meta{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:12px}\n.meta time{color:var(--accent);font:italic bold 16px Georgia,serif;letter-spacing:0}\n.meta .toggle{background:#282622;color:white;border:1px solid #ffffff60}\n@media(max-width:580px){\n  main{gap:clamp(24px,5.6svh,52px);padding:34px 0}\n  .discbox{width:87vw;min-width:0}\n  .reversed #flip{transform:translateX(27.5%) scale(1.25)}\n  .reversed #disk{transform:translateX(-27%)}\n  .player{width:82vw;gap:13px}\n  .row button{min-width:0;min-height:45px;font-size:14px}\n  .hint{font-size:12px}\n}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n</style>\n</head>\n<body>\n<main>\n  <header class=\"head\">\n    <div class=\"brand\"><img src=\"@@MARK@@\" alt=\"\">Record Letter</div>\n    <h1><em>To.</em>@@TO@@</h1>\n  </header>\n  <div class=\"discbox\" id=\"deck\">\n    <button id=\"disk\" class=\"toggle\" aria-label=\"レコードを再生\" title=\"タップで再生、回して再生位置を変更\"><img id=\"spin\" src=\"@@VINYL@@\" alt=\"\"><img src=\"@@SHINE@@\" alt=\"\"></button>\n    <button id=\"flip\" aria-label=\"ジャケットを裏返す\" aria-pressed=\"false\"><span id=\"faces\"><img src=\"@@COVER@@\" alt=\"@@TITLE@@\"><img src=\"@@LETTER@@\" alt=\"手紙を書いた裏面\"></span></button>\n  </div>\n  <div class=\"player\">\n    <strong id=\"song\">@@SONG@@</strong>\n    <div class=\"seek\"><time id=\"now\">0:00</time><input id=\"seek\" aria-label=\"再生位置\" type=\"range\" value=\"0\" min=\"0\" max=\"@@DURATION@@\" step=\"0.05\"><time id=\"len\">@@TIME@@</time></div>\n    <div class=\"row\">\n      <button class=\"toggle\">@@CONTROLS@@</button>\n      <button id=\"read\">@@MAIL@@手紙を読む</button>\n    </div>\n    <span id=\"hint\" class=\"hint\" role=\"status\">カバーをタップすると裏面を見られます。</span>\n  </div>\n</main>\n<dialog id=\"page\" aria-labelledby=\"address\">\n  <button id=\"close\" aria-label=\"手紙を閉じる\">@@CLOSE@@</button>\n  <p class=\"address\" id=\"address\"><em>To.</em>@@TO@@</p>\n  <p id=\"body\">@@BODY@@</p>\n  <p class=\"address end\"><em>From.</em>@@FROM@@</p>\n  <div class=\"meta\"><time>@@DATE@@</time><button class=\"toggle pill\">@@CONTROLS@@</button></div>\n</dialog>\n<audio id=\"audio\" preload=\"auto\" src=\"@@AUDIO@@\"></audio>\n<script>\n'use strict';\nconst get=id=>document.getElementById(id),audio=get('audio'),page=get('page'),seek=get('seek');\n@@SCRUB@@\nconst time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');\nfunction progress(){\n const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:Number(seek.max);\n seek.max=duration;seek.value=audio.currentTime||0;\n get('now').textContent=time(Number(seek.value));get('len').textContent=time(Math.round(duration));\n seek.style.setProperty('--p',(100*Number(seek.value)/duration)+'%');\n}\nfunction status(){\n document.body.classList.toggle('playing',!audio.paused);\n document.querySelectorAll('.toggle').forEach(e=>e.setAttribute('aria-label',audio.paused?\"再生\":\"一時停止\"));\n progress();\n}\nlet ticket=0;\nfunction unavailable(){get('hint').textContent=\"再生できない場合は Chrome または Edge で開いてください。\"}\nfunction toggle(){\n const attempt=++ticket;\n if(audio.paused){\n   if(audio.ended)audio.currentTime=0;\n   const timer=setTimeout(()=>{if(attempt===ticket&&!audio.paused&&audio.readyState<2){audio.pause();unavailable()}},5500);\n   audio.play().catch(e=>{if(e.name!=='AbortError')unavailable()}).finally(()=>clearTimeout(timer));\n }\n else audio.pause();\n}\naudio.volume=.8;\ndocument.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()});\ndiscGesture(get('disk'),get('spin'),audio,()=>{if(audio.paused)toggle()},progress);\naudio.addEventListener('error',unavailable);\nif(audio.error)unavailable();\nfor(const event of ['play','pause','ended','loadedmetadata','timeupdate','seeked'])audio.addEventListener(event,status);\ndocument.querySelectorAll('.toggle').forEach(e=>e.addEventListener('click',toggle));\nseek.oninput=()=>{if(audio.readyState)audio.currentTime=Number(seek.value);progress()};\nget('flip').onclick=()=>{\n const back=get('deck').classList.toggle('reversed');\n get('flip').setAttribute('aria-pressed',String(back));\n get('hint').textContent=back?\"「手紙を読む」で大きく表示できます。\":\"カバーをタップすると裏面を見られます。\";\n};\nget('read').onclick=()=>{page.showModal();page.scrollTop=0};\nget('close').onclick=()=>page.close();\npage.addEventListener('click',e=>{\n if(e.target!==page)return;\n const r=page.getBoundingClientRect();\n if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)page.close();\n});\nwindow.addEventListener('keydown',ev=>{\n if(ev.key==='Escape'&&!page.open&&parent!==window)parent.postMessage('recordletter:close','*');\n if(ev.code==='Space'&&!ev.target.closest('button,input')){ev.preventDefault();if(!ev.repeat)toggle()}\n});\nstatus();\n</script>\n</body>\n</html>\n","<!doctype html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; media-src data:; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'\">\n<title>@@TITLE@@ · Record Letter</title>\n<link rel=\"icon\" href=\"@@MARK@@\">\n<style>\n:root{--paper:@@PAPER@@;--ink:@@INK@@;--accent:@@ACCENT@@;--desk:@@DESK@@;color-scheme:light;font:500 15px/1.4 \"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;letter-spacing:-.035em;color:#24221f}\n*{box-sizing:border-box}\n[hidden]{display:none!important}\nbody,p,h1{margin:0}\nbody{background:radial-gradient(ellipse at 65% 15%,#fff9,transparent 74%),linear-gradient(155deg,#f8f5ef,var(--desk));min-height:100vh;min-height:100dvh}\nbody:before{content:\"\";position:fixed;inset:0;pointer-events:none;opacity:.45;background:radial-gradient(#736b582f .65px,transparent .9px) 0 0/17px 17px}\nbutton{padding:0;display:inline-flex;align-items:center;justify-content:center;color:inherit;cursor:pointer;border:none;background:none;font:inherit;letter-spacing:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}\nbutton:focus-visible,input:focus-visible{outline:3px solid #cc4728;outline-offset:4px}\nbutton svg{width:20px;height:20px}\nmain{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:100vh;min-height:100svh;gap:clamp(20px,4.6vh,60px);padding:clamp(27px,5svh,56px) 0;position:relative}\n.brand{display:flex;gap:8px;align-items:center;font:italic bold 22px/1 Georgia,serif;letter-spacing:-1px}\n.brand img{width:27px;height:27px}\n.head{text-align:center;display:grid;gap:10px;justify-items:center;max-width:90vw}\nh1{font-size:clamp(18px,2.6vw,25px);font-weight:700;letter-spacing:-.055em;line-height:1.45;overflow-wrap:anywhere;word-break:keep-all}\nem{font-family:Georgia,serif;font-weight:bold;color:#df482e;font-size:1.2em;margin-right:6px}\n.discbox{position:relative;width:min(82vw,77svh,720px);min-width:min(82vw,330px);aspect-ratio:1.55;margin:6px 0 12px;perspective:1800px;isolation:isolate;animation:appear .8s ease}\n.discbox img,#faces{display:block;position:absolute;width:100%;height:100%;inset:0;user-select:none;-webkit-user-drag:none}\n#disk,#flip{position:absolute;aspect-ratio:1;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.22,.8,.22,1)}\n#disk{right:0;top:1.5%;height:97%;border-radius:50%;box-shadow:1px 4px 4px #35230540,1px 15px 25px -9px #30200b61}\n#disk img{border-radius:50%}\n#spin{animation:turn 5.6s linear infinite;animation-play-state:paused}\n.playing #spin{animation-play-state:running}\n.playing #disk{transform:translateX(4%)}\n#flip{left:0;top:0;height:100%;z-index:1}\n#faces{transform-style:preserve-3d;border-radius:2px;transition:transform .75s cubic-bezier(.3,.14,.15,1);box-shadow:0 1px 3px #33200762,1px 5px 7px #372d1e29,0 22px 35px -10px #301e0447}\n#faces img{border-radius:2px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(.6px)}\n#faces img+img{transform:rotateY(180deg) translateZ(.6px)}\n.reversed #faces{transform:rotateY(-180deg)}\n.reversed #flip{transform:translateX(19%)}\n.reversed #disk{transform:translateX(-15%)}\n@keyframes turn{to{transform:rotate(1turn)}}\n@keyframes appear{from{opacity:.1;transform:translateY(12px)}}\n.player{width:min(86vw,435px);text-align:center;display:grid;justify-items:center;gap:15px}\n#song{font:700 19px/1.3 Arial,\"Apple SD Gothic Neo\",\"Malgun Gothic\",sans-serif;letter-spacing:-.05em;max-width:min(86vw,410px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}\n.seek{display:flex;align-items:center;gap:10px;width:100%;font:500 12px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;color:#6a665e;letter-spacing:0}\ninput{flex:1;min-width:0;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,#ed5133 var(--p,0%),#29272128 var(--p,0%)) no-repeat center / 100% 4px;height:20px;margin:0;cursor:pointer}\ninput::-webkit-slider-thumb{appearance:none;width:12px;height:12px;border-radius:50%;background:#ed5133}\ninput::-moz-range-thumb{border:0;width:12px;height:12px;border-radius:50%;background:#ed5133}\n.row{display:flex;align-items:center;gap:10px;justify-content:center}\n.row button,.pill{font-weight:700;font-size:14px;gap:8px;min-height:47px;min-width:112px;padding:0 20px;border-radius:45px;background:#fffdf8;box-shadow:0 1px 4px #22200c14}\n.row .toggle{background:#242320;color:#fffdf8}\n.row button:hover,.pill:hover{transform:translateY(-2px)}\nlabel,small{font-size:13px;color:#706e68}\n.hint{font-size:13px;color:#6e6c64;word-break:keep-all}\n.playing .playIcon,body:not(.playing) .pauseIcon{display:none}\ndialog{position:fixed;max-width:94vw;max-height:90svh;overflow:auto;width:525px;padding:clamp(22px,5vw,42px);border:0;background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 14px 58px #34231220}\ndialog[open]{animation:appear .32s ease}\ndialog::backdrop{background:#201b1260;backdrop-filter:blur(5px)}\n#close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:#8d81782b}\n#body{font:400 clamp(16px,4.4vw,19px)/1.97 Batang,\"AppleMyungjo\",serif;white-space:pre-wrap;overflow-wrap:anywhere;word-break:keep-all;letter-spacing:-.035em;margin:27px 0}\n.address{font:600 19px/1.45 Batang,\"AppleMyungjo\",serif;word-break:keep-all;overflow-wrap:anywhere;padding-right:20px}\n.address em{color:var(--accent)}\n.end{text-align:right;padding-right:0}\n.meta{margin-top:30px;display:flex;align-items:center;justify-content:space-between;gap:12px}\n.meta time{color:var(--accent);font:italic bold 16px Georgia,serif;letter-spacing:0}\n.meta .toggle{background:#282622;color:white;border:1px solid #ffffff60}\n@media(max-width:580px){\n  main{gap:clamp(24px,5.6svh,52px);padding:34px 0}\n  .discbox{width:87vw;min-width:0}\n  .reversed #flip{transform:translateX(27.5%) scale(1.25)}\n  .reversed #disk{transform:translateX(-27%)}\n  .player{width:82vw;gap:13px}\n  .row button{min-width:0;min-height:45px;font-size:14px}\n  .hint{font-size:12px}\n}\n@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}\n</style>\n</head>\n<body>\n<main>\n  <header class=\"head\">\n    <div class=\"brand\"><img src=\"@@MARK@@\" alt=\"\">Record Letter</div>\n    <h1><em>To.</em>@@TO@@</h1>\n  </header>\n  <div class=\"discbox\" id=\"deck\">\n    <button id=\"disk\" class=\"toggle\" aria-label=\"播放唱片\" title=\"轻点播放，转动调整播放位置\"><img id=\"spin\" src=\"@@VINYL@@\" alt=\"\"><img src=\"@@SHINE@@\" alt=\"\"></button>\n    <button id=\"flip\" aria-label=\"翻转唱片封套\" aria-pressed=\"false\"><span id=\"faces\"><img src=\"@@COVER@@\" alt=\"@@TITLE@@\"><img src=\"@@LETTER@@\" alt=\"写有信件的背面\"></span></button>\n  </div>\n  <div class=\"player\">\n    <strong id=\"song\">@@SONG@@</strong>\n    <div class=\"seek\"><time id=\"now\">0:00</time><input id=\"seek\" aria-label=\"播放位置\" type=\"range\" value=\"0\" min=\"0\" max=\"@@DURATION@@\" step=\"0.05\"><time id=\"len\">@@TIME@@</time></div>\n    <div class=\"row\">\n      <button class=\"toggle\">@@CONTROLS@@</button>\n      <button id=\"read\">@@MAIL@@读信</button>\n    </div>\n    <span id=\"hint\" class=\"hint\" role=\"status\">轻点封面查看背面。</span>\n  </div>\n</main>\n<dialog id=\"page\" aria-labelledby=\"address\">\n  <button id=\"close\" aria-label=\"关闭信件\">@@CLOSE@@</button>\n  <p class=\"address\" id=\"address\"><em>To.</em>@@TO@@</p>\n  <p id=\"body\">@@BODY@@</p>\n  <p class=\"address end\"><em>From.</em>@@FROM@@</p>\n  <div class=\"meta\"><time>@@DATE@@</time><button class=\"toggle pill\">@@CONTROLS@@</button></div>\n</dialog>\n<audio id=\"audio\" preload=\"auto\" src=\"@@AUDIO@@\"></audio>\n<script>\n'use strict';\nconst get=id=>document.getElementById(id),audio=get('audio'),page=get('page'),seek=get('seek');\n@@SCRUB@@\nconst time=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');\nfunction progress(){\n const duration=Number.isFinite(audio.duration)&&audio.duration>0?audio.duration:Number(seek.max);\n seek.max=duration;seek.value=audio.currentTime||0;\n get('now').textContent=time(Number(seek.value));get('len').textContent=time(Math.round(duration));\n seek.style.setProperty('--p',(100*Number(seek.value)/duration)+'%');\n}\nfunction status(){\n document.body.classList.toggle('playing',!audio.paused);\n document.querySelectorAll('.toggle').forEach(e=>e.setAttribute('aria-label',audio.paused?\"播放\":\"暂停\"));\n progress();\n}\nlet ticket=0;\nfunction unavailable(){get('hint').textContent=\"请用 Chrome 或 Edge 打开此文件播放。\"}\nfunction toggle(){\n const attempt=++ticket;\n if(audio.paused){\n   if(audio.ended)audio.currentTime=0;\n   const timer=setTimeout(()=>{if(attempt===ticket&&!audio.paused&&audio.readyState<2){audio.pause();unavailable()}},5500);\n   audio.play().catch(e=>{if(e.name!=='AbortError')unavailable()}).finally(()=>clearTimeout(timer));\n }\n else audio.pause();\n}\naudio.volume=.8;\ndocument.addEventListener('visibilitychange',()=>{if(document.hidden)audio.pause()});\ndiscGesture(get('disk'),get('spin'),audio,()=>{if(audio.paused)toggle()},progress);\naudio.addEventListener('error',unavailable);\nif(audio.error)unavailable();\nfor(const event of ['play','pause','ended','loadedmetadata','timeupdate','seeked'])audio.addEventListener(event,status);\ndocument.querySelectorAll('.toggle').forEach(e=>e.addEventListener('click',toggle));\nseek.oninput=()=>{if(audio.readyState)audio.currentTime=Number(seek.value);progress()};\nget('flip').onclick=()=>{\n const back=get('deck').classList.toggle('reversed');\n get('flip').setAttribute('aria-pressed',String(back));\n get('hint').textContent=back?\"轻点“读信”即可放大查看。\":\"轻点封面查看背面。\";\n};\nget('read').onclick=()=>{page.showModal();page.scrollTop=0};\nget('close').onclick=()=>page.close();\npage.addEventListener('click',e=>{\n if(e.target!==page)return;\n const r=page.getBoundingClientRect();\n if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)page.close();\n});\nwindow.addEventListener('keydown',ev=>{\n if(ev.key==='Escape'&&!page.open&&parent!==window)parent.postMessage('recordletter:close','*');\n if(ev.code==='Space'&&!ev.target.closest('button,input')){ev.preventDefault();if(!ev.repeat)toggle()}\n});\nstatus();\n</script>\n</body>\n</html>\n"][uiLocales.indexOf(uiLang)];
+const paths = {
+  qr:'<path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zm7 0v2m-7 5h2m2-2h3v2M6.5 6.5h.1m10.9 0h.1m-11 11h.1"/>',
+  scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.2 8.2 21 21M8.2 15.8 21 3"/>',
+  type:'<path d="M4 8V4h16v4M12 5v15m-4 0h8"/>',
+  move:'<path d="M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3"/>',
+  menu:'<path d="M3 6h18M3 12h18M3 18h18"/>',
+  arrowLeft:'<path d="M20 12H4m7-7-7 7 7 7"/>',
+  exit:'<path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4M11 13 21 3m-8 0h8v8"/>',
+  device:'<path d="M8 21h8M12 18v3"/><rect x="2" y="3" width="20" height="15" rx="3"/><path d="m8 10.4 2.6 2.6L16 7.6"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/>',
+  heart:'<path d="M12 21C9 18.5 2 14 2 8a5.2 5.2 0 0 1 10-2 5.2 5.2 0 0 1 10 2c0 6-7 10.5-10 13Z"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>',
+  help:'<circle cx="12" cy="12" r="9.2"/><path d="M9.3 9a2.75 2.75 0 1 1 4.5 2.2C12.6 12 12 12.3 12 13.6M12 17h.01"/>',
+  library:'<path d="M3 5v15M7.5 4v16M12.5 5.5l4-1 4 14.5-4 1z"/>',
+  bookmark:'<path d="M5.5 5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v16L12 16.9 5.5 21z"/>',
+  share:'<path d="M12 15V3m-4.5 4.5L12 3l4.5 4.5M5 11H4a1 1 0 0 0-1 1v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a1 1 0 0 0-1-1h-1"/>',
+  undo:'<path d="M4 10h10.5a5.5 5.5 0 0 1 0 11H12M9 5l-5 5 5 5" transform="translate(0 -1)"/>',
+  redo:'<path d="M20 10H9.5a5.5 5.5 0 0 0 0 11H12m3-16 5 5-5 5" transform="translate(0 -1)"/>',
+  dice:'<g transform="rotate(-16 12 12)"><rect x="4" y="4" width="16" height="16" rx="3.5"/><path d="M8.2 8.2h.1m3.7 3.8h.1m3.7 3.8h.1" stroke-width="2.8"/></g>',
+  expand:'<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+  chevronDown:'<path d="m6 9 6 6 6-6"/>',
+  chevron:'<path d="m9 5 7 7-7 7"/>',
+  repeat:'<path d="M3 11V9a3 3 0 0 1 3-3h14m-3-3 3 3-3 3M21 13v2a3 3 0 0 1-3 3H4m3-3-3 3 3 3"/>',
+  prev:'<path fill="currentColor" stroke="none" d="M5.5 4.5A1.5 1.5 0 0 1 7 6v5l11.2-6.3Q21 3.3 21 6.2v11.6q0 2.9-2.8 1.5L7 13v5a1.5 1.5 0 0 1-3 0V6a1.5 1.5 0 0 1 1.5-1.5Z"/>',
+  next:'<path fill="currentColor" stroke="none" d="M18.5 4.5A1.5 1.5 0 0 0 17 6v5L5.8 4.7Q3 3.3 3 6.2v11.6q0 2.9 2.8 1.5L17 13v5a1.5 1.5 0 0 0 3 0V6a1.5 1.5 0 0 0-1.5-1.5Z"/>',
+  play:'<path fill="currentColor" stroke="none" d="M6 4.6Q6 1.8 8.6 3.3L21 10.7q2.2 1.3 0 2.6L8.6 20.7Q6 22.2 6 19.4Z"/>',
+  pause:'<path fill="currentColor" stroke="none" d="M6 4h2a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 8 20H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 4m10 0h2a1.5 1.5 0 0 1 1.5 1.5v13A1.5 1.5 0 0 1 18 20h-2a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 16 4"/>',
+  volume:'<path d="M11.5 4.5 6 9H3v6h3l5.5 4.5zm4 4a5 5 0 0 1 0 7M18.5 5a9.5 9.5 0 0 1 0 14"/>',
+  muted:'<path d="M11.5 4.5 6 9H3v6h3l5.5 4.5zM16 10l5 5m0-5-5 5"/>',
+  photo:'<rect x="3" y="3.5" width="18" height="17" rx="3"/><circle cx="9" cy="9" r="1.75"/><path d="m4 19 5-5 3 3 5-6 4 4"/>',
+  music:'<path d="M9 17.5V6l11-2.5v11.7M9 9.5 20 7"/><ellipse cx="5.85" cy="17.5" rx="3.15" ry="2.7"/><ellipse cx="16.85" cy="15.2" rx="3.15" ry="2.7"/>',
+  mail:'<rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3 6 8 6a1.6 1.6 0 0 0 2 0l8-6"/>',
+  sliders:'<path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/>',
+  imagePlus:'<path d="M20 11v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h7M19 2v6m-3-3h6M4 19l5-5 3 3 4-5 4 4"/><circle cx="8.5" cy="9.5" r="1.6"/>',
+  layers:'<path d="m2.5 7 9.5-5 9.5 5-9.5 5zM3 12l9 5 9-5M3 17l9 5 9-5"/>',
+  upload:'<path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 15V3m-5 5 5-5 5 5"/>',
+  download:'<path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3M12 3v12m-5-5 5 5 5-5"/>',
+  mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 1 0 14 0m-7 7v3m-3 0h6"/>',
+  sparkles:'<path d="M10 4q.7 8.5 8 9-7.3.5-8 9-.7-8.5-8-9 7.3-.5 8-9Zm9-3q.2 4 4 4-3.8 0-4 4-.2-4-4-4 3.8 0 4-4Z"/>',
+  eye:'<path d="M2 12Q6 5.5 12 5.5T22 12q-4 6.5-10 6.5T2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  x:'<path d="m6 6 12 12M6 18 18 6"/>',
+  check:'<path d="m5 12 4.5 4.5L19 7" stroke-width="2.5"/>',
+  cloud:'<path d="M7.5 18H6a4.5 4.5 0 0 1-.5-9 6.5 6.5 0 0 1 12.8-.5A5 5 0 0 1 18 18h-1M9 14l2.5 2.5L16 12"/>',
+  plus:'<path d="M12 4v16M4 12h16"/>',
+  delete:'<path d="M3 6h18M9 6V3h6v3M5 6l1 13q0 2 2 2h8q2 0 2-2l1-13M10 10v7m4-7v7"/>',
+  rotate:'<path d="M21 11a9 9 0 1 1-2-5l1 1m0-5v5h-5"/>',
+  film:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 3v18M17 3v18M3 9h4m10 0h4M3 15h4m10 0h4M7 12h10"/>',
+  flip:'<path d="m8 4-5 5 5 5M3 9h12a5 5 0 0 1 0 10h-4"/>',
+  stop:'<rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor" stroke="none"/>',
+  link:'<path d="m10 13 4-4M8 9l-3.5 3.5a5 5 0 0 0 7 7L15 16m1-1 3.5-3.5a5 5 0 0 0-7-7L9 8"/>',
+};
+function icon(name) {
+  return '<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(paths[name]||'')+'</svg>';
+}
+function drawIcons(root=document) {
+  root.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML=icon(el.dataset.icon) });
+}
+
+
+const $ = (id) => document.getElementById(id);
+const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+const two = n => String(n).padStart(2, '0');
+const clock = s => Math.floor((s||0) / 60) + ':' + two(Math.floor((s||0) % 60));
+const esc = txt => String(txt).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const filename = s => (s.trim().replace(/[\u0000-\u001f\\/:*?"<>|]+/g,'_').replace(/[. ]+$/,'') || uiString('나의 레코드')).slice(0,50);
+const localDay = (d = new Date()) => [d.getFullYear(),two(d.getMonth()+1),two(d.getDate())].join('-');
+const dateText = date => date?.replaceAll('-', '.') || '';
+const animates = () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const randomId = () => globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+function graphemes(str) {
+  if (typeof Intl.Segmenter !== 'function') return Array.from(str);
+  const segmenter = graphemes.segmenter ??= new Intl.Segmenter('ko', {granularity:'grapheme'});
+  return Array.from(segmenter.segment(str), x=>x.segment);
+}
+function canvasOf(width, height=width) {
+  const c = document.createElement('canvas');
+  c.width=width; c.height=height;
+  return c;
+}
+const themes = translatedCatalog(()=>[
+  {photo:'coast', name:uiString('한여름 바다'), title:'Summer Breeze', caption:uiString('그 여름, 우리가 좋아했던 바다'), font:'script', ink:'#fffaf0', disc:0, paper:0, song:'tide', track:'Blue Horizon', genre:'City Pop', accent:'#ee4a2d', bg:'#e4edf2'},
+  {photo:'blossom', name:uiString('분홍 코스모스'), title:'In Bloom', caption:uiString('네가 웃으면 꽃이 피어'), font:'serif', ink:'#3a211f', disc:2, paper:1, song:'petals', track:'Petal Dance', genre:'Bossa Nova', accent:'#d84255', bg:'#f4e4e5'},
+  {photo:'grove', name:uiString('초록 언덕'), title:'Sunday Drive', caption:uiString('우리, 길을 잃어도 좋아'), font:'bold', ink:'#ffec9c', disc:4, paper:3, song:'picnic', track:'Long Way Home', genre:'Acoustic Folk', accent:'#e8b62a', bg:'#e2e8d6'},
+  {photo:'window', name:uiString('오후의 창가'), title:'Coffee Break', caption:uiString('잠깐 쉬어 가도 돼'), font:'serif', ink:'#fffaf0', disc:1, paper:0, song:'window', track:'Table for Two', genre:'Café Jazz', accent:'#dd6a36', bg:'#ede0cd'},
+  {photo:'headlights', name:uiString('비 내린 서울'), title:'City Lights', caption:uiString('오늘 밤은 조금 더 천천히'), font:'note', ink:'#fffaf0', disc:5, paper:1, song:'headlights', track:'Seoul, 11:11', genre:'Dream Pop', accent:'#ce6595', bg:'#e8deef'},
+  {photo:'snow', name:uiString('겨울 오두막'), title:'First Snow', caption:uiString('첫눈이 오면 만나자'), font:'script', ink:'#3a211f', disc:3, paper:2, song:'snow', track:'Quiet December', genre:'Piano & Cello', accent:'#758faa', bg:'#e0e9ed'},
+]);
+const fonts = translatedCatalog(()=>[
+  ['script',uiString('브러시'),'Yellowtail'],['serif',uiString('세리프'),'Display'],['bold',uiString('볼드'),'Grotesk'],['note',uiString('손글씨'),'Caveat']
+]);
+const vinyls = translatedCatalog(()=>[
+  [uiString('클래식 블랙'),'#1e1e20','#f64d2e'],[uiString('체리 레드'),'#ca3027','#ffe7ac'],
+  [uiString('로즈 핑크'),'#ef9cb2','#ba314b'],[uiString('오션 블루'),'#4184cd','#ecf0c8'],
+  [uiString('세이지 그린'),'#6fa893','#ffe896'],[uiString('라일락'),'#a794d3','#55356d'],
+  [uiString('허니 앰버'),'#efa532','#932e22'],[uiString('크림 화이트'),'#f4eedb','#ef512b']
+]);
+const papers = translatedCatalog(()=>[
+  [uiString('버터크림'),'#faf1db','#393129','#c45339'],[uiString('벚꽃'),'#f9e0e1','#4c2b32','#b7364a'],
+  [uiString('파우더 블루'),'#e2eff7','#1f3a53','#225988'],[uiString('민트'),'#e2eee2','#233f38','#24634f'],
+  [uiString('미드나이트'),'#212c3f','#f3eddf','#ffb47b']
+]);
+const inks = translatedCatalog(()=>[[uiString('아이보리'),'#fffaf0'],[uiString('먹색'),'#3a211f'],[uiString('레몬'),'#ffec9c']]);
+const artwork = id => themes.find(t=>t.photo===id) || themes[0];
+const soundtrack = id => themes.find(t=>t.song===id) || themes[0];
+function sourceSong(s) {
+  if (s.song==='custom' && s.customSound) return s.customSound;
+  const t = soundtrack(s.song);
+  return {name:t.track, genre:t.genre, url:media.music[t.song], ...media.waves[t.song]};
+}
+function selectedCut(s){return s.segment?.song===s.song?s.segment:null}
+function currentSong(s){return selectedCut(s)?.audio||sourceSong(s)}
+async function audioBytes(url){
+  if(url.startsWith('data:'))return dataBytes(url).buffer;
+  if(!Object.values(media.music).includes(url))throw fail(uiString('음악 파일을 확인해 주세요.'));
+  const response=await fetch(url,{credentials:'omit',mode:'same-origin'});
+  if(!response.ok)throw fail(uiString('음악을 불러오지 못했어요. 연결을 확인해 주세요.'));
+  return response.arrayBuffer();
+}
+async function embedAudio(url){
+  if(url.startsWith('data:'))return url;
+  return readData(new Blob([await audioBytes(url)],{type:'audio/mpeg'}));
+}
+function currentPhoto(s) {return (s.photo==='custom' && s.customPhoto) || media.photos[s.photo] || media.photos.coast}
+const defaultCrop = () => ({zoom:1, x:0, y:0, turn:0, effect:'natural'});
+const defaultLettering = () => ({x:0,y:0,scale:1,tilt:0,shade:0});
+function defaults() {
+  const {photo,title,caption,font,ink,disc,paper,song} = themes[0];
+  return {
+    photo,title,caption,font,ink,disc,paper,song,
+    layout:'full', position:'top', lettering:defaultLettering(), date:localDay(), showDate:true, decor:true,
+    from:uiString('나'), to:uiString('여름을 좋아하는 너'),
+    message:uiString('기억나? 바다를 보러 가던 날,\n버스를 잘못 타서 한참을 걸었잖아.\n\n이상하게 그날 제일 선명하게 남은 건\n파도 소리보다 길을 잃고 웃던 우리야.\n\n이번 여름에도 같이 헤매자.'),
+    stamp:true, letterFont:'serif', crop:defaultCrop(), customPhoto:null, customSound:null, segment:null
+  };
+}
+function applyTheme(s, t, switchSong=true) {
+  const changes = {photo:t.photo, crop:defaultCrop(), lettering:defaultLettering(), disc:t.disc, paper:t.paper, ink:t.ink, font:t.font};
+  if (switchSong){changes.song=t.song;changes.segment=null}
+  if (themes.some(p=>p.title===s.title)) changes.title=t.title;
+  if (themes.some(p=>p.caption===s.caption)) changes.caption=t.caption;
+  return changes;
+}
+// Small immutable snapshots share large photo/audio strings instead of cloning them on each keystroke.
+function createHistory(initial, now=()=>Date.now()) {
+  const past=[], future=[];
+  let state=initial, prevKey='', stamp=0;
+  function move(from,to) {
+    if (!from.length) return false;
+    to.push(state);
+    state=from.pop();
+    prevKey='';
+    return true;
+  }
+  function trim() {
+    if (past.length>60) past.shift();
+    let byteCount=0;
+    const seen=new Set();
+    for (let i=past.length-1; i>=0; i--) {
+      for(const asset of [past[i].customPhoto, past[i].customSound,past[i].segment?.audio]){
+        if(asset && !seen.has(asset)){
+          byteCount+=(asset.url||asset).length; seen.add(asset);
+        }
+      }
+      if(byteCount>55*1024*1024 && i<past.length-1){past.splice(0,i+1);break}
+    }
+  }
+  return {
+    get state(){return state},
+    get canUndo(){return !!past.length},
+    get canRedo(){return !!future.length},
+    update(changes, group='') {
+      if (!Object.keys(changes).some(k=>state[k]!==changes[k])) return false;
+      const ts=now();
+      if (!group || group!==prevKey || ts-stamp>850) {
+        past.push(state); trim();
+      }
+      state={...state, ...changes};
+      future.length=0; stamp=ts; prevKey=group;
+      return true;
+    },
+    undo:()=>move(past, future), redo:()=>move(future, past),
+    reset(next){past.length=0; future.length=0; prevKey=''; state=next;}
+  };
+}
+const model=createHistory(defaults());
+const state=()=>model.state;
+let toastTimer;
+function toast(text, ms=2700) {
+  const node=$('toast');
+  clearTimeout(toastTimer);
+  node.hidden=false; node.textContent=text;
+  toastTimer=setTimeout(()=>{node.hidden=true},ms);
+}
+function onError(error) {
+  console.error(error);
+  const msg = error?.userMessage || uiString('처리하지 못했어요. 파일과 브라우저 설정을 확인해 주세요.');
+  if ($('dialog').open) {
+    const target=$('dialogBody'); let el=target.querySelector('.error');
+    if(!el){el=document.createElement('p');el.className='error';el.role='alert';target.prepend(el)}
+    el.textContent=msg; el.scrollIntoView({block:'nearest'});
+  } else toast(msg, 4300);
+}
+function fail(message) { const e=new Error(message); e.userMessage=message; return e; }
+function readData(file) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(fail(uiString('파일을 읽을 수 없어요. 다시 선택해 주세요.')));
+    reader.readAsDataURL(file);
+  });
+}
+function loadPhoto(url) {
+  return new Promise((resolve,reject)=>{
+    const img=new Image();
+    img.onload=()=>resolve(img);
+    img.onerror=()=>reject(fail(uiString('사진을 열지 못했어요. JPG 또는 PNG 사진을 골라 주세요.')));
+    img.src=url;
+  });
+}
+function blobCanvas(canvas, type='image/png', q=.95) {
+  return new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(fail(uiString('이미지를 만들 수 없어요.'))),type,q));
+}
+function download(blob, name) {
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(blob); link.download=name;
+  document.body.append(link); link.click(); link.remove();
+  setTimeout(()=>URL.revokeObjectURL(link.href),90000);
+}
+
+
+// All art is drawn in 1000-unit print coordinates, independent of screen DPI.
+function printContext(canvas) {
+  const g=canvas.getContext('2d');
+  g.setTransform(canvas.width/1000,0,0,canvas.height/1000,0,0);
+  g.clearRect(0,0,1000,1000);
+  g.textBaseline='alphabetic'; g.textAlign='left';
+  if ('letterSpacing' in g) g.letterSpacing='0px';
+  g.imageSmoothingEnabled=true;
+  g.imageSmoothingQuality='high';
+  return g;
+}
+function rng(seed=4123) {
+  return () => ((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+}
+function grain() {
+  if(grain.tile) return grain.tile;
+  const c=canvasOf(160),g=c.getContext('2d'),data=g.createImageData(160,160);
+  const rand=rng();
+  for(let i=0;i<data.data.length;i+=4){
+    const v=rand()*255;
+    data.data.set([v,v,v,255],i);
+  }
+  g.putImageData(data,0,0);
+  grain.tile=c;
+  return c;
+}
+function texture(g, opacity=.07, mode='overlay') {
+  g.save();
+  g.globalCompositeOperation=mode;
+  g.globalAlpha=opacity;
+  g.fillStyle=g.createPattern(grain(),'repeat');
+  g.fillRect(-500,-500,2000,2000);
+  g.restore();
+}
+function ring(g,x,y,r,color,weight=0) {
+  g.beginPath();g.arc(x,y,r,0,2*Math.PI);
+  if(weight){g.lineWidth=weight;g.strokeStyle=color;g.stroke()}
+  else {g.fillStyle=color;g.fill()}
+}
+function line(g,x,y,x2,y2,color,width=1) {
+  g.beginPath(); g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=color;g.lineWidth=width;g.stroke();
+}
+function edgeType(g,text,r,mid,spread,bottom=false) {
+  g.save();
+  g.rotate(mid-spread/2*(bottom?-1:1));
+  g.textAlign='center';g.textBaseline='middle';
+  for (const char of text) {
+    g.fillText(char,0,bottom?r:-r);
+    g.rotate(spread/(text.length-1)*(bottom?-1:1));
+  }
+  g.restore();
+}
+function angular(g,stops,angle=0) {
+  if(!g.createConicGradient) return 'transparent';
+  const grad=g.createConicGradient(angle,0,0);
+  for(const [step,col] of stops) grad.addColorStop(step,col);
+  return grad;
+}
+function drawVinyl(disc, shine, s) {
+  const g=printContext(disc), h=printContext(shine);
+  const [,body,label]=vinyls[s.disc], dark=s.disc===0;
+  const rand=rng(3415);
+  g.save(); g.translate(500,500);
+  ring(g,0,0,499.8,dark?'#0a0a0a':body);
+  ring(g,0,0,497.5,'#0006',2.5);
+  ring(g,0,0,495,'#fff5',1.3);
+  ring(g,0,0,492,body);
+  ring(g,0,0,490,'#0003',1);
+  ring(g,0,0,486,dark?'#101011':'#fff1');
+  ring(g,0,0,482,body);
+  ring(g,0,0,481,dark?'#0006':'#0001');
+  for (let r=478;r>206;r-=1.85+rand()*.85) {
+    const intensity=rand()*.17+.025;
+    ring(g,0,0,r,'rgba(255,255,255,'+intensity+')',.42+rand()*.46);
+    ring(g,0,0,r-.94,'rgba(0,0,0,'+(rand()*.39+.11)+')',.54+rand()*.86);
+  }
+  // Wider bands between tracks give the grooves their characteristic changes in density.
+  for(const r of [481,430,388,329,273,231,204,190,180]){
+    ring(g,0,0,r,'#08070766',3.3);ring(g,0,0,r-2,'#fff3',.94);
+    ring(g,0,0,r+2.25,'#0004',.72);
+  }
+  g.beginPath();g.arc(0,0,488,0,Math.PI*2);g.clip();
+  g.fillStyle=angular(g,[[0,'#0000'],[.15,'#0002'],[.23,'#ffffff07'],[.29,'#0000'],[.48,'#0002'],[.65,'#fff1'],[.81,'#0001'],[1,'#0000']]);
+  g.fillRect(-500,-500,1000,1000);
+  for(let a=0;a<135;a++){
+    const t=rand()*Math.PI*2,r=204+rand()*268;
+    ring(g,Math.sin(t)*r,Math.cos(t)*r,.17+rand()*1.5,'rgba(248,246,238,'+rand()*.23+')');
+  }
+  ring(g,0,0,186,dark?'#101011':body);
+  ring(g,0,0,177,'#0005',2);ring(g,0,0,175,'#fff2',1.1);
+  ring(g,0,0,170,label);ring(g,0,0,168,'#0002',1.4);
+  const lc=[1,3,4].includes(s.disc)?'#342317':'#fff1cf';
+  ring(g,0,0,156,lc,1);ring(g,0,0,129,lc,1.3);
+  g.save();g.fillStyle=lc;
+  g.font='700 14px Grotesk, sans-serif';
+  edgeType(g,'R E C O R D   L E T T E R',142,0,2.19);
+  edgeType(g,'3 3   1 / 3   R P M    •    S T E R E O',142,0,2.42,true);
+  g.textAlign='center';g.textBaseline='middle';
+  g.font='800 italic 43px Brand, Georgia, serif';g.fillText('RL',0,-78);
+  g.font='700 17px Grotesk,sans-serif';g.fillText('SIDE',-82,-6);g.fillText('A',-82,16);
+  g.font='700 17px Grotesk,sans-serif';g.fillText('VOL.',82,-6);g.fillText('01',82,16);
+  g.font='700 16px Grotesk,sans-serif';g.fillText('STEREO',0,84);
+  for(const x of [-85,85]){line(g,x-25,-27,x+25,-27,lc,1.6);line(g,x-25,36,x+25,36,lc,1.6)}
+  ring(g,-9,57,10,lc,2);ring(g,9,57,10,lc,2);
+  g.restore();
+  ring(g,0,0,41,'#ffffff40',2);ring(g,0,0,38,'#0001',2);
+  ring(g,0,0,12,'#420c0733');ring(g,0,0,10,'#23201f');ring(g,.3,1.2,8.2,'#eee9df');
+  texture(g,.1);
+  g.restore();
+  h.save(); h.translate(500,500);
+  h.beginPath();h.arc(0,0,499.4,0,Math.PI*2);h.arc(0,0,170,0,Math.PI*2,true);h.clip('evenodd');
+  const glare=[
+    [0,'#0001'],[.035,'#0001'],[.101,'#ffffff08'],[.128,'#ffffff24'],[.142,'#ffffff0e'],[.176,'#0001'],
+    [.19,'#ffffff05'],[.229,'#ffffff44'],[.252,'#ffffff17'],[.29,'#0002'],[.375,'#0003'],[.45,'#ffffff23'],
+    [.5,'#0001'],[.545,'#0003'],[.61,'#ffffff0a'],[.66,'#ffffff35'],[.695,'#ffffff08'],
+    [.725,'#ffffff06'],[.765,'#ffffff47'],[.789,'#ffffff25'],[.819,'#ffffff08'],[.855,'#0003'],[.923,'#0001'],[.968,'#ffffff1a'],[1,'#0001']
+  ];
+  h.fillStyle=angular(h,glare,-.69);
+  h.fillRect(-500,-500,1000,1000);
+  const edge=h.createRadialGradient(0,0,167,0,0,500);
+  edge.addColorStop(0,'#0004');edge.addColorStop(.16,'#0000');edge.addColorStop(.92,'#fff0');edge.addColorStop(1,'#0004');
+  h.fillStyle=edge;h.fillRect(-500,-500,1000,1000);
+  h.restore();
+}
+
+
+const filters=translatedCatalog(()=>[['natural',uiString('원본')],['warm',uiString('노을')],['cool',uiString('새벽')],['fade',uiString('필름')],['mono',uiString('흑백')]]);
+function cropGeometry(img, crop) {
+  const sideways=crop.turn%2===1;
+  const w=sideways?img.height:img.width, h=sideways?img.width:img.height;
+  const scale=1000/Math.min(w,h)*crop.zoom;
+  return {w:w*scale,h:h*scale,sw:img.width*scale,sh:img.height*scale};
+}
+function cropImage(canvas,img,crop) {
+  const g=printContext(canvas);
+  const {w,h,sw,sh}=cropGeometry(img,crop);
+  g.save();
+  g.fillStyle='#f9f5ec'; g.fillRect(0,0,1000,1000);
+  g.translate(500+crop.x*(w-1000)/2,500+crop.y*(h-1000)/2);
+  g.rotate(crop.turn*Math.PI/2);
+  g.drawImage(img,-sw/2,-sh/2,sw,sh);
+  g.restore();
+  if(crop.effect==='natural')return;
+  if(crop.effect==='mono') {
+    g.save();
+    g.globalCompositeOperation='saturation';
+    g.fillStyle='#808080';g.fillRect(0,0,1000,1000);
+    g.restore();
+    return;
+  }
+  const tones={warm:['#ffbc68','#bd5422'],cool:['#7cceff','#253c7a'],fade:['#ffe2a9','#413535']};
+  const [hi,lo]=tones[crop.effect];
+  g.save();g.globalCompositeOperation='soft-light';g.globalAlpha=.36;g.fillStyle=hi;g.fillRect(0,0,1000,1000);
+  g.globalCompositeOperation=crop.effect==='fade'?'screen':'multiply';
+  g.globalAlpha=crop.effect==='fade'?.65:.13;g.fillStyle=lo;g.fillRect(0,0,1000,1000);
+  g.restore();
+}
+function fillCrop(g,img,x,y,w,h) {
+  const scale=Math.max(w/img.width,h/img.height);
+  const sw=w/scale, sh=h/scale;
+  g.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,x,y,w,h);
+}
+function printFamily(family){
+  const fallbacks=uiLang==='zh-CN'?'PressSC, PressJP':'PressJP, PressSC';
+  return family.replace(/,\s*(serif|sans-serif|cursive)$/,(_,generic)=>', '+fallbacks+', '+generic);
+}
+function textFits(g,text,maxWidth,size,family,bold='500') {
+  family=printFamily(family);
+  g.font=bold+' '+size+'px '+family;
+  let width=g.measureText(text).width;
+  if(width>maxWidth){
+    size=size*maxWidth/width;
+    g.font=bold+' '+size+'px '+family;
+  }
+  return size;
+}
+function star(g,x,y,w,h,color) {
+  g.save();g.translate(x,y);g.scale(w,h);g.fillStyle=color;
+  g.beginPath();g.moveTo(0,-1);
+  for(let i=0;i<4;i++) {
+    g.quadraticCurveTo(.058,-.087,1,0);g.rotate(Math.PI/2);
+  }
+  g.closePath();g.fill();g.restore();
+}
+function coverHead(g,s,fg,offset=0) {
+  if(!s.decor)return;
+  g.save();g.translate(0,offset);g.fillStyle=fg;g.strokeStyle=fg;
+  g.textAlign='left';g.textBaseline='middle';g.lineWidth=2;
+  g.font='680 20px Grotesk, sans-serif';
+  if('letterSpacing'in g)g.letterSpacing='2px';
+  ring(g,61,60,14,fg,2.5);ring(g,79,60,14,fg,2.5);
+  g.fillText('STEREO',106,61);
+  g.textAlign='right';g.font='600 20px Grotesk, sans-serif';
+  g.fillText('SIDE A',952,60);
+  g.restore();
+}
+function titleLines(text) {
+  if(!text) return [];
+  const words=text.split(/\s+/);
+  const units=graphemes(text);
+  if(units.length<10)return [text];
+  const half=Math.ceil(units.length/2);
+  if(units.length>=13 && words.some(word=>graphemes(word).length>units.length*.78))
+    return [units.slice(0,half).join('').trimEnd(),units.slice(half).join('').trimStart()];
+  if(words.length<2)return [text];
+  let best=1,cost=Infinity;
+  for(let i=1;i<words.length;i++){
+    const score=Math.abs(words.slice(0,i).join(' ').length-text.length/2);
+    if(score<cost){best=i;cost=score}
+  }
+  return [words.slice(0,best).join(' '),words.slice(best).join(' ')];
+}
+function luminance(hex){
+  return [.2126,.7152,.0722].reduce((sum,weight,i)=>{
+    let n=parseInt(hex.slice(i*2+1,i*2+3),16)/255;
+    return sum+weight*(n<=.04045?n/12.92:Math.pow((n+.055)/1.055,2.4));
+  },0);
+}
+function titleY(position){return {top:285,middle:485,bottom:646}[position]}
+function paintTitle(g,s,ink,instant=false) {
+  const title=s.title.trim();
+  if(!title)return {x:500,y:titleY(s.position),scale:1};
+  const script=s.font==='script', small=instant, style=s.lettering||defaultLettering();
+  g.save();
+  const isHangul=/[가-힣ㄱ-ㅎㅏ-ㅣ\u3040-\u30ff\u3400-\u9fff]/.test(title);
+  const lines=small?[title]:titleLines(title);
+  const family={
+    script:'Yellowtail, Pen, SerifKR, serif',serif:'Display, SerifKR, serif',
+    bold:'Grotesk, Pretendard, sans-serif',note:'Caveat, Pen, SerifKR, cursive'
+  }[s.font];
+  const weight={script:'400',serif:'400',bold:'750',note:'600'}[s.font];
+  const angle=small?0:(script?-.112:s.font==='note'?-.058:0)+style.tilt*Math.PI/180;
+  const maxWidth=small?814:lines.length===2?755:839;
+  let size=small?96:(isHangul?160:script?207:s.font==='note'?215:165);
+  for(const l of lines) size=textFits(g,l,maxWidth,size,family,weight);
+  g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=ink;
+  g.shadowColor=small?'transparent':'#15140740';g.shadowOffsetY=2;g.shadowBlur=6;
+  const leading= isHangul?size*1.08:script?.796*size:.957*size;
+  let widest=0;
+  const spans=lines.map((ln,i)=>{
+    const x=script && lines.length===2?(i===0?-76:4):0;
+    const b=g.measureText(ln);
+    const y=(i-(lines.length-1)/2)*leading+(b.actualBoundingBoxAscent-b.actualBoundingBoxDescent)/2;
+    widest=Math.max(widest,b.width);
+    return {ln,x,y,x0:x-b.actualBoundingBoxLeft,x1:x+b.actualBoundingBoxRight,y0:y-b.actualBoundingBoxAscent,y1:y+b.actualBoundingBoxDescent};
+  });
+  // Include the brush underline and stars in the print-safe bounds.
+  const reach=clamp(widest/2+58,200,388);
+  const bounds=spans.slice();
+  if(!small && s.decor && script){
+    bounds.push({x0:-reach-17,x1:reach+38,y0:-leading*.43-44,y1:leading*.31+25});
+    const d=(lines.length-1)*leading/2+size*.5, w=285*Math.min(1,widest/520);
+    bounds.push({x0:-w,x1:w,y0:d-19,y1:d+36});
+  }
+  let x0=0,x1=0,y0=0,y1=0;
+  for(const b of bounds){
+    for(const xx of [b.x0,b.x1])for(const yy of [b.y0,b.y1]){
+      const u=xx*Math.cos(angle)-yy*Math.sin(angle),v=xx*Math.sin(angle)+yy*Math.cos(angle);
+      x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v);
+    }
+  }
+  const top=small?748:s.decor?84:34, bottom=small?884:s.caption||s.showDate?897:966;
+  const scale=Math.min(small?Math.min(style.scale,1.26):style.scale,928/(x1-x0||1),(bottom-top)/(y1-y0||1));
+  const x=clamp(500+(small?0:style.x),36-x0*scale,964-x1*scale);
+  const y=clamp(small?818:titleY(s.position)+style.y,top-y0*scale,bottom-y1*scale);
+  g.translate(x,y);g.rotate(angle);g.scale(scale,scale);
+  spans.forEach(({ln,x,y})=>g.fillText(ln,x,y));
+  g.shadowColor='transparent';
+  if(!small && s.decor && script){
+    const x=0, d=(lines.length-1)*leading/2+size*.50;
+    g.save();g.translate(x,d);g.scale(Math.min(1,widest/520),.85);
+    g.beginPath();
+    g.moveTo(-265,25);
+    g.bezierCurveTo(-176,-10,92,-31,259,-6);
+    g.bezierCurveTo(282,-2,290,8,267,7);
+    g.bezierCurveTo(98,-8,-65,-4,-249,36);
+    g.bezierCurveTo(-278,49,-287,31,-265,25);
+    g.fill();
+    g.beginPath();g.moveTo(-140,31);g.quadraticCurveTo(15,3,133,10);g.quadraticCurveTo(15,13,-140,38);g.fill();
+    g.restore();
+    star(g,reach,-leading*.43,22,32,ink);
+    star(g,reach+30,-leading*.43-31,8,13,ink);
+    star(g,-reach,leading*.31,17,25,ink);
+  }
+  g.restore();
+  return {x,y,scale};
+}
+function paintCover(canvas,crop,s) {
+  const g=printContext(canvas);
+  const instant=s.layout==='instant', framed=s.layout==='frame';
+  const [,,ink]=papers[s.paper];
+  const border=framed?32:instant?40:0;
+  g.save();g.fillStyle=papers[s.paper][1];g.fillRect(0,0,1000,1000);
+  if(instant){
+    fillCrop(g,crop,40,40,920,683);
+    coverHead(g,s,s.ink,25);
+  }else{
+    g.save();
+    g.translate(border,border);g.scale(1-border/500,1-border/500);
+    g.drawImage(crop,0,0,1000,1000);
+    if(s.caption||s.showDate||s.title) {
+      const shade=g.createLinearGradient(0,0,0,1000), dark=luminance(s.ink)<.24;
+      shade.addColorStop(0,dark?'#fff3':'#0001');
+      shade.addColorStop(.52,'#0000');
+      shade.addColorStop(.7,'#0000');
+      shade.addColorStop(1,dark?'#fff7':'#0007');
+      g.fillStyle=shade;g.fillRect(0,0,1000,1000);
+    }
+    if(s.lettering?.shade){
+      g.save();g.globalAlpha=s.lettering.shade;
+      g.fillStyle=luminance(s.ink)<.24?'#fffcf4':'#120f0c';g.fillRect(0,0,1000,1000);
+      g.restore();
+    }
+    coverHead(g,s,s.ink);
+  }
+  const fg=instant?ink:s.ink;
+  const placed=paintTitle(g,s,fg,instant);
+  g.fillStyle=fg;
+  g.textBaseline='middle';
+  if(s.showDate){
+    g.textAlign='right';g.font='600 23px Grotesk, sans-serif';
+    if('letterSpacing'in g)g.letterSpacing='1.3px';
+    g.fillText(dateText(s.date),948,934);
+  }
+  if(s.caption.trim()){
+    g.textAlign=s.showDate?'left':'center';
+    if('letterSpacing'in g)g.letterSpacing='1px';
+    textFits(g,s.caption,s.showDate?676:892,30,'Pretendard, sans-serif','600');
+    g.fillText(s.caption,s.showDate?52:500,934,s.showDate?678:894);
+  }
+  if (!instant)g.restore();
+  texture(g,.092);
+  g.restore();
+  return placed;
+}
+
+
+function wrap(g,text,width) {
+  const lines=[];
+  for(const para of text.split('\n')) {
+    let line='';
+    for (const glyph of graphemes(para)) {
+      if (line && g.measureText(line+glyph).width>width) {
+        const space=line.lastIndexOf(' ');
+        if(space>line.length*.64 && glyph!==' '){
+          lines.push(line.slice(0,space).trimEnd());
+          line=line.slice(space+1);
+        } else {
+          lines.push(line.trimEnd());
+          line='';
+        }
+      }
+      if (line || glyph!==' ') line+=glyph;
+    }
+    lines.push(line.trimEnd());
+  }
+  return lines;
+}
+function fitLetter(g,s) {
+  const hand=s.letterFont==='pen';
+  const family=printFamily(hand?'Pen, SerifKR, serif':s.letterFont==='serif'?'SerifKR,serif':'Pretendard,sans-serif');
+  const maxSize=hand?56:39, gap=hand?1.13:1.5;
+  const input=s.message.trim().replaceAll('\t','  ');
+  const condensed=input.replace(/\n{3,}/g,'\n\n');
+  for(const [pass,body] of [input,condensed,condensed.replace(/\n/g,' ')].entries()){
+    for (let size=maxSize;size>=14;size--) {
+      g.font='400 '+size+'px '+family;
+      const lines=wrap(g,body,835);
+      const height=Math.min(78,558/lines.length);
+      if (size*gap<=height && (size>=21 || pass===2))
+        return {lines,size,height,pass};
+    }
+  }
+  return {lines:[],size:14,height:16,pass:2};
+}
+function stampPhoto(g,img,accent) {
+  g.save();g.translate(840,142);g.rotate(.113);
+  g.shadowColor='#23140822';g.shadowBlur=7;g.shadowOffsetY=4;
+  g.fillStyle='#fffdf6';g.fillRect(-78,-93,156,186);
+  g.shadowColor='transparent';
+  for(let i=0;i<=10;i++)for (const y of [-93,93])ring(g,-75+15*i,y,5,'#fffdf6');
+  for(let i=0;i<=12;i++)for (const x of [-78,78])ring(g,x,-90+15*i,5,'#fffdf6');
+  g.drawImage(img,-67,-82,134,134);
+  g.fillStyle=accent;g.font='700 14px Grotesk,sans-serif';g.textBaseline='middle';g.textAlign='center';g.fillText('AIR MAIL    01',0,72);
+  g.restore();
+  g.save();g.translate(723,150);g.rotate(-.22);g.globalAlpha=.67;
+  ring(g,0,0,58,accent,2.6);ring(g,0,0,45,accent,1.7);
+  g.fillStyle=accent;g.font='700 11px Grotesk,sans-serif';
+  edgeType(g,'RECORD  LETTER',51,0,2.66);
+  edgeType(g,'POST',51,0,1,true);
+  g.font='800 italic 28px Brand,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('RL',0,0);
+  for(let i=-1;i<=1;i++){
+    g.strokeStyle=accent;g.lineWidth=2.6;g.beginPath();g.moveTo(57,i*12);
+    g.bezierCurveTo(113,i*12-18,141,i*12+27,190,i*12+1);g.stroke();
+  }
+  g.restore();
+}
+function paintLetter(canvas,crop,s) {
+  const g=printContext(canvas);
+  const [,bg,ink,accent]=papers[s.paper];
+  g.save();g.fillStyle=bg;g.fillRect(0,0,1000,1000);
+  texture(g,.044,'multiply');
+  if(s.stamp) stampPhoto(g,crop,accent);
+  else{
+    g.fillStyle=accent;g.font='600 21px Grotesk,sans-serif';g.textAlign='right';
+    g.fillText('SIDE B    /    33 RPM',925,94);
+  }
+  g.fillStyle=accent;g.font='400 67px Yellowtail,serif';g.textAlign='left';g.fillText('To.',73,171);
+  g.fillStyle=ink;
+  textFits(g,s.to,473,45,'SerifKR,serif','500');g.fillText(s.to,175,166);
+  const {lines,height,size,pass}=fitLetter(g,s);
+  g.textBaseline='middle';g.textAlign='left';g.fillStyle=ink;
+  const count=Math.floor(558/height+.01);
+  for(let i=0;i<count;i++){
+    const y=251+height*(i+1);
+    line(g,76,y,924,y,ink+'33',1.35);
+    if (i<lines.length) g.fillText(lines[i],82,y-height*.42,835);
+  }
+  g.textBaseline='alphabetic';g.fillStyle=accent;
+  g.font='400 52px Yellowtail,serif';
+  const sender=textFits(g,s.from,440,37,'SerifKR,serif');
+  const nameW=g.measureText(s.from).width;
+  g.textAlign='right';
+  g.font='400 54px Yellowtail,serif';
+  g.fillText('From.',904-nameW,908);
+  g.font='500 '+sender+'px '+printFamily('SerifKR,serif');g.fillStyle=ink;
+  g.fillText(s.from,923,905);
+  g.textAlign='left';g.fillStyle=accent;
+  g.font='600 23px Grotesk,sans-serif';
+  g.fillText(dateText(s.date),77,907);
+  g.restore();
+  return {pass, size, count, length:lines.length};
+}
+let activeImage=null, cachedCrop=null, drawnState=null, artRequest=0;
+let artReady=Promise.resolve();
+const allImages = new Map();
+function picture(s){
+  const src=currentPhoto(s);
+  if(s.photo==='custom')return loadPhoto(src);
+  if(!allImages.has(s.photo))allImages.set(s.photo,loadPhoto(src).catch(e=>{allImages.delete(s.photo);throw e}));
+  return allImages.get(s.photo);
+}
+function samePhoto(s,last){
+  return !!last && s.photo===last.photo && s.customPhoto===last.customPhoto;
+}
+function repaint(force=false) {
+  const s=state(), token=++artRequest, last=force?null:drawnState;
+  const changed=(...keys)=>!last || keys.some(k=>last[k]!==s[k]);
+  const paint=img=>{
+    if(token!==artRequest)return;
+    const redraw=!samePhoto(s,last)||changed('crop');
+    if(redraw) {
+      activeImage=img;
+      cachedCrop??=canvasOf(1400);
+      cropImage(cachedCrop,img,s.crop);
+    }
+    if(redraw||changed('title','caption','ink','font','layout','position','lettering','decor','showDate','date','paper'))
+      paintCover($('cover'),cachedCrop,s);
+    if(redraw||changed('message','to','from','stamp','letterFont','date','paper')) {
+      const summary=paintLetter($('letter'),cachedCrop,s);
+      const hint=$('longLetter');
+      hint.hidden=!summary.pass && summary.size>=25;
+      hint.textContent=summary.pass?uiString('인쇄할 때 줄바꿈을 줄여서 본문을 모두 담았어요. 원문은 음악 엽서에서 읽을 수 있어요.'):uiString('글이 길어 인쇄 글씨가 작아졌어요. 음악 엽서에서는 원문을 크게 읽을 수 있어요.');
+    }
+    if(changed('disc'))drawVinyl($('disc'),$('shine'),s);
+    drawnState=s;
+    miniature();
+  };
+  if (activeImage&&samePhoto(s,last)) {
+    paint(activeImage);artReady=Promise.resolve();
+  } else {
+    artReady=picture(s).then(paint);
+    artReady.catch(onError);
+  }
+  return artReady;
+}
+async function rendered(){
+  await ensurePrintFonts(state());
+  while(drawnState!==state()){
+    const current=artReady;
+    await current;
+    if(current===artReady&&drawnState!==state())await repaint(true);
+  }
+}
+
+
+// Used in the studio and in the self-contained recipient document.
+function discGesture(button,face,audio,play,refresh) {
+  let drag=null,ignoreUntil=0;
+  const tau=Math.PI*2;
+  const position=t=>Math.max(0,Math.min(audio.duration-.001,t));
+  const indicator=document.createElement('span');
+  indicator.style.cssText='position:absolute;z-index:2;top:50%;right:8%;transform:translateY(-50%);padding:6px 10px;color:#fff;background:#12110fed;border-radius:22px;font:600 13px/1.3 Arial,sans-serif;box-shadow:0 2px 8px #0002;pointer-events:none';
+  indicator.hidden=true;
+  button.append(indicator);
+  button.style.touchAction='none';
+  button.addEventListener('pointerdown',event=>{
+    if(!event.isPrimary||event.button!==0||!Number.isFinite(audio.duration)||audio.duration<=0)return;
+    const r=button.getBoundingClientRect();
+    const x=r.left+r.width/2,y=r.top+r.height/2;
+    const a=Math.atan2(event.clientY-y,event.clientX-x);
+    drag={x,y,a,id:event.pointerId,sx:event.clientX,sy:event.clientY,moved:false};
+    button.setPointerCapture(event.pointerId);
+  });
+  button.addEventListener('pointermove',event=>{
+    if(!drag||event.pointerId!==drag.id)return;
+    const {x,y,sx,sy}=drag;
+    if(!drag.moved){
+      if(Math.hypot(event.clientX-sx,event.clientY-sy)<7)return;
+      drag.moved=true;drag.resume=!audio.paused;drag.total=0;
+      drag.base=audio.currentTime;
+      button.style.transform=getComputedStyle(button).transform;
+      button.style.cursor='grabbing';
+      audio.pause();
+      drag.rot=face.getAnimations?.().find(a=>a.animationName==='spin'||a.animationName==='turn');
+      drag.frame=Number(drag.rot?.currentTime)||0;
+      indicator.hidden=false;
+    }
+    const angle=Math.atan2(event.clientY-y,event.clientX-x);
+    let delta=angle-drag.a;
+    if(delta>Math.PI)delta-=tau;
+    if(delta< -Math.PI)delta+=tau;
+    drag.a=angle;
+    const rate=Math.min(30,audio.duration)/tau;
+    const at=position(drag.base+(drag.total+delta)*rate);
+    drag.total=(at-drag.base)/rate;
+    audio.currentTime=at;
+    if(drag.rot)drag.rot.currentTime=((drag.frame+drag.total/tau*5600)%5600+5600)%5600;
+    indicator.textContent=Math.floor(at/60)+':'+String(Math.floor(at%60)).padStart(2,'0');
+    refresh();
+  });
+  function release(event){
+    if(!drag||event.pointerId!==drag.id)return;
+    const {moved,resume}=drag;drag=null;
+    if(!moved)return;
+    button.style.transform='';button.style.cursor='';
+    indicator.hidden=true;ignoreUntil=performance.now()+320;
+    if(resume&&!document.hidden)play();
+  }
+  for(const type of ['pointerup','pointercancel','lostpointercapture'])button.addEventListener(type,release);
+  button.addEventListener('click',event=>{
+    if(event.detail>0&&performance.now()<ignoreUntil){
+      event.preventDefault();event.stopImmediatePropagation();ignoreUntil=0;
+    }
+  },true);
+  button.addEventListener('keydown',event=>{
+    if(!['ArrowLeft','ArrowRight'].includes(event.key)||!Number.isFinite(audio.duration))return;
+    event.preventDefault();audio.currentTime=position(audio.currentTime+(event.key==='ArrowLeft'?-5:5));refresh();
+  });
+}
+
+
+const player=$('player');
+let loadedSong='', loadedCustom=null, loadedCut=null, songInfo=null, playFrame=0, lastPaint=0, playTicket=0;
+function drawWave(){
+  if(!songInfo)return;
+  const c=$('waveform'), g=c.getContext('2d'),time=player.currentTime||0, duration=trackDuration();
+  const rect=c.getBoundingClientRect(), dpr=Math.min(3,window.devicePixelRatio||1);
+  const w=Math.round(rect.width*dpr), h=Math.round(rect.height*dpr);
+  if(w<=0||h<=0)return;
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  g.clearRect(0,0,w,h);
+  const peaks=songInfo.peaks, count=Math.max(12,Math.floor(rect.width/4.25)), step=w/count, bw=step*.55;
+  for(let i=0;i<count;i++){
+    const index=Math.floor(i*peaks.length/count);
+    const amp=(peaks[index]||4)*.01;
+    const bh=Math.max(2*dpr,amp*(h-dpr*2));
+    const x=(i+.5)*step;
+    g.beginPath();
+    g.lineWidth=bw;g.lineCap='round';
+    g.strokeStyle=x/w<=time/duration?'#f44f2f':'#aaa8a0';
+    g.moveTo(x,h/2-Math.max(.1,(bh-bw)*.5));g.lineTo(x,h/2+Math.max(.1,(bh-bw)*.5));g.stroke();
+  }
+}
+function trackDuration(){
+  return Number.isFinite(player.duration)&&player.duration>0?player.duration:songInfo?.duration||1;
+}
+function syncTime(){
+  const now=player.currentTime||0,dur=trackDuration();
+  $('elapsed').textContent=clock(now);
+  $('duration').textContent=clock(Math.round(dur));
+  $('seek').max=String(dur);
+  $('seek').value=String(now);
+  $('seek').setAttribute('aria-valuetext',clock(now)+' / '+clock(dur));
+  drawWave();
+}
+function playerTick(stamp){
+  if(player.paused)return;
+  if(stamp-lastPaint>50){syncTime();lastPaint=stamp}
+  playFrame=requestAnimationFrame(playerTick);
+}
+function reflectPlayback(){
+  const live=!player.paused&&!player.ended;
+  $('deck').classList.toggle('playing',live);
+  const label=live?uiString('일시 정지'):uiString('재생');
+  $('play').innerHTML=icon(live?'pause':'play');
+  $('play').setAttribute('aria-label',label);$('play').title=label+' (Space)';
+  $('miniPlay').innerHTML=icon(live?'pause':'play');$('miniPlay').setAttribute('aria-label',label);
+  $('vinyl').setAttribute('aria-label',uiString('레코드 ')+label);
+  for(const row of $$('.track-row')){
+    const match=row.dataset.song===state().song;
+    row.classList.toggle('selected',match);
+    row.setAttribute('aria-pressed',String(match));
+    row.querySelector('i').innerHTML=icon(live&&match?'pause':'play');
+  }
+  cancelAnimationFrame(playFrame);
+  if(live)playFrame=requestAnimationFrame(playerTick);
+  syncTime();
+}
+function loadTrack(){
+  const s=state();
+  if(loadedSong===s.song && loadedCut===selectedCut(s) && (s.song!=='custom'||loadedCustom===s.customSound))return false;
+  playTicket++;
+  player.pause();
+  loadedSong=s.song;
+  loadedCustom=s.song==='custom'?s.customSound:null;
+  loadedCut=selectedCut(s);
+  songInfo=currentSong(s);
+  syncTrackDisplay();
+  player.src=songInfo.url;
+  reflectPlayback();
+  return true;
+}
+function syncTrackDisplay(){
+  $('trackName').querySelector('span').textContent=songInfo.name;
+  $('genre').textContent=translateKnown(songInfo.genre);
+  $('trimStatus').textContent=loadedCut?preciseTime(loadedCut.start)+' – '+preciseTime(loadedCut.end):uiString('전체 곡');
+  $('trimSong').textContent=songInfo.name;
+  $('trimStrip').classList.toggle('has-clip',!!loadedCut);
+  $('clearTrim').hidden=!loadedCut;
+}
+async function startPlay() {
+  const ticket=++playTicket;
+  const message=uiString('음악을 재생하지 못했어요. 이 파일을 Chrome이나 Edge에서 열어 보세요.');
+  const handle=setTimeout(()=>{
+    if(ticket===playTicket&&!player.paused&&player.readyState<2){
+      player.pause();toast(message,5200);
+    }
+  },5500);
+  try {
+    if(player.ended)player.currentTime=0;
+    await player.play();
+  } catch(e) {
+    if(e.name!=='AbortError'&&ticket===playTicket)toast(message,5200);
+  }finally{clearTimeout(handle)}
+}
+function togglePlay(){
+  if (player.paused) startPlay(); else player.pause();
+}
+function chooseSong(song,play=true) {
+  if(song===state().song){if(play)togglePlay();return}
+  change({song});
+  if(play)startPlay();
+}
+function navigateTrack(step){
+  const keys=themes.map(t=>t.song);
+  if(state().customSound)keys.push('custom');
+  const i=keys.indexOf(state().song);
+  chooseSong(keys[(i+step+keys.length)%keys.length],!player.paused);
+}
+function trackRow(key,name,genre,duration,img) {
+  const btn=document.createElement('button');
+  btn.className='track-row'; btn.dataset.song=key;
+  btn.innerHTML='<span class="track-image">'+(img?'<img alt="">':'')+'<i></i></span><span class="track-meta"><strong>'+esc(name)+'</strong><small>'+esc(genre)+'</small></span><time>'+clock(Math.round(duration))+'</time>';
+  if(img)btn.querySelector('img').src=img;
+  return btn;
+}
+function renderTracks() {
+  $('tracks').replaceChildren(...themes.map(t=>trackRow(t.song,t.track,t.genre,media.waves[t.song].duration,(media.thumbs||media.photos)[t.photo])));
+  renderCustom();
+}
+let playedCustom;
+function renderCustom(){
+  const sound=state().customSound, area=$('customTrack');
+  if(playedCustom===sound)return;
+  playedCustom=sound;
+  area.hidden=!sound;
+  area.replaceChildren(...(sound?[trackRow('custom',sound.name,translateKnown(sound.genre),sound.duration)]:[]));
+  reflectPlayback();
+}
+function volumeIcon(){
+  const isMuted=player.muted||player.volume===0;
+  $('mute').innerHTML=icon(isMuted?'muted':'volume');
+  $('mute').title=isMuted?uiString('음소거 해제'):uiString('음소거');
+  $('mute').setAttribute('aria-label',$('mute').title);
+  $('volume').value=String(player.volume);
+}
+function setMute(){
+  if(!player.volume)player.volume=.75;
+  player.muted=!player.muted;
+  volumeIcon();
+}
+function initAudio(){
+  player.volume=.75;
+  if(media.thumbs)player.preload='metadata';
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){
+      player.pause();
+      if($('micBtn')?.dataset.action==='stop')$('micBtn').click();
+      $('voicePreview')?.pause();
+    }
+  });
+  discGesture($('vinyl'),$('disc'),player,startPlay,syncTime);
+  for(const ev of ['play','pause','ended','loadedmetadata'])player.addEventListener(ev,reflectPlayback);
+  for(const ev of ['seeked','durationchange','timeupdate'])player.addEventListener(ev,syncTime);
+  $('seek').addEventListener('input',ev=>{
+    if(!player.readyState)return;
+    player.currentTime=Number(ev.target.value);syncTime();
+  });
+  $('volume').addEventListener('input',ev=>{
+    player.volume=Number(ev.target.value);player.muted=player.volume===0;volumeIcon();
+  });
+  player.addEventListener('volumechange',volumeIcon);
+  new ResizeObserver(drawWave).observe($('waveform'));
+  if(!window.OfflineAudioContext&&!window.webkitOfflineAudioContext){
+    for(const b of $$('#panel-music .duo button'))b.disabled=true;
+    $('trimStrip').hidden=true;
+    document.querySelector('#panel-music .duo + .note').textContent=uiString('이 브라우저에서는 내 음악과 녹음을 처리할 수 없어요. Chrome이나 Edge로 열어 주세요.');
+  }
+  renderTracks();loadTrack();
+}
+
+
+let db=null, recordId=null, draftTimer=0, revision=0, dirty=false, metadata=[], savingRecord=false;
+const noSave=()=>uiString('이 브라우저에서는 저장이 제한돼요. 닫기 전에 엽서를 내보내세요.');
+function storeRequest(store, method, ...args) {
+  return new Promise((resolve,reject)=>{
+    if(!db){reject(fail(noSave()));return}
+    const tx=db.transaction(store,['get','getAll','count'].includes(method)?'readonly':'readwrite');
+    const req=tx.objectStore(store)[method](...args);
+    tx.oncomplete=()=>resolve(req.result);
+    tx.onabort=()=>reject(fail(uiString('보관함에 저장하지 못했어요. 기기의 여유 공간을 확인하거나 엽서를 내보내세요.')));
+  });
+}
+function updateCount(){
+  $('recordCount').hidden=!metadata.length;
+  $('recordCount').textContent=metadata.length;
+}
+function saveStatus(message,ok=false){
+  const saving=message===uiString('저장 중…');
+  $('autosave').dataset.mode=ok?'saved':saving?'saving':'error';
+  $('autosave').innerHTML=icon(ok?'device':saving?'clock':'help')+'<span>'+esc(message)+'</span>';
+  $('autosave').title=message;
+}
+async function openStorage(){
+  try{
+    db=await new Promise((resolve,reject)=>{
+      const request=indexedDB.open('recordletter.studio.1',1);
+      request.onupgradeneeded=()=>{
+        for(const name of ['draft','covers','albums'])request.result.createObjectStore(name);
+      };
+      request.onsuccess=()=>resolve(request.result);
+      request.onerror=request.onblocked=reject;
+    });
+    db.onversionchange=()=>{db.close();db=null;saveStatus(uiString('자동 저장 꺼짐'))};
+    const [draft,items]=await Promise.all([storeRequest('draft','get','active'),storeRequest('covers','getAll')]);
+    metadata=items;updateCount();
+    document.addEventListener('visibilitychange',()=>{if(document.hidden&&draftTimer)flushDraft()});
+    window.addEventListener('pagehide',()=>{if(draftTimer)flushDraft()});
+    if(draft?.data){
+      recordId=items.some(m=>m.id===draft.id)?draft.id:null;
+      dirty=draft.dirty;
+      saveStatus(uiString('이 기기에 자동 저장됨'),true);
+      return {...defaults(),...draft.data};
+    }
+    saveStatus(uiString('이 기기에 자동 저장'),true);
+  }catch{
+    db=null;saveStatus(uiString('자동 저장 꺼짐'));
+  }
+  return null;
+}
+async function flushDraft(){
+  clearTimeout(draftTimer);draftTimer=0;
+  const capture=revision;
+  if(!db){saveStatus(uiString('자동 저장 꺼짐'));return}
+  try{
+    await storeRequest('draft','put',{data:state(),id:recordId,dirty},'active');
+    if(revision===capture)saveStatus(uiString('이 기기에 자동 저장됨'),true);
+  }catch{saveStatus(uiString('저장 실패 · 내보내기 권장'))}
+}
+function queueDraft(){
+  revision++;dirty=true;
+  clearTimeout(draftTimer);
+  if(!db)return;
+  saveStatus(uiString('저장 중…'));
+  draftTimer=setTimeout(flushDraft,360);
+}
+async function saveRecord(copy=false){
+  if(!db){toast(noSave(),4800);return}
+  if(savingRecord)return;
+  savingRecord=true;
+  try{
+    await rendered();
+    const data=state(),savedRevision=revision;
+    const id=copy||!recordId?randomId():recordId;
+    const thumb=canvasOf(320);
+    thumb.getContext('2d').drawImage($('cover'),0,0,320,320);
+    const item={id,title:data.title||uiString('제목 없는 레코드'),track:currentSong(data).name,thumb:thumb.toDataURL('image/jpeg',.85),updated:Date.now()};
+    await new Promise((resolve,reject)=>{
+      const tx=db.transaction(['covers','albums'],'readwrite');
+      tx.objectStore('covers').put(item,id);
+      tx.objectStore('albums').put(data,id);
+      tx.oncomplete=resolve;tx.onabort=()=>reject(fail(uiString('저장 공간이 부족하거나 쓰기가 차단됐어요. 내보내기로 파일을 보관해 주세요.')));
+    });
+    metadata=[item,...metadata.filter(m=>m.id!==id)];
+    updateCount();recordId=id;
+    if(revision===savedRevision)dirty=false;
+    await flushDraft();
+    toast(copy?uiString('새 레코드로 복사했어요.'):uiString('내 레코드에 저장했어요.'));
+  }finally{savingRecord=false}
+}
+async function loadRecord(id){
+  const data=id?await storeRequest('albums','get',id):defaults();
+  if(!data)throw fail(uiString('이 레코드를 찾지 못했어요.'));
+  player.pause();player.currentTime=0;
+  recordId=id;model.reset({...defaults(),...data});revision++;dirty=false;
+  closeDialog();switchTab('cover');refresh();await flushDraft();
+  window.scrollTo({top:0,behavior:'instant'});
+}
+function askLoad(id) {
+  if(!dirty)return loadRecord(id);
+  showDialog(uiString('지금 작업을 남겨 둘까요?'), uiString('<p class="copy">다른 레코드를 열면 자동 저장된 작업이 바뀌어요. 지금 작업을 보관함에 먼저 저장할 수 있어요.</p><div class="button-row"><button class="light" data-action="skip">저장 없이 열기</button><button class="primary" data-action="save">저장하고 열기</button></div>'),
+    'compact',async action=>{if(action==='save')await saveRecord();await loadRecord(id)});
+}
+async function deleteRecord(id) {
+  const item=metadata.find(m=>m.id===id);
+  if(!item)return;
+  showDialog(uiString('이 레코드를 삭제할까요?'),uiString('<p class="copy">보관함에서 ‘')+esc(item.title)+uiString('’을 삭제해요. 삭제한 항목은 복구할 수 없어요.')+(recordId===id?uiString(' 편집 중인 내용은 임시 작업으로 남아요.'):'')+uiString('</p><div class="button-row"><button class="light" data-action="cancel">취소</button><button class="danger" data-action="remove">삭제</button></div>'),'compact',async action=>{
+    if(action==='remove'){
+      const tx=db.transaction(['covers','albums'],'readwrite');
+      await new Promise((resolve,reject)=>{
+        tx.objectStore('covers').delete(id);tx.objectStore('albums').delete(id);
+        tx.oncomplete=resolve;tx.onabort=()=>reject(fail(uiString('삭제할 수 없어요.')));
+      });
+      if(recordId===id){recordId=null;dirty=true;await flushDraft()}
+    }
+    await openShelf();
+  });
+}
+async function openShelf(){
+  if(!db){showDialog(uiString('내 레코드'),'<p class="copy">'+noSave()+uiString('</p><button class="primary wide" data-do="export">내보내기</button>')+projectTools(),'compact');return}
+  metadata=(await storeRequest('covers','getAll')).sort((a,b)=>b.updated-a.updated);
+  updateCount();
+  let html='<div class="duo shelf-tools"><button class="dark" data-action="new">'+icon('plus')+uiString('새로 만들기</button><button class="light" data-action="copy">')+icon('bookmark')+uiString('현재 작업 복사</button></div>');
+  html+=uiString('<p class="note">같은 기기의 이 브라우저에서 볼 수 있어요. 중요한 엽서는 파일로도 내보내세요.</p>');
+  html+=projectTools()+'<div class="shelf">';
+  if(!metadata.length)html+='<div class="empty">'+icon('library')+uiString('<h3>첫 레코드를 꽂아 보세요</h3><p class="note">사진과 편지를 꾸민 뒤 저장하면 여기에 모여요.</p><button class="light" data-action="first">현재 작업 저장</button></div>');
+  for(const [i,m] of metadata.entries()) {
+    html+='<div class="shelf-item"><button class="open-record" data-index="'+i+'" data-action="open"><img alt=""><strong>'+esc(m.title)+'</strong><small>'+esc(m.track)+'</small><small>'+(m.id===recordId?uiString('편집 중 · '):'')+dateText(localDay(new Date(m.updated)))+'</small></button><button data-index="'+i+'" class="trash" data-action="delete" aria-label="'+esc(m.title)+uiString(' 삭제">')+icon('delete')+'</button></div>';
+  }
+  html+='</div>';
+  showDialog(uiString('내 레코드'),html,'shelf-view',async (action,b)=>{
+    const id=metadata[Number(b.dataset.index)]?.id;
+    if(action==='new')await askLoad(null);
+    if(action==='open')await askLoad(id);
+    if(action==='delete')await deleteRecord(id);
+    if(action==='first'||action==='copy'){await saveRecord(action==='copy');closeDialog()}
+  });
+  $$('.shelf-item img',modalBody).forEach((img,i)=>img.src=metadata[i].thumb);
+}
+
+
+// Backups are data only. Exports never contain a previous, unselected personal photo or song.
+function projectData(s) {
+  const data={...s};
+  // Keep the original media in the local edit session. A portable copy of a
+  // personal sound contains only the chosen interval, even after re-import.
+  const part=selectedCut(s);
+  data.segment=null;
+  if(part){
+    const {song,start,end,fade}=part;
+    if(song==='custom')data.customSound=part.audio;
+    else data.segment={song,start,end,fade};
+  }
+  if(data.photo!=='custom')data.customPhoto=null;
+  if(data.song!=='custom')data.customSound=null;
+  if(data.customSound){
+    const {name,genre,url}=data.customSound;
+    data.customSound={name,genre,url};
+  }
+  return {format:'record-letter',version:1,savedAt:new Date().toISOString(),data};
+}
+function saveProject(){
+  const s=state();
+  const file=new Blob([JSON.stringify(projectData(s))],{type:'application/json'});
+  download(file,filename(s.title)+'.recordletter.json');
+}
+function dataBytes(url){
+  const data=atob(url.slice(url.indexOf(',')+1));
+  const raw=new Uint8Array(data.length);
+  for(let i=0;i<data.length;i++)raw[i]=data.charCodeAt(i);
+  return raw;
+}
+function parseProject(input) {
+  const invalid=()=>{throw fail(uiString('작업 파일의 형식이 올바르지 않아요. 레코드레터에서 저장한 JSON 파일을 열어 주세요.'))};
+  if(input?.format!=='record-letter'||input?.version!==1||!input?.data)invalid();
+  const p=input.data, s=defaults();
+  const choices={
+    photo:[...themes.map(t=>t.photo),'custom'],song:[...themes.map(t=>t.song),'custom'],
+    font:fonts.map(t=>t[0]),disc:vinyls.map((_,i)=>i),paper:papers.map((_,i)=>i),
+    layout:['full','instant','frame'],position:['top','middle','bottom'],letterFont:['pen','sans','serif'],
+    stamp:[true,false],decor:[true,false],showDate:[true,false]
+  };
+  for(const [key,valid] of Object.entries(choices)){
+    if(!valid.includes(p[key]))invalid();
+    s[key]=p[key];
+  }
+  if(typeof p.ink!=='string'||!/^#[0-9a-fA-F]{6}$/.test(p.ink))invalid();
+  s.ink=p.ink.toLowerCase();
+  if(p.lettering!==undefined){
+    for(const [key,min,max] of [['x',-500,500],['y',-800,800],['scale',.45,1.6],['tilt',-25,25],['shade',0,.85]]){
+      const value=p.lettering?.[key];
+      if(!Number.isFinite(value)||value<min||value>max)invalid();
+      s.lettering[key]=value;
+    }
+  }
+  for(const [key,n] of Object.entries({to:20,from:20,message:360,title:36,caption:48})){
+    if(typeof p[key]!=='string'||p[key].length>n)invalid();
+    s[key]=p[key];
+  }
+  if(typeof p.date!=='string'||!/^[1-9]\d{3}-\d\d-\d\d$/.test(p.date))invalid();
+  const d=new Date(p.date+'T12:00:00');
+  if(localDay(d)!==p.date)invalid();
+  s.date=p.date;
+  const crop=p.crop||{};
+  for(const [key,a,b] of [['zoom',1,4],['x',-1,1],['y',-1,1]]){
+    if(!Number.isFinite(crop[key])||crop[key]<a||crop[key]>b)invalid();
+    s.crop[key]=crop[key];
+  }
+  if(![0,1,2,3].includes(crop.turn)||!filters.some(t=>t[0]===crop.effect))invalid();
+  s.crop.turn=crop.turn;s.crop.effect=crop.effect;
+  if(s.photo==='custom'){
+    if(typeof p.customPhoto!=='string'||p.customPhoto.length>16e6||
+        !/^data:image\/jpeg;base64,\/9j\/[a-zA-Z0-9+/]+={0,2}$/.test(p.customPhoto))invalid();
+    s.customPhoto=p.customPhoto;
+  }
+  if(s.song==='custom'){
+    const {name,url,genre}=p.customSound||{};
+    if(typeof name!=='string'||name.length>512||graphemes(name).length>70||
+       typeof url!=='string'||url.length>26e6||!/^data:audio\/[a-zA-Z0-9.+-]+;base64,[a-zA-Z0-9+/]+={0,2}$/.test(url))invalid();
+    s.customSound={name,url,genre:translateKnown(genre)===uiString('음성 편지')?uiString('음성 편지'):uiString('내 음악')};
+  }
+  if(p.segment!=null){
+    const {song,start,end,fade}=p.segment;
+    if(s.song==='custom'||song!==s.song||![start,end,fade].every(Number.isFinite)||
+       start<0||end-start<.45||end-start>90.001||end>media.waves[s.song].duration+.25||fade<0||fade>3)invalid();
+    s.segment={song,start,end,fade};
+  }
+  return s;
+}
+async function prepareSegment(s){
+  if(s.segment){
+    const track=sourceSong(s), decoded=await readTrack(track);
+    s.segment.audio=await makeCut(track,decoded,s.segment);
+  }
+  return s;
+}
+async function openProject(file) {
+  if(file.size>44*1024*1024)throw fail(uiString('44MB 이하의 작업 파일을 열어 주세요.'));
+  let s;
+  try{
+    s=parseProject(JSON.parse(await file.text()));
+    await prepareSegment(s);
+    if(s.customPhoto){
+      const img=await loadPhoto(s.customPhoto);
+      if(img.width*img.height>5.1e6||Math.max(img.width,img.height)>3000)throw fail(uiString('백업 사진의 크기를 확인해 주세요.'));
+    }
+    if(s.customSound){
+      const track=await decodeAudio(dataBytes(s.customSound.url).buffer);
+      if(!track.duration||track.duration>600.1)throw fail(uiString('작업 파일에 들어 있는 음악의 길이를 확인해 주세요.'));
+      s.customSound={...s.customSound,duration:track.duration,peaks:samplePeaks(track)};
+    }
+  }catch(error){throw error.userMessage?error:fail(uiString('작업 파일을 읽을 수 없어요. 레코드레터 작업 파일인지 확인해 주세요.'))}
+  const enter=()=>{
+    player.pause();player.currentTime=0;
+    closeDialog();recordId=null;model.reset(s);switchTab('cover');edited();
+    window.scrollTo({top:0,behavior:'instant'});
+    toast(uiString('작업 파일을 열었어요. 저장하면 새 레코드가 됩니다.'));
+  };
+  if(dirty){
+    const save=db?uiString('<button class="primary" data-action="store">저장하고 열기</button>'):'';
+    showDialog(uiString('작업 파일을 열까요?'), '<p class="copy">‘'+esc(s.title||uiString('제목 없는 레코드'))+uiString('’을 열면 현재 임시 작업이 바뀌어요. 보관함에 저장한 레코드는 그대로 남습니다.</p><div class="button-row"><button class="light" data-action="skip">저장 없이 열기</button>')+save+'</div>', 'compact', async action=>{
+      if(action==='store')await saveRecord();
+      enter();
+    });
+  }else enter();
+}
+function projectTools(){
+  return '<details class="project-tools"><summary>'+icon('layers')+uiString('작업 파일로 보관하거나 옮기기<span class="end">')+icon('chevronDown')+'</span></summary>'+
+    uiString('<p class="note">지금 편집 중인 레코드 한 장을 JSON으로 저장해요. 선택한 사진 원본 영역과 음성, 편지가 들어 있으니 개인적으로 보관하세요.</p>')+
+    '<div class="duo"><button class="light" data-do="project-save">'+icon('download')+uiString('작업 파일 저장</button><button class="light" data-do="project-open">')+icon('upload')+uiString('작업 파일 열기</button></div></details>');
+}
+
+
+function initFiles(){
+  const picking=(id,fn)=>$(id).addEventListener('change',async event=>{
+    const field=event.target,file=field.files?.[0];
+    field.value='';
+    if(!file)return;
+    try{await fn(file)}catch(e){onError(e)}
+  });
+  picking('uploadPhoto',file=>uploadPhoto(file));
+  picking('uploadMusic',file=>uploadAudio(file));
+  picking('projectFile',file=>openProject(file));
+  let drag=0;
+  window.addEventListener('dragenter',e=>{
+    if(!e.dataTransfer?.types.includes('Files')||modal.open)return;
+    drag++;$('drop').hidden=false;
+  });
+  window.addEventListener('dragleave',()=>{drag=Math.max(0,drag-1);if(!drag)$('drop').hidden=true});
+  window.addEventListener('dragover',e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault()});
+  window.addEventListener('drop',e=>{
+    e.preventDefault();drag=0;$('drop').hidden=true;
+    const f=e.dataTransfer?.files[0];
+    if(!f||modal.open)return;
+    if(f.type.startsWith('image/')) uploadPhoto(f).catch(onError);
+    else if(f.type.startsWith('audio/'))uploadAudio(f).catch(onError);
+    else toast(uiString('이미지 또는 오디오 파일을 놓아 주세요.'));
+  });
+  document.addEventListener('paste',e=>{
+    if(modal.open||e.target.matches('input,textarea'))return;
+    const f=Array.from(e.clipboardData?.files||[]).find(f=>f.type.startsWith('image/'));
+    if(f){e.preventDefault();uploadPhoto(f).catch(onError)}
+  });
+}
+
+
+let photoTicket=0;
+async function uploadPhoto(file) {
+  if(file.size>30*1024*1024)throw fail(uiString('30MB 이하의 사진을 골라 주세요.'));
+  if(!/^image\/(png|jpeg|webp|gif|avif|bmp)$/i.test(file.type))throw fail(uiString('JPG, PNG, WebP, GIF, AVIF, BMP 사진을 사용할 수 있어요.'));
+  const ticket=++photoTicket;
+  const url=URL.createObjectURL(file);
+  try{
+    const src=await loadPhoto(url);
+    if(src.width*src.height>72e6)throw fail(uiString('사진 해상도가 너무 커요. 7,200만 화소 이하의 사진을 골라 주세요.'));
+    const ratio=Math.min(1,3000/Math.max(src.width,src.height),Math.sqrt(5e6/(src.width*src.height)));
+    const c=canvasOf(Math.max(1,Math.round(ratio*src.width)),Math.max(1,Math.round(ratio*src.height)));
+    const g=c.getContext('2d');g.imageSmoothingQuality='high';
+    g.fillStyle='#faf6ec';g.fillRect(0,0,c.width,c.height);
+    g.drawImage(src,0,0,c.width,c.height);
+    // Store only pixels, removing EXIF location and source filenames.
+    const picked=await readData(await blobCanvas(c,'image/jpeg',.94));
+    if(ticket!==photoTicket||modal.open)return;
+    await adjust(picked);
+  }finally{URL.revokeObjectURL(url)}
+}
+async function adjust(picked=null){
+  const s=state(), img=picked?await loadPhoto(picked):await picture(s);
+  let crop=picked?defaultCrop():{...s.crop};
+  const names=filters.map(([id,name])=>'<button data-action="effect" data-filter="'+id+'">'+name+'</button>').join('');
+  const body=uiString('<div class="adjust-body"><div class="seg adjust-mode"><button data-action="photoView" aria-pressed="false">사진만</button><button data-action="coverView" aria-pressed="true">커버로 보기</button></div><div class="image-port"><canvas width="720" height="720" id="adjustCanvas" tabindex="0" role="application" aria-label="사진 위치를 방향키나 드래그로 조절하세요"></canvas><div class="thirds"></div></div>')+
+    uiString('<p class="note center">사진을 드래그해 보이는 위치를 맞추세요.</p>')+
+    uiString('<div class="zoom-line"><button class="plain circle" data-action="turn" aria-label="오른쪽으로 90도 회전" title="오른쪽으로 90도 회전">')+icon('rotate')+uiString('</button><input type="range" id="zoom" min="1" max="4" step=".01" aria-label="사진 확대"><output id="zoomText"></output></div>')+
+    '<div class="seg filter-row">'+names+uiString('</div><div class="button-row"><button class="light" data-action="reset">초기화</button><button class="primary" data-action="apply">사진 적용</button></div></div>');
+  showDialog(uiString('사진 조정'),body,'adjust',action);
+  const viewport=$('adjustCanvas'),zoom=$('zoom'), points=new Map();
+  const cropView=canvasOf(720);
+  let anchor=null, frame=0, withTitle=true;
+  function draw(){
+    const dims=cropGeometry(img,crop);
+    if(dims.w<1000.01)crop.x=0;
+    if(dims.h<1000.01)crop.y=0;
+    zoom.value=String(crop.zoom);$('zoomText').value=Math.round(crop.zoom*100)+'%';
+    $$('[data-filter]',modalBody).forEach(b=>b.setAttribute('aria-pressed',String(crop.effect===b.dataset.filter)));
+    cancelAnimationFrame(frame);
+    frame=requestAnimationFrame(()=>{
+      if(withTitle){
+        cropImage(cropView,img,crop);
+        paintCover(viewport,cropView,s);
+      }else cropImage(viewport,img,crop);
+    });
+  }
+  function action(key,el){
+    if(key==='photoView'||key==='coverView'){
+      withTitle=key==='coverView';
+      $$('.adjust-mode button',modalBody).forEach(b=>b.setAttribute('aria-pressed',String(b===el)));
+    }
+    if(key==='reset')crop=defaultCrop();
+    if(key==='turn'){crop.turn=(crop.turn+1)%4;[crop.x,crop.y]=[-crop.y,crop.x]}
+    if(key==='effect')crop.effect=el.dataset.filter;
+    if(key==='apply'){
+      if(picked)change({photo:'custom',customPhoto:picked,crop});
+      else change({crop});
+      closeDialog();switchTab('cover');
+      if(picked)window.scrollTo({top:0,behavior:animates()?'smooth':'instant'});
+      return;
+    }
+    draw();
+  }
+  function measure(){
+    const [a,b]=points.values();
+    if(!a)return null;
+    return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}:{...a,d:0};
+  }
+  function pan(dx,dy){
+    const dims=cropGeometry(img,crop);
+    crop.x=clamp(crop.x+2*dx/Math.max(1,dims.w-1000),-1,1);
+    crop.y=clamp(crop.y+2*dy/Math.max(1,dims.h-1000),-1,1);
+    draw();
+  }
+  viewport.onpointerdown=e=>{
+    viewport.setPointerCapture(e.pointerId);
+    points.set(e.pointerId,{x:e.clientX,y:e.clientY});anchor=measure();
+    viewport.parentNode.classList.add('dragging');
+  };
+  viewport.onpointermove=e=>{
+    if(!points.has(e.pointerId)||!anchor)return;
+    points.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    const inset=!withTitle?1:s.layout==='instant'?.92:s.layout==='frame'?.936:1;
+    const point=measure(), k=1000/(inset*viewport.getBoundingClientRect().width);
+    if(point.d&&anchor.d)crop.zoom=clamp(crop.zoom*point.d/anchor.d,1,4);
+    pan((point.x-anchor.x)*k,(point.y-anchor.y)*k);anchor=point;
+  };
+  viewport.onlostpointercapture=viewport.onpointerup=viewport.onpointercancel=e=>{
+    points.delete(e.pointerId);anchor=measure();
+    if(!anchor)viewport.parentNode.classList.remove('dragging');
+  };
+  viewport.onkeydown=e=>{
+    const key={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];
+    if(key){e.preventDefault();pan(key[0]*20,key[1]*20)}
+  };
+  viewport.onwheel=e=>{e.preventDefault();crop.zoom=clamp(crop.zoom*Math.exp(-e.deltaY*.0015),1,4);draw()};
+  zoom.oninput=()=>{crop.zoom=Number(zoom.value);draw()};
+  draw();
+}
+
+
+// Changes in the title lab form a single history entry, even after a long drag.
+async function designTitle(){
+  await rendered();
+  const current=state();
+  const working={...current,lettering:{...defaultLettering(),...current.lettering}};
+  let t=working.lettering,anchor=null,placed,raf=0;
+  const crop=cachedCrop;
+  const layoutOptions=[['full',uiString('가득 채움')],['frame',uiString('테두리')],['instant',uiString('즉석사진')]].map(([id,name])=>
+    '<button data-action="layout" data-layout="'+id+'">'+name+'</button>').join('');
+  const range=(id,name,min,max,step)=>'<label class="point-range"><span>'+name+'</span><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'"><output for="'+id+'" id="'+id+'Value"></output></label>';
+  const body=uiString('<div class="type-layout"><section class="type-preview"><div class="image-port"><canvas id="typeCanvas" width="828" height="828" tabindex="0" role="application" aria-label="제목 위치를 방향키나 드래그로 조절하세요"></canvas><div class="thirds"></div></div>')+
+    '<p id="typeHint" class="note center"></p></section><section class="type-tools">'+
+    uiString('<label class="type-entry"><span class="label-row">앨범 제목</span><input type="text" maxlength="36" id="typeTitle" autocomplete="off" placeholder="기억하고 싶은 순간"></label>')+
+    uiString('<div class="seg" aria-label="커버 레이아웃">')+layoutOptions+'</div>'+
+    '<div class="point-ranges">'+range('typeSize',uiString('크기'),45,160,1)+range('typeTilt',uiString('기울기'),-25,25,1)+range('typeShade',uiString('배경 농도'),0,85,1)+'</div>'+
+    uiString('<div class="ink-adjust"><label>글자 색<input type="color" id="typeColor" aria-label="커버 글자 색"></label>')+
+    '<button class="textbtn" data-action="contrast">'+icon('sparkles')+uiString('어울리는 색 찾기</button></div>')+
+    uiString('<label class="toggle">스테레오 마크와 장식<input type="checkbox" id="typeDecor" role="switch"></label></section></div>')+
+    uiString('<div class="button-row"><button class="light" data-action="reset">초기화</button><button class="primary" data-action="apply">제목 적용</button></div>');
+  showDialog(uiString('제목 꾸미기'),body,'title-lab',action,()=>cancelAnimationFrame(raf));
+  const canvas=$('typeCanvas'),frame=canvas.parentNode, field=$('typeTitle');
+  field.value=working.title;
+  function draw(){
+    cancelAnimationFrame(raf);
+    placed=paintCover(canvas,crop,working);
+    if(working.layout!=='instant'&&working.title.trim()){
+      t.x=placed.x-500;t.y=placed.y-titleY(working.position);
+    }
+    const actual=Math.round(placed.scale*100);
+    $('typeSizeValue').value=actual+'%';
+    $('typeSize').setAttribute('aria-valuetext',actual+'%');
+  }
+  function update(){
+    const fixed=working.layout==='instant';
+    frame.classList.toggle('fixed-title',fixed);
+    canvas.tabIndex=fixed?-1:0;
+    $('typeHint').innerHTML=fixed?uiString('즉석사진은 제목을 아래 여백에 맞춰요.'):icon('move')+uiString('드래그하거나 방향키로 제목을 옮기세요.');
+    $$('[data-layout]',modalBody).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.layout===working.layout)));
+    $('typeSize').value=Math.round(t.scale*100);
+    $('typeTilt').value=t.tilt;$('typeTiltValue').value=t.tilt+'°';
+    $('typeShade').value=Math.round(t.shade*100);$('typeShadeValue').value=Math.round(t.shade*100)+'%';
+    $('typeColor').value=working.ink;
+    $('typeDecor').checked=working.decor;
+    for(const el of [$('typeTilt').parentNode,$('typeShade').parentNode,$('typeColor').parentNode.parentNode])el.hidden=fixed;
+    draw();
+  }
+  function move(x,y){
+    const snapping=!anchor||anchor.precise?0:11;
+    t.x=clamp(Math.abs(x-500)<snapping?0:x-500,-500,500);
+    t.y=clamp((Math.abs(y-500)<snapping?500:y)-titleY(working.position),-800,800);
+    cancelAnimationFrame(raf);raf=requestAnimationFrame(draw);
+  }
+  function matchInk(){
+    const c=canvasOf(48),ctx=c.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(crop,0,0,48,48);
+    const x=clamp(Math.floor(placed.x*.048)-15,0,18),y=clamp(Math.floor(placed.y*.048)-7,0,34);
+    const sample=ctx.getImageData(x,y,30,14).data;
+    let sum=0;
+    for(let i=0;i<sample.length;i+=4)sum+=.299*sample[i]+.587*sample[i+1]+.114*sample[i+2];
+    const light=sum/(sample.length/4);
+    working.ink=light>147?'#3a211f':'#fffaf0';
+    t.shade=light>95&&light<193?.26:.08;
+  }
+  function action(key,b){
+    if(key==='reset'){
+      t=working.lettering=defaultLettering();
+      working.position='top';working.ink=current.ink;working.decor=current.decor;
+      working.layout=current.layout;
+    }
+    if(key==='layout')working.layout=b.dataset.layout;
+    if(key==='contrast')matchInk();
+    if(key==='apply'){
+      draw();
+      const {title,ink,decor,position,layout,lettering}=working;
+      change({title,ink,decor,position,layout,lettering:{...lettering}});
+      closeDialog();showSide('a');return;
+    }
+    update();
+  }
+  canvas.onpointerdown=e=>{
+    if(e.button!==0||working.layout==='instant'||anchor)return;
+    canvas.setPointerCapture(e.pointerId);
+    anchor={id:e.pointerId,x:e.clientX,y:e.clientY,point:placed,precise:e.altKey};
+    frame.classList.add('dragging');
+  };
+  canvas.onpointermove=e=>{
+    if(!anchor||e.pointerId!==anchor.id)return;
+    const ratio=1000/(canvas.getBoundingClientRect().width*(working.layout==='frame'?.936:1));
+    move(anchor.point.x+(e.clientX-anchor.x)*ratio,anchor.point.y+(e.clientY-anchor.y)*ratio);
+  };
+  canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{
+    if(anchor?.id===e.pointerId){anchor=null;frame.classList.remove('dragging');draw()}
+  };
+  canvas.onkeydown=e=>{
+    const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],ArrowLeft:[-1,0]}[e.key];
+    if(!dir||working.layout==='instant')return;
+    e.preventDefault();
+    const step=e.shiftKey?30:5;
+    move(placed.x+step*dir[0],placed.y+step*dir[1]);draw();
+  };
+  field.oninput=()=>{working.title=field.value;draw()};
+  for(const [id,key,divisor] of [['typeSize','scale',100],['typeTilt','tilt',1],['typeShade','shade',100]]){
+    $(id).oninput=e=>{t[key]=+e.target.value/divisor;update()};
+  }
+  $('typeColor').oninput=e=>{working.ink=e.target.value;draw()};
+  $('typeDecor').onchange=e=>{working.decor=e.target.checked;draw()};
+  update();
+}
+
+
+let soundTicket=0;
+function decodeAudio(data,rate=24000) {
+  const Decoder=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  if(!Decoder) throw fail(uiString('이 브라우저에서는 음악 파일을 분석할 수 없어요.'));
+  const ctx=new Decoder(2,1,rate);
+  return ctx.decodeAudioData(data);
+}
+function samplePeaks(buffer,n=192) {
+  const pcm=buffer.getChannelData(0);
+  const values=Array.from({length:n},(_,i)=>{
+    const start=Math.floor(i*pcm.length/n),end=Math.floor((i+1)*pcm.length/n);
+    let sum=0;
+    for(let j=start;j<end;j+=4)sum+=pcm[j]*pcm[j];
+    return Math.sqrt(sum/Math.max(1,(end-start)/4));
+  });
+  const ref=Math.max(.0002,[...values].sort((a,b)=>b-a)[Math.floor(n*.025)]);
+  return values.map(x=>clamp(Math.round(x/ref*100),3,100));
+}
+function mixVoice(voice,music){
+  const rate=voice.sampleRate, samples=voice.getChannelData(0);
+  const lead=music?Math.round(rate*.6):0, tail=music?Math.round(rate*1.2):0;
+  const mix=new AudioBuffer({length:voice.length+lead+tail,sampleRate:rate,numberOfChannels:music?2:1});
+  let peak=.0001;
+  for(const value of samples)peak=Math.max(peak,Math.abs(value));
+  if(peak<.0005)throw fail(uiString('소리가 거의 들리지 않아요. 마이크를 확인한 뒤 다시 녹음하세요.'));
+  const voiceGain=clamp(.79/peak,.75,4);
+  const ramp=Math.round(rate*.009);
+  for(let channel=0;channel<mix.numberOfChannels;channel++){
+    const dst=mix.getChannelData(channel);
+    if(music){
+      const src=music.getChannelData(Math.min(channel,music.numberOfChannels-1));
+      const overlap=Math.min(Math.round(rate*1.4),Math.floor(src.length*.15));
+      const period=src.length-overlap;
+      for(let i=0;i<dst.length;i++){
+        const pos=i%period;
+        let v=src[pos];
+        if(i>=period && pos<overlap){
+          const blend=smooth(pos/overlap);
+          v=src[period+pos]*(1-blend)+v*blend;
+        }
+        const edge=smooth(Math.min(i/(lead*.6),(dst.length-i-1)/(tail*.9)));
+        const outside=1-smooth(Math.min(i/lead,(dst.length-i)/tail));
+        dst[i]=v*edge*(.235+.16*outside);
+      }
+    }
+    for(let i=0;i<samples.length;i++){
+      const gain=voiceGain*Math.min(1,i/ramp,(samples.length-i-1)/ramp);
+      dst[lead+i]+=samples[i]*gain;
+    }
+  }
+  return mix;
+}
+function wavFromMic(buffer){
+  const size=buffer.length,channels=buffer.numberOfChannels,bytes=size*channels*2;
+  const data=new ArrayBuffer(44+bytes), view=new DataView(data);
+  const word=(offset,str)=>Array.from(str).forEach((ch,i)=>view.setUint8(offset+i,ch.charCodeAt(0)));
+  word(0,'RIFF');view.setUint32(4,bytes+36,true);word(8,'WAVE');word(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,channels,true);
+  view.setUint32(24,buffer.sampleRate,true);view.setUint32(28,buffer.sampleRate*channels*2,true);
+  view.setUint16(32,channels*2,true);view.setUint16(34,16,true);word(36,'data');view.setUint32(40,bytes,true);
+  for(let ch=0;ch<channels;ch++){
+    const samples=buffer.getChannelData(ch);
+    for(let i=0;i<size;i++)view.setInt16(44+(i*channels+ch)*2,clamp(samples[i],-1,1)*32767,true);
+  }
+  return new Blob([data],{type:'audio/wav'});
+}
+async function uploadAudio(file){
+  if(file.size>18*1024*1024)throw fail(uiString('18MB 이하의 음악 파일을 골라 주세요.'));
+  if(!file.type.startsWith('audio/')&&!/\.(m4a|mp3|wav|aac|ogg|opus|webm|flac)$/i.test(file.name))
+    throw fail(uiString('오디오 파일을 선택해 주세요.'));
+  const ticket=++soundTicket;
+  toast(uiString('음악을 읽고 있어요…'),5000);
+  let decoded;
+  try {decoded=await decodeAudio(await file.arrayBuffer())}
+  catch{throw fail(uiString('이 브라우저가 읽을 수 없는 파일이에요. MP3 또는 WAV로 시도해 보세요.'))}
+  if(!decoded.duration||decoded.duration<.5||decoded.duration>600)throw fail(uiString('0.5초 이상, 10분 이하의 음악을 선택해 주세요.'));
+  const ext=file.name.toLowerCase().split('.').pop();
+  const mime={mp3:'audio/mpeg',wav:'audio/wav',m4a:'audio/mp4',aac:'audio/aac',flac:'audio/flac',webm:'audio/webm',ogg:'audio/ogg',opus:'audio/ogg'}[ext]||file.type;
+  if(!/^audio\/[\w.+-]+$/.test(mime))throw fail(uiString('오디오 형식을 확인해 주세요.'));
+  const url=await readData(new Blob([file],{type:mime}));
+  const probe=new Audio();
+  const valid=await new Promise(resolve=>{
+    const timeout=setTimeout(()=>resolve(false),8000);
+    const finish=result=>{clearTimeout(timeout);resolve(result)};
+    probe.oncanplay=()=>finish(true);probe.onerror=()=>finish(false);probe.src=url;probe.load();
+  });
+  probe.removeAttribute('src');probe.load();
+  if(ticket!==soundTicket||modal.open)return;
+  if(!valid)throw fail(uiString('파일을 재생할 수 없어요. 호환성이 좋은 MP3나 WAV 파일을 선택해 주세요.'));
+  const name=graphemes(file.name.replace(/\.[^.]+$/,'')).slice(0,56).join('')||uiString('나의 음악');
+  change({song:'custom',segment:null,customSound:{name,genre:uiString('내 음악'),duration:decoded.duration,peaks:samplePeaks(decoded),url}});
+  switchTab('music');toast(uiString('내 음악을 레코드에 담았어요.'));
+  $('customTrack').scrollIntoView({block:'nearest'});
+}
+function recordVoice(){
+  if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){
+    showDialog(uiString('목소리 녹음'),uiString('<p class="copy">이 환경에서는 마이크를 쓸 수 없어요. 휴대폰이나 PC에서 녹음한 파일을 올려 주세요.</p><button class="primary wide" data-action="file">녹음 파일 고르기</button>'),'compact',()=>{
+      closeDialog();$('uploadMusic').click();
+    });
+    return;
+  }
+  player.pause();
+  const bed=state().song==='custom'?null:currentSong(state());
+  let stream,recorder,latest,timer,cancelled=false,busy=false,start,controller,raw,music;
+  function release(){
+    clearInterval(timer);
+    stream?.getTracks().forEach(t=>t.stop());
+    stream=null;
+  }
+  function cleanup(){
+    cancelled=true;
+    if(recorder?.state==='recording')recorder.stop();
+    controller.pause();controller.removeAttribute('src');release();
+  }
+  function setButton(state){
+    const button=$('micBtn');
+    button.disabled=state==='wait';
+    button.dataset.action=state;
+    button.innerHTML=icon(state==='stop'?'stop':'mic')+(state==='stop'?uiString('녹음 끝내기'):state==='wait'?uiString('준비 중…'):latest?uiString('다시 녹음'):uiString('녹음 시작'));
+    $('useVoice').disabled=!latest||state==='stop'||state==='wait';
+    if($('mixMusic'))$('mixMusic').disabled=state!=='start';
+    $('micFace').classList.toggle('live',state==='stop');
+  }
+  async function audition(){
+    if(!raw)return;
+    busy=true;
+    setButton('wait');
+    try{
+      const blend=bed&&$('mixMusic').checked;
+      controller.pause();
+      if(blend&&!music)music=await decodeAudio(await audioBytes(bed.url),raw.sampleRate);
+      if(cancelled)return;
+      const mixed=mixVoice(raw,blend?music:null);
+      const url=await readData(wavFromMic(mixed));
+      if(cancelled)return;
+      latest={name:blend?uiString('목소리와 ')+bed.name:uiString('너에게 남긴 목소리'),genre:uiString('음성 편지'),peaks:samplePeaks(mixed),duration:mixed.duration,url};
+      controller.src=url;controller.hidden=false;
+      $('micTime').textContent=clock(Math.round(latest.duration));
+    }finally{busy=false;if(!cancelled)setButton('start')}
+  }
+  async function finish(chunks,mime){
+    release();if(cancelled)return;
+    setButton('wait');
+    try{
+      const decoded=await decodeAudio(await new Blob(chunks,{type:mime}).arrayBuffer());
+      if(decoded.duration<.5)throw fail(uiString('조금 더 길게 녹음해 주세요.'));
+      if(cancelled)return;
+      raw=decoded;
+      await audition();
+    }catch(e){if(!cancelled)onError(e.userMessage?e:fail(uiString('녹음을 읽지 못했어요. 다시 녹음하거나 파일을 올려 주세요.')))}
+    finally{busy=false;if(!cancelled)setButton('start')}
+  }
+  async function action(type){
+    if(type==='use'&&latest){
+      change({customSound:latest,song:'custom',segment:null});
+      closeDialog();toast(uiString('목소리를 레코드에 담았어요.'));
+      $('customTrack').scrollIntoView({block:'nearest'});return;
+    }
+    if(type==='stop'){
+      if(recorder?.state==='recording'){recorder.stop();setButton('wait')}
+      release();return;
+    }
+    if(busy||type!=='start')return;
+    busy=true;controller.pause();setButton('wait');
+    modalBody.querySelector('.error')?.remove();
+    try{
+      stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:false});
+      if(cancelled){release();return}
+      const chunks=[];
+      recorder=new MediaRecorder(stream);
+      const mime=recorder.mimeType;
+      recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+      recorder.onstop=()=>finish(chunks,mime);
+      recorder.start(500);start=performance.now();
+      controller.hidden=true;
+      setButton('stop');
+      $('micTime').textContent='0:00';
+      timer=setInterval(()=>{
+        const seconds=(performance.now()-start)/1000;
+        $('micTime').textContent=clock(seconds);
+        if(seconds>=90)action('stop');
+      },120);
+    }catch(e){
+      release();busy=false;
+      if(!cancelled){
+        setButton('start');controller.hidden=!latest;
+        throw fail(uiString('마이크에 접근할 수 없어요. 권한과 연결 상태를 확인하거나 녹음 파일을 올려 주세요.'));
+      }
+    }
+  }
+  const mix=bed?uiString('<label class="toggle voice-mix"><span>배경 음악 <strong>')+esc(bed.name)+'</strong></span><input type="checkbox" role="switch" id="mixMusic"></label>':uiString('<p class="note">배경 음악을 넣으려면 오리지널 곡을 먼저 선택하세요.</p>');
+  showDialog(uiString('목소리 녹음'),'<div class="voice-box"><div id="micFace">'+icon('mic')+uiString('</div><strong id="micTime">0:00</strong><p class="note">최대 90초까지 녹음하고 들어본 뒤 적용하세요.</p><audio id="voicePreview" controls hidden></audio></div>')+mix+uiString('<div class="button-row"><button class="light" data-action="start" id="micBtn"></button><button class="primary" data-action="use" id="useVoice" disabled>이 녹음 사용</button></div>'),'compact',action,cleanup);
+  controller=$('voicePreview');setButton('start');
+  if(bed)$('mixMusic').onchange=()=>audition().catch(onError);
+}
+
+
+const preciseTime=n=>{
+  const ticks=Math.round(n*10);
+  return clock(ticks/10)+'.'+ticks%10;
+};
+const tenth=n=>Math.round(n*10)/10;
+async function readTrack(track){
+  try{return await decodeAudio(await audioBytes(track.url),track.duration>120?24000:44100)}
+  catch(e){throw e.userMessage?e:fail(uiString('이 곡을 편집할 수 없어요. 다른 곡이나 MP3 파일을 사용해 주세요.'))}
+}
+function cutSamples(decoded,{start,end,fade}){
+  const rate=decoded.sampleRate;
+  const from=Math.round(start*rate),to=Math.min(decoded.length,Math.round(end*rate));
+  const length=to-from;
+  if(from<0||length<.42*rate||length>90.001*rate)throw fail(uiString('편집할 구간을 다시 선택해 주세요.'));
+  const n=Math.min(decoded.numberOfChannels,2);
+  const result=new AudioBuffer({numberOfChannels:n,length,sampleRate:rate});
+  const ramp=Math.min(Math.floor(length*.45),Math.round(Math.max(.005,fade)*rate));
+  for(let c=0;c<n;c++){
+    const pcm=result.getChannelData(c);
+    pcm.set(decoded.getChannelData(c).subarray(from,to));
+    for(let i=0;i<ramp;i++){
+      const v=smooth(i/ramp);
+      pcm[i]*=v;pcm[length-1-i]*=v;
+    }
+  }
+  return result;
+}
+async function makeCut(source,decoded,part){
+  const clip=cutSamples(decoded,part);
+  return {name:source.name,genre:source.genre,duration:clip.duration,peaks:samplePeaks(clip),url:await readData(wavFromMic(clip))};
+}
+function trimSong(){
+  const s=state(),track=sourceSong(s),last=selectedCut(s);
+  player.pause();
+  const preview=new Audio();
+  let start=0,end=0,limit=0,fade=last?.fade??.8;
+  let raw,peaks,grab=null,objectURL='',closed=false,raf=0,busy=false;
+  const edge=(id,name)=>'<button id="'+id+'Handle" class="clip-handle" aria-label="'+name+'" role="slider" aria-orientation="horizontal" aria-valuemin="0"></button>';
+  const number=(id,label)=>'<label class="cut-time"><span>'+label+'</span><input type="number" id="'+id+'" min="0" step="0.1" inputmode="decimal"></label>';
+  const body=uiString('<p class="note" role="status" id="clipWait">파형을 만들고 있어요…</p>')+
+    '<div id="clipTools" hidden>'+
+    '<div class="clip-header"><strong id="clipName"></strong><output id="clipLength"></output></div>'+
+    '<div class="clip-pad"><div id="clipWave"><canvas id="trimCanvas" width="1100" height="190"></canvas>'+
+    '<div id="clipSelection"></div><i id="clipLine" hidden></i>'+edge('start',uiString('시작 위치'))+edge('end',uiString('끝 위치'))+'</div></div>'+
+    '<div class="clip-scale"><time>0:00</time><time id="clipTotal"></time></div>'+
+    '<div class="cut-row">'+number('cutStart',uiString('시작 (초)'))+number('cutEnd',uiString('끝 (초)'))+'</div>'+
+    '<div id="clipLengths" class="seg"></div>'+
+    uiString('<label class="fade-row"><span>시작과 끝을 부드럽게</span><input id="fade" type="range" min="0" max="3" step=".1"><output id="fadeValue"></output></label>')+
+    uiString('<p class="note clip-help">양 끝을 끌어 길이를 바꾸거나 가운데를 밀어 구간을 옮기세요. 최대 90초까지 담을 수 있어요.</p>')+
+    uiString('<div class="button-row"><button class="light" data-action="audition" id="tryCut"></button><button class="primary" data-action="confirm" id="saveCut">구간 적용</button></div>')+
+    '</div>';
+  showDialog(uiString('음악 구간 편집'),body,'clip-lab',action,()=>{
+    closed=true;stop();raw=null;
+    document.removeEventListener('visibilitychange',hide);
+  });
+  const wave=$('clipWave'),sel=$('clipSelection'),head=$('clipLine');
+  const left=$('startHandle'),right=$('endHandle'),cutA=$('cutStart'),cutB=$('cutEnd');
+  const tryButton=$('tryCut'),okButton=$('saveCut');
+  const ctx=$('trimCanvas').getContext('2d');
+  $('clipName').textContent=track.name;
+  $('fade').value=String(fade);
+  function hide(){if(document.hidden)stop()}
+  document.addEventListener('visibilitychange',hide);
+  function stop(){
+    cancelAnimationFrame(raf);
+    preview.pause();preview.removeAttribute('src');
+    if(objectURL)URL.revokeObjectURL(objectURL);
+    objectURL='';head.hidden=true;
+    if(!closed)tryButton.innerHTML=icon('play')+uiString('구간 듣기');
+  }
+  function meter(){
+    if(!objectURL||closed)return;
+    head.style.left=clamp((start+preview.currentTime)*100/limit,0,100)+'%';
+    head.hidden=false;
+    raf=requestAnimationFrame(meter);
+  }
+  preview.onended=stop;
+  function draw(){
+    const w=ctx.canvas.width,h=ctx.canvas.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.lineWidth=4.2;ctx.lineCap='round';
+    for(let i=0;i<peaks.length;i++){
+      const u=(i+.5)/peaks.length;
+      const distance=Math.min(u*limit-start,end-u*limit);
+      const level=distance<0||!fade?1:.18+.82*smooth(clamp(distance/Math.min(fade,(end-start)*.45),0,1));
+      const height=Math.max(1,(h*.415)*peaks[i]*.01*level);
+      ctx.strokeStyle=distance>=0?'#ec5031':'#b1ada2';
+      ctx.beginPath();ctx.moveTo(w*u,h/2-height);ctx.lineTo(w*u,h/2+height);ctx.stroke();
+    }
+  }
+  function refreshTrim(except=null){
+    stop();draw();
+    sel.style.left=left.style.left=start/limit*100+'%';
+    sel.style.right=(1-end/limit)*100+'%';
+    right.style.left=end/limit*100+'%';
+    for(const [handle,time,min,max] of [[left,start,Math.max(0,end-90),end-.5],[right,end,start+.5,Math.min(limit,start+90)]]){
+      handle.setAttribute('aria-valuenow',String(time));
+      handle.setAttribute('aria-valuetext',preciseTime(time));
+      handle.setAttribute('aria-valuemin',String(tenth(min)));
+      handle.setAttribute('aria-valuemax',String(tenth(max)));
+    }
+    if(except!==cutA)cutA.value=start.toFixed(1);
+    if(except!==cutB)cutB.value=end.toFixed(1);
+    $('clipLength').value=preciseTime(end-start);
+    $('fadeValue').value=fade.toFixed(1)+uiString('초');
+    for(const b of $$('#clipLengths button'))b.setAttribute('aria-pressed',String(Math.abs(Number(b.dataset.seconds)-end+start)<.05));
+  }
+  const cap=(val,min,max)=>tenth(clamp(val,min,max));
+  function setEdge(key,time,field=null){
+    if(key==='start')start=cap(time,Math.max(0,end-90),end-.5);
+    else end=cap(time,start+.5,Math.min(limit,start+90));
+    refreshTrim(field);
+  }
+  function shift(at,duration){
+    start=cap(at,0,limit-duration);end=tenth(start+duration);
+    refreshTrim();
+  }
+  function position(e){
+    const rect=wave.getBoundingClientRect();
+    return (e.clientX-rect.left)*limit/rect.width;
+  }
+  wave.onpointerdown=e=>{
+    if(grab||busy||e.button!==0||!raw)return;
+    const point=position(e);
+    const d=12*limit/wave.getBoundingClientRect().width;
+    const closest=Math.abs(point-start)<=Math.abs(point-end)?'start':'end';
+    const handle=e.target.closest('.clip-handle');
+    const key=handle?(handle===left?'start':'end'):point>start+d&&point<end-d?'shift':closest;
+    grab={id:e.pointerId,point,start,end,key};
+    wave.setPointerCapture(e.pointerId);
+    if(key!=='shift'&&!handle)setEdge(key,point);
+    wave.classList.add('moving');
+  };
+  wave.onpointermove=e=>{
+    if(grab?.id!==e.pointerId)return;
+    const at=position(e),delta=at-grab.point;
+    if(grab.key==='shift')shift(grab.start+delta,tenth(grab.end-grab.start));
+    else setEdge(grab.key,at);
+  };
+  wave.onlostpointercapture=wave.onpointercancel=wave.onpointerup=e=>{
+    if(grab?.id===e.pointerId){grab=null;wave.classList.remove('moving')}
+  };
+  for(const [input,key,handle] of [[cutA,'start',left],[cutB,'end',right]]){
+    input.oninput=()=>{if(Number.isFinite(input.valueAsNumber))setEdge(key,input.valueAsNumber,input)};
+    input.onchange=input.onblur=()=>{if(Number.isFinite(input.valueAsNumber))setEdge(key,input.valueAsNumber);else refreshTrim()};
+    input.onkeydown=e=>{if(e.key==='Enter')input.blur()};
+    handle.onkeydown=e=>{
+      const dir={ArrowLeft:-1,ArrowDown:-1,ArrowUp:1,ArrowRight:1,Home:-10000,End:10000}[e.key];
+      if(!dir)return;
+      e.preventDefault();
+      setEdge(key,(key==='start'?start:end)+dir*(e.shiftKey?1:.1));
+    };
+  }
+  $('fade').oninput=e=>{fade=+e.target.value;refreshTrim()};
+  async function action(key,b){
+    if(!raw||busy||closed)return;
+    const part={song:s.song,start,end,fade};
+    if(key==='length'){shift(start,Number(b.dataset.seconds));return}
+    if(key==='audition'){
+      if(objectURL){stop();return}
+      const audio=cutSamples(raw,part);
+      objectURL=URL.createObjectURL(wavFromMic(audio));
+      preview.src=objectURL;
+      preview.volume=player.volume;preview.muted=player.muted;
+      tryButton.innerHTML=icon('stop')+uiString('듣기 중지');
+      meter();
+      try{await preview.play()}catch(e){
+        if(!closed&&objectURL){stop();throw fail(uiString('구간을 재생하지 못했어요. 다른 브라우저로 시도해 주세요.'))}
+      }
+      return;
+    }
+    if(key==='confirm'){
+      stop();busy=true;tryButton.disabled=okButton.disabled=true;
+      try{
+        part.audio=await makeCut(track,raw,part);
+        if(closed)return;
+        change({segment:part});
+        closeDialog();toast(uiString('선택한 구간을 레코드에 담았어요.'));
+      }finally{busy=false;tryButton.disabled=okButton.disabled=false}
+    }
+  }
+  readTrack(track).then(decoded=>{
+    if(closed)return;
+    raw=decoded;peaks=samplePeaks(raw,164);
+    limit=Math.max(.5,tenth(raw.duration));
+    start=last?.start||0;
+    end=last?.end||Math.min(90,limit);
+    cutA.max=String(limit-.5);cutB.max=String(limit);cutB.min='.5';
+    $('clipTotal').textContent=preciseTime(limit);
+    const periods=[15,30,60].filter(n=>n<limit&&n<90);
+    periods.push(Math.min(90,limit));
+    $('clipLengths').innerHTML=periods.map(n=>'<button data-action="length" data-seconds="'+n+'">'+(n===limit?uiString('전체'):n+uiString('초'))+'</button>').join('');
+    $('clipWait').hidden=true;$('clipTools').hidden=false;
+    refreshTrim();
+  }).catch(error=>{if(!closed){$('clipWait').hidden=true;onError(error)}});
+}
+
+
+const ideas = translatedCatalog(()=>[
+  [uiString('새해'),uiString('해가 바뀌어도 우리'),uiString('올해 너랑 찍은 사진을 한 장 골라 봤어.\n이날 우리, 참 많이 웃었더라.\n\n새해에도 멀리 여행을 갈 수 있으면 좋겠지만\n그보다 아무 일 없는 수요일에 자주 만나자.')],
+  [uiString('생일'),'Happy Birthday',uiString('네 생일을 달력에 적다가 생각했어.\n우리가 처음 만났을 때는\n이날이 내게도 기다려지는 날이 될 줄 몰랐는데.\n\n생일 축하해. 오늘은 네가 좋아하는 걸로만 가득하길!')],
+  [uiString('고마움'),uiString('고맙다는 말 대신'),uiString('그날 집에 도착할 때까지\n전화 끊지 않고 같이 걸어 줘서 고마워.\n\n네 덕분에 혼자 걷던 길이 조금 짧아졌어.\n다음엔 내가 네 걸음에 맞출게.')],
+  [uiString('응원'),uiString('잠깐 쉬어 가자'),uiString('다 잘될 거라는 말은 오늘 아껴 둘게.\n대신 이 노래가 끝날 때까지만\n편하게 어깨를 내리고 숨을 쉬어 봐.\n\n저녁은 먹었어? 같이 먹자.')],
+  [uiString('사랑'),uiString('너에게 들려주고 싶어서'),uiString('처음 듣는 노래가 마음에 들 때마다\n네가 좋아할지부터 생각해.\n\n내 하루에 네가 자주 등장한다는 말을\n오늘은 이렇게 전해 봐.')],
+  [uiString('우정'),uiString('우리의 B면'),uiString('우리 대화엔 맨날 결론이 없잖아.\n그런데 난 그게 참 좋더라.\n\n할 말이 없어져도 먼저 일어나지 않는 사이.\n나중에 흰 머리가 나도 그렇게 지내자.')],
+  [uiString('나에게'),uiString('오늘의 나에게'),uiString('요즘 나한테 너무 어려운 일만 시켰다.\n오늘은 좋아하는 노래를 한 곡 다 듣고\n미뤄 둔 산책을 다녀오자.\n\n그 정도면 충분한 하루야.')],
+  [uiString('기념일'),uiString('한 장 더, 우리'),uiString('별것 아닌 사진인데도 자꾸 들여다보게 돼.\n방금 내 옆에서 네가 웃은 것처럼 생생해서.\n\n우리의 다음 한 장은 어떤 모습일까?\n천천히, 오래 같이 찍자.')]
+]);
+function phrases(){
+  const options=ideas.map(([name],i)=>'<button data-action="pick" data-index="'+i+'">'+name+'</button>').join('');
+  const html='<div class="chips">'+options+uiString('</div><div class="idea-paper"><strong id="ideaTitle"></strong><p id="ideaBody"></p></div><p class="note">적용하면 편지 본문이 바뀝니다. 실행 취소로 원래 글을 되돌릴 수 있어요.</p><div class="button-row"><button class="light" data-action="both">제목도 바꾸기</button><button class="primary" data-action="use">편지에 쓰기</button></div>');
+  let selected=0;
+  function pick(index){
+    selected=index;
+    $('ideaTitle').textContent=ideas[index][1];
+    $('ideaBody').textContent=ideas[index][2];
+    $$('.chips button',modalBody).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
+  }
+  showDialog(uiString('어떤 마음을 전할까요?'),html,'ideas',(action,button)=>{
+    if(action==='pick'){pick(Number(button.dataset.index));return}
+    const [,title,message]=ideas[selected];
+    change(action==='both'?{title,message}:{message});
+    closeDialog();switchTab('letter');
+  });
+  pick(0);
+}
+function help(){
+  const steps=[
+    ['photo',uiString('한 장을 커버로'),uiString('사진을 고르거나 내 사진을 올려 보세요. 사진 조정에서 밝은 하늘에 글자를 놓을 여백을 만들 수 있어요.')],
+    ['music',uiString('누르면 재생, 돌리면 탐색'),uiString('레코드를 잡고 돌려 노래의 원하는 부분으로 이동하세요. 음악 탭에서 곡을 고른 뒤 목소리를 녹음하면 그 곡을 배경으로 넣을 수 있어요.')],
+    ['mail',uiString('뒤집으면 편지'),uiString('편지 탭에서 이름과 본문을 바꾸세요. 앨범을 누르거나 A와 B를 선택하면 앞뒷면을 볼 수 있어요.')],
+    ['share',uiString('내보내기로 선물'),uiString('음악 엽서 파일은 브라우저로 열면 사진과 편지, 음악을 함께 즐길 수 있어요. SNS에는 이미지나 짧은 영상으로 남겨 보세요.')]
+  ];
+  showDialog(uiString('레코드레터 사용법'),'<div class="guide">'+steps.map(([ic,title,body])=>'<section><i>'+icon(ic)+'</i><div><h3>'+title+'</h3><p>'+body+'</p></div></section>').join('')+'</div>'+
+  uiString('<div class="help-key"><kbd>Space</kbd> 재생 <kbd>F</kbd> 뒤집기 <kbd>Ctrl S</kbd> 저장 <kbd>Ctrl Z</kbd> 취소</div>')+
+  uiString('<details><summary>저장 위치와 개인정보<span class="end">')+icon('chevronDown')+uiString('</span></summary><p class="note">완성한 레코드는 상단 저장 버튼으로 보관하세요. 보관함에서 열어 수정하고 저장하면 같은 레코드가 갱신됩니다. 별도로 남기려면 내 레코드에서 현재 작업 복사를 누르세요.</p><p class="note">편집 중인 작업 하나와 보관함은 이 기기의 브라우저 저장소에 남습니다. 브라우저 데이터 삭제, 비공개 창 종료, 실행 경로 변경으로 사라지거나 다르게 보일 수 있어요. 내 레코드에서 작업 파일을 따로 저장하면 다른 기기에서도 다시 편집할 수 있습니다.</p><p class="note">사진과 녹음은 외부로 전송되지 않아요. 작업 파일에는 자르기 전 사진 영역도 포함됩니다. 다른 사람과 함께 쓰는 기기에서는 민감한 내용을 넣지 마세요.</p></details>')+
+  uiString('<details><summary>제작 정보와 글꼴 라이선스<span class="end">')+icon('chevronDown')+uiString('</span></summary><p class="note">기본 커버는 image_gen으로 만든 가상 사진이며 음악은 Sound로 만든 오리지널 연주곡입니다. 직접 넣은 음원과 사진은 이용 가능한 범위에서만 공유하세요.</p><pre id="notices"></pre></details>')+
+  uiString('<button class="dark wide close-guide" data-do="close">계속 만들기</button>'),'guides');
+  $('notices').textContent=$('fontLicenses')?.content.textContent||'';
+}
+
+
+// Public Roky Studio links. External commerce is opt-in by distribution channel.
+const studioConfig={
+  home:'https://mcroky.github.io/roky-studio/',
+  coffee:'https://buymeacoffee.com/roky.studio',
+  ebooks:'https://litt.ly/roky.studio',
+  account:'3333071025774',
+  commerce:document.documentElement.dataset.channel==='web',
+  version:'1.0.0', released:'2026.12.31'
+};
+function studioMenu(){
+  const c=studioConfig;
+  const commerce=c.commerce?
+    '<a data-web-only-commerce href="'+c.ebooks+uiString('" target="_blank" rel="noopener noreferrer" aria-label="로키스튜디오 전자책 새 탭에서 열기">전자책 ')+icon('exit')+'</a>':'';
+  const support=c.commerce?'<button class="support-launch" data-do="support" data-web-only-commerce>'+icon('heart')+uiString('더 좋은 앱을 위한 후원</button>'):'';
+  showDialog(uiString('레코드레터 메뉴'),
+    '<div class="now-card"><canvas id="menuArtwork" width="264" height="172"></canvas><div><strong id="menuName"></strong><small id="menuTrack"></small></div></div>'+
+    uiString('<nav class="quick-nav" aria-label="작업 메뉴">')+
+    '<button data-do="editions">'+icon('layers')+uiString('테마 모음</button>')+
+    '<button data-do="library">'+icon('library')+uiString('내 레코드</button>')+
+    '<button data-do="help">'+icon('help')+uiString('사용 방법</button>')+
+    '<button data-do="updates">'+icon('clock')+uiString('업데이트 내역</button></nav>')+
+    '<nav class="studio-nav" aria-label="Roky Studio">'+
+    '<a href="'+c.home+'">'+icon('arrowLeft')+uiString('Roky Studio로 돌아가기</a>')+
+    '<a href="'+c.home+uiString('#feedback" target="_blank" rel="noopener noreferrer" aria-label="개선 의견 보내기 새 탭에서 열기">')+icon('mail')+uiString('개선 의견 보내기 ')+icon('exit')+'</a>'+offlineOption()+support+'</nav>'+
+    uiString('<nav class="network-nav" aria-label="Roky Studio 소셜 계정">')+
+    uiString('<a href="https://x.com/loki60542" target="_blank" rel="me noopener noreferrer" aria-label="X @loki60542 새 탭에서 열기">X ')+icon('exit')+'</a>'+
+    uiString('<a href="https://www.threads.com/@loki60542" target="_blank" rel="me noopener noreferrer" aria-label="Threads @loki60542 새 탭에서 열기">Threads ')+icon('exit')+'</a>'+commerce+'</nav>','studio-menu');
+  refreshOffline();
+  $('menuName').textContent=state().title||uiString('제목 없는 레코드');
+  $('menuTrack').textContent=currentSong(state()).name;
+  const ctx=$('menuArtwork').getContext('2d');
+  ctx.imageSmoothingQuality='high';
+  ctx.drawImage($('disc'),96,3,166,166);
+  ctx.drawImage($('shine'),96,3,166,166);
+  ctx.drawImage($('cover'),1,1,170,170);
+}
+function updates(){
+  showDialog(uiString('업데이트 내역'),
+    '<article class="release"><time>'+studioConfig.released+'</time><b>v'+studioConfig.version+'</b>'+
+    uiString('<h3>레코드레터 첫 공개</h3><ul>')+
+    uiString('<li>사진과 음악을 고르고 레코드 뒷면에 편지를 쓸 수 있어요.</li>')+
+    uiString('<li>직접 녹음한 목소리와 배경 음악을 섞어 보세요.</li>')+
+    uiString('<li>표지의 제목 위치와 크기, 음악의 시작과 끝을 조정할 수 있어요.</li>')+
+    uiString('<li>기본 사진과 음악을 사용하면 편지를 링크와 QR로 건넬 수 있어요.</li>')+
+    uiString('<li>음악 엽서, 이미지, 세로 영상으로 내보낼 수 있어요.</li></ul></article>')+
+    '<button class="light wide" data-do="menu">'+icon('arrowLeft')+uiString('메뉴로 돌아가기</button>'),'compact');
+}
+async function copyField(field,feedback,success,fallback){
+  try{
+    await navigator.clipboard.writeText(field.value);
+    feedback.classList.remove('manual');
+    feedback.textContent=success;
+    return true;
+  }catch{
+    field.focus();field.select();field.setSelectionRange(0,field.value.length);
+    feedback.classList.add('manual');
+    feedback.textContent=fallback;
+    return false;
+  }
+}
+function supportOptions(){
+  if(!studioConfig.commerce)return;
+  showDialog(uiString('더 좋은 앱을 위한 후원'),
+    uiString('<p class="copy">자율 후원은 누구나 쓸 수 있는 생활 도구를 만들고 꾸준히 관리하는 데 쓰입니다. 모든 기능은 후원 없이 사용할 수 있어요.</p>')+
+    uiString('<a class="dark wide coffee-link" data-web-only-commerce target="_blank" rel="noopener noreferrer" aria-label="Buy Me a Coffee로 후원 새 탭에서 열기" href="')+studioConfig.coffee+uiString('">Buy Me a Coffee로 후원 ')+icon('exit')+'</a>'+
+    uiString('<div class="transfer" data-web-only-commerce><label for="supportNumber">카카오뱅크</label><input id="supportNumber" readonly type="text" value="')+studioConfig.account+'">'+
+    '<button class="light wide" data-action="copyNumber">'+icon('copy')+uiString('계좌번호 복사</button>')+
+    uiString('<p id="copyResult" class="note" role="status">번호를 복사해도 송금되지 않아요.</p></div>')+
+    '<button class="plain wide" data-do="menu">'+icon('arrowLeft')+uiString('메뉴로 돌아가기</button>'),'compact',async action=>{
+      if(action==='copyNumber')await copyField($('supportNumber'),$('copyResult'),uiString('계좌번호를 복사했습니다.'),uiString('계좌번호를 직접 선택해 복사해주세요.'));
+    });
+}
+
+
+// Install only when requested. The worker only handles the static release
+// allowlist in this app's scope, never projects or personal media.
+let offlineTask=null;
+function offlineOption(){
+  if(!media.thumbs||!navigator.serviceWorker||!window.isSecureContext)return '';
+  return '<button id="offlineButton" data-do="offline">'+icon('download')+uiString('<span>오프라인 사용 준비</span></button>');
+}
+function refreshOffline(){
+  const button=$('offlineButton');
+  if(!button)return;
+  const owned=navigator.serviceWorker.controller?.scriptURL===new URL('sw.js',location.href).href;
+  button.disabled=owned||!!offlineTask;
+  button.querySelector('span').textContent=owned?uiString('오프라인 사용 가능'):offlineTask?uiString('오프라인 파일 준비 중…'):uiString('오프라인 사용 준비');
+  button.classList.toggle('offline-ready',owned);
+}
+async function prepareOffline(){
+  if(!media.thumbs||offlineTask||!navigator.serviceWorker)return;
+  const run=async ()=>{
+    const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'});
+    const worker=reg.installing||reg.waiting||reg.active;
+    if(!worker)throw Error('worker');
+    if(worker.state!=='activated')await new Promise((resolve,reject)=>{
+      const finished=()=>{
+        if(worker.state==='activated'||worker.state==='redundant'){
+          worker.removeEventListener('statechange',finished);
+          worker.state==='activated'?resolve():reject(Error('install'));
+        }
+      };
+      worker.addEventListener('statechange',finished);
+      finished();
+    });
+  };
+  offlineTask=run();refreshOffline();
+  try{
+    await offlineTask;
+    if(!modal.open)toast(uiString('오프라인 사용 가능'));
+  }catch{
+    throw fail(uiString('오프라인 준비를 마치지 못했어요. 연결 상태와 저장 공간을 확인해 주세요.'));
+  }finally{offlineTask=null;refreshOffline()}
+}
+if(navigator.serviceWorker&&media.thumbs)navigator.serviceWorker.addEventListener('controllerchange',refreshOffline);
+
+
+function editions(today=new Date()) {
+  const year=today.getFullYear()+(today.getMonth()>=9?1:0);
+  return [
+    {key:'year',theme:5,label:uiString('새해 인사'),title:'Hello, '+year,caption:uiString('우리의 새로운 첫 장'),font:'serif',ink:'#3a211f',letterFont:'serif',message:ideas[0][2],to:uiString('새해를 맞는 너')},
+    {key:'birthday',theme:1,label:uiString('생일 축하'),title:'Happy Birthday',caption:uiString('세상에서 가장 반가운 오늘'),font:'script',letterFont:'pen',message:ideas[1][2],to:uiString('오늘의 주인공')},
+    {key:'friend',theme:2,label:uiString('오래된 친구'),title:uiString('우리 같은 사이'),caption:uiString('길을 잃어도 웃을 수 있는'),font:'note',letterFont:'pen',message:ideas[5][2],to:uiString('나의 오랜 친구')},
+    {key:'break',theme:3,label:uiString('따뜻한 응원'),title:'Slow Down',caption:uiString('오늘 하루도 애썼어'),font:'serif',letterFont:'serif',message:ideas[3][2],to:uiString('애쓴 너에게')},
+    {key:'love',theme:4,label:uiString('마음 고백'),title:uiString('너를 생각한 밤'),caption:uiString('자꾸만 네가 듣고 싶어'),font:'note',letterFont:'serif',message:ideas[4][2],to:uiString('내가 좋아하는 너')},
+    {key:'sea',theme:0,label:uiString('여름 안부'),title:themes[0].title,caption:themes[0].caption,font:'script',letterFont:'serif',message:defaults().message,to:defaults().to}
+  ];
+}
+function editionState(e,content=true){
+  const t=themes[e.theme];
+  const design={...applyTheme(defaults(),t),title:e.title,caption:e.caption,ink:e.ink||t.ink,
+    layout:'full',position:'top',decor:true,font:e.font};
+  return content?{...design,letterFont:e.letterFont,stamp:true,message:e.message,to:e.to}:design;
+}
+function chooseEdition(){
+  const items=editions();
+  let selected=items[0];
+  const buttons=items.map(e=>'<button class="collection-item" data-action="pick" data-id="'+e.key+'"><canvas width="344" height="344"></canvas><span>'+e.label+'</span><i>'+icon('check')+'</i></button>').join('');
+  const html=uiString('<p class="note">커버 디자인과 제목, 한 줄 문구, 음악을 함께 바꿔요.</p>')+
+    '<div class="collection-grid">'+buttons+'</div>'+
+    '<div class="collection-detail"><div class="flex"><span class="collection-track">'+icon('music')+uiString('<strong id="editionSong"></strong></span><button class="textbtn" id="trySong" data-action="listen">미리 듣기</button></div>')+
+    uiString('<label class="toggle">받는 사람과 편지 본문도 예시로 바꾸기<input type="checkbox" role="switch" id="useText"></label>')+
+    '<div id="editionLetter" hidden></div></div>'+
+    uiString('<div class="button-row"><button class="light" data-do="close">취소</button><button class="primary" data-action="use">이 테마 적용</button></div>');
+  player.pause();
+  let audio=null;
+  function stop(){
+    if(audio){audio.pause();audio.removeAttribute('src');audio=null}
+    if($('trySong'))$('trySong').textContent=uiString('미리 듣기');
+  }
+  function select(item){
+    stop();selected=item;
+    $$('.collection-item',modalBody).forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===item.key)));
+    $('editionSong').textContent=themes[item.theme].track;
+    $('editionLetter').textContent='To. '+item.to+'\n\n'+item.message;
+  }
+  async function action(key,b){
+    if(key==='pick'){select(items.find(it=>it.key===b.dataset.id));return}
+    if(key==='listen'){
+      if(audio){stop();return}
+      const song=new Audio(media.music[themes[selected.theme].song]);
+      audio=song;song.volume=player.volume;song.muted=player.muted;
+      song.onended=stop;
+      $('trySong').textContent=uiString('듣기 중지');
+      try{await song.play()}catch(e){if(audio===song){stop();throw fail(uiString('이 환경에서는 미리 들을 수 없어요. Chrome이나 Edge로 열어 주세요.'))}}
+    }
+    if(key==='use'){
+      const use=$('useText').checked;
+      change(editionState(selected,use));
+      closeDialog();switchTab('cover');
+      window.scrollTo({top:0,behavior:animates()?'smooth':'instant'});
+      toast(selected.label+uiString(' 테마를 적용했어요.'));
+    }
+  }
+  showDialog(uiString('테마 모음'),html,'collection',action,stop);
+  select(selected);
+  $('useText').onchange=e=>{$('editionLetter').hidden=!e.target.checked};
+  const slot=$$('.collection-item canvas',modalBody);
+  items.forEach(async (item,i)=>{
+    const s={...defaults(),...editionState(item),date:state().date,showDate:state().showDate};
+    const img=await picture(s);
+    if(!slot[i].isConnected)return;
+    paintCover(slot[i],img,s);
+  });
+}
+
+
+let giftCache=null;
+function canvasImage(source, size, type='image/jpeg', quality=.92) {
+  const c=canvasOf(size);
+  const g=c.getContext('2d');
+  g.imageSmoothingQuality='high';g.drawImage(source,0,0,size,size);
+  return c.toDataURL(type,quality);
+}
+async function giftHTML(){
+  await rendered();
+  const s=state();
+  if(giftCache?.state===s)return giftCache.html;
+  const audio=currentSong(s);
+  const [,paper,ink,accent]=papers[s.paper];
+  const controls='<span class="playIcon">'+icon('play')+uiString('</span><span class="playIcon">재생</span><span class="pauseIcon">')+icon('pause')+uiString('</span><span class="pauseIcon">일시 정지</span>');
+  // The template is replaced once. No user-supplied string is placed in script or CSS.
+  const tokens={
+    SCRUB:discGesture.toString(),
+    MARK:document.querySelector('link[rel=icon]').href,
+    DESK:artwork(s.photo).bg, PAPER:paper, INK:ink, ACCENT:accent,
+    TITLE:esc(s.title||uiString('음악 엽서')), BODY:esc(s.message), DATE:esc(dateText(s.date)),
+    TO:esc(s.to.trim()||uiString('너에게')), FROM:esc(s.from.trim()||uiString('나')),
+    SONG:esc(audio.name),AUDIO:esc(await embedAudio(audio.url)),DURATION:audio.duration,TIME:clock(Math.round(audio.duration)),
+    CONTROLS:controls,MAIL:icon('mail'),CLOSE:icon('x'),
+    COVER:canvasImage($('cover'),1344),LETTER:canvasImage($('letter'),1344,'image/jpeg',.96),
+    VINYL:canvasImage($('disc'),880,'image/webp',.91),SHINE:canvasImage($('shine'),620,'image/png')
+  };
+  const html=recipientText().replace(/@@([A-Z]+)@@/g,(_,key)=>{
+    if(!(key in tokens))throw new Error('Unknown gift token '+key);
+    return String(tokens[key]);
+  });
+  giftCache={state:s,html};
+  return html;
+}
+async function previewGift(){
+  player.pause();
+  const html=await giftHTML();
+  const fromExport=modal.open&&modal.classList.contains('export-view');
+  let frame;
+  function receive(event){
+    if(event.source===frame?.contentWindow&&event.data==='recordletter:close')closeDialog();
+  }
+  function dispose(){
+    window.removeEventListener('message',receive);
+    frame?.remove();
+  }
+  showDialog(uiString('받는 화면 미리보기'),uiString('<iframe title="음악 엽서" sandbox="allow-scripts" id="giftPreview"></iframe><div class="gift-toolbar"><button class="light" data-action="back">')+(fromExport?uiString('이전'):uiString('계속 편집'))+'</button><button class="primary" data-action="gift">'+icon('download')+uiString('음악 엽서 저장</button></div>'),
+    'gift-view',async action=>{
+      if(action==='back'){if(fromExport)await exportOptions();else closeDialog()}
+      if(action==='gift')downloadGift(html);
+    },dispose);
+  frame=$('giftPreview');
+  window.addEventListener('message',receive);
+  frame.srcdoc=html;
+}
+function downloadGift(html){
+  download(new Blob([html],{type:'text/html;charset=utf-8'}), filename(state().title)+uiString(' - 음악 엽서.html'));
+}
+
+
+const formats = translatedCatalog(()=>({
+  feed:{name:uiString('피드'),w:1080,h:1350,ratio:'4:5',top:135,y:264,size:598,song:1020,genre:1088,wave:1218},
+  story:{name:uiString('스토리'),w:1080,h:1920,ratio:'9:16',top:280,y:485,size:604,song:1290,genre:1366,wave:1550},
+  square:{name:uiString('정사각형'),w:1080,h:1080,ratio:'1:1',top:92,y:178,size:544,song:845,genre:906,wave:993},
+  cover:{name:uiString('커버만'),w:1400,h:1400,ratio:'1:1'},
+  letter:{name:uiString('편지만'),w:1400,h:1400,ratio:'1:1'}
+}));
+function smooth(x){
+  const k=clamp(x,0,1);return k*k*(3-2*k);
+}
+function makeBackdrop(format,look,s) {
+  const {w,h,top}=format;
+  const bg=canvasOf(w,h),g=bg.getContext('2d');
+  const dark=look==='night';
+  const ink=dark?'#fff8ef':'#24221f';
+  const accent=dark?'#ffe1ab':'#ea4d2d';
+  const wall=artwork(s.photo).bg;
+  const gl=g.createLinearGradient(0,0,w,h);
+  gl.addColorStop(0,dark?'#13243a':look==='paper'?'#fffbf4':'#fcf6ef');
+  gl.addColorStop(1,dark?'#342425':look==='paper'?'#ede4d2':wall);
+  g.fillStyle=gl;g.fillRect(0,0,w,h);
+  if(look!=='paper') {
+    // Downsample first for a soft, photo-specific wash even on browsers without CanvasFilter.
+    const wash=canvasOf(7,8);
+    wash.getContext('2d').drawImage(cachedCrop,0,0,7,8);
+    g.save();g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+    g.globalAlpha=dark?.84:.24;
+    g.drawImage(wash,-300,-300,w+600,h+600);
+    g.globalAlpha=1;
+    const falloff=g.createLinearGradient(0,0,0,h);
+    if(dark){
+      falloff.addColorStop(0,'#14162798');falloff.addColorStop(.4,'#0f0e1266');falloff.addColorStop(1,'#090811db');
+    }else{
+      falloff.addColorStop(0,'#fffaf439');falloff.addColorStop(1,'#fffdfa4a');
+    }
+    g.fillStyle=falloff;g.fillRect(0,0,w,h);g.restore();
+  }
+  g.save();
+  g.globalAlpha=dark?.09:.054;g.globalCompositeOperation=dark?'soft-light':'multiply';
+  g.fillStyle=g.createPattern(grain(),'repeat');g.fillRect(0,0,w,h);g.restore();
+  g.textBaseline='middle';g.fillStyle=ink;
+  g.font='800 italic 43px Brand,Georgia,serif';g.textAlign='left';
+  g.drawImage(document.querySelector('.brand img'),83,top-27,52,52);
+  g.fillText('Record Letter',147,top);
+  g.font='650 22px Grotesk,sans-serif';
+  if('letterSpacing'in g)g.letterSpacing='2px';
+  g.textAlign='right';g.fillText(s.showDate?dateText(s.date):'STEREO   /   33 RPM',997,top+2);
+  return {bg,dark,ink,accent};
+}
+function shadowShape(g,x,y,size,circular,b,offset,alpha) {
+  g.save();
+  g.shadowColor='rgba(21,13,7,'+alpha+')';g.shadowBlur=b;g.shadowOffsetY=offset;
+  g.fillStyle='#2d221a';
+  if(circular)ring(g,x+size/2,y+size/2,size/2-1,'#231e19');
+  else g.fillRect(x+1,y+1,size-2,size-2);
+  g.restore();
+}
+function posterRenderer(opts,scale=1) {
+  const s=state(), track=currentSong(s);
+  const f=formats[opts.format],{w,h,y,size,song,genre,wave}=f;
+  const canvas=canvasOf(Math.round(w*scale),Math.round(h*scale)),g=canvas.getContext('2d',{alpha:false});
+  g.scale(scale,scale);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  if(opts.format==='letter'||opts.format==='cover'){
+    g.drawImage($(opts.format),0,0,w,h);return {canvas,draw:()=>canvas};
+  }
+  // Resample static artwork once so every animation frame only moves small surfaces.
+  function scaled(source,width,height=width){
+    const c=canvasOf(Math.round(width*scale),Math.round(height*scale));
+    const ctx=c.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(source,0,0,c.width,c.height);
+    return c;
+  }
+  const {bg,ink,accent}=makeBackdrop(f,opts.look,s);
+  const wall=scale===1?bg:scaled(bg,w,h);
+  const diameter=size*.97;
+  const disc=scaled($('disc'),diameter),shine=scaled($('shine'),diameter);
+  const front=scaled($('cover'),size),rear=opts.turn?scaled($('letter'),size*1.115):null;
+  g.imageSmoothingQuality='low';
+  const start=opts.start||0, seconds=opts.seconds||track.duration;
+  const clippedPeaks=Array.from({length:98},(_,i)=>{
+    const point=(start+seconds*(i/98))/track.duration;
+    return track.peaks[clamp(Math.floor(point*track.peaks.length),0,track.peaks.length-1)]/100;
+  });
+  const sx=(w-1.55*size)/2,dx=sx+size*.58;
+  const shadow=canvasOf(Math.ceil((diameter+320)*scale));
+  const sg=shadow.getContext('2d');sg.scale(scale,scale);
+  const sleeveShadow=canvasOf(Math.ceil((size+320)*scale));
+  const sh=sleeveShadow.getContext('2d');sh.scale(scale,scale);
+  for(const [b,off,a] of [[60,47,.26],[18,11,.27],[5,2,.32]]){
+    shadowShape(sg,160,160,diameter,true,b*scale,off*scale,a);
+    shadowShape(sh,160,160,size,false,b*scale,off*scale,a);
+  }
+  function draw(t=0,animated=false) {
+    const progress=animated?clamp(t/seconds,0,1):0;
+    const back=opts.turn?animated?smooth((t-seconds*.48)/Math.min(.85,seconds*.16)):1:0;
+    const visible=back>.5;
+    const x=sx+back*size*.275;
+    const center=y+size*.5;
+    const reveal=animated?smooth(t/.95):1;
+    const diskCenter=dx+size*(.485-.235*(1-reveal)-back*.275);
+    const scaleX=Math.max(.005,Math.abs(Math.cos(back*Math.PI)));
+    const zoom=1+.115*back;
+    const bw=size*scaleX*zoom,bh=size*zoom;
+    g.drawImage(wall,0,0,w,h);
+    g.drawImage(shadow,diskCenter-diameter/2-160,center-diameter/2-160,diameter+320,diameter+320);
+    g.save();g.translate(diskCenter,center);
+    if(animated)g.rotate(t*Math.PI*2/5.6);
+    g.drawImage(disc,-diameter/2,-diameter/2,diameter,diameter);g.restore();
+    g.drawImage(shine,diskCenter-diameter/2,center-diameter/2,diameter,diameter);
+    g.save();g.translate(x+size/2,center);g.scale(scaleX*zoom,zoom);
+    g.drawImage(sleeveShadow,-size/2-160,-size/2-160,size+320,size+320);g.restore();
+    const left=x+(size-bw)/2;
+    g.drawImage(visible?rear:front,left,center-bh/2,bw,bh);
+    const spine=g.createLinearGradient(left,0,left+bw*.022,0);
+    spine.addColorStop(0,'#27130030');spine.addColorStop(.32,'#ffffff29');spine.addColorStop(.6,'#0002');spine.addColorStop(1,'#0000');
+    g.fillStyle=spine;g.fillRect(left,center-bh/2,bw*.022,bh);
+    g.save();
+    g.textAlign='center';g.textBaseline='middle';g.fillStyle=ink;
+    const a=visible?'To. '+(s.to.trim()||uiString('너에게')):track.name;
+    const b=visible?'From. '+(s.from.trim()||uiString('나')):track.genre;
+    g.globalAlpha=.38+.62*scaleX;
+    textFits(g,a,900,64,'Grotesk,Pretendard,sans-serif','700');g.fillText(a,540,song);
+    g.globalAlpha*=.78;
+    textFits(g,b,850,31,'Grotesk,Pretendard,sans-serif','500');g.fillText(b,540,genre);
+    g.restore();
+    const step=730/clippedPeaks.length;
+    g.save();g.lineCap='round';g.lineWidth=4.1;
+    for(let i=0;i<clippedPeaks.length;i++) {
+      const frac=i/clippedPeaks.length;
+      const amplitude=clippedPeaks[i]*(animated?.88+.14*Math.sin(i*.22-t*4):1);
+      const bar=Math.max(.4,amplitude*31);
+      const x1=175+step*i+step/2;
+      g.strokeStyle=animated&&frac<=progress?accent:ink;g.globalAlpha=animated&&frac>progress?.4:.84;
+      g.beginPath();g.moveTo(x1,wave-bar);g.lineTo(x1,wave+bar);g.stroke();
+    }
+    g.restore();g.save();g.fillStyle=ink;g.textBaseline='middle';
+    g.font='550 24px Grotesk,sans-serif';g.textAlign='left';
+    g.fillText(animated?clock(t):'SIDE A',83,wave);
+    g.textAlign='right';g.fillText(clock(Math.round(seconds)),997,wave);g.restore();
+    return canvas;
+  }
+  return {canvas,draw};
+}
+
+
+const FPS=24, audioRate=48000;
+const audioOptions={codec:'mp4a.40.2',numberOfChannels:2,sampleRate:audioRate,bitrate:160000};
+function videoOptions(w,h) {
+  return {codec:'avc1.420028',width:w,height:h,bitrate:Math.round(w*h*3.1),
+    framerate:FPS,latencyMode:'realtime',avc:{format:'avc'}};
+}
+function liveVideoType(){
+  if(!HTMLCanvasElement.prototype.captureStream || !window.MediaRecorder || !window.AudioContext)return '';
+  return ['video/mp4;codecs=avc1.420028,mp4a.40.2','video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+}
+async function canMux(w=1080,h=1920) {
+  if(!window.VideoEncoder || !window.AudioEncoder || !window.AudioData || !window.VideoFrame)return false;
+  try{
+    const [video,audio]=await Promise.all([
+      VideoEncoder.isConfigSupported(videoOptions(w,h)),AudioEncoder.isConfigSupported(audioOptions)
+    ]);
+    return video.supported&&audio.supported;
+  }catch{return false}
+}
+async function movieCapabilities() {
+  const native=await canMux();
+  const fallback=liveVideoType();
+  return {native,fallback,ext:native||fallback.startsWith('video/mp4')?'mp4':fallback?'webm':''};
+}
+async function excerpt(opts){
+  const src=await decodeAudio(await audioBytes(currentSong(state()).url),audioRate);
+  const len=Math.round(opts.seconds*audioRate);
+  const start=Math.max(0,Math.min(src.length-len,Math.round(opts.start*audioRate)));
+  const left=new Float32Array(len),right=new Float32Array(len);
+  const fadeIn=Math.round(Math.min(.13,opts.seconds*.05)*audioRate);
+  const fadeOut=Math.round(Math.min(1.1,opts.seconds*.12)*audioRate);
+  for (const [i,channel] of [left,right].entries()){
+    channel.set(src.getChannelData(Math.min(src.numberOfChannels-1,i)).subarray(start,start+len));
+    for(let p=0;p<fadeIn;p++)channel[p]*=smooth(p/fadeIn);
+    for(let p=0;p<fadeOut;p++)channel[len-1-p]*=smooth(p/fadeOut);
+  }
+  return {left,right,len};
+}
+const breathe = (ms=0)=>new Promise(resolve=>setTimeout(resolve,ms));
+function cancelled(signal) {
+  if(signal.aborted)throw new DOMException(uiString('취소됨'),'AbortError');
+}
+async function encodeMP4(opts,renderer,audio,signal,onprogress){
+  const {canvas,draw}=renderer;
+  const {width,height}=canvas;
+  const {left,right,len}=audio;
+  const muxer=new Mp4Muxer.Muxer({
+    target:new Mp4Muxer.ArrayBufferTarget(),
+    video:{codec:'avc',width,height,frameRate:FPS},audio:{codec:'aac',sampleRate:audioRate,numberOfChannels:2},
+    fastStart:'in-memory',firstTimestampBehavior:'offset'
+  });
+  let fault,frames=0,packets=0;
+  const error=e=>{fault=e};
+  const ve=new VideoEncoder({output:(chunk,meta)=>{try{muxer.addVideoChunk(chunk,meta);frames++}catch(e){error(e)}},error});
+  const ae=new AudioEncoder({output:(chunk,meta)=>{try{muxer.addAudioChunk(chunk,meta);packets++}catch(e){error(e)}},error});
+  async function drain(encoder,limit) {
+    const until=performance.now()+10000;
+    while(encoder.encodeQueueSize>limit&&!fault){
+      cancelled(signal);
+      if(performance.now()>until)throw new Error('Browser encoder timed out');
+      await breathe(6);
+    }
+    if(fault)throw fault;
+  }
+  try{
+    ae.configure(audioOptions);
+    for(let i=0;i<len;i+=4096) {
+      cancelled(signal);
+      const n=Math.min(4096,len-i);
+      const samples=new Float32Array(n*2);
+      samples.set(left.subarray(i,i+n));samples.set(right.subarray(i,i+n),n);
+      const packet=new AudioData({format:'f32-planar',sampleRate:audioRate,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(i*1e6/audioRate),data:samples});
+      try{ae.encode(packet)}finally{packet.close()}
+      await drain(ae,12);
+    }
+    await ae.flush();
+    if(fault||!packets)throw fault||new Error('Empty AAC stream');
+    ae.close();cancelled(signal);
+    ve.configure(videoOptions(width,height));
+    const count=Math.max(1,Math.round(opts.seconds*FPS));
+    let last=performance.now();
+    for(let i=0;i<count;i++) {
+      cancelled(signal);
+      await drain(ve,4);
+      draw(i/FPS,true);
+      const frame=new VideoFrame(canvas,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});
+      try{ve.encode(frame,{keyFrame:i%(FPS*2)===0})}finally{frame.close()}
+      if(performance.now()-last>75||i===count-1){
+        onprogress(.08+.89*(i+1)/count);
+        await breathe();last=performance.now();
+      }
+    }
+    await ve.flush();cancelled(signal);
+    if(fault||frames!==count)throw fault||new Error('Incomplete H.264 stream');
+    muxer.finalize();
+    return {blob:new Blob([muxer.target.buffer],{type:'video/mp4'}),ext:'mp4'};
+  }finally{
+    if(ae.state!=='closed')ae.close();
+    if(ve.state!=='closed')ve.close();
+  }
+}
+// When offline codecs are unavailable, record the canvas and decoded sound on one clock.
+async function recordCanvas(opts,renderer,audio,mime,signal,onprogress) {
+  const {canvas,draw}=renderer;
+  const ctx=new AudioContext({sampleRate:audioRate});
+  const video=canvas.captureStream(FPS);
+  const out=ctx.createMediaStreamDestination();
+  const combined=new MediaStream([...video.getVideoTracks(),...out.stream.getAudioTracks()]);
+  const src=ctx.createBufferSource();
+  const buf=ctx.createBuffer(2,audio.len,audioRate);
+  buf.copyToChannel(audio.left,0);buf.copyToChannel(audio.right,1);
+  src.buffer=buf;src.connect(out);
+  const packets=[];
+  let timer=0,rec,hidden=false;
+  try{
+    await ctx.resume();cancelled(signal);
+    rec=new MediaRecorder(combined,{mimeType:mime,videoBitsPerSecond:5700000,audioBitsPerSecond:160000});
+    rec.ondataavailable=e=>{if(e.data.size)packets.push(e.data)};
+    const done=new Promise((resolve,reject)=>{
+      rec.onstop=resolve;
+      rec.onerror=e=>reject(e.error||new Error('MediaRecorder'));
+    });
+    const stop=()=>{if(rec.state==='recording')rec.stop()};
+    signal.addEventListener('abort',stop,{once:true});
+    draw(0,true);rec.start(500);
+    const at=ctx.currentTime;
+    src.onended=stop;
+    src.start(at);
+    timer=setInterval(()=>{
+      if(document.hidden){hidden=true;stop();return}
+      const t=ctx.currentTime-at;
+      draw(t,true);onprogress(.05+.94*Math.min(1,t/opts.seconds),true);
+      if(t>=opts.seconds+.4)stop();
+    },1000/FPS);
+    await done;
+    cancelled(signal);
+    if(hidden)throw fail(uiString('화면이 가려져 영상 저장을 중단했어요. 이 창을 앞에 두고 다시 만들어 주세요.'));
+    if(!packets.length)throw new Error('Empty video');
+    const ext=mime.includes('mp4')?'mp4':'webm';
+    return {blob:new Blob(packets,{type:'video/'+ext}),ext};
+  }finally{
+    clearInterval(timer);src.disconnect();
+    if(rec?.state==='recording')rec.stop();
+    for(const track of combined.getTracks())track.stop();
+    await ctx.close();
+  }
+}
+async function makeMovie(opts,signal,onprogress) {
+  const caps=await movieCapabilities();
+  const audio=await excerpt(opts);cancelled(signal);
+  onprogress(.05);
+  if(caps.native){
+    try{return await encodeMP4(opts,posterRenderer(opts),audio,signal,onprogress)}
+    catch(e){
+      if(signal.aborted||!caps.fallback)throw e;
+      console.info('Using the real-time video encoder.');
+    }
+  }
+  if(!caps.fallback)throw fail(uiString('이 브라우저는 영상 내보내기를 지원하지 않아요. Chrome이나 Edge를 이용하세요.'));
+  return recordCanvas(opts,posterRenderer(opts,2/3),audio,caps.fallback,signal,onprogress);
+}
+
+
+// Public links contain a versioned, allowlisted recipe. Uploaded assets and
+// unselected edits never enter the fragment, even when present in local history.
+const publicEditor='https://mcroky.github.io/roky-studio/record-letter/';
+function canLink(s){return s.song!=='custom'&&s.photo!=='custom'}
+function letterPayload(s){
+  if(!canLink(s))throw fail(uiString('내 사진이나 음성은 음악 엽서 파일로 전달해 주세요.'));
+  const {crop:c,lettering:t}=s,part=selectedCut(s);
+  const values=[
+    s.title,s.caption,s.to,s.from,s.message,s.date,
+    s.photo,s.song,s.disc,s.paper,s.ink,s.font,s.letterFont,s.layout,s.position,
+    (s.decor?1:0)+(s.stamp?2:0)+(s.showDate?4:0),
+    [c.zoom,c.x,c.y,c.turn,c.effect],[t.x,t.y,t.scale,t.tilt,t.shade],
+    part?[part.start,part.end,part.fade]:null
+  ];
+  return new TextEncoder().encode(JSON.stringify(values));
+}
+function readPayload(bytes){
+  const v=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
+  if(!Array.isArray(v)||v.length!==19)throw Error('shape');
+  const [title,caption,to,from,message,date,photo,song,disc,paper,ink,font,letterFont,layout,position,flags,c,t,part]=v;
+  if(!Number.isInteger(flags)||flags<0||flags>7||!canLink({photo,song})||
+     !Array.isArray(c)||!Array.isArray(t)||c.length!==5||t.length!==5||
+     (part!==null&&(!Array.isArray(part)||part.length!==3)))throw Error('format');
+  return parseProject({format:'record-letter',version:1,data:{
+    title,caption,to,from,message,date,photo,song,disc,paper,ink,font,letterFont,layout,position,
+    decor:!!(flags&1),stamp:!!(flags&2),showDate:!!(flags&4),
+    crop:{zoom:c[0],x:c[1],y:c[2],turn:c[3],effect:c[4]},
+    lettering:{x:t[0],y:t[1],scale:t[2],tilt:t[3],shade:t[4]},
+    segment:part&&{song,start:part[0],end:part[1],fade:part[2]}
+  }});
+}
+async function transformText(bytes,codec){
+  const reader=new Blob([bytes]).stream().pipeThrough(codec).getReader();
+  const result=new Uint8Array(6144);let size=0;
+  try{
+    while(true){
+      const {done,value}=await reader.read();
+      if(done)break;
+      if(size+value.length>result.length){await reader.cancel();throw Error('length')}
+      result.set(value,size);size+=value.length;
+    }
+  }finally{reader.releaseLock()}
+  return result.subarray(0,size);
+}
+async function buildLetterLink(s){
+  let buffer=letterPayload(s),encoding='r';
+  if(window.CompressionStream&&window.DecompressionStream){
+    const compact=await transformText(buffer,new CompressionStream('deflate'));
+    if(compact.length<buffer.length){buffer=compact;encoding='d'}
+  }
+  const code=btoa(String.fromCharCode(...buffer)).replaceAll('+','-').replaceAll('/','_').replaceAll('=','');
+  return publicEditor+'#rl1='+document.documentElement.lang+'.'+encoding+code;
+}
+async function linkedLetter(){
+  const match=/^#rl1=(ko|en|ja|zh|zh-CN)\.([dr])([\w-]{12,4096})$/.exec(location.hash);
+  if(!match)throw Error('fragment');
+  const binary=atob(match[3].replaceAll('-','+').replaceAll('_','/'));
+  let data=Uint8Array.from(binary,c=>c.charCodeAt(0));
+  if(match[2]==='d')data=await transformText(data,new DecompressionStream('deflate'));
+  return prepareSegment(readPayload(data));
+}
+async function receiveLetter(){
+  const box=$('postbox');
+  drawIcons(box);
+  $('createMine').onclick=()=>{
+    try{history.replaceState(null,'',location.href.split('#')[0]);location.reload()}
+    catch{location.assign(publicEditor)}
+  };
+  try{
+    const s=await linkedLetter();
+    model.reset(s);
+    await readyFonts(s);
+    await repaint(true);
+    const html=await giftHTML();
+    const frame=document.createElement('iframe');
+    frame.title=uiString('음악 엽서');frame.id='received';
+    frame.setAttribute('sandbox','allow-scripts');
+    frame.referrerPolicy='no-referrer';
+    frame.srcdoc=html;
+    frame.onload=()=>{document.documentElement.dataset.ready='true'};
+    $('opening').replaceWith(frame);
+    $('getLetter').disabled=false;
+    $('getLetter').onclick=()=>downloadGift(html);
+  }catch{
+    $('opening').classList.add('open-failed');
+    $('opening').querySelector('p').textContent=uiString('편지를 열 수 없어요. 전체 링크와 인터넷 연결을 확인하고 최신 브라우저에서 다시 열어 주세요.');
+    $('getLetter').hidden=true;
+    const retry=document.createElement('button');
+    retry.className='light';retry.textContent=uiString('다시 시도');retry.onclick=()=>location.reload();
+    $('opening').append(retry);
+    document.documentElement.dataset.ready='error';
+  }
+}
+function drawQR(url){
+  const code=qrcode(0,url.length>2140?'L':'M');
+  code.addData(url,'Byte');code.make();
+  const count=code.getModuleCount(),stride=Math.floor(870/(count+8)),size=(count+8)*stride;
+  const canvas=canvasOf(size),g=canvas.getContext('2d');
+  g.fillStyle='#fff';g.fillRect(0,0,size,size);
+  g.fillStyle='#171715';
+  for(let y=0;y<count;y++)for(let x=0;x<count;x++){
+    if(code.isDark(y,x))g.fillRect((x+4)*stride,(y+4)*stride,stride,stride);
+  }
+  return canvas;
+}
+function printTicket(qr,s){
+  const c=canvasOf(1120,1510),g=c.getContext('2d');
+  g.fillStyle='#f8f5ee';g.fillRect(0,0,c.width,c.height);
+  g.fillStyle='#f04c2d';g.fillRect(0,0,c.width,16);
+  g.fillStyle='#24241f';g.font='italic 800 58px Brand, Georgia, serif';
+  g.fillText('Record Letter',65,111);
+  g.textAlign='right';g.font='650 28px Grotesk,sans-serif';g.fillText(dateText(s.date),1055,105);
+  g.drawImage($('disc'),255,163,231,231);g.drawImage($('shine'),255,163,231,231);
+  g.save();g.shadowColor='#58442547';g.shadowBlur=16;g.shadowOffsetY=8;
+  g.drawImage($('cover'),66,156,245,245);g.restore();
+  g.textAlign='left';g.fillStyle='#bb371f';
+  textFits(g,'To. '+(s.to.trim()||uiString('너에게')),485,35,'Pretendard,sans-serif','680');
+  g.fillText('To. '+(s.to.trim()||uiString('너에게')),545,215,485);
+  g.fillStyle='#25251f';
+  textFits(g,s.title||uiString('음악 엽서'),489,54,'Grotesk,Pretendard,sans-serif','730');
+  g.fillText(s.title||uiString('음악 엽서'),545,296,489);
+  g.fillStyle='#605e57';
+  textFits(g,currentSong(s).name,488,30,'Grotesk,Pretendard,sans-serif','560');
+  g.fillText(currentSong(s).name,545,357,488);
+  g.beginPath();g.setLineDash([12,11]);g.moveTo(0,460);g.lineTo(1120,460);
+  g.strokeStyle='#aba396';g.lineWidth=2;g.stroke();
+  g.imageSmoothingEnabled=false;
+  g.drawImage(qr,Math.floor((1120-qr.width)/2),Math.floor(934-qr.height/2));
+  g.textAlign='center';g.fillStyle='#33332b';
+  const line=uiString('카메라로 QR을 찍어 음악 편지를 여세요');
+  textFits(g,line,1000,35,'Pretendard,sans-serif','600');g.fillText(line,560,1442,1000);
+  return c;
+}
+async function renderLinkView(s,container,controls){
+  const personal=!canLink(s);
+  if(personal){
+    controls.innerHTML=uiString('<div class="ex-intro"><b class="eyebrow">HTML</b><h3>개인 파일이 들어 있어요</h3><p>직접 올린 사진과 음악, 녹음은 서버로 보내지 않아요. 지금 레코드는 음악 엽서 파일로 전달해 주세요.</p><p class="note">기본 커버와 오리지널 음악을 고르면 공유 링크와 QR을 만들 수 있어요.</p></div><button class="primary wide" data-action="mode" data-value="gift">')+icon('mail')+uiString('음악 엽서로 이동</button>');
+    return;
+  }
+  controls.innerHTML=uiString('<p class="note" id="linkSpinner" role="status">공유 링크를 만들고 있어요…</p>');
+  const pending=$('linkSpinner');
+  const url=await buildLetterLink(s);
+  if(!pending?.isConnected)return;
+  let qr;
+  try{qr=drawQR(url)}catch{qr=null}
+  if(qr){
+    container.className='qr-art';
+    qr.id='shareQR';qr.setAttribute('role','img');qr.setAttribute('aria-label',uiString('음악 엽서 QR 코드'));
+    container.replaceChildren(qr);
+  }
+  controls.innerHTML=uiString('<div class="ex-intro"><b class="eyebrow">RECORD LETTER</b><h3>링크로 편지 보내기</h3>')+
+    uiString('<p>링크를 열면 음악과 편지가 함께 보여요. 기본 사진과 음악으로 만든 엽서에 쓸 수 있어요.</p></div>')+
+    uiString('<p class="link-caution">주소에 이름과 편지 내용이 들어 있어요. 링크나 QR을 가진 누구나 읽을 수 있으니 받는 사람을 확인하세요.</p>')+
+    uiString('<div class="link-tools"><input type="text" id="linkText" readonly aria-label="음악 엽서 링크"><p role="status" id="linkFeedback" class="note"></p></div>')+
+    '<div class="save-buttons"><button class="primary wide" id="copyLink">'+icon('copy')+uiString('링크 복사</button>')+
+    (navigator.share?uiString('<button class="light" id="shareLink" aria-label="링크 공유" title="링크 공유">')+icon('share')+'</button>':'')+'</div>'+
+    (qr?'<button class="light wide" id="ticket">'+icon('qr')+uiString('QR 카드 저장</button>'):uiString('<p class="note">QR에 담기에는 편지가 길어요. 링크를 복사해 주세요.</p>'));
+  const field=$('linkText'),feedback=$('linkFeedback');
+  field.value=url;field.onfocus=()=>field.select();
+  $('copyLink').onclick=()=>copyField(field,feedback,uiString('링크를 복사했어요.'),uiString('주소를 직접 선택해 복사해 주세요.'));
+  if($('ticket'))$('ticket').onclick=async ()=>{
+    try{download(await blobCanvas(printTicket(qr,s)),filename(s.title)+' - QR.png')}catch(e){onError(e)}
+  };
+  if($('shareLink'))$('shareLink').onclick=async ()=>{
+    try{await navigator.share({title:'Record Letter',url})}
+    catch(e){if(e.name!=='AbortError')feedback.textContent=uiString('공유할 수 없어요. 링크를 복사해 주세요.')}
+  };
+}
+
+
+function exportOptions(first='gift'){
+  return openExport(first);
+}
+async function openExport(first){
+  player.pause();
+  await rendered();
+  const s=state(), track=currentSong(s);
+  const caps=await movieCapabilities();
+  const opts={mode:first,format:'feed',look:'tone',start:0,seconds:Math.min(track.duration,15),turn:false};
+  const buttons=[['gift','mail',uiString('음악 엽서')],['link','link',uiString('링크·QR')],['image','photo',uiString('이미지')],['movie','film',uiString('동영상')]];
+  const html='<div class="export-tabs">'+buttons.map(([key,ic,n])=>'<button data-action="mode" data-value="'+key+'">'+icon(ic)+n+'</button>').join('')+'</div>'+
+    '<div class="export-grid"><div id="exportPreview"></div><div id="exportControls"></div></div>';
+  let animation=0,seq=0,activeURL=null,controller=null,clip=null,clipNode=null,clipTimer;
+  function releaseClip(){
+    clearTimeout(clipTimer);
+    if(clipNode){clipNode.pause();clipNode.removeAttribute('src');clipNode=null}
+  }
+  function discard(){
+    cancelAnimationFrame(animation);releaseClip();
+    if(activeURL)URL.revokeObjectURL(activeURL);
+    activeURL=null;clip=null;seq++;
+  }
+  function cleanup(){discard();controller?.abort()}
+  const next=(name,values,chosen)=>{
+    return '<div class="seg">'+values.map(([key,label])=>'<button data-action="'+name+'" data-value="'+key+'" aria-pressed="'+(String(chosen)===String(key))+'">'+label+'</button>').join('')+'</div>';
+  };
+  function preview(){
+    cancelAnimationFrame(animation);
+    const box=$('exportPreview');
+    box.replaceChildren();
+    box.className=opts.mode;
+    if(opts.mode==='gift'||opts.mode==='link'){
+      box.className='gift';
+      const miniature=posterRenderer({...opts,format:'square',look:'tone',turn:false,start:0,seconds:track.duration},.58);
+      box.append(miniature.draw());
+      return;
+    }
+    const moving=opts.mode==='movie'&&!!caps.ext;
+    const renderer=posterRenderer({...opts,start:moving?opts.start:0,seconds:moving?opts.seconds:track.duration,turn:moving&&opts.turn},.52);
+    const c=renderer.canvas;
+    box.append(c);
+    if(moving&&animates()){
+      const started=performance.now();let previous=0;
+      const animate=now=>{
+        if(now-previous>=1000/21){renderer.draw((now-started)*.001%opts.seconds,true);previous=now}
+        animation=requestAnimationFrame(animate);
+      };
+      renderer.draw(0,true);animation=requestAnimationFrame(animate);
+    }else renderer.draw();
+  }
+  function form(){
+    const movie=opts.mode==='movie',gift=opts.mode==='gift';
+    $$('.export-tabs button',modalBody).forEach(b=>b.setAttribute('aria-pressed',String(opts.mode===b.dataset.value)));
+    if(opts.mode==='link'){
+      preview();
+      renderLinkView(s,$('exportPreview'),$('exportControls')).catch(onError);
+      return;
+    }
+    let out='';
+    if(gift){
+      out=uiString('<div class="ex-intro"><b class="eyebrow">HTML</b><h3>듣고, 뒤집어 보는 엽서</h3><p>앨범과 음악, 편지 전체를 파일 하나에 담아요. 받은 사람은 저장한 파일을 브라우저에서 열고 재생을 누르면 돼요.</p><p class="note">HTML을 차단하는 메신저에서는 이미지나 동영상을 이용하세요.</p></div><button class="light wide" data-action="preview">')+icon('eye')+uiString('받는 화면 미리보기</button>');
+    }else if(movie&&!caps.ext){
+      out=uiString('<div class="ex-intro"><h3>영상 저장을 지원하지 않아요</h3><p>Chrome이나 Edge에서 열거나 이미지와 음악 엽서로 저장해 주세요.</p></div>');
+    }else{
+      const formatsForMode=Object.entries(formats).filter(([id])=>!movie||!['cover','letter'].includes(id));
+      const standalone=['cover','letter'].includes(opts.format);
+      const base=formats[opts.format];
+      const f=movie&&!caps.native?{w:base.w*2/3,h:base.h*2/3}:base;
+      out+=uiString('<div><div class="group-head"><h3>크기</h3><span class="muted">')+f.w+' × '+f.h+'</span></div><div class="formats">'+formatsForMode.map(([id,item])=>'<button aria-pressed="'+(opts.format===id)+'" data-action="format" data-value="'+id+'">'+item.name+' <small>'+item.ratio+'</small></button>').join('')+'</div></div>';
+      if(!standalone)out+=uiString('<div><h3>배경</h3>')+next('look',[['tone',uiString('사진 색감')],['paper',uiString('종이')],['night',uiString('밤')]],opts.look)+'</div>';
+      if(!movie){
+        out+='<p class="note">'+(opts.format==='letter'?uiString('편지와 이름이 모두 포함됩니다.'):uiString('앞면만 담아요. 편지 내용과 소리는 포함되지 않아요.'))+'</p>';
+      }else{
+        const max=Math.min(track.duration,60);
+        const choices=[...new Set([6,10,15,30,max].filter(v=>v<=max))];
+        const rangeMax=Math.max(0,track.duration-opts.seconds);
+        out+=uiString('<div><h3>영상 길이</h3>')+next('duration',choices.map(n=>[n,n===track.duration?uiString('전체'):Math.round(n)+uiString('초')]),opts.seconds)+'</div>';
+        out+=uiString('<div class="excerpt"><div class="group-head"><h3>음악 구간</h3><output id="clipRange"></output></div><div class="flex"><button class="plain circle" data-action="listen" aria-label="선택 구간 듣기" title="선택 구간 듣기">')+icon('play')+uiString('</button><input aria-label="음악 시작 위치" id="clipStart" type="range" min="0" max="')+rangeMax+'" step="0.1" value="'+opts.start+'" '+(rangeMax<.1?'disabled':'')+'></div></div>';
+        out+=uiString('<label class="toggle">중간에 뒤집어 편지와 이름 공개<input type="checkbox" id="movieTurn" role="switch" ')+(opts.turn?'checked':'')+'></label>';
+        if(!caps.native)out+=uiString('<p class="note">실시간 녹화 방식이에요. 저장하는 동안 이 창을 앞에 두세요.</p>');
+        if(track.duration>60)out+=uiString('<p class="note">긴 곡은 최대 60초까지 영상에 담을 수 있어요.</p>');
+      }
+    }
+    if(!movie||caps.ext){
+      const label=gift?uiString('음악 엽서 저장'):movie?caps.ext.toUpperCase()+uiString(' 만들기'):uiString('PNG 저장');
+      out+='<div class="save-buttons"><button class="primary wide" data-action="download">'+icon(movie?'film':'download')+label+'</button>';
+      if(!gift&&!movie&&navigator.share&&navigator.canShare)out+=uiString('<button class="light" data-action="share" aria-label="이미지 공유" title="이미지 공유">')+icon('share')+'</button>';
+      out+='</div>';
+    }
+    $('exportControls').innerHTML=out;
+    if($('clipStart')){
+      const readRange=()=>{$('clipRange').value=clock(opts.start)+' – '+clock(Math.round(opts.start+opts.seconds))};
+      readRange();
+      $('clipStart').oninput=e=>{
+        releaseClip();opts.start=Number(e.target.value);readRange();
+        modalBody.querySelector('[data-action=listen]').innerHTML=icon('play');
+      };
+      $('clipStart').onchange=preview;
+      $('movieTurn').onchange=e=>{opts.turn=e.target.checked;preview()};
+    }
+    preview();
+  }
+  function toggleClip(btn){
+    if(clipNode){releaseClip();btn.innerHTML=icon('play');return}
+    const node=new Audio(track.url);clipNode=node;
+    const stop=()=>{
+      if(clipNode!==node)return;
+      releaseClip();btn.innerHTML=icon('play');
+    };
+    node.volume=player.volume;node.muted=player.muted;
+    node.currentTime=opts.start;
+    node.onended=stop;node.onerror=stop;
+    node.onplaying=()=>{
+      btn.innerHTML=icon('pause');
+      clipTimer=setTimeout(stop,opts.seconds*1000);preview();
+    };
+    node.play().catch(stop);
+  }
+  async function movie(){
+    discard();lockDialog(true);
+    controller=new AbortController();
+    const signal=controller.signal;
+    const right=$('exportControls');
+    const previewBox=$('exportPreview');
+    const still=posterRenderer({...opts,turn:false},.52);
+    previewBox.replaceChildren(still.draw(1,true));
+    $$('.export-tabs button',modalBody).forEach(b=>b.disabled=true);
+    right.innerHTML=uiString('<div class="ex-intro"><h3>레코드를 영상으로 만드는 중</h3><p class="note" id="statusLine">이 창을 열어 두세요.</p></div><div class="encode-progress"><progress id="encoding" max="1" value="0"></progress><output id="progressNumber" aria-live="polite">0%</output></div><button class="light wide" data-action="cancel">취소</button>');
+    try{
+      const result=await makeMovie({...opts},signal,(ratio,live)=>{
+        if(signal.aborted)return;
+        $('encoding').value=ratio;
+        $('progressNumber').value=Math.floor(100*ratio)+'%';
+        if(live)$('statusLine').textContent=uiString('실시간으로 녹화하고 있어요. 이 창을 앞에 두세요.');
+      });
+      if(signal.aborted){form();return}
+      clip=result;
+      const video=document.createElement('video');
+      activeURL=URL.createObjectURL(clip.blob);video.src=activeURL;
+      video.controls=true;video.playsInline=true;video.preload='auto';
+      video.onloadedmetadata=()=>{if(video.currentTime===0)video.currentTime=Math.min(.85,opts.seconds*.18)};
+      video.volume=player.volume;video.muted=player.muted;
+      previewBox.replaceChildren(video);
+      right.innerHTML='<div class="ex-intro"><b class="eyebrow">'+clip.ext.toUpperCase()+' · '+(clip.blob.size/1048576).toFixed(1)+uiString(' MB</b><h3>영상이 완성됐어요</h3><p>')+formats[opts.format].name+' · '+clock(Math.round(opts.seconds))+' · '+(opts.turn?uiString('편지 포함'):uiString('앞면만'))+'</p><p class="note" id="clipSize"></p></div>'+
+        uiString('<button class="light wide" data-action="again">설정 다시 고르기</button><div class="save-buttons"><button class="primary wide" data-action="saveMovie">')+icon('download')+uiString('영상 저장</button>')+
+        (navigator.share&&navigator.canShare?uiString('<button class="light" data-action="sendMovie" title="영상 공유" aria-label="영상 공유">')+icon('share')+'</button>':'')+'</div>';
+      video.addEventListener('loadedmetadata',()=>{if($('clipSize'))$('clipSize').textContent=video.videoWidth+' × '+video.videoHeight},{once:true});
+    }catch(error){
+      form();
+      if(!signal.aborted)throw error.userMessage?error:fail(uiString('영상을 만들지 못했어요. 더 짧은 길이나 다른 브라우저를 시도해 보세요.'));
+    }finally{
+      controller=null;lockDialog(false);$$('.export-tabs button',modalBody).forEach(b=>b.disabled=false);
+    }
+  }
+  async function saveBlob(blob,name,share){
+    if(share&&navigator.share){
+      const file=new File([blob],name,{type:blob.type});
+      if(navigator.canShare?.({files:[file]})){
+        try{await navigator.share({files:[file]});return}
+        catch(e){if(e.name==='AbortError')return}
+      }
+      throw fail(uiString('이 기기에서 이 형식을 바로 공유할 수 없어요. 먼저 파일로 저장해 주세요.'));
+    }
+    download(blob,name);
+  }
+  async function select(action,button){
+    if(action==='cancel'){controller?.abort();return}
+    if(modalLocked)return;
+    const val=button.dataset.value;
+    if(action==='listen'){toggleClip(button);return}
+    if(action==='preview'){await previewGift();return}
+    if(['saveMovie','sendMovie'].includes(action)&&clip){
+      await saveBlob(clip.blob,filename(s.title)+uiString(' - 레코드.')+clip.ext,action==='sendMovie');return;
+    }
+    if(action==='download'||action==='share'){
+      if(opts.mode==='movie'){await movie();return}
+      const attempt=++seq;
+      button.disabled=true;
+      try{
+        if(opts.mode==='gift'){
+          const data=await giftHTML();
+          if(seq===attempt)downloadGift(data);
+        }else{
+          const canvas=posterRenderer({...opts,turn:false,start:0,seconds:track.duration}).draw();
+          const blob=await blobCanvas(canvas);
+          if(seq===attempt)await saveBlob(blob,filename(s.title)+' - '+formats[opts.format].name+'.png',action==='share');
+        }
+      }finally{button.disabled=false}
+      return;
+    }
+    discard();
+    if(action==='mode'){
+      opts.mode=val;
+      if(val==='movie'&&['letter','cover'].includes(opts.format))opts.format='story';
+    }
+    if(action==='look'||action==='format')opts[action]=val;
+    if(action==='duration'){
+      opts.seconds=Number(val);opts.start=Math.min(opts.start,track.duration-opts.seconds);
+    }
+    form();
+  }
+  showDialog(uiString('내보내기'),html,'export-view',select,cleanup);
+  form();
+}
+
+
+let activeTab='cover', side='a', customImage=null;
+const modal=$('dialog'), modalBody=$('dialogBody');
+let disposeDialog=null, modalLocked=false, panelCallback=null;
+function cleanPanel(){
+  const fn=disposeDialog;
+  disposeDialog=null; panelCallback=null;
+  fn?.();
+  modalBody.replaceChildren();
+}
+function showDialog(title,html,kind='',callback=null,dispose=null){
+  if(modalLocked)return;
+  cleanPanel();
+  $('dialogTitle').textContent=title;
+  modal.className=kind;
+  modalBody.innerHTML=html;
+  panelCallback=callback;disposeDialog=dispose;
+  if(!modal.open)modal.showModal();
+  drawIcons(modalBody);
+  modalBody.scrollTop=0;
+  modal.querySelector('[data-do="close"]').focus({preventScroll:true});
+}
+function closeDialog(){
+  if(modalLocked)return;
+  modal.close();cleanPanel();
+}
+function lockDialog(value){
+  modalLocked=value;
+  modal.querySelector('[data-do="close"]').disabled=value;
+}
+function choice(id,key,items){
+  const area=$(id);
+  area.innerHTML=items.map(([value,label,inside,style])=>'<button data-key="'+key+'" data-value="'+value+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" style="'+(style||'')+'">'+(inside||esc(label))+'</button>').join('');
+}
+function renderOptions(){
+  const grid=$('photos');
+  grid.replaceChildren();customImage=null;
+  for(const t of themes){
+    const btn=document.createElement('button');
+    btn.className='shot';btn.title=t.name;btn.dataset.photo=t.photo;
+    btn.setAttribute('aria-label',t.name);
+    btn.innerHTML='<img alt="">'+icon('check');
+    btn.firstChild.src=(media.thumbs||media.photos)[t.photo];grid.append(btn);
+  }
+  choice('fonts','font',fonts.map(([k,l,f])=>[k,l,'<span style="font-family:'+f+'">Aa</span>']));
+  choice('ink','ink',inks.map(([l,c])=>[c,l,' ','background:'+c]));
+  $$('#ink button').forEach(b=>b.className='dot');
+  choice('colors','disc',vinyls.map(([n,c,center],i)=>[i,n,'<i aria-hidden="true"></i>','--sw:'+c+';--center:'+center]));
+  $$('#colors button').forEach(b=>b.className='swatch');
+  choice('layouts','layout',[['full',uiString('가득 채움')],['frame',uiString('테두리')],['instant',uiString('즉석사진')]]);
+  choice('positions','position',[['top',uiString('위')],['middle',uiString('가운데')],['bottom',uiString('아래')]]);
+  choice('papers','paper',papers.map(([n,bg,ink],i)=>[i,n,icon('check'),'background:'+bg+';color:'+ink]));
+  $$('#papers button').forEach(b=>b.className='paper');
+  choice('letterFonts','letterFont',[['serif',uiString('명조')],['sans',uiString('고딕')],['pen',uiString('손글씨')]]);
+}
+function refreshFields(){
+  const s=state();
+  if(customImage!==s.customPhoto) {
+    customImage=s.customPhoto;
+    document.querySelector('.shot.custom')?.remove();
+    if(customImage){
+      const b=document.createElement('button');
+      b.className='shot custom';b.dataset.photo='custom';b.setAttribute('aria-label',uiString('내 사진'));
+      b.innerHTML='<img alt="">'+icon('check');b.firstChild.src=customImage;
+      $('photos').append(b);
+    }
+  }
+  for(const b of $$('[data-photo]'))b.setAttribute('aria-pressed',String(b.dataset.photo===s.photo));
+  for(const b of $$('[data-key]')){
+    const {key,value}=b.dataset;
+    b.setAttribute('aria-pressed',String(String(s[key])===value));
+    if(key==='position')b.disabled=s.layout==='instant';
+  }
+  for(const input of $$('[data-field]')){
+    const newValue=s[input.dataset.field];
+    if(input.type==='checkbox')input.checked=newValue;
+    else if(input.value!==newValue)input.value=newValue;
+  }
+  $('titleCount').textContent=s.title.length+' / 36';
+  $('captionCount').textContent=s.caption.length+' / 48';
+  $('letterCount').textContent=s.message.length+' / 360';
+  $('discName').textContent=vinyls[s.disc][0];
+  document.querySelector('[data-do=undo]').disabled=!model.canUndo;
+  document.querySelector('[data-do=redo]').disabled=!model.canRedo;
+  document.querySelector('[data-do=match]').disabled=s.song==='custom';
+}
+function miniature(){
+  if(window.innerWidth>820)return;
+  const c=$('mini'),g=c.getContext('2d');
+  g.clearRect(0,0,248,160);g.imageSmoothingQuality='high';
+  g.drawImage($('disc'),93,3,154,154);
+  g.drawImage($('shine'),93,3,154,154);
+  g.drawImage($(side==='a'?'cover':'letter'),0,0,160,160);
+  $('whichFace').textContent=side==='a'?uiString('앞면 보기'):uiString('뒷면 보기');
+}
+function showSide(value){
+  side=value;
+  $('deck').dataset.side=side;
+  for(const b of $$('[data-side]',document.querySelector('.sides')))b.setAttribute('aria-pressed',String(side===b.dataset.side));
+  $('sleeve').setAttribute('aria-label',side==='a'?uiString('뒤집어서 편지 보기'):uiString('뒤집어서 커버 보기'));
+  miniature();
+}
+function switchTab(tab,focus=false,reset=true){
+  activeTab=tab;
+  $$('.tabs button').forEach(b=>{
+    const current=tab===b.dataset.tab;
+    b.setAttribute('aria-selected',String(current));b.tabIndex=current?0:-1;
+    $('panel-'+b.dataset.tab).hidden=!current;
+    if(current&&focus)b.focus();
+  });
+  if(reset)$('panels').scrollTop=0;
+  if(tab!=='music')showSide(tab==='cover'?'a':'b');
+  const panelTop=$('editor').offsetTop-parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav'));
+  if(reset && window.innerWidth<=820 && scrollY>panelTop-15){
+    window.scrollTo({top:panelTop,behavior:'instant'});
+  }
+}
+function flipTo(next){
+  if(activeTab==='music')showSide(next);
+  else switchTab(next==='a'?'cover':'letter');
+}
+function refresh(){
+  refreshFields();repaint();renderCustom();loadTrack();ensurePrintFonts(state());
+}
+function edited(){
+  refresh();queueDraft();
+}
+function change(fields,key=''){
+  if(!model.update(fields,key))return;
+  edited();
+}
+function revert(forward=false){
+  const playing=!player.paused;
+  if(forward?model.redo():model.undo()){edited();if(playing&&player.paused)startPlay()}
+}
+let drawBag=[];
+function shuffle(){
+  if(!drawBag.length)drawBag=themes.filter(t=>t.photo!==state().photo);
+  let choices=drawBag.filter(t=>t.photo!==state().photo);
+  if(!choices.length)choices=themes.filter(t=>t.photo!==state().photo);
+  const t=choices[Math.floor(Math.random()*choices.length)];
+  drawBag=drawBag.filter(other=>other!==t);
+  const playing=!player.paused;
+  change(applyTheme(state(),t));showSide('a');
+  if(playing)startPlay();
+  toast(t.name+' · '+t.track);
+}
+const actions={
+  offline:()=>prepareOffline(),
+  trim:()=>trimSong(),untrim:()=>change({segment:null}),
+  menu:()=>studioMenu(),updates:()=>updates(),support:()=>supportOptions(),
+  editions:()=>chooseEdition(),
+  return:()=>window.scrollTo({top:0,behavior:animates()?'smooth':'instant'}),
+  'project-save':()=>saveProject(),'project-open':()=>$('projectFile').click(),
+  close:closeDialog, play:togglePlay, prev:()=>navigateTrack(-1), next:()=>navigateTrack(1),
+  mute:setMute, repeat:()=>{player.loop=!player.loop;document.querySelector('[data-do=repeat]').setAttribute('aria-pressed',String(player.loop));toast(player.loop?uiString('한 곡 반복 켜짐'):uiString('한 곡 반복 꺼짐'))},
+  flip:()=>flipTo(side==='a'?'b':'a'), undo:()=>revert(), redo:()=>revert(true), shuffle,
+  music:()=>switchTab('music'),
+  match:()=>{if(state().song!=='custom'){change(applyTheme(state(),soundtrack(state().song),false));showSide('a');toast(uiString('곡에 어울리는 커버를 적용했어요.'))}},
+  library:()=>openShelf(),keep:()=>saveRecord(),export:()=>exportOptions(),help:()=>help(),
+  preview:()=>previewGift(),photo:()=>$('uploadPhoto').click(),sound:()=>$('uploadMusic').click(),
+  adjust:()=>adjust(),lettering:()=>designTitle(),voice:()=>recordVoice(),prompts:()=>phrases()
+};
+async function clicked(event){
+  const b=event.target.closest('button');
+  if(!b||b.disabled)return;
+  const d=b.dataset;
+  if(d.do){await actions[d.do]?.();return}
+  if(modal.open){if(d.action)await panelCallback?.(d.action,b);return}
+  if(d.side)flipTo(d.side);
+  if(d.tab)switchTab(d.tab);
+  if(d.photo) {
+    if(state().photo!==d.photo)change({photo:d.photo,crop:defaultCrop()});
+    showSide('a');
+  }
+  if(d.song)chooseSong(d.song);
+  if(d.key){
+    const value=typeof state()[d.key]==='number'?Number(d.value):d.value;
+    const fields={[d.key]:value};
+    if(d.key==='position')fields.lettering={...state().lettering,x:0,y:0};
+    change(fields);
+    showSide(activeTab==='letter'?'b':'a');
+  }
+}
+function keyboard(event) {
+  if(modal.open||event.defaultPrevented||event.isComposing)return;
+  const form=event.target.matches('input,textarea,select,[contenteditable="true"]');
+  const key=event.key.toLowerCase();
+  if((event.ctrlKey||event.metaKey)&&key==='s'){event.preventDefault();Promise.resolve(actions.keep()).catch(onError);return}
+  if(form)return;
+  if((event.ctrlKey||event.metaKey)&&['y','z'].includes(key)){event.preventDefault();revert(event.shiftKey||key==='y');return}
+  if(event.target.matches('[role=tab]')&&['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){
+    const choices=['cover','music','letter'], dir=event.key==='ArrowLeft'?-1:1;
+    event.preventDefault();
+    switchTab(choices[event.key==='Home'?0:event.key==='End'?2:(choices.indexOf(activeTab)+dir+3)%3],true);return;
+  }
+  if(event.target.closest('button,summary,a'))return;
+  if(event.code==='Space'){event.preventDefault();if(!event.repeat)togglePlay()}
+  if(!event.metaKey&&!event.ctrlKey&&!event.altKey&&key==='f')actions.flip();
+}
+function initEvents(){
+  const focusAlbum=new IntersectionObserver(([entry])=>{
+    const collapse=!entry.isIntersecting&&entry.boundingClientRect.bottom<90;
+    document.querySelector('.mast').classList.toggle('condensed',collapse);
+    if(collapse)miniature();
+  },{rootMargin:'-75px 0px 0px'});
+  focusAlbum.observe($('deck'));
+  document.addEventListener('click',event=>clicked(event).catch(onError));
+  document.addEventListener('keydown',keyboard);
+  modal.addEventListener('cancel',e=>{e.preventDefault();closeDialog()});
+  modal.addEventListener('click',event=>{
+    if(event.target!==modal)return;
+    const r=modal.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)closeDialog();
+  });
+  $$('[data-field]').forEach(field=>{
+    const key=field.dataset.field;
+    field.addEventListener('input',()=>{
+      if(field.type==='date' && (!field.value||!field.validity.valid))return;
+      change({[key]:field.type==='checkbox'?field.checked:field.value},field.type==='checkbox'?'':key);
+      showSide(activeTab==='letter'?'b':'a');
+    });
+    if(field.type==='date')field.addEventListener('blur',()=>{field.value=state().date});
+  });
+}
+function readyFonts(s){
+  return Promise.allSettled([...Array.from(document.fonts).map(f=>f.load()),ensurePrintFonts(s)]);
+}
+let expandedFonts=null;
+function ensurePrintFonts(s){
+  if(!media.fullFonts||expandedFonts)return expandedFonts;
+  const text=[s.to,s.from,s.message,s.title,s.caption].join('');
+  if(!Array.from(text).some(ch=>/[가-힣]/.test(ch)&&!media.glyphs.includes(ch)))return;
+  expandedFonts=Promise.allSettled(media.fullFonts.map(async ([family,url,weight])=>{
+    const f=new FontFace(family,'url("'+url+'")',{weight,display:'swap'});
+    await f.load();
+    document.fonts.add(f);
+  })).then(()=>{if(drawnState)repaint(true)});
+  return expandedFonts;
+}
+async function boot(){
+  initLanguage();
+  window.addEventListener('hashchange',async ()=>{
+    if(document.documentElement.dataset.view==='letter'||location.hash.startsWith('#rl1=')){
+      if(db&&draftTimer)await flushDraft();
+      location.reload();
+    }
+  });
+  if(document.documentElement.dataset.view==='letter')return receiveLetter();
+  drawIcons();renderOptions();
+  document.documentElement.style.setProperty('--grain','url('+grain().toDataURL()+')');
+  const fontsReady=readyFonts(state());
+  initAudio();initEvents();switchTab('cover');
+  refreshFields();
+  const old=await openStorage();
+  if(old)model.reset(old);
+  else initialRecord=state();
+  await Promise.all([fontsReady,ensurePrintFonts(state())]);
+  refresh();
+  await rendered();
+  initFiles();
+  document.documentElement.dataset.ready='true';
+}
+boot().catch(onError);
+
+})();
