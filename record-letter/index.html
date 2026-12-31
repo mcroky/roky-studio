@@ -27,6 +27,7 @@
     <a class="studio-home" href="https://mcroky.github.io/roky-studio/" aria-label="Roky Studio로 돌아가기"><i data-icon="arrowLeft"></i>Roky Studio</a>
     <div>
       <button class="plain circle" id="getLetter" disabled aria-label="음악 엽서 저장" title="음악 엽서 저장"><i data-icon="download"></i></button>
+      <button class="light" id="replyLetter" hidden><i data-icon="reply"></i>답장</button>
       <button class="primary" id="createMine"><i data-icon="plus"></i>나도 만들기</button>
     </div>
   </header>
@@ -119,17 +120,27 @@
     <div class="drop" id="drop" hidden><i data-icon="upload"></i>사진이나 음악을 여기에 놓으세요</div>
   </section>
   <section class="editor" id="editor" aria-label="레코드 편집 도구" tabindex="-1">
+    <div id="dock">
     <nav class="tabs" aria-label="편집 메뉴" role="tablist">
       <button id="tab-cover" role="tab" data-tab="cover" aria-selected="true" aria-controls="panel-cover"><i data-icon="photo"></i>커버</button>
       <button id="tab-music" role="tab" data-tab="music" aria-selected="false" aria-controls="panel-music"><i data-icon="music"></i>음악</button>
       <button id="tab-letter" role="tab" data-tab="letter" aria-selected="false" aria-controls="panel-letter"><i data-icon="mail"></i>편지</button>
     </nav>
+    </div>
+    <button class="sheet-grip" id="sheetGrip" aria-label="편집 영역 펼치기" aria-expanded="false" aria-controls="panels"><span></span></button>
     <div class="panels" id="panels">
       <section class="panel" id="panel-cover" role="tabpanel" aria-labelledby="tab-cover">
         <div class="group">
-          <div class="group-head"><h2>커버 사진</h2><div class="cover-actions"><button class="textbtn" data-do="editions"><i data-icon="layers"></i>테마 모음</button><button class="textbtn" data-do="adjust"><i data-icon="sliders"></i>사진 조정</button></div></div>
-          <div class="photos" id="photos" aria-label="커버 사진 선택"></div>
-          <button class="upload" data-do="photo"><i data-icon="imagePlus"></i>내 사진 올리기</button>
+          <div class="group-head"><h2>커버 사진</h2><div class="cover-actions"><button class="textbtn" data-do="editions"><i data-icon="layers"></i>테마 모음</button></div></div>
+          <div class="photo-strip">
+            <button class="upload my-shot" data-do="photo" aria-label="내 사진 올리기"><i data-icon="imagePlus"></i><span>내 사진 올리기</span><b>내 사진</b></button>
+            <div class="photos" id="photos" aria-label="커버 사진 선택"></div>
+          </div>
+          <div class="photo-import">
+            <button class="textbtn" data-do="camera"><i data-icon="camera"></i>카메라</button>
+            <button class="textbtn" data-do="adjust"><i data-icon="sliders"></i>사진 조정</button>
+            <button class="textbtn" data-do="stickers"><i data-icon="sticker"></i>스티커<span id="stickerCount" hidden></span></button>
+          </div>
         </div>
         <div class="group stacked">
           <div><div class="label-row title-bar"><label for="title">앨범 제목</label><span class="counter" id="titleCount"></span><button data-do="lettering" class="textbtn"><i data-icon="type"></i>제목 꾸미기</button></div>
@@ -173,7 +184,7 @@
           <div class="group-head"><h2>오리지널 음악</h2><span class="muted">6곡</span></div>
           <div class="tracklist" id="tracks"></div>
         </div>
-        <div class="group">
+        <div class="group voice-tools">
           <div class="group-head"><h2>나만의 소리</h2></div>
           <div id="customTrack" hidden></div>
           <div class="duo">
@@ -191,6 +202,10 @@
       <section class="panel" id="panel-letter" role="tabpanel" aria-labelledby="tab-letter" hidden>
         <div class="group">
           <div class="group-head"><h2>레코드 뒷면에 쓸 편지</h2><button class="textbtn" data-do="prompts"><i data-icon="sparkles"></i>문구 추천</button></div>
+          <div class="duo letter-shortcuts">
+            <button class="light" data-do="write"><i data-icon="pen"></i>크게 쓰기</button>
+            <button class="light" data-do="stamp"><i data-icon="stamp"></i>손그림 우표</button>
+          </div>
           <div class="names">
             <label><span class="label-row">받는 사람</span><input type="text" id="to" data-field="to" maxlength="20" placeholder="누구에게" autocomplete="off"></label>
             <label><span class="label-row">보내는 사람</span><input type="text" id="from" data-field="from" maxlength="20" placeholder="누가" autocomplete="off"></label>
@@ -208,7 +223,7 @@
           <div class="group-head"><h2>글씨체</h2></div>
           <div id="letterFonts" class="seg" role="group" aria-label="편지 글씨체"></div>
         </div>
-        <label class="toggle">사진 우표 붙이기<input type="checkbox" data-field="stamp" role="switch"></label>
+        <label class="toggle"><span id="stampLabel">사진 우표 붙이기</span><input type="checkbox" data-field="stamp" role="switch"></label>
         <button class="light wide" data-do="preview"><i data-icon="eye"></i>받는 화면 미리보기</button>
       </section>
       <footer class="foot">
@@ -218,6 +233,7 @@
   </section>
 </main>
 <input id="uploadPhoto" type="file" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp" hidden>
+<input id="cameraPhoto" type="file" accept="image/*" capture="environment" hidden>
 <input id="uploadMusic" type="file" accept="audio/*,.m4a,.mp3,.wav,.ogg,.webm" hidden>
 <input id="projectFile" type="file" accept=".json,application/json" hidden>
 <audio id="player" preload="auto"></audio>
