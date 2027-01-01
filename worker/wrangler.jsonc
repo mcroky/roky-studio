@@ -8,11 +8,13 @@
   "durable_objects": {
     "bindings": [
       { "name": "VISITOR_LEDGER", "class_name": "VisitorLedger" },
-      { "name": "AIRBEAT_LEAGUE", "class_name": "AirbeatLeague" }
+      { "name": "AIRBEAT_LEAGUE", "class_name": "AirbeatLeague" },
+      { "name": "CLOUDPOST_OFFICE", "class_name": "CloudPostOffice" }
     ]
   },
   "migrations": [
     { "tag": "v1", "new_sqlite_classes": ["VisitorLedger"] },
-    { "tag": "v2", "new_sqlite_classes": ["AirbeatLeague"] }
+    { "tag": "v2", "new_sqlite_classes": ["AirbeatLeague"] },
+    { "tag": "v3-cloudpost", "new_sqlite_classes": ["CloudPostOffice"] }
   ]
 }

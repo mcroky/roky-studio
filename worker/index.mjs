@@ -1,3 +1,5 @@
+import { cloudpost } from './cloudpost.mjs';
+export { CloudPostOffice } from './cloudpost.mjs';
 import { airbeat } from './airbeat.mjs';
 export { AirbeatLeague } from './airbeat.mjs';
 import { buildVisitorSnapshot, getVisitorWindows, parseVisitorResponse, retainVisitorCounts, validateHistory } from '../scripts/visitor-count-core.mjs';
@@ -106,6 +108,7 @@ export class VisitorLedger {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/cloudpost/v1') return cloudpost(request, env);
     if (url.pathname === '/airbeat/v1') return airbeat(request, env);
     if (request.method !== 'GET' || url.pathname !== '/visits') return json({ error: 'Not found' }, 404);
     const origin = request.headers.get('Origin');

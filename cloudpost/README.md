@@ -2,7 +2,18 @@
 
 [우체국 열기](https://mcroky.github.io/roky-studio/cloudpost/) · [Roky Studio](https://mcroky.github.io/roky-studio/) · [개선 의견](https://mcroky.github.io/roky-studio/#feedback)
 
-2027.01.01 · v1.1.0
+2027.01.01 · v1.2.0
+
+## [모두의 우체통](https://mcroky.github.io/roky-studio/cloudpost/box.html)
+
+처음 만나는 사람에게 이름 없이 새해 편지를 쓸 수 있어요. 한 통 뽑기는 아직 답장이 없는 다른 사람의 편지부터 고릅니다. 같은 브라우저에서 **내가 쓴 글**을 열면 내가 보낸 편지와 답장이 모입니다. 원래 글을 쓴 사람이 돌아와 답하면 **편지 쓴 사람** 표시가 붙습니다.
+
+- 140자, 일곱 줄 이내로 글을 적고 미리 본 뒤 **편지 공개하기** 또는 **답장 공개하기**를 눌러야 공개됩니다. 이름, 연락처, 비밀은 적지 마세요. 읽는 사람은 내용을 복사할 수 있습니다.
+- 공개 글과 답장, 시각, 받는 말의 번호, 무작위 관리 키를 구별하는 값은 전용 저장소에 보관됩니다. 브라우저에만 저장한 관리 키를 지우면 내 글을 직접 지울 수 없어요. 문의할 때는 [개선 의견](https://mcroky.github.io/roky-studio/#feedback)으로 해당 공개 편지 링크를 알려 주세요. 관리 키는 공유하지 마세요.
+- 내가 쓴 글을 지우면 공개 우체통에서 사라집니다. 원글을 지우면 답장도 함께 지워집니다. 신고한 글은 자신에게 가려집니다. 서로 다른 관리 키 두 개로 신고가 접수되면 전체 공개가 중지됩니다.
+- 공개 우체통을 읽고 쓰려면 인터넷 연결이 필요합니다. 개인 편지와 약속표, 음성, 직접 쓴 비공개 편지는 공개 우체통에 올리지 않습니다.
+
+## 친구와 주고받는 약속표
 
 [막차까지 수다상](https://mcroky.github.io/roky-studio/cloudpost/award.html#give=21) · [빵 앞에선 한마음상](https://mcroky.github.io/roky-studio/cloudpost/award.html#give=19) · [조만간 졸업상](https://mcroky.github.io/roky-studio/cloudpost/award.html#give=26)
 
@@ -17,6 +28,8 @@
 
 ## 배포
 
-이 폴더는 정적 사이트의 빌드 결과입니다. 배포할 때 index.html, award.html, sw.js, manifest.webmanifest, 아이콘, 공유 그림 두 장, media 폴더를 같은 빌드에서 가져옵니다. 상장 링크의 미리보기는 공통 그림을 사용합니다. 두 첫 화면 모두 패킷이 비어 있습니다.
+이 폴더는 정적 웹 앱입니다. index.html, award.html, box.html, sw.js, manifest.webmanifest, 아이콘, 공유 그림 세 장, media 폴더를 같은 빌드에서 가져옵니다. 세 화면의 초기 편지 데이터는 비어 있고 미리보기에는 공통 그림을 사용합니다.
+
+공개 우체통은 스튜디오 Worker의 `/cloudpost/v1`과 별도의 `CLOUDPOST_OFFICE` 저장소를 이용합니다. 공개 글과 관리 키를 오프라인 캐시나 공유 주소에 넣지 않습니다. 브라우저에 저장한 관리 키는 공개 우체통에서 내 글을 식별할 때만 전송합니다. 방문자 집계나 에어비트 순위표와 데이터를 섞지 않습니다.
 
 Android 후보 경로는 설치 가능한 웹 앱과 TWA입니다. Play 출시는 별도 작업으로, 앱 ID와 서명, 뒤로가기, 오프라인 복구, 파일과 마이크 권한, 실제 기기 점검 및 후원·외부 링크의 채널별 설정을 확인한 후 진행합니다.
