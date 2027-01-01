@@ -14,12 +14,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Record Letter · 레코드레터</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjIzIiBmaWxsPSIjZjU0ZTJmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmFmMyIgc3Ryb2tlLXdpZHRoPSIxLjQ1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNNiAyM2ExOCAxOCAwIDAgMSAxNi0xN00xMCAyM2ExNCAxNCAwIDAgMSAxMi0xM000MiAyNWExOCAxOCAwIDAgMS0xNiAxN00zOCAyNWExNCAxNCAwIDAgMS0xMiAxMyIvPgo8L2c+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjgiIGZpbGw9IiNmZmZhZjMiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIyLjUiIGZpbGw9IiNmNTRlMmYiLz4KPC9zdmc+Cg==">
-  <script data-view>if(location.hash==='#bloom'||/^#rl[12]=/.test(location.hash)||new URLSearchParams(location.search).get('gift')==='2')document.documentElement.dataset.view='letter';</script>
+  <script data-view>if(location.hash==='#bloom'||/^#rl[12]=/.test(location.hash)||['2','3'].includes(new URLSearchParams(location.search).get('gift')))document.documentElement.dataset.view='letter';</script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="canonical" href="https://mcroky.github.io/roky-studio/record-letter/">
   <link rel="preload" href="assets/webfonts/PressSans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio.css?rl=150">
+  <link rel="stylesheet" href="studio.css?rl=160">
 </head>
 <body>
 <section id="postbox" aria-label="받은 레코드">
@@ -135,6 +135,7 @@
     <div class="panels" id="panels">
       <section class="panel" id="panel-cover" role="tabpanel" aria-labelledby="tab-cover">
         <div class="group">
+          <div class="heart-launch"><button data-do="hearts"><i data-icon="heart"></i><strong>어떤 마음을 전할까요?</strong><i data-icon="chevron"></i></button><button data-do="memories"><i data-icon="library"></i>추억 앨범</button></div>
           <div class="group-head art-head"><h2>커버 사진</h2><div class="cover-actions">
             <button class="textbtn" id="openLooks" data-do="looks"><i class="mini-prints" aria-hidden="true"><canvas id="lookSample" width="96" height="96"></canvas></i>스타일</button>
             <button class="textbtn" id="openPress" data-do="press" aria-label="LP 꾸미기" title="LP 꾸미기"><canvas width="80" height="80" id="pressSample"></canvas>LP</button>
@@ -230,6 +231,9 @@
           </label>
           <p class="notice" id="longLetter" hidden></p>
           <button class="cue-entry" data-do="cues" id="setCues"><i data-icon="pulse"></i><span>노래에 맞춰 읽기</span><b id="cueState"></b><i data-icon="chevron"></i></button>
+          <label class="toggle" id="cinemaOption"><span><i data-icon="film"></i> 영화처럼 열기</span><input type="checkbox" role="switch" id="cinemaSwitch" data-field="cinema"></label>
+          <button class="cue-entry" data-do="coda" id="codaStart"><i data-icon="mic"></i><span>마지막에 들려줄 목소리</span><b id="codaState"></b><i data-icon="chevron"></i></button>
+          <button class="cue-entry" data-do="capsule" id="makeCapsule"><i data-icon="clock"></i><span>타임캡슐로 보내기</span><i data-icon="chevron"></i></button>
           <button class="cue-entry" data-do="verse" id="verseStart"><i data-icon="film"></i><span>한 줄씩 편지 영상 만들기</span><b>9:16</b><i data-icon="chevron"></i></button>
         </div>
         <div class="group">
@@ -263,7 +267,7 @@
 </dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <noscript>이 앱은 자바스크립트를 켜고 사용해 주세요.</noscript>
-<script src="app.js?rl=150" defer></script>
+<script src="app.js?rl=160" defer></script>
 <template id="fontLicenses">mp4-muxer 5.2.2
 MIT License
 

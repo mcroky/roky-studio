@@ -1,7 +1,7 @@
 'use strict';
 const base=self.registration.scope;
 const family='record-letter-static:'+new URL(base).pathname+':';
-const release=family+'a27ec0938fa4d789';
+const release=family+'8d557615fe6c85d8';
 const allowed=new Set(["assets/fonts/PretendardVariable.woff2","assets/webfonts/PressSans.woff2","assets/fonts/SpaceGrotesk.woff2","assets/fonts/NotoSerifKR.woff2","assets/webfonts/PressSerif.woff2","assets/fonts/Pen.woff2","assets/webfonts/PressPen.woff2","assets/fonts/fraunces.woff2","assets/fonts/dm-serif-display.woff2","assets/fonts/caveat.woff2","assets/fonts/yellowtail.woff2","assets/webfonts/PressJP.woff2","assets/webfonts/PressSC.woff2","assets/thumbs/blossom.webp","assets/thumbs/coast.webp","assets/thumbs/grove.webp","assets/thumbs/headlights.webp","assets/thumbs/snow.webp","assets/thumbs/window.webp","assets/images/blossom.webp","assets/images/coast.webp","assets/images/grove.webp","assets/images/headlights.webp","assets/images/snow.webp","assets/images/window.webp","assets/music/headlights.mp3","assets/music/petals.mp3","assets/music/picnic.mp3","assets/music/snow.mp3","assets/music/tide.mp3","assets/music/window.mp3","app.js","studio.css","icon-192.png","icon-512.png","manifest.webmanifest","index.html"].map(key=>new URL(key,base).href));
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(release);
@@ -35,8 +35,8 @@ self.addEventListener('fetch',event=>{
   if(req.method!=='GET')return;
   const url=new URL(req.url);
   url.hash='';
-  if(url.search==='?rl=150'&&['app.js','studio.css'].some(name=>url.href===base+name+url.search))url.search='';
-  if(url.href===base+'?gift=2')url.search='';
+  if(url.search==='?rl=160'&&['app.js','studio.css'].some(name=>url.href===base+name+url.search))url.search='';
+  if(url.href===base+'?gift=2'||url.href===base+'?gift=3')url.search='';
   if(url.href===base)url.pathname+='index.html';
   if(allowed.has(url.href))event.respondWith(respond(req,url.href));
 });
