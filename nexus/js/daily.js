@@ -323,6 +323,7 @@ const dailyGame=(()=>{
       <div class="culprits">${bits(game.answer).map(i=>`<span>${portrait(owner(i))}<b>${name(i)}</b></span>`).join('')}</div>
       <p>가짜 신호 ${game.count}개를 모두 찾았어요.</p>
       <div class="result-stats">시도 ${state.attempts}회<i></i>힌트 ${state.hints}개${practice?'':`<i></i>연속 해결 ${stats().streak}일`}</div>
+      ${!practice&&active===today()?worldBoard.nudge(true):''}
       ${reward!==undefined?`<button class="reward" data-action="souvenir" data-id="${reward}">
         ${art('lost-'+reward)}<span class="row-text"><small>${returned(reward)?people[reward].name+'의 답장':'오늘 찾은 유실물 · 주인 찾기'}</small>
         <strong>${entries[reward][0]}</strong></span>${icon('right',18)}</button>`:
@@ -419,6 +420,7 @@ const dailyGame=(()=>{
     highlight=-1;feedback='';
     state=next;commit();
     if(state.solved){
+      if(!practice&&active===today()){worldRequests.solve(chronicleUI.book,active);worldBoard.refresh();}
       screen();markHeader();openReader('result');return;
     }
     if(action==='submit'){
@@ -503,5 +505,5 @@ const dailyGame=(()=>{
     album:()=>openReader('album'),souvenir:id=>openReader('souvenir',id),
     returnItem,letter:()=>{if(allReturned())openReader('letter');},shareCase:share
   };
-  return {indicator,mapButton,resumeCard,render,readers,actions,owns,say};
+  return {indicator,mapButton,resumeCard,render,readers,actions,owns,say,won};
 })();

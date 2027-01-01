@@ -177,6 +177,7 @@ const serial=(()=>{
           <button data-action="typeSize" aria-pressed="${progress.large}">${icon('type',16)} 큰 글씨</button>
         </div>
         ${chronicleUI.ribbon(id)}
+        <div data-rq-world="${id}">${worldBoard.signal(id)}</div>
         <div class="prose episode-text ${progress.large?'large':''}">${e.scenes.map(scene=>{
           const line=Array.isArray(scene)?scene[progress.choice]:scene;
           if(line==='@operation')return `<div id="operation">${operation()}</div>`;

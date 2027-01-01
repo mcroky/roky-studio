@@ -324,7 +324,7 @@ function createRaidGame(fist){
     root.dataset.mode=mode;
     currentDay=day();
     sel('.raid-ui').innerHTML=`<div class="raid-bar">
-      <div class="raid-brand">${logo}${fist?welcomeUI.entry(growth.data,currentDay):'<span>보스전</span>'}</div>
+      <div class="raid-brand">${logo}${fist?welcomeUI.entry(growth.data,currentDay)+worldBoard.entry('lobby'):'<span>보스전</span>'}</div>
       <div class="bar-controls">
         <a href="#map" class="lobby-link">${icon('map',19)}세계관<span> 탐색</span></a>
         <button class="lobby-link" data-raid="versus" title="친구 대결" aria-label="친구 대결">${icon('swords',18)}<span>친구 대결</span></button>
@@ -480,8 +480,9 @@ function createRaidGame(fist){
         mode='ending';root.dataset.mode=mode;
         fx(['win','trained','coached'].includes(e.outcome)?'win':'fail',e);
         if(s.kind==='arcLesson'){deadTime=1.15;return;}
+        worldRequests.settle(growth,s,day());
         if(s.memory){
-          s.arcPrize=chronicle.award(growth,s);
+          if(s.kind!=='request')s.arcPrize=chronicle.award(growth,s);
           deadTime=s.outcome==='win'?finishTime:.84;
           return;
         }
@@ -604,12 +605,22 @@ function createRaidGame(fist){
     storyFilm.play({id,part,reduced:prefs.reduced,sound:fx,finish:begin,
       back:()=>{location.hash=chronicleUI.href(id,part);}});
   }
+  function dispatch(dayId,part,route){
+    const v=worldRequests.state(growth.read(),day());
+    if(!v||v.day!==dayId||dayId!==day()||v.part!==part){
+      worldBoard.show();return;
+    }
+    start(null,false,worldRequests.config(dayId,part,route,crew()));
+  }
   function start(rival=null,practice=false,options={}){
     if(!rival&&!options.team&&(!R.valid(selected)||pending!==-1))return;
     unlock();fx('start');
     if(fist&&!rival&&(!practice||options.lab)){
       const crew=[...(options.team||selected),...(options.reserve||[])];
       options={...options,build:growthCore.pack(growth.read(),crew)};
+    }
+    if(fist&&options.memory&&['request','memory'].includes(options.kind)){
+      options={...options,shield:worldRequests.shield(growth.read(),options.memory.id)};
     }
     closePanel();game=rival?R.create(rival.team,rival.difficulty,rival.day,false,{kind:rival.kind,hunt:rival.hunt,opener:rival.opener,build:rival.build}):R.create(options.team||selected,options.difficulty??prefs.mode,options.day??day(),practice,options);
     if(options.quick)game.quick=options.quick;
@@ -806,7 +817,8 @@ function createRaidGame(fist){
   function report(){
     if(game.kind==='arcLesson')return chronicleUI.lessonResult(game);
     if(game.school)return lessonHud.report(growth,game);
-    if(game.memory)return chronicleUI.result(game);
+    if(game.kind==='request')return worldBoard.report(game);
+    if(game.memory)return chronicleUI.result(game)+worldBoard.nudge(!!game.requestResult);
     if(game.quick&&game.speed)return welcomeUI.speedResult(growth,game,day());
     if(game.arsenal?.lab)return heroBook.labResult(game)+(game.stats.techniques?welcomeUI.nudge(growth,day()):'');
     if(game.drill)return parryCoach.summary(game);
@@ -815,7 +827,7 @@ function createRaidGame(fist){
     return matchResult()+(fist?heroBook.report(game):'')+clip;
   }
   function matchResult(){
-    const rewards=fist?growthUI.report(growth,game)+(game.rival?'':welcomeUI.nudge(growth,day())):'';
+    const rewards=fist?growthUI.report(growth,game)+(game.rival?'':welcomeUI.nudge(growth,day())+worldBoard.nudge(!!game.requestResult)):'';
     if(game.kind==='story')return chronicleUI.result(game)+rewards+duelPanels.storyResult(campaign,game);
     if(game.kind==='rush')return rewards+duelPanels.rushResult(runs,game);
     const s=game,r=R.rating(s),won=s.outcome==='win';
@@ -884,7 +896,7 @@ function createRaidGame(fist){
     nexusMix.stopSample();
     if(mode==='battle')nexusMix.rest(true);
     panel=key;
-    const label={welcome:'출격 보상',growth:'영웅 성장',hunts:'보스 도전',worlds:'영웅 스토리 · 세계 원정',mission:fist?duelModes.foes[missionId].name:'',rush:'오늘의 연전',leaveRun:'연전 포기',guide:'조작법',records:'전투 기록',replays:'내 전투 다시 보기',skills:fist?'영웅 도감':'영웅 스킬',settings:'전투 설정',pause:'일시 정지',report:game?titleFor(game):'',today:'오늘의 팀',ticket:'새벽선 승차권',versus:'친구 대결'}[key];
+    const label={welcome:'출격 보상',growth:'영웅 성장',hunts:'보스 도전',worlds:'영웅 스토리 · 세계 원정',mission:fist?duelModes.foes[missionId].name:'',rush:'오늘의 연전',leaveRun:'연전 포기',guide:'조작법',records:'전투 기록',replays:'내 전투 다시 보기',skills:fist?'영웅 도감':'영웅 스킬',settings:'전투 설정',pause:'일시 정지',report:game?.kind==='request'?'오늘의 의뢰':game?titleFor(game):'',today:'오늘의 팀',ticket:'새벽선 승차권',versus:'친구 대결'}[key];
     const content={
       guide,records,skills:skillList,settings,report,today,ticket,versus,
       growth:()=>growthUI.render(growth,growthView,day(),selected),
@@ -896,6 +908,7 @@ function createRaidGame(fist){
       pause:()=>`<div class="pause-crew">${game.team.map(i=>art('person-'+i*3)).join('')}</div>
         <p class="raid-conclusion">${game.school?'전투 배우기 · '+(game.school.step+1)+'단계':game.arsenal?.lab?'영웅 연습 중':game.hunt?game.hunt.name+' · '+(game.practice?'패턴 연습':game.level.name):game.practice?'패링 연습 중':`남은 시간 ${(R.roundTime-game.time).toFixed(1)}초　·　${game.level.name}`}</p>
         ${game.kind==='rush'?duelPanels.equipped(game.perks)+'<p class="rush-how">나가면 이번 전투 시작 시점부터 이어 할 수 있어요.</p>':''}
+        ${game.kind==='request'?`<p class="raid-note">${game.memory.scene} · ${game.memory.how}</p>`:''}
         <button class="primary wide" data-raid="continue">${icon('play',19)} 계속하기</button>
         <div class="raid-row"><button class="secondary" data-raid="guide">조작법</button><button class="secondary" data-raid="settings">설정</button></div>
         ${game.school&&growth.warning?`<p class="g-warning">${growth.warning}</p>`:''}
@@ -1111,6 +1124,9 @@ function createRaidGame(fist){
         if(options)start(null,true,options);
         break;
       }
+      case 'requestRetry':
+        if(fist&&mode==='result'&&game.kind==='request')dispatch(game.day,game.memory.part,game.memory.choice);
+        break;
       case 'arcRetry':
         if(fist&&mode==='result'&&game.chapter)chapter(game.foe.id,game.memory?0:1,true,game.storyReply);
         break;
@@ -1443,7 +1459,8 @@ function createRaidGame(fist){
     buttons[14]||=pad.axes[0]<-.5;buttons[15]||=pad.axes[0]>.5;
     buttons[12]||=pad.axes[1]<-.5;buttons[13]||=pad.axes[1]>.5;
     const press=i=>buttons[i]&&!lastButtons[i];
-    if(storyFilm.showing())storyFilm.pad(press);
+    if(worldBoard.visible())worldBoard.pad(press);
+    else if(storyFilm.showing())storyFilm.pad(press);
     else if(reel){
       if(press(1))playback('stopReplay');
       else if(press(9)&&game.outcome&&!reel.tail&&(reel.index===-4||reel.index===-3||reel.player.tape===duelReplay.example))tryDemo();
@@ -1498,7 +1515,7 @@ function createRaidGame(fist){
     if(!root)return;
     frame=requestAnimationFrame(tick);
     pollPad(now);
-    if(document.hidden||panel||storyFilm.showing()){previous=now;return;}
+    if(document.hidden||worldBoard.visible()||panel||storyFilm.showing()){previous=now;return;}
     const dt=Math.max(0,(now-previous)/1000);
     if(mode==='lobby'){
       if(dt<(prefs.reduced?.18:.031))return;
@@ -1576,7 +1593,14 @@ function createRaidGame(fist){
     const hashCode=location.hash.split('/')[1];
     const quick=fist&&welcomeCore.parse(hashCode);
     const arc=fist&&/^arc-([0-6])-([01])$/.exec(hashCode),equipment=fist&&/^gear-([0-5])$/.exec(hashCode);
-    if(arc||equipment||fist&&hashCode==='worlds'){
+    const request=fist&&/^request-([0-9]{1,7})-([01])-([01])$/.exec(hashCode);
+    const forge=fist&&/^forge-([0-5])$/.exec(hashCode);
+    if(fist&&(hashCode==='requests'||request||forge)){
+      history.replaceState(null,'','#raid');
+      if(request)dispatch(Number(request[1]),Number(request[2]),Number(request[3]));
+      else if(forge){growthView=growthUI.view(growth.read(),Number(forge[1]),'gear');show('growth');}
+      else worldBoard.show();
+    }else if(arc||equipment||fist&&hashCode==='worlds'){
       history.replaceState(null,'','#raid');
       if(arc)chapter(Number(arc[1]),Number(arc[2]));
       else if(equipment){growthView=growthUI.view(growth.read(),Number(equipment[1]),'arc');show('growth');}

@@ -1,7 +1,7 @@
 'use strict';
 const growthUI=(()=>{
   const G=growthCore,{heroes}=parryCore;
-  const tabs=['장비','스킬 강화','오늘의 의뢰','개인편'];
+  const tabs=['장비','스킬 강화','전투 과제','개인편'];
   const gem=n=>`${icon('shard',15)}${n}`;
   const stars=n=>`<span class="g-stars" aria-label="${n}성">${'★'.repeat(n)}</span>`;
   const bonus=(item,n)=>`+${G.power(item.id,n)}${item.unit}`;
@@ -171,7 +171,7 @@ const growthUI=(()=>{
       ${s.arcUsed?.size?`<div class="arc-procs">${icon('bolt',16)}<span>이번에 발동한 스킬<b>${[...s.arcUsed].join(' · ')}</b></span></div>`:''}
       ${r.items.map(id=>`<button class="g-earned" data-raid="growth" data-id="${r.heroes[0].id}" data-item="${id}">${art('gear-'+id)}
         <b>${G.gear[id].name}</b> ${id===0&&r.auto!=null?heroes[r.auto].name+' 자동 장착':'획득'}${icon('right',15)}</button>`).join('')}
-      ${r.tasks.length?`<small>오늘의 의뢰 완료 · ${r.tasks.map(i=>G.tasks[i].name).join(' · ')}</small>`:''}
+      ${r.tasks.length?`<small>전투 과제 완료 · ${r.tasks.map(i=>G.tasks[i].name).join(' · ')}</small>`:''}
       <button class="g-open" data-raid="growth" data-id="${first??r.heroes[0].id}" data-tab="${first==null?'gear':'skill'}">
         ${icon('gem',15)} ${first==null?'장비와 성장 확인':'스킬 포인트 사용하기'} ${icon('right',16)}</button>
       ${book.warning?`<p class="g-warning">${book.warning}</p>`:''}

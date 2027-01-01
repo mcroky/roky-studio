@@ -73,6 +73,7 @@ const chronicle=(()=>{
   function goal(s,hero=null,n=0,charged=false){
     const m=s.memory;
     const hit=hero!==null;
+    if(s.kind==='request')return worldRequests.advance(s,hit,n,charged);
     const ok=[hero===0&&n===1,hit&&n===3,!hit&&s.attack.stall===0,
       !hit&&s.attack.switched,!hit,hero===5&&charged][m.id];
     return !!ok&&++m.count>=m.need;

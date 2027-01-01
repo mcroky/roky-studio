@@ -40,6 +40,7 @@ const starChart = (() => {
             <img class="sphere" src="${artURL('globe-'+w.id)}" alt="" draggable="false">
             ${w.id===3?'<span class="front">'+rings+'</span>':''}
             ${sight}
+            <span class="rq-pin" aria-hidden="true" ${w.id===puzzle.today()%6?'':'hidden'}>${icon('mail',14)}</span>
           </span>
           <span class="planet-label"><strong><i class="dot state-${w.status}"></i>${w.name}</strong><small>EARTH-${w.code}</small></span>
         </button>`).join('')}

@@ -75,6 +75,7 @@ function renderHeader(){
   $('#header').innerHTML=`<div class="home-group">${logo}<a class="return-raid" href="#raid" aria-label="보스전으로 이동">${icon('swords',16)}<span>보스전</span></a></div><nav aria-label="주요 메뉴">
     ${Object.entries(navItems).map(([key,name])=>`<a class="nav-link" href="#${key}" aria-label="${name}" ${page===key?'aria-current="page"':''}>${icon(key)}<span>${name}</span><small>${({map:'지도',daily:'오늘의 사건',people:'인물',timeline:'연표'}[key]||name)}</small>${key==='daily'?dailyGame.indicator():''}</a>`).join('')}
   </nav><div class="utilities">
+    ${worldBoard.entry('map')}
     ${iconBtn('search','search','통합 검색 (Ctrl+K)','',22)}
     <span class="divider"></span>
     ${iconBtn('sound',sound?'sound':'silent',sound?'배경음 끄기':'배경음 켜기',`aria-pressed="${sound}"`,21)}
@@ -92,6 +93,7 @@ function renderPreview(){
   const w=worlds[selected];
   $('.preview').innerHTML=`<article class="world-card">
     <div class="scene"><button class="scene-image" data-action="enlarge" data-id="${w.id}" aria-label="${w.name} 풍경 크게 보기">${art('world-'+w.id,w.place)}</button>${bookmark('w'+w.id,true)}</div>
+    <button class="rq-map-go" data-rq="home" ${w.id===puzzle.today()%6?'':'hidden'}>${icon('mail',16)} 오늘의 의뢰 ${icon('right',14)}</button>
     <div class="card-body">
       ${code(w)}<div class="card-heading"><h2>${w.name}</h2>${stateLabel(w)}</div>
       <p class="card-intro">${w.intro}</p>
@@ -230,6 +232,7 @@ function renderSaved(){
   </section>`;
 }
 function renderRoute(){
+  worldBoard.close();
   storyFilm.stop();
   closeReader();
   starChart.unmount();
@@ -387,6 +390,7 @@ function worldReader(w){
     <div>${code(w)}<h2 id="dialog-title">${w.name}</h2></div></div>
     <div class="reader-body">
       <div class="facts">${stateLabel(w)} <span>${icon('pin',16)}${w.place}</span><span>${icon('book',16)}${w.genre}</span></div>
+      <div data-rq-world="${w.id}">${worldBoard.signal(w.id)}</div>
       ${storyBlock(w.title,w.paragraphs)}
       <div id="discovery">${cluePanel(w)}${nextLinks(w)}</div>
       ${originReader(w)}
@@ -783,6 +787,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('hashchange',renderRoute);
 window.addEventListener('popstate',()=>{
+  worldBoard.close();
   storyFilm.stop();
   if(reader.open)closeReader(false);
 });

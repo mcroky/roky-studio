@@ -135,8 +135,12 @@ const parryHud=(()=>{
         clock.parentNode.classList.toggle('hurry',remain<=10);
       }
       if(s.memory){
-        const m=s.memory,t=chronicle.tales[m.id];
-        put(find('.enemy-vital h1'),t.goal);put(stage,'기억 전투');put(enemy,`${m.count} / ${m.need}`);
+        const m=s.memory,t=m.route?m:chronicle.tales[m.id];
+        put(find('.enemy-vital h1'),t.goal);put(stage,m.route?'의뢰':'기억 전투');put(enemy,`${m.count} / ${m.need}`);
+        if(m.route){
+          const echo=find('.foe-voice'),on=m.count>0&&!s.outcome;
+          if(on!==!echo.hidden){echo.hidden=!on;put(echo,m.echo);}
+        }
         bar.style.transform=lag.style.transform=`scaleX(${m.count/m.need})`;
         meter.setAttribute('aria-valuenow',Math.round(100*m.count/m.need));
         meter.setAttribute('aria-label',t.goal);
@@ -186,14 +190,14 @@ const parryHud=(()=>{
       const announced=variant?.update(pad,charging,recent,until);
       if(relics.update(pad,summary)||announced)return;
       if(s.outcome){
-        if(s.outcome==='win')tell('gold',s.memory?'기억 전투':'K.O.',s.memory?'목표 달성!':'가면 파괴!');
+        if(s.outcome==='win')tell('gold',s.memory?.route?'오늘의 의뢰':s.memory?'기억 전투':'K.O.',s.memory?'목표 달성!':'가면 파괴!');
         else if(s.kind==='arcLesson'){
           const name=chronicleUI.title(s.arcLesson,1);
           tell('gold',name,s.arcUsed?.has(name)?'스킬 발동!':'다시 도전!');
         }else if(s.outcome==='trained')tell('gold',result,s.stats.charged?'강타 성공!':'연합기 성공!');
         else tell('danger','',s.outcome==='timeout'?'시간 종료':'쓰러졌다');
       }else if(s.memory&&s.flow==='ready'){
-        const t=chronicle.tales[s.memory.id];
+        const t=s.memory.route?s.memory:chronicle.tales[s.memory.id];
         tell('wait',t.scene,t.goal+' '+t.need+'회','두 원이 겹치면 막기');
       }else if(charging){
         const late=s.wind.age>R.chargeLimit(s);
@@ -206,7 +210,7 @@ const parryHud=(()=>{
         const method=pad?'A 버튼으로 공격':matchMedia('(pointer:coarse)').matches?s.hunt?'보스나 공격 버튼을 누르세요':'가면이나 공격 버튼을 누르세요':'좌클릭 또는 J';
         const note=variant?variant.counterText():precision?`완벽 패링  ·  피해 +${s.perfectBonus}%`:s.practice?'패링 성공':`패링 성공 · ${parryCoach.distance(s.timings.at(-1))}`;
         const power=remaining===1&&s.left>R.chargeStart+.1;
-        const lastTitle=power&&(s.powerLesson||s.memory?.id===5)?'공격을 꾹 누르세요':title;
+        const lastTitle=power&&(s.powerLesson||s.memory?.id===5&&!s.memory.route)?'공격을 꾹 누르세요':title;
         const hint=power?(retryHint||'길게 눌렀다 떼면 강타'):s.slots.length?lastHit:method;
         if(playback)tell('gold',note,`반격 ${s.slots.length} / 3`,lastHit||s.combo.name,s.left/s.span);
         else if(s.kind==='arcLesson')tell('gold',chronicleUI.tip(s.arcLesson),lastTitle,power&&s.powerLesson?hint:method,s.left/s.span);
