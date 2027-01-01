@@ -59,7 +59,7 @@ export function publicText(raw){
 }
 const schema={
   list:['view','cursor'],read:['id','cursor'],draw:['skip'],mine:['cursor'],
-  write:['id','parent','tag','body','agreed'],remove:['id'],report:['id']
+  write:['id','parent','tag','body','agreed','openedAt'],remove:['id'],report:['id']
 };
 export async function cloudpost(request,env){
   if(new URL(request.url).pathname!=='/cloudpost/v1')return fail('path',404);
@@ -85,6 +85,7 @@ export async function cloudpost(request,env){
     if(act==='write'){
       if(data.agreed!==true||!(data.parent===''||idOK(data.parent))||data.parent===data.id||
         !integer(data.tag,7)||(data.parent&&data.tag!==0))return fail('format');
+      if(data.openedAt!==undefined&&(!data.parent||!integer(data.openedAt,Number.MAX_SAFE_INTEGER)))return fail('format');
       const valid=publicText(data.body);
       if(valid===null)return fail('length');
       if(valid===false)return fail('unsafe',422);
@@ -122,6 +123,9 @@ export class CloudPostOffice {
           at INTEGER NOT NULL, held INTEGER NOT NULL DEFAULT 0, replies INTEGER NOT NULL DEFAULT 0,
           latest INTEGER NOT NULL DEFAULT 0, seen INTEGER NOT NULL DEFAULT 0,
           sent_back INTEGER NOT NULL DEFAULT 0, last_return TEXT NOT NULL DEFAULT '')`,
+      // The reply may include the timestamp from the read response. We don't
+      // keep a log of readers. Only the addressee gets this optional field.
+      'CREATE TABLE IF NOT EXISTS reply_receipts(id TEXT PRIMARY KEY,opened INTEGER NOT NULL)',
       'CREATE INDEX IF NOT EXISTS threads ON messages(parent,held,seq DESC)',
       'CREATE INDEX IF NOT EXISTS unanswered ON messages(parent,held,replies,seq)',
       'CREATE INDEX IF NOT EXISTS by_writer ON messages(owner,seq DESC)',
@@ -140,6 +144,7 @@ export class CloudPostOffice {
   pack(m,owner){
     const {id,parent,tag,body,at,replies}=m;
     return {id,parent,tag,body,at,replies,mine:m.owner===owner,writer:!!m.writer,
+      ...(m.opened?{openedAt:m.opened}:{}),
       unread:m.owner===owner&&(m.latest>m.seen||!!m.due),held:!!m.held,closed:!!m.closed};
   }
   page(rows,owner){
@@ -168,13 +173,14 @@ export class CloudPostOffice {
     if(act==='read'){
       const m=this.thread(id,owner);
       if(!m)return fail('missing',404);
-      const replies=this.rows(`SELECT m.*,m.owner=? AS writer FROM messages m WHERE m.parent=? AND ${visible}
-        AND m.seq<? ORDER BY m.seq DESC LIMIT ?`,m.owner,id,owner,before,n);
+      const replies=this.rows(`SELECT m.*,m.owner=? AS writer, CASE WHEN ? THEN r.opened END AS opened
+        FROM messages m LEFT JOIN reply_receipts r ON r.id=m.id WHERE m.parent=? AND ${visible}
+        AND m.seq<? ORDER BY m.seq DESC LIMIT ?`,m.owner,m.owner===owner?1:0,id,owner,before,n);
       if(!cursor&&m.owner===owner&&m.seen<m.latest)this.sql.exec('UPDATE messages SET seen=latest WHERE id=?',id);
       if(!cursor&&owner&&owner!==m.owner&&m.sent_back){
         this.sql.exec('UPDATE messages SET seen=? WHERE owner=? AND parent=? AND seen<? AND seq<?',m.sent_back,owner,id,m.sent_back,m.sent_back);
       }
-      return respond({...result,letter:this.pack(m,owner),...this.page(replies,owner)});
+      return respond({...result,openedAt:Date.now(),letter:this.pack(m,owner),...this.page(replies,owner)});
     }
     const rows=act==='mine'
       ?this.rows(`SELECT m.*,${responseDue} AS due,CASE WHEN m.parent<>'' AND (p.held=1 OR EXISTS(
@@ -188,7 +194,7 @@ export class CloudPostOffice {
   updateTotals(letters,replies){
     this.sql.exec('UPDATE totals SET letters=letters+?, replies=replies+? WHERE row=1',letters,replies);
   }
-  write({id,owner,parent,body,tag},now){
+  write({id,owner,parent,body,tag,openedAt},now){
     const prior=this.one('SELECT * FROM messages WHERE id=?',id);
     // A lost response and a retry must leave exactly one letter behind.
     if(prior){
@@ -202,6 +208,9 @@ export class CloudPostOffice {
     if(latest.some(m=>m.parent===parent&&m.body===body&&m.at>now-86400000))return fail('duplicate',409);
     this.sql.exec('INSERT INTO messages(id,parent,owner,body,tag,at) VALUES(?,?,?,?,?,?)',id,parent,owner,body,tag,now);
     if(parent){
+      if(owner!==root.owner&&openedAt>=root.at&&openedAt<=now){
+        this.sql.exec('INSERT INTO reply_receipts(id,opened) VALUES(?,?)',id,openedAt);
+      }
       const seq=this.one('SELECT seq FROM messages WHERE id=?',id).seq;
       if(owner===root.owner){
         this.sql.exec('UPDATE messages SET replies=replies+1, sent_back=?, last_return=? WHERE id=?',seq,id,parent);
@@ -227,6 +236,7 @@ export class CloudPostOffice {
     if(hold){
       this.sql.exec('UPDATE messages SET held=1 WHERE id=?',m.id);
     }else{
+      this.sql.exec('DELETE FROM reply_receipts WHERE id=? OR id IN (SELECT id FROM messages WHERE parent=?)',m.id,m.id);
       this.sql.exec('DELETE FROM flags WHERE id=? OR id IN (SELECT id FROM messages WHERE parent=?)',m.id,m.id);
       this.sql.exec('DELETE FROM messages WHERE id=? OR parent=?',m.id,m.id);
     }
