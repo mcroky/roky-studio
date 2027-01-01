@@ -213,17 +213,20 @@ export class CloudPostOffice {
   questions(lang){
     const day=Math.floor(Date.now()/86400000);
     const existing=this.rows('SELECT id,body,generated FROM questions WHERE lang=? AND day=?',lang,day);
-    if(existing.length)return existing;
+    if(existing.length>=12)return existing;
     // Concurrent visits in the same language share one model request.
     if(!this.loadingQuestions.has(lang)){
       const task=makeQuestions(this.ai,lang,publicText).then(batch=>{
-        const entries=batch.map(q=>({...q,id:crypto.randomUUID().replaceAll('-','')}));
+        // Keep the IDs a writer may already have open during a version update.
+        const known=new Set(existing.map(q=>q.body));
+        const entries=batch.filter(q=>!known.has(q.body)).slice(0,12-existing.length)
+          .map(q=>({...q,id:crypto.randomUUID().replaceAll('-','')}));
         this.store.transactionSync(()=>{
           this.sql.exec('DELETE FROM questions WHERE day<?',day-1);
           for(const q of entries)this.sql.exec('INSERT INTO questions VALUES(?,?,?,?,?)',
             q.id,lang,day,q.body,q.generated?1:0);
         });
-        return entries;
+        return [...existing,...entries];
       }).finally(()=>this.loadingQuestions.delete(lang));
       this.loadingQuestions.set(lang,task);
     }
@@ -281,8 +284,8 @@ export class CloudPostOffice {
     const next=this.pick(args,recent);
     if(next)return respond({...result,canDraw:true,picked:next});
     const available=questions.filter(q=>!recent.includes(q.id));
-    const pool=available.length?available:questions.filter(q=>q.id!==recent.at(-1));
-    const question=pool[Math.floor(Math.random()*pool.length)];
+    const question=available.length?available[Math.floor(Math.random()*available.length)]:
+      questions.find(q=>q.id===recent[0])||questions.find(q=>q.id!==recent.at(-1));
     return respond({...result,picked:null,question:{id:question.id,body:question.body,generated:!!question.generated}});
   }
   inbox({act,view,owner,id,skip,cursor,recent,lang}){
