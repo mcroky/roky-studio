@@ -87,7 +87,8 @@ export async function cloudpost(request,env){
     if(data.recent!==undefined&&(!Array.isArray(data.recent)||data.recent.length>12||!data.recent.every(idOK)))return fail('format');
     if(data.next!==undefined&&!idOK(data.next))return fail('id');
     if(data.origin!==undefined&&(!data.parent||!idOK(data.origin)))return fail('id');
-    if(data.question!==undefined&&(data.parent!==''||!idOK(data.question)))return fail('id');
+    // A cached 2.7 page must never turn a role-play answer into a public letter.
+    if(data.question!==undefined)return fail('refresh',409);
     if(act==='list'&&!['all','waiting'].includes(data.view))return fail('view');
     if((act==='assist'||data.assist!==undefined)&&data.assist!==false&&!allowedLang(data.assist))return fail('format');
     if(['write','remove','report','assist','practice'].includes(act)&&!accept(request,true))return fail('limit',429);
@@ -118,10 +119,11 @@ export async function cloudpost(request,env){
 const pageSize=10;
 const visible=`m.held=0 AND NOT EXISTS(SELECT 1 FROM flags f WHERE f.id=m.id AND f.viewer=?)`;
 const firstLetter=`m.parent='' AND ${visible}`;
+const publicLetter=`${firstLetter} AND NOT EXISTS(SELECT 1 FROM letter_questions q WHERE q.letter=m.id)`;
 const waiting=` AND NOT EXISTS(SELECT 1 FROM messages a WHERE a.parent=m.id AND a.held=0
   AND a.owner<>m.owner AND a.owner NOT IN ('${aiOwner}','${noteOwner}'))`;
 // A draw never reserves a letter. Any reader may join several discussions.
-const availableStory=`${firstLetter} AND m.owner NOT IN (?,?,?)
+const availableStory=`${publicLetter} AND m.owner NOT IN (?,?,?)
   AND NOT EXISTS(SELECT 1 FROM messages a WHERE a.parent=m.id AND a.owner=? AND a.held=0)`;
 // A participant only gets notifications for the original writer's follow-up.
 const responseDue=`m.parent<>'' AND m.held=0 AND p.held=0 AND m.owner<>p.owner
@@ -179,7 +181,8 @@ export class CloudPostOffice {
     return {items:data.map(x=>this.pack(x,owner)),more:rows.length>pageSize?data.at(-1).seq:0};
   }
   thread(id,owner){
-    return this.one(`SELECT m.* FROM messages m WHERE m.id=? AND ${firstLetter}`,id,owner);
+    return this.one(`SELECT m.* FROM messages m WHERE m.id=? AND ${firstLetter}
+      AND (m.owner=? OR NOT EXISTS(SELECT 1 FROM letter_questions q WHERE q.letter=m.id))`,id,owner,owner);
   }
   readyToReply(owner){
     if(!owner)return false;
@@ -322,14 +325,14 @@ export class CloudPostOffice {
             SELECT 1 FROM flags f WHERE f.id=p.id AND f.viewer=m.owner)) THEN 1 ELSE 0 END AS closed
           FROM messages m LEFT JOIN messages p ON p.id=m.parent
           WHERE m.owner=? AND m.seq<? ORDER BY m.seq DESC LIMIT ?`,owner,before,n)
-      :this.rows(`SELECT m.* FROM messages m WHERE ${firstLetter} ${view==='waiting'?waiting:''}
+      :this.rows(`SELECT m.* FROM messages m WHERE ${publicLetter} ${view==='waiting'?waiting:''}
           AND m.seq<? ORDER BY m.seq DESC LIMIT ?`,owner,before,n);
     return respond({...result,...this.page(rows,owner)});
   }
   updateTotals(letters,replies){
     this.sql.exec('UPDATE totals SET letters=letters+?, replies=replies+? WHERE row=1',letters,replies);
   }
-  write({id,owner,parent,body,tag,openedAt,origin,question},now){
+  write({id,owner,parent,body,tag,openedAt,origin},now){
     const prior=this.one('SELECT * FROM messages WHERE id=?',id);
     // A lost response and a retry must leave exactly one letter behind.
     if(prior){
@@ -338,8 +341,6 @@ export class CloudPostOffice {
     }
     const root=parent&&this.thread(parent,owner);
     if(parent&&!root)return fail('missing',404);
-    const prompt=question&&this.one('SELECT body,generated FROM questions WHERE id=?',question);
-    if(question&&!prompt)return fail('missing',404);
     if(root&&owner!==root.owner&&this.one(
       'SELECT 1 FROM messages WHERE parent=? AND owner=? AND held=0 AND seq>? LIMIT 1',parent,owner,root.sent_back)){
       return fail('answered',409);
@@ -348,7 +349,6 @@ export class CloudPostOffice {
     if(latest.filter(m=>m.at>now-3600000).length>=30||latest.filter(m=>m.at>now-60000).length>=5)return fail('limit',429);
     if(latest.some(m=>m.parent===parent&&m.body===body&&m.at>now-86400000))return fail('duplicate',409);
     this.sql.exec('INSERT INTO messages(id,parent,owner,body,tag,at) VALUES(?,?,?,?,?,?)',id,parent,owner,body,tag,now);
-    if(prompt)this.sql.exec('INSERT INTO letter_questions VALUES(?,?,?)',id,prompt.body,prompt.generated);
     if(parent){
       if(owner!==root.owner&&openedAt>=root.at&&openedAt<=now){
         this.sql.exec('INSERT INTO reply_receipts(id,opened) VALUES(?,?)',id,openedAt);
@@ -410,7 +410,11 @@ export class CloudPostOffice {
       const bank=await this.questions('ko');
       return respond({generated:bank.filter(q=>q.generated).length,available:bank.length});
     }
-    if(data.act==='practice')return respond({feedback:null});
+    if(data.act==='practice'){
+      // Acknowledgement only. Do not store, publish or forward the answer.
+      if(!this.one('SELECT 1 FROM questions WHERE id=?',data.id))return fail('missing',404);
+      return respond({ok:true});
+    }
     if(['write','remove','report','assist'].includes(data.act)){
       return this.store.transactionSync(()=>this.act(data));
     }
