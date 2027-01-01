@@ -1,4 +1,4 @@
-import {aiOwner,noteOwner,allowedLang,automaticNote,generate,makeQuestions,reactToAnswer} from './postbox-ai.mjs';
+import {aiOwner,noteOwner,allowedLang,makeQuestions} from './postbox-ai.mjs';
 // Only explicitly published New Year text belongs here. No letter import,
 // analytics credentials, device names, unsent drafts or attachments.
 const origin='https://mcroky.github.io';
@@ -61,7 +61,7 @@ export function publicText(raw){
 const schema={
   list:['view','cursor'],read:['id','cursor','recent','next'],draw:['skip','recent','lang'],mine:['cursor'],
   practice:['id','body','agreed'],
-  write:['id','parent','tag','body','agreed','openedAt','assist','origin'],assist:['id','assist'],pulse:[],remove:['id'],report:['id']
+  write:['id','parent','tag','body','agreed','openedAt','assist','origin','question'],assist:['id','assist'],pulse:[],remove:['id'],report:['id']
 };
 export async function cloudpost(request,env){
   if(new URL(request.url).pathname!=='/cloudpost/v1')return fail('path',404);
@@ -71,7 +71,7 @@ export async function cloudpost(request,env){
   if(!['GET','POST'].includes(request.method))return fail('method',405);
   if(!accept(request,false))return fail('limit',429);
   const health=new URL(request.url).searchParams.get('health');
-  let body={act:health==='reply'?'health':health==='question'?'prepareQuestions':'stats'};
+  let body={act:health==='question'?'prepareQuestions':'stats'};
   if(request.method==='POST'){
     if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type')||''))return fail('content',415);
     if(Number(request.headers.get('Content-Length'))>byteLimit)return fail('size',413);
@@ -87,6 +87,7 @@ export async function cloudpost(request,env){
     if(data.recent!==undefined&&(!Array.isArray(data.recent)||data.recent.length>12||!data.recent.every(idOK)))return fail('format');
     if(data.next!==undefined&&!idOK(data.next))return fail('id');
     if(data.origin!==undefined&&(!data.parent||!idOK(data.origin)))return fail('id');
+    if(data.question!==undefined&&(data.parent!==''||!idOK(data.question)))return fail('id');
     if(act==='list'&&!['all','waiting'].includes(data.view))return fail('view');
     if((act==='assist'||data.assist!==undefined)&&data.assist!==false&&!allowedLang(data.assist))return fail('format');
     if(['write','remove','report','assist','practice'].includes(act)&&!accept(request,true))return fail('limit',429);
@@ -147,10 +148,7 @@ export class CloudPostOffice {
       'CREATE INDEX IF NOT EXISTS reply_by_writer ON messages(parent,owner,held)',
       "CREATE INDEX IF NOT EXISTS recent_replies ON messages(at) WHERE parent<>'' AND held=0",
       'CREATE TABLE IF NOT EXISTS response_jobs(root TEXT PRIMARY KEY,source TEXT NOT NULL,lang TEXT NOT NULL,due INTEGER NOT NULL,ticket TEXT UNIQUE NOT NULL)',
-      'CREATE INDEX IF NOT EXISTS response_due ON response_jobs(due)',
-      'CREATE TABLE IF NOT EXISTS response_budget(id INTEGER PRIMARY KEY,day INTEGER NOT NULL,used INTEGER NOT NULL,probe TEXT NOT NULL)',
-      'CREATE TABLE IF NOT EXISTS practice_budget(id INTEGER PRIMARY KEY,day INTEGER NOT NULL,used INTEGER NOT NULL)',
-      'INSERT OR IGNORE INTO practice_budget VALUES(1,0,0)',
+      'CREATE TABLE IF NOT EXISTS letter_questions(letter TEXT PRIMARY KEY,body TEXT NOT NULL,generated INTEGER NOT NULL)',
       'CREATE TABLE IF NOT EXISTS questions(id TEXT PRIMARY KEY,lang TEXT NOT NULL,day INTEGER NOT NULL,body TEXT NOT NULL,generated INTEGER NOT NULL)',
       'CREATE INDEX IF NOT EXISTS threads ON messages(parent,held,seq DESC)',
       'CREATE INDEX IF NOT EXISTS unanswered ON messages(parent,held,replies,seq)',
@@ -160,8 +158,6 @@ export class CloudPostOffice {
       'CREATE TABLE IF NOT EXISTS totals(row INTEGER PRIMARY KEY,letters INTEGER NOT NULL,replies INTEGER NOT NULL)',
       'INSERT OR IGNORE INTO totals VALUES(1,0,0)'
     ])this.sql.exec(stmt);
-    this.sql.exec('INSERT OR IGNORE INTO response_budget VALUES(1,0,0,?)',this.ai?'pending':'fallback');
-    this.first=true;
     this.loadingQuestions=new Map();
   }
   rows(query,...params){return Array.from(this.sql.exec(query,...params));}
@@ -172,7 +168,9 @@ export class CloudPostOffice {
   }
   pack(m,owner){
     const {id,parent,tag,body,at,replies}=m;
+    const prompt=!parent&&this.one('SELECT body,generated FROM letter_questions WHERE letter=?',id);
     return {id,parent,tag,body,at,replies,mine:m.owner===owner,writer:!!m.writer,
+      ...(prompt?{prompt:{body:prompt.body,generated:!!prompt.generated}}:{}),
       ...(m.opened?{openedAt:m.opened}:{}),
       unread:m.owner===owner&&(m.latest>m.seen||!!m.due),held:!!m.held,closed:!!m.closed};
   }
@@ -182,12 +180,6 @@ export class CloudPostOffice {
   }
   thread(id,owner){
     return this.one(`SELECT m.* FROM messages m WHERE m.id=? AND ${firstLetter}`,id,owner);
-  }
-  // Activity sets the delay for a new automatic reply.
-  active(now=Date.now()){
-    return !!this.one(`SELECT 1 FROM messages a JOIN messages m ON m.id=a.parent
-      WHERE a.at>? AND a.parent<>'' AND a.held=0 AND m.held=0
-        AND a.owner<>m.owner AND a.owner NOT IN (?,?) LIMIT 1`,now-600000,aiOwner,noteOwner);
   }
   readyToReply(owner){
     if(!owner)return false;
@@ -208,62 +200,12 @@ export class CloudPostOffice {
     if(mine)result.home=mine.id;
     return result;
   }
-  // One pending job per conversation. The unique token also protects against
-  // a stale inference completing after a new message or a cancellation.
-  assistance(m){
-    if(!m||m.held)return 'off';
-    if(this.one('SELECT 1 FROM response_jobs WHERE root=?',m.id))return 'pending';
-    const counts=this.one(`SELECT COUNT(*) AS total,COUNT(CASE WHEN owner IN (?,?) THEN 1 END) AS automated
-      FROM messages WHERE parent=? AND owner<>? AND held=0`,aiOwner,noteOwner,m.id,m.owner);
-    if(counts.automated>=2)return 'done';
-    return counts.total?'followup':'available';
-  }
-  queue(root,source,lang,now){
-    if(!lang||!['available','followup'].includes(this.assistance(root)))return;
-    if(this.one('SELECT COUNT(*) AS n FROM response_jobs').n>=500)return;
-    this.sql.exec('INSERT INTO response_jobs(root,source,lang,due,ticket) VALUES(?,?,?,?,?)',
-      root.id,source,lang,now+(this.active(now)?45000:10000),crypto.randomUUID());
-  }
-  setAssistance({id,owner,assist},now){
+  // Compatibility for older tabs. A pending alarm cannot publish a reply.
+  async alarm(){}
+  setAssistance({id,owner,assist}){
     const root=this.thread(id,owner);
     if(!root||root.owner!==owner)return fail('owner',403);
-    if(!assist){
-      this.sql.exec('DELETE FROM response_jobs WHERE root=?',id);
-      return respond({pending:false});
-    }
-    // An old letter is sent for inference only after the writer asks for it.
-    const state=this.assistance(root);
-    if(state==='pending')return respond({pending:true});
-    if(state!=='available')return fail('unavailable',409);
-    this.queue(root,id,assist,now);
-    return respond({pending:this.assistance(root)==='pending'});
-  }
-  async arm(){
-    if(!this.store.setAlarm)return;
-    // Recompute after awaiting, so concurrent publications can't move an
-    // earlier pending alarm past its deadline.
-    const old=await this.store.getAlarm();
-    const next=this.one('SELECT MIN(due) AS due FROM response_jobs').due;
-    const probe=this.one('SELECT probe FROM response_budget WHERE id=1').probe;
-    const due=probe==='pending'?Date.now()+1000:next;
-    if(due&&(!old||old>due))await this.store.setAlarm(Math.max(Date.now()+100,due));
-  }
-  spend(now){
-    const day=Math.floor(now/86400000);
-    this.sql.exec('UPDATE response_budget SET used=0,day=? WHERE id=1 AND day<>?',day,day);
-    if(!this.ai||this.one('SELECT used FROM response_budget WHERE id=1').used>=200)return false;
-    this.sql.exec('UPDATE response_budget SET used=used+1 WHERE id=1');
-    return true;
-  }
-  // Practice has its own budget. Even a busy practice desk leaves the budget
-  // for replies to public letters intact. No practice answer enters SQLite.
-  spendPractice(){
-    if(!this.ai)return false;
-    const day=Math.floor(Date.now()/86400000);
-    this.sql.exec('UPDATE practice_budget SET used=0,day=? WHERE id=1 AND day<>?',day,day);
-    if(this.one('SELECT used FROM practice_budget WHERE id=1').used>=40)return false;
-    this.sql.exec('UPDATE practice_budget SET used=used+1 WHERE id=1');
-    return true;
+    return assist?fail('unavailable',409):respond({pending:false});
   }
   questions(lang){
     const day=Math.floor(Date.now()/86400000);
@@ -271,8 +213,7 @@ export class CloudPostOffice {
     if(existing.length)return existing;
     // Concurrent visits in the same language share one model request.
     if(!this.loadingQuestions.has(lang)){
-      const ai=this.spendPractice()?this.ai:null;
-      const task=makeQuestions(ai,lang,publicText).then(batch=>{
+      const task=makeQuestions(this.ai,lang,publicText).then(batch=>{
         const entries=batch.map(q=>({...q,id:crypto.randomUUID().replaceAll('-','')}));
         this.store.transactionSync(()=>{
           this.sql.exec('DELETE FROM questions WHERE day<?',day-1);
@@ -284,51 +225,6 @@ export class CloudPostOffice {
       this.loadingQuestions.set(lang,task);
     }
     return this.loadingQuestions.get(lang);
-  }
-  async practice({id,body}){
-    const question=this.one('SELECT lang,body FROM questions WHERE id=?',id);
-    if(!question)return fail('missing',404);
-    const feedback=this.spendPractice()?await reactToAnswer(this.ai,question.lang,question.body,body,publicText):null;
-    return respond({feedback});
-  }
-  jobInput(ticket){
-    return this.one(`SELECT j.*,s.body,m.owner,m.held FROM response_jobs j
-      JOIN messages m ON m.id=j.root AND m.held=0
-      JOIN messages s ON s.id=j.source AND s.held=0 AND s.owner=m.owner
-      WHERE j.ticket=? AND NOT EXISTS(
-        SELECT 1 FROM messages a WHERE a.parent=m.id AND a.held=0 AND a.seq>s.seq
-          AND a.owner<>m.owner AND a.owner NOT IN (?,?))`,ticket,aiOwner,noteOwner);
-  }
-  async answer(job){
-    const input=this.jobInput(job.ticket);
-    if(!input){this.sql.exec('DELETE FROM response_jobs WHERE ticket=?',job.ticket);return;}
-    // Send just the consenting author's latest text. Never include a preceding
-    // letter from a non-consenting version, or a reply written by a third party.
-    const result=this.spend(Date.now())?await generate(this.ai,input.lang,input.body,publicText):null;
-    this.store.transactionSync(()=>{
-      const current=this.jobInput(job.ticket);
-      this.sql.exec('DELETE FROM response_jobs WHERE ticket=?',job.ticket);
-      if(!current)return;
-      const state=this.assistance({id:job.root,owner:current.owner});
-      if(!['available','followup'].includes(state))return;
-      let reply=result;
-      if(!reply||this.one('SELECT 1 FROM messages WHERE parent=? AND body=? LIMIT 1',job.root,reply.body))
-        reply=automaticNote(input.lang,state==='followup');
-      const id=crypto.randomUUID().replaceAll('-','');
-      this.write({...reply,id,parent:job.root,tag:0},Date.now());
-    });
-  }
-  async alarm(){
-    try{
-      // A single fixed, non-user probe per installation verifies the real
-      // model binding and alarm. Its response is discarded, never published.
-      if(this.one('SELECT probe FROM response_budget WHERE id=1').probe==='pending'){
-        const result=this.spend(Date.now())?await generate(this.ai,'ko','내일 처음 혼자 여행을 떠나. 응원해 줘.',publicText):null;
-        this.sql.exec('UPDATE response_budget SET probe=? WHERE id=1',result?'ready':'fallback');
-      }
-      const jobs=this.rows('SELECT * FROM response_jobs WHERE due<=? ORDER BY due LIMIT 3',Date.now());
-      await Promise.all(jobs.map(j=>this.answer(j)));
-    }finally{await this.arm();}
   }
   // A notification only reveals the public thread ID to the associated browser.
   unread(owner){
@@ -419,7 +315,7 @@ export class CloudPostOffice {
         result.awaiting=last>=m.sent_back;
       }
       return respond({...result,unreadId:other,news:!!other,canRelay:this.readyToReply(owner),openedAt:Date.now(),
-        ...(m.owner===owner?{assist:this.assistance(m)}:{}),letter:this.pack(m,owner),...this.page(replies,owner)});
+        letter:this.pack(m,owner),...this.page(replies,owner)});
     }
     const rows=act==='mine'
       ?this.rows(`SELECT m.*,${responseDue} AS due,CASE WHEN m.parent<>'' AND (p.held=1 OR EXISTS(
@@ -433,7 +329,7 @@ export class CloudPostOffice {
   updateTotals(letters,replies){
     this.sql.exec('UPDATE totals SET letters=letters+?, replies=replies+? WHERE row=1',letters,replies);
   }
-  write({id,owner,parent,body,tag,openedAt,assist,origin},now){
+  write({id,owner,parent,body,tag,openedAt,origin,question},now){
     const prior=this.one('SELECT * FROM messages WHERE id=?',id);
     // A lost response and a retry must leave exactly one letter behind.
     if(prior){
@@ -442,15 +338,17 @@ export class CloudPostOffice {
     }
     const root=parent&&this.thread(parent,owner);
     if(parent&&!root)return fail('missing',404);
-    const bot=owner===aiOwner||owner===noteOwner;
-    if(root&&!bot&&owner!==root.owner&&this.one(
+    const prompt=question&&this.one('SELECT body,generated FROM questions WHERE id=?',question);
+    if(question&&!prompt)return fail('missing',404);
+    if(root&&owner!==root.owner&&this.one(
       'SELECT 1 FROM messages WHERE parent=? AND owner=? AND held=0 AND seq>? LIMIT 1',parent,owner,root.sent_back)){
       return fail('answered',409);
     }
-    const latest=bot?[]:this.rows('SELECT body,parent,at FROM messages WHERE owner=? ORDER BY seq DESC LIMIT 31',owner);
+    const latest=this.rows('SELECT body,parent,at FROM messages WHERE owner=? ORDER BY seq DESC LIMIT 31',owner);
     if(latest.filter(m=>m.at>now-3600000).length>=30||latest.filter(m=>m.at>now-60000).length>=5)return fail('limit',429);
     if(latest.some(m=>m.parent===parent&&m.body===body&&m.at>now-86400000))return fail('duplicate',409);
     this.sql.exec('INSERT INTO messages(id,parent,owner,body,tag,at) VALUES(?,?,?,?,?,?)',id,parent,owner,body,tag,now);
+    if(prompt)this.sql.exec('INSERT INTO letter_questions VALUES(?,?,?)',id,prompt.body,prompt.generated);
     if(parent){
       if(owner!==root.owner&&openedAt>=root.at&&openedAt<=now){
         this.sql.exec('INSERT INTO reply_receipts(id,opened) VALUES(?,?)',id,openedAt);
@@ -460,15 +358,11 @@ export class CloudPostOffice {
         this.sql.exec('UPDATE messages SET replies=replies+1, sent_back=?, last_return=? WHERE id=?',seq,id,parent);
       }else this.sql.exec('UPDATE messages SET replies=replies+1, latest=? WHERE id=?',seq,parent);
     }
-    // Any new contribution invalidates earlier work, even during inference.
-    if(parent)this.sql.exec('DELETE FROM response_jobs WHERE root=?',parent);
-    if(!bot&&assist&&(!parent||root.owner===owner))
-      this.queue(root||{id,owner},id,assist,now);
     this.updateTotals(parent?0:1,parent?1:0);
     return respond(this.receipt({id,parent,owner,at:now,origin}),201);
   }
   takeDown(m,hold){
-    this.sql.exec('DELETE FROM response_jobs WHERE root=? OR source=?',m.id,m.id);
+    if(!m.parent)this.sql.exec('DELETE FROM letter_questions WHERE letter=?',m.id);
     if(!m.held){
       if(m.parent){
         const root=this.one('SELECT owner,held FROM messages WHERE id=?',m.parent);
@@ -511,18 +405,14 @@ export class CloudPostOffice {
   }
   async fetch(request){
     const data=await request.json();
-    if(this.first){this.first=false;await this.arm();}
     if(data.act==='stats')return respond(this.stats());
-    if(data.act==='health')return respond(this.one('SELECT probe FROM response_budget WHERE id=1'));
     if(data.act==='prepareQuestions'){
       const bank=await this.questions('ko');
       return respond({generated:bank.filter(q=>q.generated).length,available:bank.length});
     }
-    if(data.act==='practice')return this.practice(data);
+    if(data.act==='practice')return respond({feedback:null});
     if(['write','remove','report','assist'].includes(data.act)){
-      const response=this.store.transactionSync(()=>this.act(data));
-      await this.arm();
-      return response;
+      return this.store.transactionSync(()=>this.act(data));
     }
     return this.inbox(data);
   }
