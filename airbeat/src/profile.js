@@ -50,8 +50,11 @@
     }else{
       more='<p class="note">'+t('historyInfo')+'</p><div class="recentList">'+pref.career.history.map(r=>{
         const song=tracks.find(s=>s.id===r.id);
-        return '<button data-recent="'+song.id+'" data-diff="'+r.level+'"><span class="cover" style="'+cover(song.art)+'"></span>'+
-          '<span class="playMeta"><b>'+song.title+'</b><small>'+levels[r.level]+' · '+t(r.mode)+' · '+new Date(r.day*86400000).toISOString().slice(5,10)+'</small></span>'+
+        const event=r.event;
+        const name=event==='exercise'?t('exercise')+' · '+t('mins',r.minutes):event?t(event)+' · '+song.title:song.title;
+        const extra=event?' data-activity="'+event+'" data-length="'+(r.minutes||0)+'" data-rotation="'+(r.rotation||0)+'"':'';
+        return '<button data-recent="'+song.id+'" data-diff="'+r.level+'"'+extra+'><span class="cover" style="'+cover(song.art)+'"></span>'+
+          '<span class="playMeta"><b>'+name+'</b><small>'+levels[r.level]+' · '+t(r.mode)+' · '+new Date(r.day*86400000).toISOString().slice(5,10)+'</small></span>'+
           '<span class="scoreMeta"><b>'+num(r.score)+'</b><small>+'+r.gain+' XP</small></span>'+icon('next')+'</button>';
       }).join('')+'</div>'+(pref.career.history.length?'':'<p class="note">'+t('emptyPlays')+'</p>')+
         '<button class="flat" data-panel="records">'+icon('trophy')+t('recordsTab')+icon('next')+'</button>';
@@ -62,7 +65,7 @@
     return '<div class="profileBanner">'+badge(p)+'<div class="growth">'+
       '<span class="xpLine"><strong>'+p.title+'</strong><small>'+subtitle(p)+'</small></span>'+meter(p)+
       '<span class="xpLine"><small>'+(nextSkin?t('nextStage'):'AIRBEAT')+'</small><b>'+next+'</b></span></div></div>'+
-      breakdown+'<div class="choices profileNav">'+['looks','journey','recent'].map(v=>
+      breakdown+'<div class="profileExtras"><button data-panel="closet">'+A.world.avatar(pref.tour.hero)+t('closet')+'</button><button data-panel="bosses">'+icon('crown')+t('bosses')+'</button><button data-panel="season">'+icon('star')+t('season')+'</button></div><div class="choices profileNav">'+['looks','journey','recent'].map(v=>
         '<button data-shelf="'+v+'" aria-pressed="'+(v===section)+'">'+t(v)+'</button>').join('')+'</div>'+more+
       '<details class="xpHelp"><summary>'+t('xpRules')+'</summary><p class="note">'+t('xpGuide')+'</p>'+
       (pref.career.legacy?'<p class="note">'+t('legacy',num(pref.career.legacy))+'</p>':'')+'</details><button class="flat transferLink" data-panel="transfer">'+icon('shield')+t('transfer')+icon('next')+'</button>';

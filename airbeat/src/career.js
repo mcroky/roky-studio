@@ -23,7 +23,7 @@
   ].map(([at,name,l,r,ld,rd,motif])=>({at,name,colors:[l,r],shadow:[ld,rd],motif}));
   const titles=['Rookie','Groover','Beat Rider','Freestyler','Headliner','Virtuoso','Superstar','Icon','Maestro','Legend','Air Master'];
   const titleAt=[1,3,6,10,14,19,24,30,36,43,50];
-  const styles=['pop','club','beat','band','chill','world'];
+  const styles=['pop','club','beat','band','chill','world','kr','retro','score','latin'];
   function status(xp){
     xp=int(xp,cap);
     let level=1;
@@ -81,11 +81,14 @@
       q&&tracks.some(t=>t.id===q.id)&&['manual','cam'].includes(q.mode)&&[0,1,2].includes(q.level)
     ).slice(0,12).map(q=>({
       id:q.id,level:q.level,mode:q.mode,score:int(q.score,1000000),gain:int(q.gain,2000),
-      combo:int(q.combo,9999),day:int(q.day,99999)
+      combo:int(q.combo,9999),day:int(q.day,99999),
+      ...(['bosses','dance'].includes(q.event)?{event:q.event}:{}),
+      ...(q.event==='exercise'&&[5,10,20].includes(q.minutes)?
+        {event:'exercise',minutes:q.minutes,rotation:int(q.rotation,11)}:{})
     }));
     return {xp,legacy,skin,history};
   }
-  function reward(pref,song,level,mode,summary,day,newStars=0){
+  function reward(pref,song,level,mode,summary,day,newStars=0,special=false){
     // Call just before changing the high score. No local filenames or practice attempts in history.
     if(song.custom||!tracks.includes(song))return null;
     const career=pref.career;
@@ -100,12 +103,12 @@
       credit('xpPlay',Math.round((25+70*accuracy)*[.9,1,1.25][level]));
       credit('xpChain',full?30:Math.min(20,Math.floor(maxCombo/10)*4));
       const prev=pref.records[song.id+'_'+level+'_'+mode];
-      const first=score>=600000&&(bestScores(pref.records).get(song.id)?.score||0)<600000;
+      const first=!special&&score>=600000&&(bestScores(pref.records).get(song.id)?.score||0)<600000;
       if(first){
         credit('xpFirst',40);
         const count=collection(pref.records).find(g=>g.id===song.style)?.count;
-        credit('xpStyle',count===0?25:count===2?65:count===4?120:0);
-      }else if(prev&&score>prev.score)credit('xpBest',15);
+        credit('xpStyle',count===0?25:count===2?65:count===4?120:count===7?130:count===9?180:0);
+      }else if(!special&&prev&&score>prev.score)credit('xpBest',15);
       credit('xpDaily',int(newStars,3)*35);
     }
     const gain=Math.min(cap-before.xp,details.reduce((n,item)=>n+item[1],0));

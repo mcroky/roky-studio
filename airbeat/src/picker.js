@@ -47,7 +47,31 @@
     "arcade": "pixel future arena",
     "nightRun": "rush phonk pulsewave",
     "speed": "trance metal drum",
-    "festival": "skate red sakura"
+    "festival": "skate red sakura",
+    "refresh": "glass soda cherry",
+    "heart": "busan idol rookie",
+    "heritage": "byeol peach taiko",
+    "summerBeat": "mango verde copa",
+    "coast": "han vinyl echo",
+    "slow": "moss haze sunday",
+    "headnod": "velour honey dusk",
+    "heavy": "orbit frost junction",
+    "journey": "lotus spice desert",
+    "floor": "breeze iridium piston",
+    "burst": "leap shimmer crush",
+    "strings": "linen porch cedar",
+    "jam": "hollow comet river",
+    "storm": "forge cutlass meteor",
+    "pulseCity": "turbo vector prism",
+    "cabinet": "pinball bubbles byte",
+    "vinylNight": "cassette skates corona",
+    "castleRun": "summit castle hunter",
+    "spy": "cloak engine hazard",
+    "finale": "pride tide crown",
+    "bay": "cielo tango isla",
+    "street": "guava habana bahia",
+    "drums": "ember bamboo fiesta",
+    "lastTrain": "drive crosswalk red"
   };
   const menu=['all',...A.career.styles,'favorites'];
   const scores=()=>A.career.bestScores(pref.records);
@@ -63,8 +87,10 @@
       const query=normalize(this.query),best=scores();
       const list=this.options().filter(s=>{
         if(this.filter==='favorites'?!star(s.id):this.filter!=='all'&&s.style!==this.filter)return false;
-        const words=[s.title,s.genre,s.bpm,s.custom?t('mySong'):'',tags[s.id]||''];
-        return !query||normalize(words.join(' ')).includes(query);
+        if(!query)return true;
+        const words=[s.title,s.genre,s.bpm,s.custom?t('mySong'):'',tags[s.id]||s.tags||''];
+        // A style can contain genres that only some of its tracks represent.
+        return words.some(w=>normalize(w).includes(query))||(!s.custom&&normalize(styleName(s.style))===query);
       });
       if(this.order==='slowFirst')list.sort((a,b)=>a.bpm-b.bpm);
       if(this.order==='fastFirst')list.sort((a,b)=>b.bpm-a.bpm);

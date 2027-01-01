@@ -2,17 +2,18 @@
   'use strict';
   const A=root.Air||(typeof require==='function'?require('./engine.js'):null);
   const {tracks,levels,chart,clamp}=A;
+  const moves=typeof module!=='undefined'&&module.exports?require('./moves.js'):A.moves;
   const base='https://mcroky.github.io/roky-studio/airbeat/';
   const dayKey=(timestamp=Date.now())=>Math.floor((timestamp+9*3600000)/86400000);
   const formatDay=key=>new Date(key*86400000).toISOString().slice(0,10);
   const stars=bits=>[1,2,4].filter(bit=>bits&bit).length;
   const commas=num=>num.toLocaleString('en-US');
   function today(key=dayKey()){
-    // Rotate every song once before repeating. Seven is coprime to the 30-track library.
+    // Rotate every song once before repeating. Seven is coprime to the 100-track library.
     const epoch=dayKey(Date.UTC(2027,0,1));
     const slot=key-epoch;
     const song=slot<0?tracks[(key*3+2)%5]:tracks[(slot*7+5)%tracks.length];
-    const level=slot<0?[1,0,1,2,0,1,1][key%7]:[1,0,2][(slot+Math.floor(slot/tracks.length))%3];
+    const level=slot<0?[1,0,1,2,0,1,1][key%7]:[1,0,2][((slot%tracks.length)+Math.floor(slot/tracks.length))%3];
     const n=chart(song,level).length;
     return {type:'daily',key,song,level,targets:[600000,Math.min(40,Math.ceil(n*.21)),Math.ceil(n*.64)]};
   }
@@ -45,18 +46,21 @@
       [classic.length,5],
       [Number(rows.some(r=>r.full)),1],
       [progress(days).total,3],
-      [styles.size,new Set(tracks.map(t=>t.style)).size],
+      [styles.size,6],
       [Math.max(...tracks.map(t=>levels.filter((_,i)=>scores(t.id,i)>=600000).length)),3],
       [Number(camera.some(r=>r.full)),1],
       [Object.values(days).filter(d=>d.mask===7).length,7],
       [tracks.filter(t=>scores(t.id,2)>=930000).length,5],
+      [clears.length,30],
+      [styles.size,10],
       [clears.length,tracks.length]
     ];
   }
   function earned(records,days){return milestones(records,days).map(([n,goal])=>n>=goal);}
-  function invite(song,level,points){
+  function invite(song,level,points,replay=null){
     if(!tracks.includes(song))return base;
-    return base+'?t='+song.id+'&l='+level+'&s='+points;
+    const trace=replay&&moves.ghost(replay,chart(song,level),points)?'&g='+replay:'';
+    return base+'?t='+song.id+'&l='+level+'&s='+points+trace;
   }
   function invitation(search){
     const q=new URLSearchParams(search);
@@ -64,7 +68,10 @@
     if(!song||!q.has('s')||!q.has('l')||!/^[0-2]$/.test(q.get('l'))||!/^\d{1,7}$/.test(q.get('s')))return null;
     const target=Number(q.get('s'));
     if(target>1000000)return null;
-    return {type:'versus',song,level:+q.get('l'),target};
+    const result={type:'versus',song,level:+q.get('l'),target};
+    const ghost=q.has('g')&&moves.ghost(q.get('g'),chart(song,result.level),target);
+    if(ghost)result.ghost=ghost;
+    return result;
   }
   function starRow(mask){
     return '<span class="stars" aria-label="'+A.t('stars',stars(mask))+'">'+[0,1,2].map(i=>
@@ -84,14 +91,14 @@
         '<div class="miniStats"><span>'+t('streak',streak)+'</span><span>'+t('totalDays',total)+'</span>'+
           (entry.score?'<span>'+t('best')+' '+commas(entry.score)+'</span>':'')+'</div>'
         :'<h3 class="target">'+t('beatScore',commas(c.target))+'</h3>')+
-      '<p class="note">'+t(daily?'dailyTime':'vsInfo')+'</p>'+
+      '<p class="note">'+t(daily?'dailyTime':c.ghost?'ghostIn':'vsInfo')+'</p>'+
       '<button class="btn primary" data-contest="cam">'+icon('camera')+t('camera')+'</button>'+
       '<button class="btn ghost" data-contest="manual">'+icon('pad')+t('manual')+'</button>';
   }
   function badgesHTML(){
     const {t,icon,pref}=A;
     const badges=milestones(pref.records,pref.days);
-    const symbols=['star','camera','equal','list','trophy','check','globe','queue','shield','timer','bolt','crown'];
+    const symbols=['star','camera','equal','list','trophy','check','globe','queue','shield','timer','bolt','crown','disc','star'];
     return '<div class="badgeGrid">'+badges.map(([n,goal],i)=>{
       const v=n>=goal;
       const progress=goal===1?'':'<small class="medalProgress"><span><i style="width:'+Math.min(100,100*n/goal)+'%"></i></span>'+
@@ -119,7 +126,7 @@
     }
   }
   async function card(song,level,mode,result){
-    const url=invite(song,level,result.score);
+    const url=invite(song,level,result.score,result.replay);
     const {t}=A;
     const sheet=document.createElement('canvas');
     sheet.width=1080;sheet.height=1350;

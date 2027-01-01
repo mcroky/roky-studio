@@ -4,6 +4,7 @@
   const node=typeof module!=='undefined'&&module.exports;
   const A=node?require('./engine.js'):root.Air;
   const career=node?require('./career.js'):A.career;
+  const tour=node?require('./tour.js'):A.tour;
   const ids=new Set(A.tracks.map(t=>t.id));
   const marker='roky.airbeat.player';
   const check=condition=>{if(!condition)throw Error('invalidPlayer');};
@@ -11,7 +12,7 @@
   const object=o=>o&&typeof o==='object'&&!Array.isArray(o);
   function snapshot(p){
     return {format:marker,version:1,xp:p.career.xp,legacy:p.career.legacy,favorites:p.favorites.slice(),
-      records:p.records,days:p.days,plays:p.plays};
+      records:p.records,days:p.days,plays:p.plays,tour:tour.restore(p.tour,p.career.xp)};
   }
   function decode(raw){
     check(typeof raw==='string'&&raw.length<=600000);
@@ -30,11 +31,13 @@
       check(/^\d{5}$/.test(key)&&object(d)&&integer(d.mask,7)&&integer(d.score,1000000));
       days[key]={mask:d.mask,score:d.score};
     }
-    return {xp:b.xp,legacy:b.legacy,records,days,plays:b.plays,favorites:[...new Set(b.favorites)]};
+    if(b.tour!==undefined)check(object(b.tour));
+    return {xp:b.xp,legacy:b.legacy,records,days,plays:b.plays,tour:tour.restore(b.tour,b.xp),favorites:[...new Set(b.favorites)]};
   }
   function merged(p,b){
     const xp=Math.max(p.career.xp,b.xp),legacy=Math.max(p.career.legacy,b.legacy);
     return {...career.combine(p,b),favorites:[...new Set([...p.favorites,...b.favorites])],
+      tour:tour.merge(Object.keys(p.records).length?p.tour:b.tour,Object.keys(p.records).length?b.tour:p.tour,xp),
       career:{...p.career,xp,legacy}};
   }
   if(node){module.exports={snapshot,decode,merged};return;}
@@ -96,7 +99,7 @@
         const old={...pref};
         Object.assign(pref,merged(pref,this.incoming));
         if(A.save()){
-          this.reset();A.profile.sync();this.show('profile');
+          this.reset();A.profile.sync();A.world.ui.fresh=true;A.world.sync();this.show('profile');
         }else{
           Object.assign(pref,old);
           this.error='noSave';this.show('transfer');

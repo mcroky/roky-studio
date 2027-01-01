@@ -5,7 +5,7 @@
   const supported=!portable&&window.isSecureContext&&'serviceWorker' in navigator&&/^https?:$/.test(location.protocol);
   let state=portable?'portable':supported?'loading':'blocked';
   let progress=0,pending=false,worker=null;
-  const statusKey={portable:'offlinePortable',loading:'loading',empty:'offlineInfo',ready:'offlineReady',
+  const statusKey={portable:'offlinePortable',loading:'loading',empty:'offlineTour',ready:'offlineReady',
     old:'offlineOld',error:'offlineError',busy:'offlineBusy',blocked:'offlineBlocked'};
   function html(){
     return '<div class="storagePanel" id="offline">'+controls()+'</div>';

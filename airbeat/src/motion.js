@@ -65,7 +65,12 @@
           h.reach=this.stretch[side];
           const top=h.y<((old===side*2)?.17:.045);
           const low=h.y>((old===side*2+1)?.17:.30);
-          h.lane=h.x<reach?-1:top?side*2:low?side*2+1:-1;
+          // A sharp diagonal stroke can peak between frames. Permit a shorter horizontal
+          // reach only with a fresh, measured change in both axes and a clear direction.
+          const diagonal=old<0&&age>0&&age<205&&stamp-h.lastHit>235&&this.lastBody===stamp&&
+            x>=Math.max(.59,h.reach*.735)&&x-prevX>.124&&Math.abs(y-prevY)>.064&&
+            (top&&y<-.085&&y<prevY||low&&y>.425&&y>prevY);
+          h.lane=h.x<reach&&!diagonal?-1:top?side*2:low?side*2+1:-1;
           // Permit a fresh outward jab or vertical accent without requiring a full return.
           // A small oscillation about a resting position cannot re-arm the strike.
           if(h.lane>=0){
@@ -90,8 +95,43 @@
           if(h.lane>=0){h.lastHit=stamp;edges.push([h.lane,true]);}
         }
       }
-      this.raised=!!body&&this.hands.every(h=>h.visible&&h.y<-.08&&h.x>.29);
+      this.raised=!!body&&this.lastBody===stamp&&this.hands.every(h=>h.visible&&h.stamp===stamp&&h.y<-.08&&h.x>.29);
       return {body, hands:this.hands, raised:this.raised, edges, stamp, advice};
+    }
+  }
+
+  // A visible wrist on the other side cannot vouch for a missing one. The display
+  // filter may coast briefly, but only a fresh observation advances a lane clock.
+  class WristGuard{
+    constructor(){this.reset(0);}
+    reset(now,position=-Infinity){this.last=[now,now,now];this.samples=[position,position,position];}
+    mask(pose,age=0){
+      if(!pose.body||age>=280)return 0;
+      let mask=0;
+      for(let i=0;i<2;i++){
+        const h=pose.hands[i];
+        if(h.visible&&h.stamp===pose.stamp)mask|=1<<i;
+      }
+      return mask;
+    }
+    observe(mask,now,pos){
+      for(let side=0;side<3;side++)if(mask&(1<<side)){
+        this.last[side]=now;this.samples[side]=pos;
+      }
+    }
+    missing(now,limit=300){
+      return (now-this.last[0]>=limit?1:0)|(now-this.last[1]>=limit?2:0)|(now-this.last[2]>=limit?4:0);
+    }
+    needed(run,pos,latency,lead=.12){
+      let mask=0;
+      for(let lane=0;lane<run.lanes.length;lane++){
+        const note=run.next(lane);
+        if(note&&note.time+latency<=pos+lead)mask|=lane>=4?4:1<<(lane>>1);
+      }
+      return mask;
+    }
+    advance(run,time,latency){
+      for(let i=0;i<run.lanes.length;i++)run.updateLane(i,Math.min(time-.14,this.samples[i>=4?2:i>>1]-latency));
     }
   }
 
@@ -239,6 +279,7 @@
     handle(lm,stamp){
       this.inFlight=false;this.lastFrame=performance.now();
       const s=this.filter.read(lm,this.aspect,stamp);
+      if(this.fullBody)s.lower=A.moves.measure(lm,this.aspect);
       if(!this.video.parentNode.hidden)this.draw(lm,s);
       this.sample(s);
     }
@@ -256,7 +297,7 @@
           const x=bound(center+(i?1:-1)*span*.85,size*1.6,w-1.6*size);
           const y=bound(base-span*.42,size*1.45,h-size*1.45);
           c.strokeStyle=i?'#ff7cba':'#19fefa';c.fillStyle=i?'#ff349653':'#08e8e950';
-          const active=s.hands[i].visible&&s.hands[i].y<-.08&&s.hands[i].x>.29;
+          const active=s.hands[i].visible&&s.hands[i].stamp===s.stamp&&s.hands[i].y<-.08&&s.hands[i].x>.29;
           c.beginPath();c.setLineDash(active?[]:[8,7]);c.lineWidth=w/185;
           c.arc(x,y,size,0,Math.PI*2);c.fill();c.stroke();c.setLineDash([]);
           c.strokeStyle='#ffffff';c.lineJoin='round';c.lineCap='round';
@@ -274,8 +315,8 @@
       for(let side=0;side<2;side++){
         const a=side?23-s.body.left:s.body.left;
         const color=side?'#ff5aab':'#1efaff';
-        c.strokeStyle=color;c.fillStyle=color;
-        const chain=[a,a+2,a+4];
+        c.strokeStyle=color;c.fillStyle=color;c.lineWidth=Math.max(3,w/125);
+        const chain=this.fullBody?[a+14,a+12,a,a+2,a+4]:[a,a+2,a+4];
         c.beginPath();
         for(const id of chain){
           const p=lm[id];
@@ -302,6 +343,6 @@
       this.canvas.getContext('2d').clearRect(0,0,this.canvas.width,this.canvas.height);
     }
   }
-  if(typeof module!=='undefined'&&module.exports)module.exports={Hands,Tracker};
-  else Object.assign(A,{Hands,Tracker});
+  if(typeof module!=='undefined'&&module.exports)module.exports={Hands,Tracker,WristGuard};
+  else Object.assign(A,{Hands,Tracker,WristGuard});
 })(globalThis);

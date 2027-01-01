@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#051020">
-<meta name="version" content="1.1.1">
-<meta name="description" content="양손으로 비트를 터뜨려 보세요. 카메라로 즐기는 에어비트, 취향별 오리지널 30곡과 90개 채보에 도전하고 50레벨까지 무대를 모으세요. 키보드와 터치도 지원합니다.">
+<meta name="version" content="2.0.0">
+<meta name="description" content="양손으로 비트를 터뜨려 보세요. 카메라로 즐기는 에어비트, 오리지널 100곡과 전신 댄스, 보스전과 운동 코스가 있는 월드 투어에서 50레벨에 도전하세요. 키보드와 터치도 지원합니다.">
 <meta property="og:title" content="에어비트 · AIRBEAT">
-<meta property="og:description" content="국악·트로트부터 K-Pop과 록까지 30곡. 양손으로 비트를 치고 레벨을 올려 10개의 무대를 모으세요.">
+<meta property="og:description" content="국악·트로트부터 K-Pop과 록까지 100곡. 양손으로 비트를 치고 레벨을 올려 10개의 무대를 모으세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mcroky.github.io/roky-studio/airbeat/">
 <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://mcroky.github.io/roky-studio/airbeat/assets/art/poster.jpg">
 <meta property="og:image:alt" content="노란 헤드폰을 쓴 댄서가 서울 야경 앞에서 손을 뻗는 에어비트 일러스트">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data:; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; manifest-src 'self'; connect-src 'self' blob: data: https://roky-studio-visits.cokyroky.workers.dev; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; media-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
 <title>에어비트 · AIRBEAT — Roky Studio</title>
 <link rel="icon" href="icon.svg?v=8a492d619bcb">
 <link rel="manifest" href="manifest.webmanifest">
@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="stage.css?v=46d732be59b2">
 <link rel="stylesheet" href="extras.css?v=7773114b1197">
 <link rel="stylesheet" href="career.css?v=1ed7afbacb8c">
+<link rel="stylesheet" href="tour.css?v=8c84b40ad770">
 
 </head>
 <body data-scene="home">
@@ -88,6 +89,11 @@
           <button id="cameraStart" class="ticket primary"><i data-icon="camera"></i><span data-i="camera"></span><i data-icon="fast"></i></button>
           <button id="manualStart" class="ticket secondary"><i data-icon="pad"></i><span data-i="manual"></span><i data-icon="fast"></i></button>
         </div>
+        <div class="worldEntry">
+          <button class="openTour" data-panel="tour" data-label="tourHome"><span class="entryFaces" aria-hidden="true"><b class="face cat"></b><b class="face crown"></b></span><span><strong data-i="tour"></strong><small data-i="tourHint"></small></span><i data-icon="next"></i></button>
+          <button class="closetEntry" data-panel="closet"><span id="homeFace" aria-hidden="true"></span><span data-i="closet"></span></button>
+          <button class="leagueEntry" data-panel="league"><i data-icon="globe"></i><span data-i="league"></span></button>
+        </div>
         <div class="subnav">
           <button data-panel="help"><i data-icon="help"></i><span data-i="help"></span></button>
           <em></em>
@@ -96,14 +102,14 @@
           <button data-panel="records"><i data-icon="trophy"></i><span data-i="records"></span></button>
         </div>
       </div>
-      <button class="version" data-panel="about" data-label="about">v1.1.1</button>
+      <button class="version" data-panel="about" data-label="about">v2.0.0</button>
     </section>
     <section id="setup" class="scene" hidden aria-labelledby="setupHead">
       <div class="sheet booth">
         <div class="boothText">
           <div class="eyebrow"><i data-icon="camera"></i> MOTION CHECK</div>
           <h2 id="setupHead" data-i="setup"></h2>
-          <p data-i="stance"></p>
+          <p id="stanceInfo" data-i="stance"></p>
           <div class="choices rangeChoices" id="reachOptions" role="group" data-label="reach">
             <button data-reach="0" data-i="compact"></button><button data-reach="1" data-i="adaptive"></button><button data-reach="2" data-i="wide"></button>
           </div>
@@ -138,6 +144,10 @@
         <div class="hudSong"><div class="cover" id="hudArt"></div><div><strong id="hudTitle" dir="auto"></strong><small id="hudDetail"></small></div></div>
         <div class="hudScore"><strong id="score">0000000</strong><span id="accuracy">100%</span></div>
       </div>
+      <div id="tourHud" hidden></div>
+      <div id="bodyControls" hidden>
+        <button data-lane="4" data-label="leanL">←</button><button data-lane="6" data-label="dip">↓</button><button data-lane="5" data-label="leanR">→</button>
+      </div>
       <div class="countdown" id="counter" hidden></div>
       <div class="progress"><div><b id="elapsed"></b></div><span id="remain"></span></div>
       <div id="camMount"></div>
@@ -166,6 +176,7 @@
         <button class="flat" id="learnHome"><i data-icon="home"></i><span data-i="home"></span></button>
       </div>
       <div class="sheet result" id="summary">
+        <div id="conductor" hidden></div>
         <div class="eyebrow" id="resultTag">TRACK COMPLETE</div>
         <h2 id="resultTitle" dir="auto"></h2>
         <p class="resultSub" id="resultSub"></p>
@@ -174,10 +185,12 @@
         <div id="counts"></div>
         <div id="plot"></div>
         <p id="timing"></p>
+        <div id="eventResult" hidden></div>
         <div id="extraResult" hidden></div>
         <div id="xpResult" hidden></div>
         <div id="encore" hidden></div>
         <div class="resultTools">
+          <button class="flat" id="returnTour" data-panel="tour" hidden><i data-icon="list"></i><span data-i="tourReturn"></span></button>
           <button class="flat" id="coach"><i data-icon="timer"></i><span data-i="coach"></span></button>
           <button class="flat" id="share" data-panel="share"><i data-icon="share"></i><span data-i="share"></span></button>
         </div>
@@ -208,23 +221,29 @@
 <div role="status" id="toast" hidden></div>
 <noscript>JavaScript가 필요합니다. Please enable JavaScript.</noscript>
 <!-- packaged assets -->
-<script src="src/engine.js?v=8d0409834134"></script>
-<script src="src/locale.js?v=9297a737397e"></script>
-<script src="src/career.js?v=67a5dd34cfac"></script>
-<script src="src/ui.js?v=9f869f0ace9f"></script>
+<script src="src/disc.js?v=7fee06056762"></script>
+<script src="src/engine.js?v=a65287f4b963"></script>
+<script src="src/locale.js?v=be2a23b81f68"></script>
+<script src="src/tour-text.js?v=662dca9054b7"></script>
+<script src="src/career.js?v=79e1e1556c3c"></script>
+<script src="src/tour.js?v=33b48bf6d02e"></script>
+<script src="src/moves.js?v=f8527d1d42df"></script>
+<script src="src/ui.js?v=4b55488605bd"></script>
 <script src="src/audio.js?v=675964cfa208"></script>
 <script src="src/analyze.js?v=759ffb8ee72f"></script>
 <script src="src/library.js?v=58948de5e2e3"></script>
-<script src="src/motion.js?v=decab22c6a42"></script>
-<script src="src/field.js?v=2cd496521d48"></script>
+<script src="src/motion.js?v=d8d0d8c103c3"></script>
+<script src="src/field.js?v=07c93a6d7013"></script>
 <script src="src/practice.js?v=67b0e473175b"></script>
 <script src="src/lesson.js?v=17311d6b7dd8"></script>
 <script src="vendor/qrcode.js?v=18ae399f8118"></script>
-<script src="src/social.js?v=2c25d7918a9d"></script>
-<script src="src/offline.js?v=855c97ef7f2d"></script>
+<script src="src/social.js?v=ea2d3e405b48"></script>
+<script src="src/offline.js?v=ca513cb613a2"></script>
 <script src="src/device.js?v=017a5c2f7b9e"></script>
-<script src="src/transfer.js?v=fe95176f4e5e"></script>
-<script src="src/profile.js?v=6cd8bd2df9a1"></script>
-<script src="src/picker.js?v=8e46d61e9165"></script>
-<script src="src/app.js?v=0e8c54d93a83"></script>
+<script src="src/transfer.js?v=5dfb7aa8e064"></script>
+<script src="src/profile.js?v=7e2af0b103b1"></script>
+<script src="src/picker.js?v=907b4c1f7249"></script>
+<script src="src/world.js?v=a903ecb8c472"></script>
+<script src="src/league.js?v=8acd5181bd27"></script>
+<script src="src/app.js?v=86c2eb4ea183"></script>
 </body></html>

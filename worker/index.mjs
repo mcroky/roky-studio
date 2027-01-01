@@ -1,3 +1,5 @@
+import { airbeat } from './airbeat.mjs';
+export { AirbeatLeague } from './airbeat.mjs';
 import { buildVisitorSnapshot, getVisitorWindows, parseVisitorResponse, retainVisitorCounts, validateHistory } from '../scripts/visitor-count-core.mjs';
 
 const HOME_ORIGIN = 'https://mcroky.github.io';
@@ -104,6 +106,7 @@ export class VisitorLedger {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === '/airbeat/v1') return airbeat(request, env);
     if (request.method !== 'GET' || url.pathname !== '/visits') return json({ error: 'Not found' }, 404);
     const origin = request.headers.get('Origin');
     if (origin && origin !== HOME_ORIGIN) return json({ error: 'Forbidden' }, 403);

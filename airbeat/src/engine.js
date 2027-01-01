@@ -71,6 +71,8 @@
     {id:'afro', title:'Mango Club', genre:'Afrobeats', style:'beat', bpm:104, duration:61.2, art:30, preview:18.458,
      offset:-0.004, last:96, order:'0JI1LG3', color:'#ffe82d', accent:'#3dffc9'}
   ];
+  const extra=typeof module!=='undefined'&&module.exports?require('./disc.js'):root.Air.disc;
+  tracks.push(...extra);
   // Patterns are played left to right. 0/1 = upper/lower left, 2/3 = upper/lower right.
   // u, d, x, y are two-hand chords. A dash sustains the preceding note.
   const phrases = {
@@ -94,6 +96,9 @@
     N:   ['0213d.02', '0213.0213.0.2.d.', '0.2.1.3.0.213.0.2.0.3.1.2.031.d.'],
     P:   ['u.03d.12', 'u.0312..d.1203..', 'u...0.3.1.2.03..d...1.2.0.3.12..'],
     Q:   ['120.312.', '1.20.3.12.03.1u.', '1.20..3.1.2.03..2.03..1.2.0.31..'],
+    R:   ['1.3.0213', '1-2.0.3.2-1.3.0.', '1--.2.0.3.0.2-..2--.1.3.0.3.1-..'],
+    S:   ['2031u.03', '2.0312..1.3.0.u.', '2.0.3.1.20..31..1.3.0.2.u...y...'],
+    V:   ['0.3.0213', '0.31.2-.1.20.3-.', '0.3.1.2.0-3..2..1.2.0.3.1-2..3..'],
     F:   ['u.d.0312', 'u.d.0312x.y.0312', 'u...d...0.3.1.2.x...y...0.3.1.2.']
   };
   const chords = {u:[0,2],d:[1,3],x:[0,3],y:[1,2]};
@@ -165,8 +170,8 @@
   class Run {
     constructor(notes,level,mode,listener=()=>{}){
       this.notes=notes.map(n=>({...n,state:0}));
-      this.lanes=[0,1,2,3].map(i=>this.notes.filter(n=>n.lane===i));
-      this.cursor=[0,0,0,0];
+      this.lanes=Array.from({length:notes.some(n=>n.body)?7:4},(_,i)=>this.notes.filter(n=>n.lane===i));
+      this.cursor=this.lanes.map(()=>0);
       this.level=level;
       this.mode=mode;
       this.win=windows(level,mode);
@@ -176,7 +181,7 @@
       this.points=0;
       this.maxCombo=this.combo=this.seen=0;
       this.errors=[];
-      this.down=[false,false,false,false];
+      this.down=this.lanes.map(()=>false);
       this.first=0;
     }
     get score() {return Math.round(1000000*this.points/Math.max(1,this.notes.length*100));}
@@ -215,7 +220,7 @@
         return true;
       }
       const d=time-note.time;
-      const rank=this.win.findIndex(x=>Math.abs(d)<=x+1e-8);
+      const rank=(note.body?[.20,.33,.48]:this.win).findIndex(x=>Math.abs(d)<=x+1e-8);
       if(rank===-1)return false;
       if(note.len>0){
         note.state=1; note.rank=rank; note.diff=d; note.off=null;
@@ -237,17 +242,17 @@
           if(n.off!=null && n.off+this.grace<end && time>=n.off+this.grace)this.finish(n,3,null);
           else if(time>=end)this.finish(n,n.rank,n.diff);
           else break;
-        } else if(time>n.time+this.win[2]+1e-8)this.finish(n,3,null);
+        } else if(time>n.time+(n.body?.48:this.win[2])+1e-8)this.finish(n,3,null);
         else break;
       }
     }
-    update(time) {for(let i=0;i<4;i++)this.updateLane(i,time);}
+    update(time) {for(let i=0;i<this.lanes.length;i++)this.updateLane(i,time);}
     // A camera gap never creates an input. Preserve every settled judgment and
     // require a fresh stroke for any unfinished hold after the new lead-in.
     recover(pos,latency,step) {
       const pending=this.notes[this.first];
       if(this.mode!=='cam'||this.settled||!pending||pos<0||pending.time+latency>pos+.12)return null;
-      for(let lane=0;lane<4;lane++){
+      for(let lane=0;lane<this.lanes.length;lane++){
         this.down[lane]=false;
         const n=this.next(lane);
         if(n?.state===1){

@@ -3,13 +3,19 @@
   "short_name": "AIRBEAT",
   "id": "./",
   "lang": "ko",
-  "description": "카메라로 양손의 움직임을 인식하는 리듬 게임. 키보드와 터치도 지원합니다.",
+  "description": "오리지널 100곡을 카메라로 즐기는 리듬 게임. 보스전, 전신 댄스, 운동 코스와 주간 온라인 리그를 지원합니다.",
   "scope": "./",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#05101b",
   "theme_color": "#051020",
   "categories": ["games", "music"],
+  "shortcuts": [
+    {"name":"월드 투어","url":"./?mode=tour"},
+    {"name":"전신 댄스","url":"./?mode=dance"},
+    {"name":"운동 코스","url":"./?mode=exercise"},
+    {"name":"온라인 리그","url":"./?mode=league"}
+  ],
   "icons": [
     {"src":"assets/art/icon-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
     {"src":"assets/art/icon-512.png","type":"image/png","sizes":"512x512","purpose":"any"},

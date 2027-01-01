@@ -5,6 +5,8 @@
   // Every row follows the language selector order.
   const rows={
     volume:["음악 볼륨","Music volume","音楽の音量","音乐音量"],
+    findLeft:["왼손이 보이게 해 주세요","Bring your left hand into view","左手をカメラに映してください","请让左手入镜"],
+    findRight:["오른손이 보이게 해 주세요","Bring your right hand into view","右手をカメラに映してください","请让右手入镜"],
     recovering:["카메라 인식을 기다리고 있어요","Waiting for tracking","カメラの認識を待っています","正在等待动作识别"],
     repeatedLag:["인식이 자주 끊겨 잠시 멈췄어요. 양손이 카메라에 보이게 하고 화면 효과를 줄여 보세요.","Tracking keeps dropping. Keep both hands in view and try reducing effects.","認識が途切れるため一時停止しました。両手を映し、画面効果を減らしてみてください。","动作识别多次中断，已暂停。请让双手保持在画面内，并尝试减少画面特效。"],
     patchRelease:["카메라 인식이 끊기면 점수와 콤보를 지키고, 인식이 돌아오면 아직 치지 않은 노트 앞부터 다시 시작합니다. 30곡 중 원하는 곡과 추천 믹스를 골라 50레벨에 도전하세요.","A tracking interruption now protects your score and combo. Return just before the next unjudged note. Pick from 30 tracks and themed mixes on the way to level 50.","カメラ認識が途切れてもスコアとコンボを保持し、未判定のノーツの手前から再開します。全30曲とおすすめミックスでレベル50を目指そう。","摄像头识别中断时保留分数和连击，恢复后从未判定音符之前开始。用 30 首曲目和推荐歌单挑战 50 级。"],
@@ -77,7 +79,7 @@
     style_beat:["힙합 · 비트","Hip-hop","ヒップホップ","嘻哈"],
     style_band:["록 · 밴드","Rock","ロック","摇滚"],
     style_chill:["재즈 · 칠","Chill","ジャズ","爵士休闲"],
-    style_world:["국악 · 트로트 외","World & games","世界・ゲーム","世界与游戏"],
+    style_world:["월드 · 게임","World & games","世界・ゲーム","世界与游戏"],
     songSearch:["곡명, 장르, BPM 검색","Title, genre or BPM","曲名・ジャンル・BPM","歌名、风格或 BPM"],
     orderBy:["정렬","Sort by","並べ替え","排序"],
     defaultOrder:["기본 순서","Default","標準","默认顺序"],

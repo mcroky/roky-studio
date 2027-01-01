@@ -47,7 +47,7 @@
   const icon=name=>'<i aria-hidden="true" data-icon="'+name+'">'+svg(name)+'</i>';
   function initIcons(node=document){for(const i of all('[data-icon]',node))i.innerHTML=svg(i.dataset.icon);}
   const timeText=v=>Math.floor(v/60)+':'+String(Math.floor(v%60)).padStart(2,'0');
-  const cover=n=>n>=6?'--skinArt:var(--singles);--grid:500% 500%;--col:'+((n-6)%5*25)+'%;--row:'+(Math.floor((n-6)/5)*25)+'%':'--col:'+((n%3)*50)+'%;--row:'+(n>=3?100:0)+'%';
+  const cover=n=>n>=31?'--skinArt:var(--tourCover'+Math.floor((n-31)/25)+');--grid:500% 500%;--col:'+((n-31)%5*25)+'%;--row:'+(Math.floor((n-31)%25/5)*25)+'%':n>=6?'--skinArt:var(--singles);--grid:500% 500%;--col:'+((n-6)%5*25)+'%;--row:'+(Math.floor((n-6)/5)*25)+'%':'--col:'+((n%3)*50)+'%;--row:'+(n>=3?100:0)+'%';
   const scoreText=n=>String(Math.round(n)).padStart(7,'0');
   let toastId;
   function toast(message,ms=3000){
@@ -55,18 +55,18 @@
     $('toast').textContent=message;$('toast').hidden=false;
     toastId=setTimeout(()=>$('toast').hidden=true,ms);
   }
-  // A tab (or an offline pack) still on 1.0 can only write v1. Keep new progress independent.
-  const storageKey='roky.airbeat.v2',legacyKey='roky.airbeat.v1';
-  const defaults=()=>({version:2,lang:'ko',level:1,track:'rush',volume:85,fx:68,mute:false,latency:0,
+  // Offline 1.x tabs keep their own slots. Preserve their improved scores without reviving XP grants.
+  const storageKey='roky.airbeat.v3',priorKey='roky.airbeat.v2',legacyKey='roky.airbeat.v1';
+  const defaults=()=>({version:3,ghosts:{},tour:A.tour.restore(),handsFree:false,lang:'ko',level:1,track:'rush',volume:85,fx:68,mute:false,latency:0,
     reach:1,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,hideCam:false,haptics:false,records:{},days:{},plays:0,career:A.career.restore(),favorites:[]});
   const state={notice:null, readOnly:false};
-  function parseSave(raw,version=2){
+  function parseSave(raw,version=3){
     if(!raw)return null;
     const o=JSON.parse(raw);
-    if(o?.version>version){if(version<2)return null;state.readOnly=true;throw Error('version');}
+    if(o?.version>version){if(version<3)return null;state.readOnly=true;throw Error('version');}
     if(o?.version!==version||!o.records||Array.isArray(o.records)||typeof o.records!=='object')throw Error('shape');
     const d=defaults();
-    for(const k of Object.keys(d))if(typeof o[k]===typeof d[k] && !['version','records','days','career','favorites'].includes(k))d[k]=o[k];
+    for(const k of Object.keys(d))if(typeof o[k]===typeof d[k] && !['version','records','days','career','favorites','tour','ghosts'].includes(k))d[k]=o[k];
     if(!['ko','en','ja','zh'].includes(d.lang))d.lang='ko';
     if(![0,1,2].includes(d.level))d.level=1;
     if(![0,1,2].includes(d.reach))d.reach=1;
@@ -86,6 +86,12 @@
     }
     d.plays=Number.isSafeInteger(d.plays)?Math.max(0,d.plays):0;
     d.career=A.career.restore(o.career,d.records);
+    d.tour=A.tour.restore(o.tour,d.career.xp);
+    for(const [key,g] of Object.entries(o.ghosts||{})){
+      if(!/^[a-z]+_[012]$/.test(key)||!Number.isSafeInteger(g?.score))continue;
+      const [id,diff]=key.split('_'),song=A.tracks.find(s=>s.id===id);
+      if(song&&A.moves.ghost(g.data,A.chart(song,+diff),g.score))d.ghosts[key]={data:g.data,score:g.score};
+    }
     if(Array.isArray(o.favorites)){
       d.favorites=[...new Set(o.favorites.filter(id=>A.tracks.some(t=>t.id===id)))];
     }
@@ -106,25 +112,34 @@
   }
   function loadSave(){
     try{
-      const current=readSlot(storageKey,2);
+      const current=readSlot(storageKey,3);
       if(state.readOnly){state.notice='noSave';return defaults();}
-      const previous=readSlot(legacyKey,1);
-      if(!current)return previous||defaults();
-      // Offline 1.0 scores may have improved since migration. Never award legacy XP twice.
-      if(previous)Object.assign(current,A.career.combine(current,previous));
-      return current;
+      const prior=readSlot(priorKey,2),previous=readSlot(legacyKey,1);
+      const live=current||prior||previous||defaults();
+      if(current&&prior){
+        Object.assign(live,A.career.combine(live,prior));
+        if(prior.career.xp>live.career.xp)live.career.xp=prior.career.xp;
+      }
+      if(previous&&live!==previous)Object.assign(live,A.career.combine(live,previous));
+      return live;
     }catch{state.notice='noSave';return defaults();}
   }
   const pref=loadSave();
   window.addEventListener('storage',e=>{
-    if(!e.newValue||![storageKey,legacyKey].includes(e.key))return;
+    if(!e.newValue||![storageKey,priorKey,legacyKey].includes(e.key))return;
     try{
-      const fresh=parseSave(e.newValue,e.key===storageKey?2:1);
+      const fresh=parseSave(e.newValue,e.key===storageKey?3:e.key===priorKey?2:1);
       if(!fresh)return;
       Object.assign(pref,A.career.combine(pref,fresh));
+      if(e.key===priorKey&&fresh.career.xp>pref.career.xp)pref.career.xp=fresh.career.xp;
+      if(e.key===storageKey)for(const [key,g] of Object.entries(fresh.ghosts)){
+        if(!pref.ghosts[key]||pref.ghosts[key].score<g.score)pref.ghosts[key]=g;
+      }
+      if(e.key===storageKey)pref.tour=A.tour.merge(fresh.tour,pref.tour,Math.max(pref.career.xp,fresh.career.xp));
       if(e.key===storageKey&&fresh.career.xp>=pref.career.xp){
         pref.career=fresh.career;pref.favorites=fresh.favorites;
         A.profile?.sync();
+        if(A.world){A.world.ui.fresh=true;A.world.sync();}
       }
     }catch{
       if(state.readOnly)toast(A.t('noSave'));
