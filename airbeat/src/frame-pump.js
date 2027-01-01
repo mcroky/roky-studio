@@ -81,6 +81,14 @@
     }
     ready(){
       this.busy=false;
+      if(this.pending!=null){
+        const now=performance.now(),cost=now-this.sent;
+        // When inference is near the 280 ms deadline, reserve 28 ms for
+        // delivery jitter. Only a queued frame can be skipped here. A new
+        // camera event still starts immediately when the detector is free.
+        const slack=Math.max(5,252-cost);
+        if(cost>190&&now-this.pending>slack){this.pending=null;this.dropped++;}
+      }
       this.flush();
     }
     close(){

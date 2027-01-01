@@ -338,7 +338,11 @@
       this.inFlight=true;this.falling=true;
       try{
         await this.mainThread(config(),id);
-        if(id===this.epoch){this.inFlight=false;this.falling=false;this.lastFrame=performance.now();if(this.live)this.schedule(id);}
+        if(id===this.epoch){
+          this.inFlight=false;this.falling=false;this.sampleWindow=null;this.rate=null;
+          this.lastFresh=this.lastFrame=performance.now();
+          if(this.live)this.schedule(id);
+        }
       }catch{if(id===this.epoch)this.fail('broken');}
     }
     schedule(id){

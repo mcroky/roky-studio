@@ -300,6 +300,8 @@
     fx:['효과음','Sound effects','効果音','音效'],
     latency:['판정 보정','Timing offset','判定調整','判定偏移'],
     latencyInfo:['입력이 늦게 잡히면 +, 빠르게 잡히면 −로 조절하세요.','Use + for late hits and − for early hits.','遅く判定される時は＋、早い時は−に調整します。','判定偏晚时调大，偏早时调小。'],
+    retryLight:['가볍게 재시도','Retry in Light mode','軽量モードで再試行','以轻量模式重试'],
+    slowPhoneRelease:['스마트폰에서 카메라가 느려지면 오래 기다린 영상을 건너뛰고 새 동작을 먼저 확인해요. 준비 화면에서 연결이 늦을 때는 가볍게 재시도할 수 있어요. 100곡과 온라인 리그의 기록은 그대로 이어집니다.','On slower phones, tracking skips frames that waited too long. Retry in Light mode from camera setup. Records for all 100 tracks and the online league carry over.','スマホでカメラ処理が遅いときは、待ち時間の長い映像を飛ばして新しい動きを優先します。準備画面から軽量モードで再試行できます。全100曲とオンラインリーグの記録はそのままです。','手机处理缓慢时会跳过等待过久的画面，优先识别新动作。可在相机准备画面以轻量模式重试。保留全部 100 首歌曲和在线联赛的记录。'],
     mobileRelease:['스마트폰에서 100곡과 온라인 리그를 즐겨 보세요. 카메라와 화면을 따로 처리하고, 손목이 잠시 흐릿해져도 동작을 더 안정적으로 이어 가요. 설정에서 화면 품질을 고르고 일시정지 중에 영상 분석 속도를 확인할 수 있어요.','Play all 100 tracks and the online league on your phone. Camera processing runs separately from stage drawing and tolerates brief drops in wrist visibility. Choose the stage quality in Settings and pause to check the tracking rate.','スマホで100曲とオンラインリーグを楽しもう。画面描画とカメラ処理を分け、手首が一瞬見えにくくなっても動きを追いやすくしました。設定で画質を選び、一時停止中に処理速度を確認できます。','在手机上畅玩 100 首歌曲和在线联赛。摄像头与画面分别处理，手腕短暂模糊时追踪更稳定。可以在设置里选择画质，暂停时查看处理速度。'],
     slowCapture:['카메라 응답이 늦어요. 다른 앱을 닫고 재시도하거나 터치로 시작하세요.','The camera is slow to respond. Close other apps and retry, or play by touch.','カメラの応答が遅れています。他のアプリを閉じて再試行するか、タッチで始めてください。','摄像头响应较慢。请关闭其他应用后重试，或使用触控开始。'],
     visualTitle:['플레이 화면','Stage quality','プレイ画面','游戏画面'],

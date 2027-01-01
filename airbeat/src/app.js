@@ -332,7 +332,7 @@
         '<h3>'+icon('pad')+t('manual')+'</h3><p>'+t('how3')+'</p>'+
         '<div class="keys">'+[['W','topLeft'],['I','topRight'],['S','bottomLeft'],['K','bottomRight']].map(([k,v])=>'<span><kbd>'+k+'</kbd>'+t(v)+'</span>').join('')+
         '</div><p class="note story">'+t('space')+'</p>';
-      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('mobileRelease')+'</p><details class="pastRelease"><summary>v2.0.0 · 2027-01-01</summary><p class="note">'+t('tourRelease')+'</p></details><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
+      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('slowPhoneRelease')+'</p><details class="pastRelease"><summary>v2.1.0 · 2027-01-01</summary><p class="note">'+t('mobileRelease')+'</p></details><details class="pastRelease"><summary>v2.0.0 · 2027-01-01</summary><p class="note">'+t('tourRelease')+'</p></details><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
         '<p class="note story">'+t('cameraPrivacy')+' '+t('storage')+'</p><p class="note">MediaPipe Pose Landmarker · Pretendard · Barlow Condensed · QR Code Generator</p>';
       default:return '';
     }
@@ -473,7 +473,14 @@
     if(error&&scene==='finish')stopHands();
     if(error&&scene==='play')pauseGame(t(key));
     if(error&&scene==='paused'){
-      $('handResume').hidden=true;$('pauseInfo').textContent=t('reconnectResume');
+      $('handResume').hidden=true;
+      $('pauseInfo').textContent=t(key==='slowCapture'?key:'reconnectResume');
+      $('liteResume').hidden=key!=='slowCapture'||pref.visualMode===1;
+    }
+    if(error){
+      const retry=$('retry').querySelector('span');
+      retry.dataset.i=key==='slowCapture'&&pref.visualMode!==1?'retryLight':'retry';
+      retry.textContent=t(retry.dataset.i);
     }
     $('signal').textContent=t(key);$('retry').hidden=!error;
     if(error){stance.reset();$('readyMeter').style.width='0%';$('setup').scrollTop=0;}
@@ -1029,7 +1036,12 @@
       case 'close':closePanel();break;
       case 'listen':preview(track);break;
       case 'cameraStart':start('cam');break;
-      case 'calibrateAgain':case 'retry':reframe();break;
+      case 'retry':
+        if(cameraStatus==='slowCapture'&&$('retry').querySelector('span').dataset.i==='retryLight'){
+          pref.visualMode=1;save();
+        }
+        reframe();break;
+      case 'calibrateAgain':reframe();break;
       case 'manualStart':start('manual');break;
       case 'switch':retryActivity('manual');break;
       case 'goSong':start(mode);break;
