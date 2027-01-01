@@ -107,6 +107,10 @@ const pageSize=10;
 const visible=`m.held=0 AND NOT EXISTS(SELECT 1 FROM flags f WHERE f.id=m.id AND f.viewer=?)`;
 const firstLetter=`m.parent='' AND ${visible}`;
 const waiting=` AND m.replies=0`;
+// Do not hand someone their own story or one they have already answered.
+// Responding again in an existing conversation is still possible via My posts.
+const freshStory=`${firstLetter} AND m.owner<>? AND m.id<>? AND NOT EXISTS(
+  SELECT 1 FROM messages a WHERE a.parent=m.id AND a.owner=? AND a.held=0)`;
 // Return a reply to its author only in the list of their own posts. Public
 // readers can see that a response is from the letter writer, never their key.
 const responseDue=`m.parent<>'' AND m.held=0 AND p.held=0 AND m.owner<>p.owner
@@ -126,6 +130,7 @@ export class CloudPostOffice {
       // The reply may include the timestamp from the read response. We don't
       // keep a log of readers. Only the addressee gets this optional field.
       'CREATE TABLE IF NOT EXISTS reply_receipts(id TEXT PRIMARY KEY,opened INTEGER NOT NULL)',
+      'CREATE INDEX IF NOT EXISTS reply_by_writer ON messages(parent,owner,held)',
       'CREATE INDEX IF NOT EXISTS threads ON messages(parent,held,seq DESC)',
       'CREATE INDEX IF NOT EXISTS unanswered ON messages(parent,held,replies,seq)',
       'CREATE INDEX IF NOT EXISTS by_writer ON messages(owner,seq DESC)',
@@ -154,17 +159,27 @@ export class CloudPostOffice {
   thread(id,owner){
     return this.one(`SELECT m.* FROM messages m WHERE m.id=? AND ${firstLetter}`,id,owner);
   }
+  // Reuse existing thread read markers. No read log, countdown or public score.
+  // A conversation is opened as a whole, including the replies fetched with it.
+  readyToReply(owner){
+    return !!owner&&!!this.one(`SELECT 1 FROM messages t JOIN messages a ON a.parent=t.id
+      WHERE t.owner=? AND t.parent='' AND t.held=0 AND a.held=0 AND a.owner<>t.owner
+      AND a.seq<=t.seen AND NOT EXISTS(
+        SELECT 1 FROM flags f WHERE f.viewer=t.owner AND f.id=a.id)
+      LIMIT 1 OFFSET 1`,owner);
+  }
   inbox({act,view,owner,id,skip,cursor}){
     const before=cursor||Number.MAX_SAFE_INTEGER;
     const n=pageSize+1;
     const summary=this.stats();
     const news=owner&&(this.one(`SELECT 1 FROM messages WHERE owner=? AND parent='' AND held=0 AND latest>seen LIMIT 1`,owner)||
       this.one(`SELECT 1 FROM messages m JOIN messages p ON p.id=m.parent WHERE m.owner=? AND ${responseDue} LIMIT 1`,owner));
-    const canDraw=this.one(`SELECT 1 FROM messages m WHERE ${firstLetter} AND m.owner<>? AND m.id<>? LIMIT 1`,owner,owner,id||'');
+    const canDraw=this.one(`SELECT 1 FROM messages m WHERE ${freshStory} LIMIT 1`,owner,owner,id||'',owner);
     const result={...summary,news:!!news,canDraw:!!canDraw};
+    if(act!=='read')result.canRelay=this.readyToReply(owner);
     if(act==='draw'){
-      const find=(onlyNew)=>this.rows(`SELECT m.* FROM messages m WHERE ${firstLetter} AND m.owner<>?
-        AND m.id<>? ${onlyNew?waiting:''} ORDER BY m.seq ${onlyNew?'ASC':'DESC'} LIMIT 24`,owner,owner,skip);
+      const find=(onlyNew)=>this.rows(`SELECT m.id FROM messages m WHERE ${freshStory}
+        ${onlyNew?waiting:''} ORDER BY m.seq ${onlyNew?'ASC':'DESC'} LIMIT 24`,owner,owner,skip,owner);
       let pool=find(true);
       if(!pool.length)pool=find(false);
       const picked=pool.length?pool[Math.floor(Math.random()*pool.length)].id:null;
@@ -180,7 +195,7 @@ export class CloudPostOffice {
       if(!cursor&&owner&&owner!==m.owner&&m.sent_back){
         this.sql.exec('UPDATE messages SET seen=? WHERE owner=? AND parent=? AND seen<? AND seq<?',m.sent_back,owner,id,m.sent_back,m.sent_back);
       }
-      return respond({...result,openedAt:Date.now(),letter:this.pack(m,owner),...this.page(replies,owner)});
+      return respond({...result,canRelay:this.readyToReply(owner),openedAt:Date.now(),letter:this.pack(m,owner),...this.page(replies,owner)});
     }
     const rows=act==='mine'
       ?this.rows(`SELECT m.*,${responseDue} AS due,CASE WHEN m.parent<>'' AND (p.held=1 OR EXISTS(

@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#021a3e">
+<meta name="referrer" content="no-referrer">
+<title>휴먼AI 우체국 · 모두의 우체통</title>
+<meta name="description" content="안녕, 오늘은 어떤 하루였어? 마음에 남은 말이 있다면 한 줄 적어 봐.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Roky Studio">
+<meta property="og:title" content="휴먼AI 우체국 · 모두의 우체통">
+<meta property="og:description" content="안녕, 오늘은 어떤 하루였어? 마음에 남은 말이 있다면 한 줄 적어 봐.">
+<meta property="og:url" content="https://mcroky.github.io/roky-studio/cloudpost/">
+<meta property="og:image" content="https://mcroky.github.io/roky-studio/cloudpost/human-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="cloudpost-pages" content="2.2">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="휴먼AI 우체국">
+<link rel="icon" href="./icon-192.png">
+
+<style>@font-face{font-family:Jua;src:url("./media/b15b5c1ed893f6514e18.woff2") format("woff2");font-display:swap}
+@font-face{font-family:Pretendard;src:url("./media/9599f12fd42fc0bce1cd.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{--pb-ink:#153455;--pb-dim:#526982;--pb-blue:#075dbc;--pb-edge:#d7e0e7;color-scheme:light;--paper:#fffaf0;--cream:#fff7e4;--yellow:#ffdd7f}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,ul,blockquote,button{margin:0}
+body{color:var(--cream);line-height:1.5;letter-spacing:-.02em;background:#031839;font:550 16px/1.5 Pretendard,system-ui,sans-serif;min-height:100svh;isolation:isolate;overflow-wrap:anywhere;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+html:lang(ko) body{word-break:keep-all}
+button,a,select,summary{touch-action:manipulation;cursor:pointer;color:inherit}
+button,select,textarea{font:inherit;letter-spacing:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:transparent;border:0;padding:0}
+button:not(:disabled){transition:transform .18s,filter .2s}
+button:not(:disabled):active{transform:translateY(2px) scale(.98)}
+button svg{flex-shrink:0}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #ffbf56;outline-offset:3px}
+.winter,.winter:after{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.winter{background:radial-gradient(ellipse at 50% 32%,#3abfff2b,transparent 54%),url("./media/c0f3397ae1931a6516a6.webp") center bottom/cover}
+.winter:after{content:"";background-image:radial-gradient(circle at 20% 17%,#f9f9ffb0 1px,transparent 1.7px),radial-gradient(circle at 75% 64%,#f1f4ff62 .8px,transparent 1.8px),radial-gradient(circle at 12% 80%,#fff7d368 1px,transparent 1.8px);background-size:209px 225px,128px 119px,302px 316px;mask-image:linear-gradient(#000 0%,#0008 65%,transparent 88%)}
+@media(max-aspect-ratio:4/5){.winter{background-image:radial-gradient(ellipse at 50% 34%,#20acff35,transparent 49%),url("./media/9537791a1e448e3d510a.webp")}}
+#nav{display:flex;align-items:center;gap:9px;padding:14px clamp(14px,4vw,52px);font-size:14px;font-weight:710;color:#fff}
+#nav a,#nav button,#nav select{background:#031a3ca6;border:1px solid #daefff47;border-radius:24px;text-decoration:none;height:42px;backdrop-filter:blur(10px)}
+#nav a{display:flex;gap:5px;align-items:center;padding:0 15px}
+.language-short{margin-left:auto}
+#nav select{width:64px;padding:0 6px 0 13px}
+#nav select option{background:#102944;color:white}
+#nav button{width:42px;gap:3px}
+.menu-opener i{width:4px;height:4px;border-radius:50%;background:white}
+main:focus{outline:0}
+.pb-inner,dialog{background:var(--paper);color:var(--pb-ink);border:none;box-shadow:0 18px 65px #000c3045,0 3px 0 #ebd7b2;max-width:100%;border-radius:25px;padding:18px 22px}
+.pb-count{font-size:14px;font-weight:660;color:#5b6979}
+.stamp-tile{display:inline-block;flex:none;aspect-ratio:1;position:relative}
+.stamp-face{position:absolute;inset:0;background:var(--stamp-art) var(--sx) var(--sy)/300% 200% no-repeat}
+.post-framed{background:white;filter:drop-shadow(0 1px 2px #6c3c1638);border:2px dotted #c6ac94}
+.post-framed .stamp-face{inset:3px}
+.denomination{position:absolute;right:3px;bottom:3px;background:var(--tint);color:white;font:700 10px/1.3 Pretendard;padding:0 3px}
+.card{width:min(530px,calc(100% - 24px));margin:clamp(4px,4svh,45px) auto 65px}
+.station{display:flex;justify-content:space-between;gap:12px;align-items:center;color:white;margin:0 7px 13px;text-shadow:0 1px 5px #031b40}
+.station>button{font:400 22px/1.2 Jua,Pretendard,sans-serif;min-height:44px;text-align:left}
+.pb-plain img{transform:translateX(-4%)}
+dialog{width:min(400px,calc(100% - 30px));max-height:calc(100dvh - 36px);padding:23px;overscroll-behavior:contain}
+dialog::backdrop{background:#000d27b8;backdrop-filter:blur(6px)}
+body:has(dialog[open]){overflow:hidden}
+#menu header{display:flex;justify-content:space-between;align-items:center}
+#menu h2{font:400 26px/1.25 Jua,Pretendard,sans-serif}
+#menu a,#menu summary{display:block;min-height:45px;font-weight:730;text-decoration:none;padding:10px 0;border-bottom:1px solid #e2d8c7}
+#menu summary{display:list-item}
+#menu details p{margin:7px 0 13px;line-height:1.6}
+#menu details b{display:block;margin-top:15px;color:#966118}
+.menu-close{height:42px;width:42px;border-radius:50%;background:#62798916}
+#notice:not(:empty){position:fixed;z-index:10;bottom:max(30px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:13px 21px;font-size:15px;line-height:1.5;font-weight:680;border:1px solid #b6e5ff61;background:#072743;color:white;width:max-content;max-width:92vw;border-radius:19px;box-shadow:0 8px 18px #00275242;text-align:center}
+
+.seal-close{position:absolute;top:8px;right:8px;z-index:1}
+@keyframes float{0%,100%{transform:translate(-4%,1%)}50%{transform:translate(-4%,-2%)}}
+@keyframes glint{50%{opacity:.55;transform:scale(.72)}}
+@media(min-width:970px){
+ .card{margin-top:1svh}
+}
+@media(max-width:500px){
+ #nav{padding:12px 13px;font-size:13px}
+ #nav button,#nav a,#nav select{height:40px}
+ .card{margin-top:0}
+ .station>button{font-size:19px}
+}
+@media(max-height:710px){
+ .pb-writing img{max-width:78px}
+ .card{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.lobby{display:grid;place-items:center;min-height:calc(100svh - 76px);padding:6px 16px clamp(64px,12svh,148px)}
+.console{text-align:center;max-width:610px;width:100%;min-width:0;color:#f7fbff;position:relative;isolation:isolate}
+.console:before{content:"";position:absolute;pointer-events:none;inset:-6% 0 -5%;z-index:-1;background:radial-gradient(ellipse at 50% 62%,#01244eaa 0%,#04265188 42%,transparent 72%)}
+.signal{position:relative;display:grid;place-items:center;width:min(23svh,195px);margin:0 auto 12px;isolation:isolate}
+.bot{display:block;width:100%;transform:translateX(-4%);animation:float 5s ease-in-out infinite;filter:drop-shadow(0 8px 18px #2cc1ff51)}
+.signal i{position:absolute;z-index:-1;width:117%;height:53%;border-radius:50%;border:1px solid #64e8ff6b;box-shadow:0 0 15px #21bfff24;transform:rotate(-22deg)}
+.signal i:before{position:absolute;content:"";left:9%;top:15%;width:6px;height:6px;border-radius:50%;background:#adfcff;box-shadow:0 0 15px 4px #49daffc9;animation:glint 3s ease-in-out infinite}
+.signal i:last-child{transform:rotate(154deg);height:74%;width:139%;opacity:.65}
+.console h1{letter-spacing:.06em;font:780 18px/1.4 Pretendard,system-ui;color:#c6eaff}
+.console h1 em{font-style:normal;color:#73f2ff}
+.console h2{font-size:clamp(22px,5.95vw,36px);font-weight:790;line-height:1.23;letter-spacing:-.052em;margin:12px auto 7px;text-wrap:balance;text-shadow:0 2px 8px #001b40}
+.console>p{font-size:clamp(15px,2vw,18px);color:#d4ecff;letter-spacing:-.025em;text-wrap:balance}
+.chatbox{border-radius:26px;background:linear-gradient(130deg,#082749f5,#04203ef7);border:1px solid #7ce6ffb0;box-shadow:0 10px 38px #041a4561,0 0 30px #51eaff1c,inset 0 1px #cce8ff29;margin:24px auto 11px;padding:18px 18px 13px;transition:border .2s,box-shadow .2s}
+.chatbox:focus-within{border-color:#76f6ff;box-shadow:0 2px 19px #61e7ff3d,0 0 0 3px #3dcbfc45}
+.chatbox textarea{display:block;background:none;color:white;resize:vertical;min-height:69px;max-height:285px;width:100%;font-size:18px;line-height:1.52;border:0;padding:0;outline:none;caret-color:#6fe5ff}
+.chatbox textarea::placeholder{color:#b7cde2;font-weight:510}
+.controls,.entry-links,.prompts,.wishes>div{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap}
+.controls{justify-content:space-between}
+.controls #pbLength{color:#bfd3e7;font-size:13px;font-weight:550}
+.next{background:linear-gradient(140deg,#a8f8ff,#62dff3);color:#072d47;font-weight:800;min-height:44px;padding:10px 17px 10px 21px;border-radius:24px;font-size:16px;flex-direction:row-reverse}
+.console .next:disabled{opacity:.75}
+.console .privacy{color:#deefff;font-size:14px;text-shadow:0 1px 5px #032141}
+.prompts{gap:7px;margin:19px 0}
+.chip,.wishes button[data-wish]{background:#092c52dc;border:1px solid #c5ecff61;border-radius:26px;color:#e1f6ff;font-size:14px;padding:9px 14px;min-height:41px;backdrop-filter:blur(9px)}
+.chip:hover,.chip:focus-visible{background:#1c5378;border-color:#86ebff}
+.entry-links{gap:4px 13px}
+.console .pb-quiet,.console .pb-policy,.station .pb-quiet{color:white;text-shadow:0 1px 5px #082645}
+.console .pb-quiet:hover,.station .pb-quiet:hover{background:#0a3159ad}
+.console .pb-tail{justify-content:center;margin:0}
+.console>.pb-tail .pb-quiet{font-size:13px;min-height:38px;color:#daebff}
+.console .pb-policy{width:fit-content;max-width:460px;padding:0;margin:0 auto;border:0}
+.console .pb-policy[open]{background:#041933f5;border-radius:18px;padding:6px 19px 13px;text-align:left}
+.console .pb-policy summary{text-align:center;font-weight:560;color:#e3efff;font-size:13px;padding:6px}
+.console .pb-policy a{color:#97f6ff}
+.new-mail{margin:11px auto 1px;background:#ffe29c;color:#412009;border-radius:28px;padding:9px 17px;min-height:43px;font-weight:800}
+.wishes{margin-top:18px}
+.wishes>div{justify-content:flex-start;margin:8px 0;gap:6px}
+.wishes button[data-wish]{background:#fff;color:#114373;border-color:#bad0df;padding:8px 12px}
+.wishes button[aria-pressed=true]{background:#0e558c;color:#fff}
+#rack h2{font:400 25px/1.2 Jua,Pretendard,sans-serif}
+#rack .pb-reply-count{margin:0}
+.conversation{display:grid;gap:9px;min-width:0}
+.talk{max-width:91%;min-width:0;justify-self:start}
+.talk.sent{justify-self:end}
+.who{font-size:13px;font-weight:680;color:#526984;margin:2px 6px 6px}
+.sent .who{text-align:right}
+.speech{background:#fff;border:1px solid #d8dfe7;padding:13px 17px;font-size:17px;line-height:1.69;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:5px 21px 21px 21px;box-shadow:0 2px 2px #0d315512}
+.sent .speech{background:#115b9d;color:white;border-color:#115b9d;border-radius:21px 5px 21px 21px}
+.tools{display:flex;justify-content:start}
+.sent .tools{justify-content:end}
+.tools .pb-small{min-height:35px}
+.awaiting{display:flex;gap:14px;align-items:center;margin:12px 0 21px;padding:15px 13px;border-radius:19px;background:#eaf3f9}
+.awaiting p{font-size:14px;line-height:1.6;color:#435971}
+.awaiting img{width:19%;max-width:80px}
+@media(max-width:560px){
+ .signal{width:min(21svh,160px)}
+ .console h1{font-size:16px}
+ .console h2{margin:9px 0 6px}
+ .chatbox{margin-top:19px;padding:15px 15px 11px;border-radius:22px}
+ .chatbox textarea{font-size:17px}
+ .chip,.wishes button[data-wish]{font-size:13px;padding:7px 10px}
+ .prompts{margin:16px 0 10px;gap:6px}
+ .entry-links{gap:3px 9px}
+ .console .privacy{font-size:13px}
+ .console .pb-quiet{font-size:13px}
+ .entry-links svg{width:16px}
+}
+@media(max-aspect-ratio:4/5) and (max-width:370px){.entry-links svg,.console>.pb-tail svg{display:none}}
+@media(min-aspect-ratio:4/5),(max-height:740px){
+ .console{background:linear-gradient(#031d3c00 42%,#041f44bb 76%,#04244dcc);border-radius:32px;padding:0 15px 12px;backdrop-filter:blur(3px)}
+ .signal{width:clamp(85px,17svh,172px)}
+ .lobby{padding-bottom:35px}
+ .prompts{margin:12px 0}
+}
+@media(max-height:610px){
+ .lobby{padding-top:0}
+ .signal{width:72px}
+ .chatbox textarea{height:62px;min-height:56px}
+ .console .chatbox{margin:12px 0 8px}
+}
+
+.chat .pb-inner{background:linear-gradient(145deg,#082b4cf7,#031831fa);border:1px solid #9ceaff50;color:#eef9ff;box-shadow:0 18px 48px #000d295c;backdrop-filter:blur(13px)}
+.chat .pb-quiet,.chat .pb-small,.chat .pb-policy,.chat .who{color:#c5ddef}
+.chat .pb-danger{color:#ffb8a5}
+.chat .pb-policy{border-color:#8ddff136}
+.chat .pb-policy a{color:#93eaf7}
+.chat .pb-quiet:hover{background:#b3ebff17}
+.chat .speech{background:#154067;color:#f2f9ff;border-color:#5ea1c255;font-weight:530}
+.chat .sent .speech{background:#d2f5fe;color:#093451;border-color:#b4f5fa}
+.chat .awaiting,.chat .pb-soft,.chat .pb-success{background:#10375a;color:#ebf8ff;border:1px solid #9be3ff33}
+.chat .awaiting p{color:#c2def9;margin-top:4px}
+.chat .awaiting img{animation:float 5s ease-in-out infinite}
+.chat .pb-primary{background:#88ebf8;color:#092842;box-shadow:none}
+.chat .pb-pair button:hover{filter:brightness(1.11)}
+.chat .pb-soft:hover{background:#164369}
+.chat .pb-tail{margin-top:0}
+.console .chip:disabled{opacity:.8}
+.invitation{display:flex;align-items:center;gap:13px;border:1px solid #ffe2a64a;border-radius:20px;margin:22px 0 15px;padding:18px 16px;background:radial-gradient(ellipse at 14% 45%,#ffcd7c29,transparent 52%),linear-gradient(120deg,#142d4c,#143458)}
+.invitation img{width:25%;max-width:116px;filter:drop-shadow(0 5px 12px #01183478)}
+.invitation h3{color:#fff4d7;font-size:19px;line-height:1.36;margin:0}
+.invitation p{font-size:14px;color:#e3effb;margin:4px 0 11px}
+.invitation>div>div{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.invitation button{min-height:43px;font-size:14px}
+.accept{padding:9px 16px;border-radius:28px;background:#ffe098;color:#51361c;font-weight:780}
+.later{color:#d4e2f5;padding:6px}
+.volunteer{text-align:center;padding:12px 4px}
+.volunteer h2{font:400 31px/1.3 Jua,Pretendard,sans-serif;margin:9px 0}
+.volunteer p{font-size:16px;line-height:1.61;max-width:29ch;margin:12px auto;text-wrap:balance}
+.volunteer img{width:47%;max-width:210px}
+.volunteer .pb-primary{margin:20px 0 10px}
+.mirror{border-radius:21px;padding:18px;background:linear-gradient(145deg,#082b4c,#031831);color:#eff9ff}
+.mirror h3{font-size:15px;color:#9de4f5;font-weight:730;margin:0 0 12px}
+.mirror .speech{font-size:16px;padding:11px 14px}
+.mirror .conversation{gap:15px}
+.chat .pb-field textarea{background:#051c34;color:#fff;border-color:#69cfe3ad;outline-color:#91e9f7;height:clamp(110px,17svh,165px)}
+.chat .pb-field textarea::placeholder{color:#b5cde5}
+.chat .pb-field span{font-size:18px}
+.chat .pb-limit,.chat .note{color:#bed6ee}
+.note{font-size:14px}
+@media(max-width:440px){
+ .invitation{padding:15px 12px;gap:10px}
+ .invitation h3{font-size:17px}
+ .invitation .accept{padding:9px 12px}
+ .invitation>div>div{gap:5px}
+ .invitation img{width:22%}
+ .invitation p{font-size:13px}
+ .invitation button{font-size:13px}
+}
+@media(max-width:360px){.invitation img{display:none}}
+
+.postbox *{box-sizing:border-box}
+.postbox button{white-space:normal;letter-spacing:-.028em;line-height:1.35;min-width:0}
+.postbox :is(button,summary,a,select):focus-visible,.pb-answer:focus-visible{outline:3px solid #ed9f17;outline-offset:1px}
+.postbox button svg{flex:none}
+.postbox button:disabled{opacity:.58;cursor:default}
+.pb-pair,.pb-tail,.pb-limit,.pb-reply-count,.pb-address,.pb-answer footer,.pb-paper footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pb-pair{align-items:stretch;margin:14px 0}
+.pb-primary,.pb-red,.pb-soft{border:1px solid transparent;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:16px;min-height:49px;padding:10px 12px;font-weight:780;flex:1;white-space:normal;text-align:center;text-decoration:none}
+.pb-primary{background:#075fbe;color:white;box-shadow:0 3px 0 #063c84}
+.pb-pair .pb-primary,.pb-pair .pb-red{flex:1.35}
+.pb-red{background:#ba3337;color:white}
+.pb-soft{background:#e4eef9;color:#1f4671;border-color:#d3e1f0}
+.pb-primary:hover,.pb-red:hover{filter:brightness(1.08)}
+.pb-soft:hover,.pb-item:hover,.pb-quiet:hover{background:#f0f6fc}
+.pb-full{width:100%;margin-top:12px;box-shadow:none}
+.pb-quiet,.pb-small{color:#305674;background:none;font-size:14px;font-weight:680;border-radius:11px;min-height:42px;gap:5px;padding:7px 3px}
+.pb-small{font-size:13px;flex:none;min-height:39px;padding:5px 7px;color:#596e83}
+.pb-danger{color:#a53c38}
+.pb-tabs{display:flex;gap:2px;padding:4px;border-radius:16px;background:#eee9dc;margin:17px 0 12px}
+.pb-tabs button{flex:1 1 0;min-height:41px;border-radius:13px;position:relative;font-weight:720;font-size:15px;color:#535c65;padding:4px}
+.pb-tabs button[aria-pressed=true]{color:#114c87;background:#fff;box-shadow:0 1px 5px #58471927}
+.pb-tabs i{width:8px;height:8px;border-radius:100%;background:#d33b2f;display:block;position:absolute;right:5px;top:5px}
+.pb-list,.pb-answers{list-style:none;padding:0;display:grid;gap:10px}
+.pb-list li,.pb-answer{position:relative;border:1px solid #e3dfd3;background:#fff;border-radius:18px;box-shadow:0 2px 0 #4a3b2510;padding:0;min-width:0}
+.pb-list li:has(.pb-small) .pb-meta{padding-right:60px}
+.pb-list li>.pb-small{position:absolute;right:7px;bottom:4px}
+.pb-item{display:flex;text-align:left;align-items:center;width:100%;justify-content:flex-start;gap:13px;padding:15px 13px;border-radius:17px}
+.pb-item>.stamp-tile{width:54px;top:0;align-self:flex-start;border-radius:36%;overflow:hidden}
+.pb-item>svg{color:#617996}
+.pb-lines{display:block;flex:1;text-align:left;min-width:0}
+.pb-lines>b{font-size:16.5px;font-weight:790;color:var(--pb-ink);display:block;line-height:1.4}
+html:lang(ko) .postbox :is(.pb-message,.pb-snippet){word-break:keep-all;overflow-wrap:anywhere}
+.pb-snippet{font-size:15px;line-height:1.45;font-weight:520;color:#3e526a;margin:5px 0 9px;display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:normal}
+.pb-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:13px;letter-spacing:-.02em;font-weight:600;color:#56687a;line-height:1.4}
+.pb-meta strong{color:#9e3432;background:#fff0e7;border-radius:6px;padding:2px 5px}
+.pb-empty{text-align:center;color:#4a6279;font-size:15px;line-height:1.65;text-wrap:balance;padding:15px 6px;font-weight:540}
+.pb-tail{margin-top:9px}
+.pb-tail.pb-thread-top{margin:4px auto 7px}
+.pb-policy{font-size:13.5px;color:#536577;line-height:1.66;border-top:1px solid #ded8c9;margin-top:10px;padding:6px 2px 0}
+.pb-policy summary{padding:9px 0;font-weight:680;cursor:pointer}
+.pb-policy p{margin:4px 0 9px}
+.pb-policy a{display:inline-block;padding:7px 0 10px;color:#164e88}
+.pb-plain{display:flex;flex-direction:column;align-items:center;text-align:center;gap:16px;padding:24px 0 10px}
+.pb-plain img{width:min(220px,67%)}
+.pb-plain p{line-height:1.6;max-width:340px;text-wrap:balance}
+.pb-plain :is(button,a){width:100%}
+.pb-paper{padding:22px 19px 9px;position:relative;border-radius:17px;background:#fffefa;border:1px solid #e3dac4;box-shadow:0 3px 0 #e4d9c488;overflow:hidden}
+.pb-paper:before{content:"";position:absolute;inset:0 0 auto;height:7px;background:repeating-linear-gradient(120deg,#d64f41 0 15px,#fff5e2 15px 24px,#2570bc 24px 39px,#fff5e2 39px 48px)}
+.pb-address h3{font:400 25px/1.3 Jua,Pretendard,sans-serif;letter-spacing:-.025em}
+.pb-address .stamp-tile{width:58px;transform:rotate(8deg)}
+.pb-message{display:block;white-space:pre-wrap;font-size:18px;font-weight:500;line-height:1.78;word-break:normal;overflow-wrap:anywhere;letter-spacing:-.025em;color:#273c50;padding:0 2px;background:repeating-linear-gradient(to bottom,transparent 0 calc(1.78em - 1px),#7595b32e calc(1.78em - 1px) 1.78em);margin:9px 0 12px}
+.pb-paper footer,.pb-answer footer{min-height:40px;gap:5px;font-size:13px;color:var(--pb-dim)}
+.pb-reply-count{margin:18px 0 5px}
+.pb-reply-count h3{font-size:17px;font-weight:820}
+.pb-answer{padding:13px 15px 4px}
+.pb-answer .pb-message{font-size:16px;line-height:1.62;background:none;margin:0;word-break:normal}
+.pb-writing{display:flex;align-items:center;gap:14px;margin:3px 0 8px}
+.pb-writing img{width:min(28%,107px)}
+.pb-writing strong,.pb-disclosure strong,.pb-plain strong{display:block;font:400 25px/1.3 Jua,Pretendard,sans-serif;letter-spacing:-.025em}
+.pb-writing p,.pb-disclosure p,.pb-warning{font-size:14.5px;font-weight:550;line-height:1.58;color:#5b4b39;margin-top:4px}
+.pb-warning{margin:14px 0 8px}
+.pb-disclosure{margin:5px 0 15px}
+.pb-disclosure p{max-width:41ch}
+.pb-success{color:#175d43;font-size:15px;font-weight:630;line-height:1.5;margin:0 0 11px;padding:11px 15px;display:flex;align-items:center;gap:9px;border-radius:13px;background:#e4f4e4}
+.pb-success svg{flex:none}
+.postbox blockquote{margin:12px 0;padding:12px 15px;border-left:4px solid #e7b560;background:#fff1d4;border-radius:3px 13px 13px 3px;color:#644226;font-size:15px}
+.postbox blockquote p{white-space:pre-wrap;margin-top:3px;word-break:normal}
+.pb-field{display:block;font-size:15px;font-weight:745;margin:16px 0 6px;line-height:1.4}
+.pb-field select,.pb-field textarea{display:block;width:100%;margin-top:7px;background:#fff;color:#183458;border:1px solid #b8cbd9;border-radius:14px;font:550 17px/1.58 Pretendard,sans-serif;padding:10px 13px}
+.pb-field select{min-height:48px;font-weight:710}
+.pb-field textarea{height:clamp(115px,21dvh,196px);word-break:normal}
+.pb-field textarea[aria-invalid=true]{border-color:#b03d34}
+.pb-limit{align-items:flex-start;margin:0 0 9px;color:#5c6977;font-size:13px}
+#pbLength{flex:none;font-variant-numeric:tabular-nums}
+#pbAlert:not(:empty){border-radius:12px;background:#ffeadc;color:#993223;font-size:15px;line-height:1.55;padding:11px 14px;font-weight:620}
+#pbLink{font-size:15px;padding:9px 12px;letter-spacing:0;margin:5px 0 10px}
+html:not(:lang(ko)) .postbox{word-break:normal}
+html:not(:lang(ko)) .pb-tabs button{font-size:14px}
+@media(max-width:420px){
+ .pb-inner{padding:10px 14px 14px}
+ .pb-item{gap:10px;padding:13px 10px}
+ .pb-item>.stamp-tile{width:42px}
+ .pb-paper{padding:19px 14px 9px}
+ .pb-message{font-size:17px}
+ .pb-address h3{font-size:23px}
+ .pb-address .stamp-tile{width:52px}
+ .pb-quiet{font-size:13px}
+ .pb-primary,.pb-red,.pb-soft{font-size:15px;padding-inline:8px;gap:6px}
+ .pb-tabs button{font-size:14px}
+ .pb-pair,.pb-tail,.pb-limit,.pb-reply-count,.pb-address,.pb-answer footer,.pb-paper footer{gap:7px}
+ .pb-meta{font-size:12.5px;gap:3px 6px}
+ .pb-writing strong,.pb-disclosure strong{font-size:23px}
+ .pb-writing p,.pb-disclosure p{font-size:14px}
+ .pb-field select,.pb-field textarea{font-size:16px}
+}
+@media(max-width:345px){
+ .pb-item>.stamp-tile{width:34px}
+ .pb-inner .pb-quiet svg,.pb-pair .pb-soft svg{display:none}
+ .pb-item{padding-inline:9px}
+ .pb-tabs button{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div class="winter" aria-hidden="true"></div>
+<nav id="nav"></nav>
+<main id="world" tabindex="-1"></main>
+<dialog id="menu" aria-labelledby="menu-title"></dialog>
+<div id="notice" role="status"></div>
+<noscript>편지를 열려면 JavaScript를 켜 주세요.</noscript>
+<script>const MEDIA={"robot":"./media/5bb44b005dd29764f26e.webp","postbox":"./media/d6a81186a83b2e93356f.webp","stamps":"./media/9baa28deb82918b998b6.webp"};
+const lexicon={"언어":["Language","言語","语言"],"몽실이":["Fluffy","もこちゃん","绵绵"],"첫 배달은 내가 맡을게요!":["First delivery is mine!","最初の配達は任せてね！","第一封信交给我！"],"꿈고래":["Dream whale","夢くじら","梦鲸"],"우리, 더 큰 꿈을 꾸자.":["Let's dream bigger.","もっと大きな夢を見よう。","一起做更大的梦吧。"],"하트 열기구":["Love balloon","ハート気球","爱心热气球"],"좋아하는 마음이 둥실.":["Love floats up.","好きな気持ちがふわり。","喜欢的心轻轻飘起。"],"달잠":["Moon nap","月の眠り","月眠"],"오늘은 푹 쉬어도 돼.":["Take a good rest today.","今日はゆっくり休んでね。","今天好好休息吧。"],"꽃마중":["Blossoms","花迎え","迎春花"],"너를 만나러 가는 봄.":["Spring comes to meet you.","春が君に会いに行く。","春天来见你。"],"설빔":["New Year","晴れ着","新衣"],"새해 복 많이 받으세요.":["Happy New Year!","明けましておめでとう。","新年快乐！"],"{0} 우표":["{0} stamp","{0}の切手","{0}邮票"],"새 탭에서 열기":["Opens a new tab","新しいタブで開く","在新标签页打开"],"번호를 복사했어요. 송금은 이루어지지 않았어요.":["Number copied. No transfer was made.","番号をコピーしました。送金は行われていません。","已复制账号，未转账。"],"선택된 번호를 직접 복사해 주세요.":["Copy the selected number manually.","選択された番号をコピーしてください。","请手动复制选中的账号。"],"휴먼AI 우체국":["HumanAI Post","ヒューマンAI郵便局","人类AI邮局"],"모두의 우체통":["Open mailbox","みんなのポスト","大家的信箱"],"메뉴":["Menu","メニュー","菜单"],"닫기":["Close","閉じる","关闭"],"개선 의견":["Feedback","ご意見・ご要望","意见反馈"],"전자책":["E-books","電子書籍","电子书"],"업데이트 내역":["What's new","更新履歴","更新记录"],"마음에 남은 말이 있다면 한 줄 적어 봐.":["Put a thought that stayed with you into words.","心に残ったことをひと言書いてみて。","写下留在心里的那句话吧。"],"대화로 이어지는 편지와 답장":["Letters and replies in one conversation","会話でつながる手紙と返事","像聊天一样的信和回复"],"우정 시상식":["Friendship awards","友情の表彰式","友情颁奖礼"],"새해 첫 약속표":["New Year plans","新年の約束","新年之约"],"더 좋은 앱을 위한 후원":["Support the app","アプリ開発を応援","支持应用开发"],"앱을 꾸준히 운영하고 개선하기 위한 자율 후원이에요. 모든 기능을 누구나 쓸 수 있어요.":["Optional support helps keep the app running and improve it. All features are open to everyone.","運営や改善のための任意の応援です。どなたでもすべての機能を使えます。","自愿支持可帮助维护和改进应用。所有人都能使用全部功能。"],"카카오뱅크":["KakaoBank","カカオバンク","KakaoBank"],"계좌번호 복사":["Copy account number","口座番号をコピー","复制账号"],"이 브라우저에 언어를 저장하지 못했어요.":["Language changes apply to this visit only.","言語の設定を保存できませんでした。","无法在此浏览器中保存语言。"],"새해를 맞은 너에게":["To you in the new year","新年を迎えた君へ","致迎来新年的你"],"혼자 새해를 맞는 너에게":["To you spending New Year alone","ひとりで新年を迎える君へ","致独自跨年的你"],"다시 시작하는 너에게":["To you starting over","もう一度始める君へ","致重新出发的你"],"쉬는 법을 잊은 너에게":["To you who forgot how to rest","休み方を忘れた君へ","致忘了休息的你"],"낯선 곳에 있는 너에게":["To you in a new place","見知らぬ街にいる君へ","致身在异乡的你"],"용기가 필요한 너에게":["To you who need a little courage","勇気がほしい君へ","致需要一点勇气的你"],"좋은 소식이 있는 너에게":["To you with good news","うれしい知らせがある君へ","致有好消息的你"],"내일이 걱정되는 너에게":["To you worried about tomorrow","明日が不安な君へ","致为明天担心的你"],"내 글을 관리하려면 이 사이트의 저장을 허용해 주세요. 아직 전송하지 않았어요.":["Allow site storage to manage your posts. Nothing was sent.","自分の投稿を管理するため、サイトの保存を許可してください。まだ送信されていません。","请允许网站存储数据，以便管理自己的留言。尚未发送。"],"글은 140자, 일곱 줄까지 쓸 수 있어요. 빈 글이나 꺾쇠는 올릴 수 없어요.":["Use up to 140 characters and seven lines. Blank messages and angle brackets are not allowed.","140文字、7行まで。空白だけの文や山かっこは使えません。","最多140个字符、7行。不能只写空格或使用尖括号。"],"연락처나 링크, 다른 사람을 해칠 수 있는 말은 빼고 다시 써 주세요.":["Please remove contact details, links or hurtful words and try again.","連絡先やリンク、人を傷つける言葉を除いて、もう一度お試しください。","请删除联系方式、链接或可能伤害他人的话后再试。"],"잠깐 쉬었다가 다시 시도해 주세요. 한 번에 너무 많은 요청이 왔어요.":["Too many requests. Give it a moment and try again.","操作が続いています。少し待ってからお試しください。","操作过于频繁，请稍后再试。"],"같은 글을 이미 올렸어요. 내가 쓴 글에서 확인해 보세요.":["You already posted this. Check My posts.","投稿済みです。「自分の投稿」をご覧ください。","这段话已经发过了，请查看“我的留言”。"],"이 글을 쓴 브라우저에서만 지울 수 있어요.":["Use the browser you posted from to delete this.","投稿したブラウザからのみ削除できます。","只能用发布时的浏览器删除。"],"지워졌거나 지금은 볼 수 없는 편지예요.":["This letter was removed or is unavailable.","この手紙は削除されたか、今は表示できません。","这封信已删除或暂时无法查看。"],"우체통에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.":["Couldn’t reach the mailbox. Check your connection and try again.","ポストに接続できません。接続を確認し、もう一度お試しください。","无法连接信箱，请检查网络后再试。"],"한 사람의 이야기를 들어볼래?":["Could you listen to someone for a moment?","誰かの話を聞いてみない？","愿意听听另一个人的故事吗？"],"짧은 한마디면 충분해.":["A few words are enough.","ひと言で十分だよ。","简单几句话就够了。"],"한 통 열어보기":["Open one letter","一通開く","打开一封信"],"다음에":["Maybe later","また今度","下次吧"],"첫 답장을 부탁해요.":["Write the first reply","最初のお返事をお願いします","请写下第一封回信"],"아직 답장이 없는 글부터 열어 드려요. 원하면 다음 글로 넘어갈 수 있어요.":["We’ll start with messages still waiting for a reply. You can skip to another one.","まだ返事のない投稿からお見せします。次の投稿に進むこともできます。","优先显示还没有收到回复的消息，也可以跳到下一条。"],"여기에 쓰는 글은 누구나 읽을 수 있어요.":["Anyone can read what you post here.","ここに投稿した文は誰でも読めます。","在这里发布的内容，所有人都能阅读。"],"돌아가기":["Back","戻る","返回"],"답장을 기다리는 중":["Waiting for a reply","返事を待っています","正在等待回信"],"다시 연결하는 중":["Reconnecting","再接続しています","正在重新连接"],"로키스튜디오에서 모두의 우체통을 열어 보세요.":["Open the shared mailbox at Roky Studio.","Roky Studioでみんなのポストを開きましょう。","在 Roky Studio 打开大家的信箱。"],"공개 우체통 열기":["Open the public mailbox","公開ポストを開く","打开公共信箱"],"다시 시도":["Try again","もう一度試す","再试一次"],"우체통으로":["Mailbox","ポストに戻る","回到信箱"],"편지를 꺼내고 있어요…":["Getting the letters…","手紙を取り出しています…","正在取信…"],"공개 중지":["Hidden","公開停止中","已隐藏"],"새 답장":["New reply","新しい返事","新回复"],"내 답장":["My reply","自分の返信","我的回复"],"내 편지":["My letter","自分の手紙","我的信"],"보낸 이":["From","差出人","寄件人"],"답장 {0}통":["Replies · {0}","返信 {0}通","回复 {0} 封"],"첫 답장 기다리는 중":["Waiting for a first reply","最初の返信待ち","等待第一封回信"],"내가 남긴 답장":["A reply I left","私が書いた返信","我写的回信"],"지금 하고 싶은 말":["What’s on your mind","今の気持ち","想说的话"],"삭제":["Delete","削除","删除"],"나만 뒤처진 것 같아.":["I feel left behind.","取り残された気がする。","好像只有我落后了。"],"왠지 외로운 밤이야.":["I feel lonely tonight.","今夜は少し寂しい。","今晚有点孤独。"],"좋은 일이 생겼어!":["I have good news!","いいことがあった！","有好消息！"],"새 답장이 도착했어요!":["You got a new reply!","新しい返事が届いたよ！","你有新回复！"],"안녕, 오늘은 어떤 하루였어?":["Hey, how was your day?","今日はどんな一日だった？","嗨，今天过得怎么样？"],"지금 마음에 걸리는 말 하나만 들려줘.":["Tell me one thing that’s been on your mind.","心に残っていることをひとつ聞かせて。","说说最近放在心上的一件事吧。"],"사실 나, 요즘…":["Lately, I’ve been…","実は最近ね…","其实，我最近…"],"다음":["Next","次へ","下一步"],"공개를 선택한 글은 누구나 읽을 수 있어요.":["Anyone can read what you choose to publish.","公開を選んだ投稿は誰でも読めます。","选择公开的内容，所有人都能阅读。"],"누군가의 이야기 듣기":["Listen to someone","誰かの話を聞く","听听别人的故事"],"내가 쓴 글":["My posts","自分の投稿","我的留言"],"우체통 링크 복사":["Copy mailbox link","ポストのリンクをコピー","复制信箱链接"],"전체":["All","すべて","全部"],"첫 답장 대기":["No replies yet","返信待ち","等待回复"],"새로고침":["Refresh","更新","刷新"],"편지 {0}통 · 답장 {1}통":["Letters {0} · Replies {1}","手紙 {0}通 · 返信 {1}通","来信 {0} 封 · 回复 {1} 封"],"이 브라우저에서 공개한 편지와 답장이 여기에 모여요.":["Letters and replies posted from this browser appear here.","このブラウザから公開した手紙や返事がここに並びます。","从此浏览器公开的信和回复会显示在这里。"],"지금은 첫 답장을 기다리는 편지가 없어요.":["Every letter has a reply for now.","今は最初の返信を待つ手紙はありません。","目前没有等待第一封回复的信。"],"지금 꺼내 볼 수 있는 편지가 없어요.":["There are no letters to open right now.","今読める手紙はありません。","目前没有可打开的信。"],"이전 글 더 보기":["See earlier posts","以前の投稿を見る","查看更早的留言"],"이야기 남기기":["Share a thought","今の気持ちを書く","留下心事"],"공개 범위와 삭제 방법":["Who can read this and how to delete it","公開範囲と削除方法","公开范围与删除方式"],"직접 올린 편지와 답장은 서버에 보관되고 누구나 읽을 수 있어요.":["Letters and replies you publish are saved on the server for everyone to read.","投稿した手紙や返事はサーバーに保存され、誰でも読めます。","发布的信件和回复会保存在服务器上，所有人都可以阅读。"],"글과 쓰인 시각, 고른 받는 말, 작성자를 구별하는 임의 번호가 저장돼요. 이 브라우저의 관리 키를 지우면 직접 삭제할 수 없어요.":["We store the message, time, greeting and a random author ID. Clearing the management key in this browser removes your ability to delete your posts.","本文と日時、宛て先の選択、書き手を区別するランダムな番号を保存します。このブラウザの管理キーを消すと自分で削除できなくなります。","会保存内容、时间、所选称呼和随机作者编号。清除此浏览器的管理密钥后，无法自行删除留言。"],"내가 쓴 글에서 지우면 공개 우체통에서 사라져요. 원글을 지우면 달린 답장도 지워져요. 다른 사람이 복사한 내용은 남을 수 있어요.":["Deleting a letter from My posts also deletes its replies. Copies saved by other people may remain.","「自分の投稿」から削除すると、公開ポストから消えます。元の手紙を消すと返信も消えます。誰かが保存したコピーは残ることがあります。","在“我的留言”中删除后，内容将从公共信箱中消失。删除原信也会删除所有回复，其他人存下的副本可能仍会保留。"],"신고한 글은 내게 보이지 않아요. 서로 다른 두 브라우저에서 신고가 접수되면 모두에게 가려져요.":["Reported posts are hidden from you. Two reports from different browsers hide a post for everyone.","通報した投稿は自分には見えなくなります。異なる2つのブラウザからの通報で全員に非表示となります。","举报后该留言将对你隐藏。如果有两个不同浏览器举报，该内容将对所有人隐藏。"],"삭제 문의와 신고":["Ask for removal or report a post","削除の相談・通報","申请删除或举报"],"지금은 답장할 이야기가 없어요. 조금 뒤에 다시 와 주세요.":["There’s nothing to reply to yet. Check back later.","今は返事を待つお便りがありません。また来てね。","暂时没有可以回复的消息，稍后再来看看。"],"신고·숨기기":["Report & hide","通報して隠す","举报并隐藏"],"이 편지를 쓴 너에게":["To the writer of this letter","この手紙を書いた君へ","致写下这封信的你"],"이름 없이 보낼게요":["No name attached","名前は書かずに届けます","不署名寄出"],"나":["Me","私","我"],"도착한 답장":["Reply","届いた返事","收到的回复"],"한마디 덧붙이기":["Add a note","ひと言添える","补充几句"],"이야기 이어가기":["Continue the conversation","話を続ける","继续聊"],"이 글에 답장하기":["Reply to this message","この言葉に返信する","回复这条消息"],"편지 링크 복사":["Copy letter link","手紙のリンクをコピー","复制这封信的链接"],"한마디를 더 남겼어요.":["Your message was added.","言葉を添えました。","已补充留言。"],"답장이 도착했어요.":["Your reply was delivered.","お返事を届けました。","回信已送达。"],"이전 답장 더 보기":["See earlier replies","以前の返信を見る","查看更早的回复"],"시간이 걸릴 수 있어요. 나중에 이 브라우저로 다시 와도 돼요.":["It may take a while. Come back in this browser to check.","時間がかかることがあります。このブラウザでまた確認できます。","可能要等一段时间。可以稍后用此浏览器回来查看。"],"다른 편지":["Another letter","別の手紙","换一封"],"이 말에 뭐라고 답해 주고 싶어?":["What would you like to say to them?","どんな言葉を返したい？","你想对这个人说些什么？"],"네 편지를 읽고 이런 생각이 들었어…":["Reading your letter made me think…","君の手紙を読んで、こんなことを思ったよ…","读完你的信，我想到了……"],"이름, 연락처, 링크는 적지 마세요.":["Leave out names, contact details and links.","名前・連絡先・リンクは書かないでください。","请勿填写姓名、联系方式和链接。"],"미리 보기":["Preview","プレビュー","预览"],"직접 쓴 글을 모두에게 공개할까요?":["Publish these words you wrote yourself?","自分で書いた言葉を公開しますか？","公开你亲手写下的文字吗？"],"서버에 저장되며 누구나 읽고 답할 수 있어요. 같은 브라우저의 ‘내가 쓴 글’에서 삭제할 수 있어요.":["This is saved on the server. Anyone can read and reply. Delete it from My posts in this browser.","サーバーに保存され、誰でも読んで返事を書けます。このブラウザの「自分の投稿」で削除できます。","内容将保存在服务器上，任何人都可阅读和回复。可以在此浏览器的「我的发布」中删除。"],"이렇게 도착해요.":["How it will look to them","相手にはこう届きます。","对方会这样看到你的回复。"],"어떤 답장이 오면 좋겠어?":["What would help right now?","どんな返事がほしい？","想收到什么样的回复？"],"그냥 들어줘.":["Just listen.","聞いてほしい。","听我说就好。"],"응원이 필요해.":["Cheer me on.","応援してほしい。","想要点鼓励。"],"조언을 부탁해.":["I’d like advice.","アドバイスがほしい。","想听建议。"],"원래 편지를 지우면 답장도 함께 지워져요.":["Replies are deleted with the original letter.","元の手紙が削除されると返信も消えます。","原信删除后，回复也会一并删除。"],"수정하기":["Edit","編集","修改"],"답장 공개하기":["Publish reply","返信を公開","公开回信"],"편지 공개하기":["Publish letter","手紙を公開","公开信件"],"처리하고 있어요…":["Working…","処理中です…","正在处理……"],"신고하고 숨길까요?":["Report and hide?","通報して非表示にしますか？","举报并隐藏吗？"],"이 답장을 지울까요?":["Delete this reply?","この返信を削除しますか？","删除这条回复吗？"],"이 편지를 지울까요?":["Delete this letter?","この手紙を削除しますか？","删除这封信吗？"],"이 글은 내게 보이지 않게 돼요. 다른 브라우저에서도 신고하면 공개가 중지돼요.":["This hides the post from you. A report from another browser will hide it from everyone.","自分には表示されなくなります。他のブラウザからも通報があれば、公開を停止します。","该内容将对你隐藏。如果另一个浏览器也举报，就会停止公开。"],"삭제한 답장은 되돌릴 수 없어요.":["A deleted reply cannot be restored.","削除した返信は元に戻せません。","回复删除后无法恢复。"],"이 편지와 달린 답장을 모두 지워요. 되돌릴 수 없어요.":["This deletes the letter and every reply. It cannot be undone.","手紙とすべての返信を削除します。元には戻せません。","将删除原信及所有回复。此操作无法撤销。"],"취소":["Cancel","キャンセル","取消"],"지우기":["Delete","削除","删除"],"신고한 글을 숨겼어요.":["Reported and hidden.","通報した投稿を非表示にしました。","已举报并隐藏。"],"우체통에서 지웠어요.":["Deleted from the mailbox.","ポストから削除しました。","已从信箱删除。"],"링크를 복사했어요.":["Link copied.","リンクをコピーしました。","链接已复制。"],"공개 링크":["Public link","公開リンク","公开链接"],"선택된 링크를 직접 복사해 주세요.":["Copy the selected link manually.","選択したリンクを手動でコピーしてください。","请手动复制选中的链接。"]};
+const $ = selector => document.querySelector(selector);
+const html = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const onWeb = /^https?:$/.test(location.protocol);
+const studioHome='https://mcroky.github.io/roky-studio/';
+const postHome=studioHome+'cloudpost/';
+const studioPages=onWeb&&!!document.head.querySelector('[name=cloudpost-pages]');
+const drawings = {
+  inbox:'<path d="M3 11.5V8l9-5.5L21 8v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 9l9 6 9-6M3 20l6-6m12 6-6-6"/>',
+  mail:'<rect x="2.5" y="5" width="19" height="14.5" rx="2.7"/><path d="m3 6.5 9 7 9-7"/>',
+  help:'<path d="M7 8a5.1 5.1 0 0 1 10 .6c0 3.6-5 4.2-5 7"/><circle fill="currentColor" stroke="none" cx="12" cy="20" r="1.5"/>',
+  write:'<path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4L18.1 3a2.1 2.1 0 0 1 3 3L13 14l-4 1zM16.5 4.7l3 3"/>',
+  pencil:'<path d="M3 21l5-1.3L20.4 7.2c2-2-.8-6.6-3.7-4.2L4.4 15.7zM14.2 5.6l4.1 4.2M4.8 15.5l3.8 4"/>',
+  right:'<path d="M4 12h16m-7-7 7 7-7 7"/>',
+  close:'<path d="m6 6 12 12M18 6 6 18"/>',
+  back:'<path d="m14.5 5-7 7 7 7"/>',
+  check:'<path d="m4 12 5 5L20 6"/>',
+  repeat:'<path d="M4 11a8 8 0 1 1 1.7 6M3.5 5v6h6"/>',
+  trash:'<path d="M3 6h18M9 6V3h6v3M5 6l1 14h12l1-14M10 10v6m4-6v6"/>',
+  heart:'<path d="M12 20C-6 9.5 7 0 12 7c5-7 18 2.5 0 13Z"/>',
+  send:'<path d="m2 10 20-8-8 20-4-8-8-4Zm8 4L21 3"/>',
+  link:'<path d="M10 7l2-2a5 5 0 0 1 7 7l-2 2M14 17l-2 2a5 5 0 0 1-7-7l2-2M8 16l8-8"/>',
+  copy:'<path d="M7 6.5V5q0-2 2-2h10q2 0 2 2v10q0 2-2 2h-2"/><rect x="3" y="7" width="14" height="14" rx="2.5"/>',
+  plus:'<path d="M4 12h16M12 4v16"/>',
+  sparkle:'<path d="M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6"/>',
+};
+function icon(name,size=22) {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">${drawings[name]||''}</svg>`;
+}
+const prefs = {
+  get(key,fallback) {
+    try {return JSON.parse(localStorage.getItem('cloud27.'+key)??'null')??fallback;} catch {return fallback;}
+  },
+  set(key,value) {
+    try {localStorage.setItem('cloud27.'+key,JSON.stringify(value)); return true;} catch {return false;}
+  }
+};
+/* UI strings only. Never translate names, notes, custom answers or wire data. */
+const languageNames={ko:'한국어',en:'English',ja:'日本語',zh:'简体中文'};
+const languageKeys=Object.keys(languageNames);
+let language='ko';
+try{
+  const saved=JSON.parse(localStorage.getItem('cloud27.language'));
+  if(languageKeys.includes(saved))language=saved;
+}catch{ /* Local storage is optional. */ }
+function tr(key,...values){
+  const words=language==='ko'?key:lexicon[key]?.[languageKeys.indexOf(language)-1]??key;
+  if(!values.length)return words;
+  return words.replace(/\{(\d+)\}/g,(_,i)=>String(values[Number(i)]??''));
+}
+function languageSelect(compact=false){
+  return `<label class="${compact?'language-short':'language-row'}">
+    ${compact?'':`<span>${tr('언어')} · Language</span>`}
+    <select aria-label="${tr('언어')} · Language" data-language>
+      ${languageKeys.map((key,i)=>`<option value="${key}" lang="${key}" ${key===language?'selected':''}>${compact?['한','EN','日','中'][i]:languageNames[key]}</option>`).join('')}
+    </select></label>`;
+}
+/* Six square panels in one atlas. An index travels with the letter. */
+const postage=[
+  {name:'몽실이',tone:'#145cac',line:'첫 배달은 내가 맡을게요!'},
+  {name:'꿈고래',tone:'#542695',line:'우리, 더 큰 꿈을 꾸자.'},
+  {name:'하트 열기구',tone:'#aa2047',line:'좋아하는 마음이 둥실.'},
+  {name:'달잠',tone:'#223987',line:'오늘은 푹 쉬어도 돼.'},
+  {name:'꽃마중',tone:'#196845',line:'너를 만나러 가는 봄.'},
+  {name:'설빔',tone:'#9e3535',line:'새해 복 많이 받으세요.'}
+];
+const validStamp=n=>Number.isInteger(n)&&n>=0&&n<postage.length;
+document.documentElement.style.setProperty('--stamp-art','url("'+MEDIA.stamps+'")');
+
+function stampImage(n=0,frame=true){
+  const item=postage[n]||postage[0];
+  return `<span class="stamp-tile${frame?' post-framed':''}" role="img" aria-label="${tr('{0} 우표',tr(item.name))}" style="--sx:${n%3*50}%;--sy:${n<3?0:100}%;--tint:${item.tone}"><span class="stamp-face"></span>${frame?'<span class="denomination">2027</span>':''}</span>`;
+}
+/* Project menu and web-only studio links. No external request on launch. */
+const studioWeb=onWeb&&!document.documentElement.hasAttribute('data-play');
+function studioLink(href,label,social=false){
+  return `<a href="${href}" target="_blank" rel="${social?'me ':''}noopener noreferrer" aria-label="${html(label+' · '+tr('새 탭에서 열기'))}">${html(label)} <span aria-hidden="true">↗</span></a>`;
+}
+async function studioCopy(){
+  const number=$('#bank-number'),status=$('#bank-status');
+  if(!studioWeb||!number||!status)return;
+  try{
+    await navigator.clipboard.writeText(number.textContent.trim());
+    status.textContent=tr('번호를 복사했어요. 송금은 이루어지지 않았어요.');
+  }catch{
+    const selection=window.getSelection(),range=document.createRange();
+    range.selectNodeContents(number);selection?.removeAllRanges();selection?.addRange(range);
+    status.textContent=tr('선택된 번호를 직접 복사해 주세요.');
+  }
+}
+const modal=$('#world');
+let toastTimer;
+function toast(message,duration=2700){
+  clearTimeout(toastTimer);
+  $('#notice').textContent=message;
+  toastTimer=setTimeout(()=>$('#notice').textContent='',duration);
+}
+function header(){
+  document.documentElement.lang=language==='zh'?'zh-CN':language;
+  document.title=tr('휴먼AI 우체국')+' · '+tr('모두의 우체통');
+  $('#nav').innerHTML=`<a href="${studioHome}">${icon('back',16)} Roky Studio</a>
+    ${languageSelect(true)}<button class="menu-opener" aria-label="${tr('메뉴')}" aria-haspopup="dialog"><i></i><i></i><i></i></button>`;
+  const menu=$('#menu');
+  menu.innerHTML=`<header><h2 id="menu-title">${tr('휴먼AI 우체국')}</h2><button class="menu-close" aria-label="${tr('닫기')}">${icon('close')}</button></header>
+   <div class="menu-links"><a href="${studioHome}">← Roky Studio</a>
+   ${studioLink(studioHome+'#feedback',tr('개선 의견'))}
+   ${studioLink('https://x.com/loki60542','X',true)}
+   ${studioLink('https://www.threads.com/@loki60542','Threads',true)}
+   ${studioWeb?studioLink('https://litt.ly/roky.studio',tr('전자책')):''}</div>
+   <details><summary>${tr('업데이트 내역')}</summary>
+    <b>v2.2.0 · 2027.01.01</b><p>${tr('마음에 남은 말이 있다면 한 줄 적어 봐.')}</p>
+    <b>v2.1.0 · 2027.01.01</b><p>${tr('대화로 이어지는 편지와 답장')}</p>
+    <b>v2.0.0 · 2027.01.01</b><p>${tr('모두의 우체통')}</p>
+    <b>v1.2.0 · 2027.01.01</b><p>${tr('모두의 우체통')}</p>
+    <b>v1.1.0 · 2027.01.01</b><p>${tr('우정 시상식')}</p>
+    <b>v1.0.0 · 2027.01.01</b><p>${tr('새해 첫 약속표')}</p></details>
+    ${studioWeb?`<details><summary>${tr('더 좋은 앱을 위한 후원')}</summary>
+    <p>${tr('앱을 꾸준히 운영하고 개선하기 위한 자율 후원이에요. 모든 기능을 누구나 쓸 수 있어요.')}</p>
+    ${studioLink('https://buymeacoffee.com/roky.studio','Buy Me a Coffee')}
+    <p>${tr('카카오뱅크')} <strong id="bank-number">3333071025774</strong></p>
+    <button type="button" class="pb-soft" id="bank-copy">${tr('계좌번호 복사')}</button>
+    <span role="status" id="bank-status"></span></details>`:''}`;
+  $('.menu-opener').onclick=()=>menu.showModal();
+  $('.menu-close').onclick=()=>menu.close();
+  if($('#bank-copy'))$('#bank-copy').onclick=studioCopy;
+  $('[data-language]').onchange=e=>{
+    language=e.target.value;
+    const saved=prefs.set('language',language);
+    header();publicMail.translate();
+    $('[data-language]').focus({preventScroll:true});
+    if(!saved)toast(tr('이 브라우저에 언어를 저장하지 못했어요.'));
+  };
+}
+
+const publicMail=(()=>{
+  const topics=['새해를 맞은 너에게','혼자 새해를 맞는 너에게','다시 시작하는 너에게','쉬는 법을 잊은 너에게',
+    '낯선 곳에 있는 너에게','용기가 필요한 너에게','좋은 소식이 있는 너에게','내일이 걱정되는 너에게'];
+  const stamps=[5,0,4,3,1,2,4,3];
+  const home=postHome+'dear.html',host=new URL(postHome);
+  const enabled=studioPages&&location.origin===host.origin&&location.pathname.startsWith(host.pathname)&&!document.documentElement.hasAttribute('data-play');
+  const api='https://roky-studio-visits.cokyroky.workers.dev/cloudpost/v1';
+  const valid=id=>typeof id==='string'&&/^[0-9a-f]{32}$/.test(id);
+  const drafts=new Map();
+  let turn=0,controller=null,view='mine',page=null,thread=null,repaint=null,lastError=null;
+  const active=()=>modal.isConnected;
+  const random=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),x=>x.toString(16).padStart(2,'0')).join('');
+  function token(create=false){
+    const key=prefs.get('postboxKey','');
+    if(typeof key==='string'&&/^[a-f0-9]{64}$/.test(key))return key;
+    if(!create)return '';
+    const next=random(32);
+    if(!prefs.set('postboxKey',next)||prefs.get('postboxKey','')!==next)throw Error('storage');
+    return next;
+  }
+  const length=s=>Array.from(s).length;
+  function failure(e){
+    switch(e.message){
+      case 'storage':return tr('내 글을 관리하려면 이 사이트의 저장을 허용해 주세요. 아직 전송하지 않았어요.');
+      case 'length':case 'format':return tr('글은 140자, 일곱 줄까지 쓸 수 있어요. 빈 글이나 꺾쇠는 올릴 수 없어요.');
+      case 'unsafe':return tr('연락처나 링크, 다른 사람을 해칠 수 있는 말은 빼고 다시 써 주세요.');
+      case 'limit':return tr('잠깐 쉬었다가 다시 시도해 주세요. 한 번에 너무 많은 요청이 왔어요.');
+      case 'duplicate':return tr('같은 글을 이미 올렸어요. 내가 쓴 글에서 확인해 보세요.');
+      case 'owner':case 'key':return tr('이 글을 쓴 브라우저에서만 지울 수 있어요.');
+      case 'missing':case 'unavailable':return tr('지워졌거나 지금은 볼 수 없는 편지예요.');
+      default:return tr('우체통에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    }
+  }
+  function reset(){
+    ++turn;controller?.abort();controller=null;
+  }
+  // First-time readers stay with their own conversation. The separate #first
+  // link lets the initial volunteers opt in without exposing a menu shortcut.
+  let poll=0,eligible=false,volunteer=false,declined=false;
+  let participated=prefs.get('sentOnward',false)===true&&!!token();
+  const canChoose=()=>eligible||volunteer||participated;
+  const hasDesk=()=>volunteer||participated;
+  const canAnswer=()=>!!thread&&(thread.letter.mine||canChoose()||thread.items.some(x=>x.mine));
+  function invitation(){
+    if(!eligible||declined||hasDesk()||!thread.canDraw)return '';
+    return `<aside class="invitation">
+      <img src="${MEDIA.postbox}" alt="">
+      <div><h3>${tr('한 사람의 이야기를 들어볼래?')}</h3>
+      <p>${tr('짧은 한마디면 충분해.')}</p>
+      <div>${button('draw',tr('한 통 열어보기'),'mail','accept')}
+      ${button('later',tr('다음에'),'','later')}</div></div>
+    </aside>`;
+  }
+  function firstDesk(){
+    reset();thread=null;page=null;
+    render(`<section class="volunteer">
+      <img src="${MEDIA.postbox}" alt="">
+      <h2>${tr('첫 답장을 부탁해요.')}</h2>
+      <p>${tr('아직 답장이 없는 글부터 열어 드려요. 원하면 다음 글로 넘어갈 수 있어요.')}</p>
+      <p>${tr('여기에 쓰는 글은 누구나 읽을 수 있어요.')}</p>
+      ${button('first',tr('한 통 열어보기'),'mail','pb-primary pb-full')}
+      ${button('open',tr('돌아가기'),'back')}
+      </section>${policy()}`,firstDesk);
+  }
+  // Watch for the next incoming reply on the visible thread. Navigating away or editing
+  // invalidates the request, so the reader's draft cannot be replaced.
+  function waitForAnswer(){
+    const id=thread.letter.id;
+    const status=$('#delivery');
+    const current=thread;
+    const schedule=(delay=12000)=>{poll=setTimeout(check,delay);};
+    function check(){
+      if(thread!==current||!modal.classList.contains('chat'))return;
+      if(document.hidden||document.querySelector('dialog[open]'))return schedule();
+      request({act:'read',id,cursor:0},res=>{
+        if(thread!==current||!modal.classList.contains('chat'))return;
+        if(res.items[0]?.id!==thread.items[0]?.id||res.letter.replies!==thread.letter.replies){
+          thread=res;showThread();return;
+        }
+        if(status)status.textContent=tr('답장을 기다리는 중');
+        schedule();
+      },error=>{
+        if(error.message==='missing')return info('missing');
+        if(status)status.textContent=tr('다시 연결하는 중');
+        schedule(25000);
+      },false);
+    }
+    schedule();
+  }
+  function route(){
+    if(modal.getAttribute('aria-busy')==='true')return;
+    if(/^#(p=[a-zA-Z0-9_-]+|give=\d{1,2}|ask=[0-4])$/.test(location.hash)){
+      location.replace((onWeb?'./award.html':postHome+'award.html')+location.hash);
+      return;
+    }
+    if(enabled&&location.hash==='#first')return firstDesk();
+    const id=location.hash.slice(8);
+    if(enabled&&location.hash.startsWith('#letter='))read(id);
+    else open();
+  }
+  function address(id=''){
+    if(!enabled)return;
+    const hash=valid(id)?'#letter='+id:'';
+    if(location.hash!==hash)history.replaceState(null,'',location.pathname+hash);
+  }
+  function render(contents,again,kind='card'){
+    clearTimeout(poll);
+    modal.removeAttribute('aria-busy');
+    repaint=again;
+    modal.className='postbox '+kind;
+    modal.innerHTML=kind==='lobby'?contents:
+      `<div class="station"><button data-act="box-open">${icon('mail',20)} ${tr('휴먼AI 우체국')}</button>
+      </div><div class="pb-inner">${contents}</div>`;
+    window.scrollTo(0,0);
+    if(again!==wait)modal.focus({preventScroll:true});
+  }
+  function button(action,text,ico='',style='pb-quiet',value=''){
+    return `<button class="${style}" type="button" data-act="box-${action}" data-k="${html(value)}">${ico?icon(ico,18):''}${html(text)}</button>`;
+  }
+  const enabledMessage=()=>`<div class="pb-plain"><img src="${MEDIA.robot}" alt=""><strong>${tr('휴먼AI 우체국')}</strong>
+    <p>${tr('로키스튜디오에서 모두의 우체통을 열어 보세요.')}</p>
+    <a href="${home}" target="_blank" rel="noopener noreferrer" class="pb-primary">${tr('공개 우체통 열기')} ↗</a></div>`;
+  function info(code,retry=null){
+    lastError=retry;
+    render(`<div class="pb-plain"><img src="${MEDIA.robot}" alt=""><p role="alert">${failure(Error(code))}</p>
+      ${retry?button('retry',tr('다시 시도'),'repeat','pb-soft'):''}
+      ${button('list',tr('우체통으로'),'inbox','pb-primary')}</div>`,()=>info(code,retry));
+  }
+  function wait(){
+    render(`<div class="pb-plain"><img src="${MEDIA.robot}" alt=""><p role="status">${tr('편지를 꺼내고 있어요…')}</p></div>`,wait);
+  }
+  async function request(data,done,failed=null,loading=true){
+    if(!enabled)return;
+    reset();
+    const serial=turn;
+    const ctrl=controller=new AbortController();
+    const timeout=setTimeout(()=>ctrl.abort(),12500);
+    if(loading)wait();
+    try{
+      const key=token(data.act==='write'||data.act==='report');
+      const response=await fetch(api,{method:'POST',credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',redirect:'error',signal:ctrl.signal,
+        headers:{'Content-Type':'application/json'},body:JSON.stringify(key?{...data,key}:data)});
+      const reply=await response.json();
+      if(!response.ok)throw Error(reply.error||'offline');
+      if(serial===turn&&active()){
+        if(typeof reply.canRelay==='boolean')eligible=reply.canRelay;
+        done(reply);
+      }
+    }catch(error){
+      if(serial!==turn||!active())return;
+      if(failed)failed(error);
+      else info(error.message,()=>request(data,done,null,loading));
+    }finally{clearTimeout(timeout);}
+  }
+  function open(){
+    reset();page=null;thread=null;view='mine';
+    address();
+    if(!enabled){
+      const show=()=>render(enabledMessage(),show);
+      show();return;
+    }
+    list(token()?'mine':'all',false,true);
+  }
+  const amount=n=>Number.isSafeInteger(n)&&n>=0?String(n):'0';
+  function timeLabel(at){
+    if(!Number.isSafeInteger(at))return '';
+    return new Date(at).toLocaleDateString(document.documentElement.lang,{month:'short',day:'numeric'});
+  }
+  const topic=m=>tr(topics[m.tag]||topics[0]);
+  const flag=m=>m.held||m.closed?tr('공개 중지'):m.unread?tr('새 답장'):m.mine?(m.parent?tr('내 답장'):tr('내 편지')):m.writer?tr('보낸 이'):'';
+  function meta(m){
+    return `<div class="pb-meta">${flag(m)?`<strong>${flag(m)}</strong>`:''}
+      <span>${timeLabel(m.at)}</span>${m.parent?'':`<span>${m.replies?tr('답장 {0}통',amount(m.replies)):tr('첫 답장 기다리는 중')}</span>`}</div>`;
+  }
+  function card(m){
+    const held=m.held||m.closed;
+    return `<li>
+      <button class="pb-item" type="button" data-act="box-read" data-k="${html(m.parent||m.id)}" ${held?'disabled':''}>
+        ${stampImage(stamps[m.tag]||0,false)}
+        <span class="pb-lines"><b>${m.parent?tr('내가 남긴 답장'):m.tag===0?tr('지금 하고 싶은 말'):topic(m)}</b>
+          <span dir="auto" class="pb-snippet">${html(m.body)}</span>${meta(m)}</span>${icon('right',17)}</button>
+      ${m.mine&&view==='mine'?button('remove',tr('삭제'),'trash','pb-small pb-danger',m.id):''}</li>`;
+  }
+  function list(next='all',more=false,initial=false){
+    if(!initial&&!hasDesk())next='mine';
+    reset();thread=null;
+    const prev=more?page:null;
+    view=initial?'mine':next;
+    const show=res=>{
+      page={...res,items:[...(prev?.items||[]),...res.items]};
+      if(initial)return showHome();
+      showList();
+      if(more)modal.querySelectorAll('.pb-item')[prev.items.length]?.focus();
+    };
+    if(next==='mine'&&!token()){show({letters:page?.letters||0,replies:page?.replies||0,canDraw:page?.canDraw,items:[],news:false});return;}
+    request({act:next==='mine'?'mine':'list',...(next==='mine'?{}:{view:next}),cursor:prev?.more||0},show);
+  }
+  function showHome(){
+    address();
+    const draft=drafts.get('')||{parent:'',tag:0,body:'',id:''};
+    const prompts=['나만 뒤처진 것 같아.','왠지 외로운 밤이야.','좋은 일이 생겼어!'];
+    const news=page?.news;
+    render(`<section class="console">
+      <div class="signal"><img class="bot" src="${MEDIA.robot}" alt=""><i></i><i></i></div>
+      <h1>${tr('휴먼AI 우체국').replace('AI','<em>AI</em>')}</h1>
+      ${news?button('tab',tr('새 답장이 도착했어요!'),'mail','new-mail','mine'):''}
+      <h2>${tr('안녕, 오늘은 어떤 하루였어?')}</h2>
+      <p>${tr('지금 마음에 걸리는 말 하나만 들려줘.')}</p>
+      <div class="chatbox">
+        <textarea id="pbBody" maxlength="420" rows="3" autocomplete="off" dir="auto" aria-label="${tr('지금 하고 싶은 말')}" placeholder="${tr('사실 나, 요즘…')}"></textarea>
+        <div class="controls"><span id="pbLength"></span>${button('preview',tr('다음'),'right','next')}</div>
+      </div>
+      <div id="pbAlert" role="alert"></div>
+      <p class="privacy">${tr('공개를 선택한 글은 누구나 읽을 수 있어요.')}</p>
+      <div class="prompts">${prompts.map((t,i)=>button('starter',tr(t),'','chip',i)).join('')}</div>
+      <div class="entry-links">
+        ${canChoose()&&page?.canDraw?button('draw',tr('누군가의 이야기 듣기'),'mail'):''}
+        ${button('tab',tr('내가 쓴 글'),'inbox','pb-quiet','mine')}
+        ${hasDesk()?button('tab',tr('모두의 우체통'),'mail','pb-quiet','all'):''}
+      </div>
+      <div class="pb-tail">${button('copy',tr('우체통 링크 복사'),'link')}</div>
+      ${policy()}
+    </section>`,showHome,'lobby');
+    const field=$('#pbBody'),next=$('[data-act="box-preview"]');
+    const update=()=>{
+      const value=field.value.replace(/\r\n?/g,'\n').normalize('NFC');
+      if(value!==draft.body){draft.id='';draft.request='';}
+      draft.body=value;drafts.set('',draft);
+      const n=length(value);
+      const invalid=n>140||value.trim().split('\n').length>7||/[<>]/.test(value);
+      field.setAttribute('aria-invalid',String(invalid));
+      $('#pbLength').textContent=n+' / 140';
+      $('#pbAlert').textContent=invalid?failure(Error('length')):'';
+      next.disabled=invalid||!value.trim();
+    };
+    field.value=draft.body;
+    field.oninput=update;
+    field.onkeydown=e=>{
+      if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)&&!e.isComposing){
+        e.preventDefault();if(!next.disabled)next.click();
+      }
+    };
+    modal.querySelectorAll('.chip').forEach(btn=>btn.onclick=()=>{
+      if(field.value.trim()&&!prompts.some(t=>tr(t)===field.value))return field.focus();
+      field.value=tr(prompts[Number(btn.dataset.k)]);update();field.focus();
+    });
+    update();
+  }
+  function showList(){
+    address();
+    const {letters:count,replies,items,news,more}=page;
+    const tabs=`<div class="pb-tabs">${[['all',tr('전체')],['waiting',tr('첫 답장 대기')],['mine',tr('내가 쓴 글')]].map(([key,text])=>
+      `<button type="button" data-act="box-tab" data-k="${key}" aria-pressed="${key===view}">${text}${key==='mine'&&news?`<i aria-label="${tr('새 답장')}"></i>`:''}</button>`).join('')}</div>`;
+    render(`<section id="rack">
+       <div class="pb-reply-count"><h2>${hasDesk()?tr('모두의 우체통'):tr('내가 쓴 글')}</h2>${button('refresh',tr('새로고침'),'repeat')}</div>
+       ${hasDesk()?`<div class="pb-count">${tr('편지 {0}통 · 답장 {1}통',amount(count),amount(replies))}</div>${tabs}`:''}
+       ${items.length?`<ul class="pb-list">${items.map(card).join('')}</ul>`:
+       `<div class="pb-empty">${view==='mine'?tr('이 브라우저에서 공개한 편지와 답장이 여기에 모여요.'):view==='waiting'?tr('지금은 첫 답장을 기다리는 편지가 없어요.'):tr('지금 꺼내 볼 수 있는 편지가 없어요.')}</div>`}
+       ${more?button('more',tr('이전 글 더 보기'),'plus','pb-soft pb-full'):''}
+       <div class="pb-tail">${button('open',tr('이야기 남기기'),'write')}${button('copy',tr('우체통 링크 복사'),'link')}</div>
+       ${policy()}</section>`,showList);
+  }
+  function policy(){
+    return `<details class="pb-policy"><summary>${tr('공개 범위와 삭제 방법')}</summary>
+      <p>${tr('직접 올린 편지와 답장은 서버에 보관되고 누구나 읽을 수 있어요.')}</p>
+      <p>${tr('글과 쓰인 시각, 고른 받는 말, 작성자를 구별하는 임의 번호가 저장돼요. 이 브라우저의 관리 키를 지우면 직접 삭제할 수 없어요.')}</p>
+      <p>${tr('내가 쓴 글에서 지우면 공개 우체통에서 사라져요. 원글을 지우면 달린 답장도 지워져요. 다른 사람이 복사한 내용은 남을 수 있어요.')}</p>
+      <p>${tr('신고한 글은 내게 보이지 않아요. 서로 다른 두 브라우저에서 신고가 접수되면 모두에게 가려져요.')}</p>
+      <a href="${studioHome}#feedback" target="_blank" rel="noopener noreferrer">${tr('삭제 문의와 신고')} ↗</a></details>`;
+  }
+  function draw(){
+    if(!canChoose())return;
+    const previous=thread;
+    const before=thread?.letter?.id||'';
+    request({act:'draw',skip:before},res=>{
+      if(valid(res.picked))return read(res.picked,false,'relay');
+      if(previous){
+        thread=previous;
+        thread.canDraw=false;
+        showThread();
+      }else if(location.hash==='#first')firstDesk();
+      else open();
+      toast(tr('지금은 답장할 이야기가 없어요. 조금 뒤에 다시 와 주세요.'),3600);
+    });
+  }
+  function read(id,more=false,confirm=''){
+    if(!valid(id))return info('missing');
+    const prev=more?thread:null;
+    request({act:'read',id,cursor:prev?.more||0},res=>{
+      thread={...res,items:[...(prev?.items||[]),...res.items]};
+      if(confirm==='relay'&&!thread.letter.mine&&canChoose()){
+        address(thread.letter.id);return compose(true);
+      }
+      showThread(confirm,more);
+      if(more&&res.items.length)document.getElementById('msg-'+res.items[0].id)?.closest('.talk')?.focus();
+
+    });
+  }
+  function actions(m){
+    return m.mine?button('remove',tr('삭제'),'trash','pb-small pb-danger',m.id):
+      button('report',tr('신고·숨기기'),'','pb-small',m.id);
+  }
+  function paper(m,preview=false){
+    return `<article class="pb-paper"><div class="pb-address"><h3>${m.parent?tr('이 편지를 쓴 너에게'):tr('지금 하고 싶은 말')}</h3>${stampImage(stamps[m.tag]||0,true)}</div>
+      <p class="pb-message" dir="auto">${html(m.body)}</p>
+      <footer>${preview?`<span>${tr('이름 없이 보낼게요')}</span>`:meta(m)+actions(m)}</footer></article>`;
+  }
+  function bubble(x,mine=x.mine,preview=false){
+    return `<article class="talk ${mine?'sent':'received'}" tabindex="-1">
+      <div class="who">${mine?tr('나'):x.parent&&!x.writer?tr('도착한 답장'):tr('보낸 이')}${preview?'':' · '+timeLabel(x.at)}</div>
+      <p class="speech" ${preview?'':`id="msg-${x.id}"`} dir="auto">${html(x.body)}</p>
+      ${preview?'':`<div class="tools">${actions(x)}</div>`}</article>`;
+  }
+  function showThread(confirm='',moreRequested=false){
+    const {letter:m,items,more}=thread;
+    address(m.id);
+    const waiting=m.mine&&(!items.length||items[0].mine);
+    const replyLabel=m.mine?(waiting?tr('한마디 덧붙이기'):tr('이야기 이어가기')):tr('이 글에 답장하기');
+    render(`<div class="pb-tail pb-thread-top">${button('list',hasDesk()?tr('우체통으로'):tr('내가 쓴 글'),'back')}${button('copy',tr('편지 링크 복사'),'link','pb-quiet',m.id)}</div>
+      ${confirm==='reply'?`<div class="pb-success" role="status">${icon('check',20)}<span>${m.mine?tr('한마디를 더 남겼어요.'):tr('답장이 도착했어요.')}</span></div>`:''}
+      <div class="conversation">
+        ${bubble(m)}
+        ${more?button('older',tr('이전 답장 더 보기'),'plus','pb-soft pb-full'):''}
+        ${[...items].reverse().map(x=>bubble(x)).join('')}
+      </div>
+      ${waiting?`<div class="awaiting"><img src="${MEDIA.robot}" alt="">
+        <div><b id="delivery" role="status">${tr('답장을 기다리는 중')}</b>
+        <p>${tr('시간이 걸릴 수 있어요. 나중에 이 브라우저로 다시 와도 돼요.')}</p></div></div>`:''}
+      <div class="pb-pair">
+        ${canAnswer()?button('reply',replyLabel,'write','pb-primary'):''}
+        ${button('reread',tr('새로고침'),'repeat','pb-soft')}
+      </div>
+      ${m.mine&&!waiting?invitation():''}
+      <div class="pb-tail">${button('open',tr('이야기 남기기'),'write')}
+        ${!m.mine&&canChoose()&&thread.canDraw?button('draw',tr('다른 편지'),'sparkle'):''}</div>
+      ${policy()}`,()=>showThread(confirm),'card chat');
+    if(items.length&&!moreRequested){
+      const latest=document.getElementById('msg-'+items[0].id);
+      if(latest.getBoundingClientRect().bottom>innerHeight-50)latest.scrollIntoView({block:'center'});
+    }
+    if(m.mine&&!moreRequested&&(waiting||!eligible))waitForAnswer();
+  }
+  function compose(reply=false){
+    reset();
+    if(!reply||!canAnswer())return open();
+    const parent=thread.letter.id;
+    const draft=drafts.get(parent)||{parent,tag:0,body:'',id:''};
+    const redraw=()=>compose(reply);
+    const context=thread.letter.mine?(thread.items.find(m=>!m.mine&&!m.writer)||thread.letter):thread.letter;
+    const onward=!thread.letter.mine;
+    const heading=onward?tr('이 말에 뭐라고 답해 주고 싶어?'):tr('이야기 이어가기');
+    render(`<div class="pb-compose">
+      <div class="pb-tail pb-thread-top">${button('cancel',tr('돌아가기'),'back','pb-quiet',parent)}
+      ${onward&&canChoose()&&thread.canDraw?button('draw',tr('다른 편지'),'repeat'):''}</div>
+      <div class="conversation">${bubble(context)}</div>
+      <label class="pb-field" for="pbBody"><span>${heading}</span>
+        <textarea id="pbBody" rows="5" maxlength="420" autocomplete="off" dir="auto" placeholder="${html(onward?tr('네 편지를 읽고 이런 생각이 들었어…'):tr('사실 나, 요즘…'))}">${html(draft.body)}</textarea></label>
+      <div class="pb-limit"><span>${tr('이름, 연락처, 링크는 적지 마세요.')}</span><span id="pbLength"></span></div>
+      <div id="pbAlert" role="alert"></div>
+      <p class="note">${tr('공개를 선택한 글은 누구나 읽을 수 있어요.')}</p>
+      <div class="pb-pair">${button('preview',tr('미리 보기'),'right','pb-primary')}</div>${policy()}</div>`,redraw,'card chat');
+    const body=$('#pbBody'),next=modal.querySelector('[data-act="box-preview"]');
+    const update=()=>{
+      const value=body.value.replace(/\r\n?/g,'\n').normalize('NFC');
+      const tag=0;
+      if(value!==draft.body||draft.tag!==tag)draft.id='';
+      draft.body=value;draft.tag=tag;
+      drafts.set(parent,draft);
+      const n=length(value),invalid=n>140||value.trim().split('\n').length>7||/[<>]/.test(value);
+      $('#pbLength').textContent=n+'/140';
+      body.setAttribute('aria-invalid',String(invalid));
+      $('#pbAlert').textContent=invalid?failure(Error('length')):'';
+      next.disabled=invalid||!value.trim();
+      next.dataset.k=parent;
+    };
+    body.value=draft.body;
+    body.addEventListener('input',update);
+    update();
+  }
+  const fullText=draft=>draft.body.trim()+(draft.request?'\n'+draft.request:'');
+  function preview(parent=''){
+    const draft=drafts.get(parent);
+    if(!draft||!draft.body.trim())return compose(!!parent);
+    const onward=parent&&thread&&!thread.letter.mine;
+    render(`<div class="pb-disclosure"><strong>${tr('직접 쓴 글을 모두에게 공개할까요?')}</strong>
+      <p>${tr('서버에 저장되며 누구나 읽고 답할 수 있어요. 같은 브라우저의 ‘내가 쓴 글’에서 삭제할 수 있어요.')}</p></div>
+      ${onward?`<section class="mirror chat"><h3>${tr('이렇게 도착해요.')}</h3>
+        <div class="conversation">${bubble(thread.letter,true,true)}${bubble({...draft,body:fullText(draft)},false,true)}</div></section>`:
+        paper({...draft,body:fullText(draft)},true)}
+      ${parent?'':`<div class="wishes"><b>${tr('어떤 답장이 오면 좋겠어?')}</b><div>
+        ${['그냥 들어줘.','응원이 필요해.','조언을 부탁해.'].map(key=>{
+          const line=tr(key),choice=draft.body.trim()+'\n'+line;
+          return `<button type="button" aria-pressed="${draft.request===line}" data-wish="${html(line)}" ${length(choice)>140||choice.split('\n').length>7?'disabled':''}>${line}</button>`;
+        }).join('')}</div>
+        </div>`}
+      ${parent?`<p class="pb-warning">${tr('원래 편지를 지우면 답장도 함께 지워져요.')}</p>`:''}
+      <p class="pb-warning">${tr('이름, 연락처, 링크는 적지 마세요.')}</p>
+      <div id="pbAlert" role="alert"></div>
+      <div class="pb-pair">${button('edit',tr('수정하기'),'pencil','pb-soft',parent)}
+        ${button('publish',parent?tr('답장 공개하기'):tr('편지 공개하기'),'send','pb-primary',parent)}</div>
+      ${policy()}`,()=>preview(parent));
+    modal.querySelectorAll('[data-wish]').forEach(b=>b.onclick=()=>{
+      draft.request=draft.request===b.dataset.wish?'':b.dataset.wish;draft.id='';preview();
+    });
+  }
+  function submit(data,done){
+    if(modal.getAttribute('aria-busy')==='true')return;
+    const area=$('#pbAlert');
+    area.textContent=tr('처리하고 있어요…');
+    modal.setAttribute('aria-busy','true');
+    $('[data-language]').disabled=true;
+    const controls=modal.querySelectorAll('button:not(.icon-close),select');
+    controls.forEach(el=>el.disabled=true);
+    request(data,res=>{
+      $('[data-language]').disabled=false;
+      modal.removeAttribute('aria-busy');done(res);
+    },error=>{
+      modal.removeAttribute('aria-busy');
+      $('[data-language]').disabled=false;
+      controls.forEach(el=>el.disabled=false);
+      area.textContent=failure(error);
+      area.scrollIntoView({block:'nearest'});
+    },false);
+  }
+  function publish(parent){
+    const draft=drafts.get(parent);
+    if(!draft||draft.parent!==parent||!draft.body.trim())return;
+    if(parent&&(!canAnswer()||thread.letter.id!==parent))return;
+    if(!draft.id)draft.id=random(16);
+    submit({act:'write',id:draft.id,body:fullText(draft),tag:draft.tag,parent,agreed:true},res=>{
+      if(parent&&!thread.letter.mine){participated=true;prefs.set('sentOnward',true);}
+      drafts.delete(parent);view='mine';
+      read(res.parent||res.id,false,parent?'reply':'letter');
+    });
+  }
+  function moderate(id,report){
+    const location=thread?[thread.letter,...thread.items]:page?.items||[];
+    const m=location.find(i=>i.id===id);
+    if(!m||m.mine===report)return;
+    reset();
+    const title=report?tr('신고하고 숨길까요?'):m.parent?tr('이 답장을 지울까요?'):tr('이 편지를 지울까요?');
+    const note=report?tr('이 글은 내게 보이지 않게 돼요. 다른 브라우저에서도 신고하면 공개가 중지돼요.'):
+      m.parent?tr('삭제한 답장은 되돌릴 수 없어요.'):tr('이 편지와 달린 답장을 모두 지워요. 되돌릴 수 없어요.');
+    render(`<div class="pb-disclosure"><strong>${title}</strong><p>${note}</p></div>
+      <blockquote><p dir="auto">${html(m.body)}</p></blockquote>
+      <div id="pbAlert" role="alert"></div>
+      <div class="pb-pair">${button('back',tr('취소'),'back','pb-soft')}
+       ${button(report?'flag':'erase',report?tr('신고·숨기기'):tr('지우기'),report?'':'trash','pb-red',m.id)}</div>`,()=>moderate(id,report));
+  }
+  function confirm(id,report){
+    submit({act:report?'report':'remove',id},()=>{
+      drafts.delete(id);
+      if(thread&&thread.letter.id!==id)read(thread.letter.id);
+      else list(view);
+      toast(report?tr('신고한 글을 숨겼어요.'):tr('우체통에서 지웠어요.'));
+    });
+  }
+  async function copy(id){
+    const link=home+(valid(id)?'#letter='+id:'');
+    try{
+      await navigator.clipboard.writeText(link);
+      if(active())toast(tr('링크를 복사했어요.'));
+    }catch{
+      if(!active()||!modal.querySelector('.pb-tail'))return;
+      const area=document.createElement('input');
+      area.id='pbLink';area.value=link;area.readOnly=true;
+      area.setAttribute('aria-label',tr('공개 링크'));
+      $('#pbLink')?.remove();
+      modal.querySelector('.pb-tail').after(area);area.focus();area.select();
+      toast(tr('선택된 링크를 직접 복사해 주세요.'));
+    }
+  }
+  function handle(act,key=''){
+    if(modal.getAttribute('aria-busy')==='true')return;
+    if(act==='box-open')return open();
+    if(!active()||!enabled)return;
+    switch(act){
+      case 'box-list':case 'box-refresh':return list(view);
+      case 'box-retry':return lastError?.();
+      case 'box-tab':return list(key);
+      case 'box-more':return list(view,true);
+      case 'box-read':return read(key);
+      case 'box-reread':return read(thread.letter.id);
+      case 'box-older':return read(thread.letter.id,true);
+      case 'box-compose':return compose();
+      case 'box-reply':return compose(true);
+      case 'box-preview':return preview(key);
+      case 'box-edit':return key?compose(true):showHome();
+      case 'box-cancel':case 'box-back':return thread?showThread():showList();
+      case 'box-publish':return publish(key);
+      case 'box-first':volunteer=true;return draw();
+      case 'box-later':declined=true;$('.invitation')?.remove();return;
+      case 'box-draw':return draw();
+      case 'box-copy':return copy(key);
+      case 'box-report':case 'box-remove':return moderate(key,act==='box-report');
+      case 'box-flag':case 'box-erase':return confirm(key,act==='box-flag');
+    }
+  }
+  return {handle,route,translate(){repaint?.();}};
+})();
+header();
+modal.addEventListener('click',e=>{
+  const btn=e.target.closest('[data-act]');
+  if(btn&&!btn.disabled)publicMail.handle(btn.dataset.act,btn.dataset.k);
+});
+window.addEventListener('hashchange',publicMail.route);
+publicMail.route();
+if(studioPages&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{});
+}
+</script>
+</body>
+</html>
