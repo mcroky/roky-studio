@@ -73,6 +73,7 @@
   ];
   const extra=typeof module!=='undefined'&&module.exports?require('./disc.js'):root.Air.disc;
   tracks.push(...extra);
+  const timing=typeof module!=='undefined'&&module.exports?require('./timing.js'):root.Air.timing;
   // Patterns are played left to right. 0/1 = upper/lower left, 2/3 = upper/lower right.
   // u, d, x, y are two-hand chords. A dash sustains the preceding note.
   const phrases = {
@@ -102,7 +103,7 @@
     F:   ['u.d.0312', 'u.d.0312x.y.0312', 'u...d...0.3.1.2.x...y...0.3.1.2.']
   };
   const chords = {u:[0,2],d:[1,3],x:[0,3],y:[1,2]};
-  function beatTime(t,beat) {
+  function authoredTime(t,beat) {
     if (t.grid?.length) {
       const i = clamp(Math.floor(beat),0,t.grid.length-1);
       return mix(t.grid[i],t.grid[i+1] ?? t.grid[i]+60/t.bpm,beat-i);
@@ -119,17 +120,39 @@
     return v;
   }
 
+  function beatTime(t,beat){
+    const base=authoredTime(t,beat);
+    const map=!t.custom&&!t.grid&&timing?.[t.id];
+    if(!map?.length)return base;
+    const whole=Math.floor(beat),phase=beat-whole,split=.5+(t.swing||0);
+    const at=clamp(2*whole+(phase<split?phase/split:1+(phase-split)/(1-split)),0,map.length-1);
+    const i=Math.floor(at);
+    return base+mix(map[i],map[i+1]??map[i],at-i)/1000;
+  }
+  const pulses=new WeakMap();
   function pulseAt(track,time){
-    const grid=track.pulseGrid;
+    if(track.pulseSong)return pulseAt(track.pulseSong,track.pulseStart+time*track.pulseSpeed);
+    let grid=track.pulseGrid||track.grid;
+    const measured=!grid&&track.last&&!track.custom&&timing?.[track.id];
+    const split=.5+(track.swing||0);
+    if(measured){
+      grid=pulses.get(track);
+      if(!grid){
+        grid=Array.from({length:2*Math.floor(track.last)+5},(_,i)=>beatTime(track,(i>>1)+(i%2?split:0)));
+        pulses.set(track,grid);
+      }
+    }
     if(!grid?.length)return (time-track.offset)*track.bpm/60;
     if(time<grid[0])return (time-grid[0])*track.bpm/60;
     let a=0,b=grid.length-1;
-    if(time>=grid[b])return b+(time-grid[b])*track.bpm/60;
+    if(time>=grid[b])return (measured?b/2:b)+(time-grid[b])*track.bpm/60;
     while(b-a>1){
       const m=(a+b)>>1;
       if(grid[m]<=time)a=m;else b=m;
     }
-    return a+(time-grid[a])/Math.max(.001,grid[b]-grid[a]);
+    const f=(time-grid[a])/Math.max(.001,grid[b]-grid[a]);
+    if(!measured)return a+f;
+    return (a>>1)+(a%2?split+(1-split)*f:split*f);
   }
   function chart(t,level) {
     const out=[], step=2**(1-level), end=t.last;
@@ -145,17 +168,20 @@
         // Swing the off-beats of the sax chart while keeping each downbeat fixed.
         const position=beat+(t.swing&&beat%1?t.swing:0);
         const when=beatTime(t,position);
-        if(when<.8 || when>t.duration-.48)continue;
+        // Keep the authored pattern stable for saved ghosts and league scores.
+        const original=authoredTime(t,position);
+        if(original<.8 || original>t.duration-.48)continue;
         const lanes=chords[c]||[Number(c)];
-        if(lanes.some(lane=>when-gap[lane>>1]<.23))continue;
+        if(lanes.some(lane=>original-gap[lane>>1]<.23))continue;
         let span=0;
         while(pattern[pos+span+1]==='-')span++;
         let len=span ? beatTime(t,beat+span*step)-when : 0;
-        if (when+len>t.duration-.4 || beat+span*step>end) len=0;
+        const tail=authoredTime(t,beat+span*step);
+        if (tail>t.duration-.4 || beat+span*step>end) len=0;
         if(t.holes?.some(([a])=>beat<a&&beat+span*step>=a))len=0;
         for(const lane of lanes){
           out.push({time:when, lane, len, pair:lanes.length===2, beat:position});
-          gap[lane>>1]=when+len;
+          gap[lane>>1]=len?tail:original;
         }
       }
     }

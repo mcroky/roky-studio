@@ -167,12 +167,26 @@
       this.source=source;
       this.pausedTime=offset;
     }
-    get latency(){
-      const output=this.ctx.outputLatency||0;
-      return clamp(output,0,.24);
+    // Use the sample being presented to the listener, not the buffer being rendered.
+    // Hardware timestamps already include device delay. Never subtract it twice.
+    audibleTime(){
+      const ctx=this.ctx,rendered=ctx.currentTime;
+      let current=rendered-clamp(ctx.outputLatency||0,0,.4);
+      if(ctx.state==='running'&&ctx.getOutputTimestamp&&!this.noTimestamp){
+        try{
+          const stamp=ctx.getOutputTimestamp();
+          const age=(performance.now()-stamp.performanceTime)/1000;
+          const sample=stamp.contextTime+age;
+          if(stamp.contextTime>0&&stamp.performanceTime>0&&age>=-.02&&age<=.12&&
+             sample<=rendered+.005&&sample>=rendered-.45)current=Math.min(rendered,sample);
+        }catch{this.noTimestamp=true;}
+      }
+      // A route change or a coarse timestamp must not replay a hit.
+      this.lastClock=Math.max(this.lastClock??current,current);
+      return this.lastClock;
     }
     position(){
-      return this.source||this.learning?this.ctx.currentTime-this.timeBase-this.latency:this.pausedTime;
+      return this.source||this.learning?this.audibleTime()-this.timeBase:this.pausedTime;
     }
     pause(){
       this.pausedTime=Math.max(this.pausedTime,this.position());

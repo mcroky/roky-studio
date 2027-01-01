@@ -35,8 +35,7 @@
   function playback(song,training){
     const {start,end,speed}=training||{start:0,end:song.duration,speed:1};
     // Stage lighting and notes follow the same locally adjusted beat grid, even in a slowed loop.
-    const pulseGrid=Array.from({length:Math.floor(song.last)+2},(_,i)=>(beatTime(song,i)-start)/speed);
-    return {...song,pulseGrid,offset:(song.offset-start)/speed,duration:(end-start)/speed,bpm:song.bpm*speed};
+    return {...song,pulseSong:song,pulseStart:start,pulseSpeed:speed,offset:(song.offset-start)/speed,duration:(end-start)/speed,bpm:song.bpm*speed};
   }
   function median(samples){
     const a=samples.slice().sort((x,y)=>x-y),mid=a.length>>1;
@@ -159,7 +158,7 @@
       }
       const tick=()=>{
         if(!this.active)return;
-        const beats=(ctx.currentTime-this.deck.latency-this.origin)/.6;
+        const beats=(this.deck.audibleTime()-this.origin)/.6;
         $('calPad').classList.toggle('beat',beats>=0&&beats%1<.17);
         this.raf=requestAnimationFrame(tick);
       };
@@ -170,10 +169,10 @@
         $('calPad').classList.remove('beat');
       },11700);
     }
-    tap(){
+    tap(lag=0){
       if(!this.active)return;
       const {$,t}=A;
-      const elapsed=this.deck.ctx.currentTime-this.deck.latency-this.origin;
+      const elapsed=this.deck.audibleTime()-this.origin-lag;
       const beat=Math.round(elapsed/.6);
       if(beat<0||beat>=18||beat===this.last)return;
       this.last=beat;

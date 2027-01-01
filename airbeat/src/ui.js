@@ -58,7 +58,7 @@
   // Offline 1.x tabs keep their own slots. Preserve their improved scores without reviving XP grants.
   const storageKey='roky.airbeat.v3',priorKey='roky.airbeat.v2',legacyKey='roky.airbeat.v1';
   const defaults=()=>({version:3,ghosts:{},tour:A.tour.restore(),handsFree:false,lang:'ko',level:1,track:'rush',volume:85,fx:68,mute:false,latency:0,
-    reach:1,visualMode:0,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,hideCam:false,haptics:false,records:{},days:{},plays:0,career:A.career.restore(),favorites:[]});
+    reach:1,visualMode:0,scenery:'auto',noteGuide:false,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,hideCam:false,haptics:false,records:{},days:{},plays:0,career:A.career.restore(),favorites:[]});
   const state={notice:null, readOnly:false};
   function parseSave(raw,version=3){
     if(!raw)return null;
@@ -70,6 +70,7 @@
     if(!['ko','en','ja','zh'].includes(d.lang))d.lang='ko';
     if(![0,1,2].includes(d.level))d.level=1;
     if(![0,1,2].includes(d.reach))d.reach=1;
+    if(!/^(auto|shuffle|skin|1[0-9]|2[01])$/.test(d.scenery))d.scenery='auto';
     if(![0,1,2].includes(d.visualMode))d.visualMode=0;
     if(!A.tracks.some(t=>t.id===d.track))d.track='rush';
     for(const k of ['volume','fx'])d[k]=A.clamp(d[k],0,100);

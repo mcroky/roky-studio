@@ -34,7 +34,13 @@
   const versionDate='2027-01-01';
   const W=A.world,T=A.tour,controller=new A.moves.Conductor(),bodySensor=new A.moves.DanceSensor();
   let activity=null,round={},handsTimer=null,handsChoice=null,previousTrack=null,swapTarget='';
-  const playbackPlan=()=>round.workout?{speed:1,start:0,end:round.workout.current.seconds}:practice;
+  function playbackPlan(){
+    const plan=round.workout?{speed:1,start:0,end:round.workout.current.seconds}:practice;
+    if(!A.hasContext||!pref.noteGuide||plan?.ticks?.length)return plan;
+    // Schedule a single sound for a chord, on the source's audio clock.
+    const ticks=[...new Set(run.notes.map(n=>n.time))].sort((a,b)=>a-b);
+    return {...(plan||{speed:1,start:0,end:track.duration}),ticks};
+  }
   function stopHands(){
     if(handsTimer!==null){
       clearTimeout(handsTimer);handsTimer=null;
@@ -100,7 +106,7 @@
   async function nextLeg(){
     const id=session;
     const w=round.workout;
-    track=w.current.song;liveTrack={...track,duration:w.current.seconds};
+    track=w.current.song;A.scenes.apply(track);liveTrack={...A.playback(track),duration:w.current.seconds};
     field.reset();setCounter('');screen('loading');
     try{
       const next=await deck.load(track);
@@ -245,6 +251,8 @@
     return '<fieldset class="visualPrefs"><legend>'+t('visualTitle')+'</legend>'+
       choice('visual',[[0,t('visualAuto')],[1,t('visualLite')],[2,t('visualFine')]],pref.visualMode)+
       '<p id="qualityNote" aria-live="polite" class="note">'+t(detailKeys[pref.visualMode])+'</p></fieldset>'+
+      A.scenes.html(track)+
+      (A.hasContext?toggle('noteGuide')+'<p class="note">'+t('guideInfo')+'</p>':'')+
       range('volume',0,100,1)+(A.hasContext?range('fx',0,100,1):'')+range('latency',-300,300,5,' ms')+
       '<p class="note">'+t('latencyInfo')+'</p>'+(A.hasContext?'<button class="flat" data-panel="offsetTest">'+icon('timer')+t('offsetTest')+'</button>':
       '<p class="note">'+t('basicAudio')+'</p>')+toggle('reduced')+(navigator.vibrate?toggle('haptics'):'')+
@@ -332,7 +340,7 @@
         '<h3>'+icon('pad')+t('manual')+'</h3><p>'+t('how3')+'</p>'+
         '<div class="keys">'+[['W','topLeft'],['I','topRight'],['S','bottomLeft'],['K','bottomRight']].map(([k,v])=>'<span><kbd>'+k+'</kbd>'+t(v)+'</span>').join('')+
         '</div><p class="note story">'+t('space')+'</p>';
-      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('slowPhoneRelease')+'</p><details class="pastRelease"><summary>v2.1.0 · 2027-01-01</summary><p class="note">'+t('mobileRelease')+'</p></details><details class="pastRelease"><summary>v2.0.0 · 2027-01-01</summary><p class="note">'+t('tourRelease')+'</p></details><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
+      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('beatRelease')+'</p><details class="pastRelease"><summary>v2.1.1 · 2027-01-01</summary><p class="note">'+t('slowPhoneRelease')+'</p></details><details class="pastRelease"><summary>v2.1.0 · 2027-01-01</summary><p class="note">'+t('mobileRelease')+'</p></details><details class="pastRelease"><summary>v2.0.0 · 2027-01-01</summary><p class="note">'+t('tourRelease')+'</p></details><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
         '<p class="note story">'+t('cameraPrivacy')+' '+t('storage')+'</p><p class="note">MediaPipe Pose Landmarker · Pretendard · Barlow Condensed · QR Code Generator</p>';
       default:return '';
     }
@@ -591,7 +599,8 @@
       track=round.workout.current.song;
     }
     report=null;
-    liveTrack=learning?{offset:0,bpm:100}:round.workout?{...track,duration:round.workout.current.seconds}:A.playback(track,practice);
+    A.scenes.apply(track);
+    liveTrack=learning?{offset:0,bpm:100}:round.workout?{...A.playback(track),duration:round.workout.current.seconds}:A.playback(track,practice);
     repeatScores=[];
     $('stage').classList.toggle('lesson',learning);
     $('summary').hidden=learning;
@@ -639,6 +648,10 @@
     if(e.kind==='judge'&&round.battle)round.battle.hit(e.note,e.rank,deck.position());
     field.feedback(e,deck.position());
     device.haptic(e);
+    if(!learning&&A.hasContext&&pref.noteGuide&&!practice?.ticks?.length){
+      if(e.kind!=='hold')updateHud();
+      return;
+    }
     if(e.kind==='hold'){deck.click('great',.25);return;}
     deck.click(['hit','great','tick','miss'][e.rank],[.44,.33,.3,.19][e.rank]);
     updateHud();
@@ -889,12 +902,14 @@
     if(continuous)startHands();
   }
 
-  function touchTime(e){
+  function eventLag(e){
     const age=performance.now()-e.timeStamp;
     // A touch may wait for the previous frame. Use its original event time
     // within a short bound. Other clocks (epoch time, synthetic input) fall back.
-    const lag=e.pointerType==='touch'&&age>0&&age<=140?Math.min(age,90)*.001:0;
-    return deck.position()-lag-pref.latency/1000;
+    return age>0&&age<=140?Math.min(age,90)*.001:0;
+  }
+  function touchTime(e){
+    return deck.position()-eventLag(e)-pref.latency/1000;
   }
   function onPress(e){
     const el=e.target.closest('[data-lane]');
@@ -914,7 +929,7 @@
   $('zones').addEventListener('contextmenu',e=>e.preventDefault());
   document.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
-    if(panelName==='offsetTest'&&e.code==='Space'&&calibration.active){e.preventDefault();calibration.tap();return;}
+    if(panelName==='offsetTest'&&e.code==='Space'&&calibration.active){e.preventDefault();calibration.tap(eventLag(e));return;}
     if($('panel').open)return;
     const lane=(round.dance&&({ArrowLeft:4,ArrowRight:5,ArrowDown:6})[e.code])||A.keyLanes[e.code];
     if(e.code==='Escape'||(e.code==='Space'&&scene==='play')){
@@ -924,7 +939,7 @@
       return;
     }
     if(scene==='play'&&mode==='manual'&&lane!==undefined){
-      e.preventDefault();trigger(e.code,lane,true);return;
+      e.preventDefault();trigger(e.code,lane,true,touchTime(e));return;
     }
     if(scene==='home'&&['ArrowLeft','ArrowRight'].includes(e.code)){
       e.preventDefault();
@@ -933,14 +948,15 @@
     }
   });
   document.addEventListener('keyup',e=>{
-    if(activeInputs.has(e.code)||resumeHolds.has(e.code))trigger(e.code,activeInputs.get(e.code)??resumeHolds.get(e.code),false);
+    if(activeInputs.has(e.code)||resumeHolds.has(e.code))trigger(e.code,activeInputs.get(e.code)??resumeHolds.get(e.code),false,touchTime(e));
   });
-  document.addEventListener('pointerdown',e=>{if(e.target.id==='calPad'){e.preventDefault();calibration.tap();}});
+  document.addEventListener('pointerdown',e=>{if(e.target.id==='calPad'){e.preventDefault();calibration.tap(eventLag(e));}});
   document.addEventListener('click',e=>{
     const el=e.target.closest('button');if(!el||el.disabled)return;
     const d=el.dataset;
     if(scene!=='play'&&!calibration.active&&el.id!=='calPad')deck.click('tick',.17);
     if(campaignClick(el))return;
+    if('placepick' in d){A.scenes.select(d.placepick,track);return;}
     if('visual' in d){
       pref.visualMode=+d.visual;
       for(const option of all('[data-visual]'))option.setAttribute('aria-pressed',option===el);
@@ -971,7 +987,7 @@
     if('equip' in d){
       const skin=A.career.skins[+d.equip];
       if(skin&&A.career.status(pref.career.xp).level>=skin.at){
-        pref.career.skin=+d.equip;save();A.profile.sync();
+        pref.career.skin=+d.equip;pref.scenery='skin';save();A.profile.sync();
         showPanel('profile','[data-equip="'+d.equip+'"]');
       }
       return;
@@ -1052,7 +1068,7 @@
       case 'copyCard':copyChallenge();break;
       case 'coach':showPanel('practice');break;
       case 'calStart':calibration.start();break;
-      case 'calPad':if(!e.detail)calibration.tap();break;
+      case 'calPad':if(!e.detail)calibration.tap(eventLag(e));break;
       case 'calApply':pref.latency=calibration.value;save();showPanel('settings');break;
       case 'viewCam':pref.hideCam=!pref.hideCam;save();previewCamera();break;
     }

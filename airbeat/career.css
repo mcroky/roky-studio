@@ -283,3 +283,33 @@ body[data-venue]:not([data-venue="0"]) :is(#stage,#finish,#setup,#loading){
 @keyframes winGlint{to{transform:translateX(120%)}}
 body.reduced .leveled::after{display:none}
 body.reduced .xpRail>span,body.reduced .levelBadge{animation:none}
+
+[data-place="10"]{--scene:url('assets/art/scene-10.webp');--focus:51%}
+[data-place="11"]{--scene:url('assets/art/scene-11.webp');--focus:41%}
+[data-place="12"]{--scene:url('assets/art/scene-12.webp');--focus:42%}
+[data-place="13"]{--scene:url('assets/art/scene-13.webp');--focus:59%}
+[data-place="14"]{--scene:url('assets/art/scene-14.webp');--focus:33%}
+[data-place="15"]{--scene:url('assets/art/scene-15.webp');--focus:61%}
+[data-place="16"]{--scene:url('assets/art/scene-16.webp');--focus:42%}
+[data-place="17"]{--scene:url('assets/art/scene-17.webp');--focus:46%}
+[data-place="18"]{--scene:url('assets/art/scene-18.webp');--focus:25%}
+[data-place="19"]{--scene:url('assets/art/scene-19.webp');--focus:68%}
+[data-place="20"]{--scene:url('assets/art/scene-20.webp');--focus:47%}
+[data-place="21"]{--scene:url('assets/art/scene-21.webp');--focus:64%}
+body[data-venue][data-place] :is(#stage,#finish,#setup,#loading){
+  background-color:#081020;
+  background-image:linear-gradient(#070b2040,#03091c0a 48%,#05081d4a),var(--scene);
+  background-size:cover,cover;background-position:center,var(--focus) center;background-repeat:no-repeat
+}
+body[data-place] #backdrop{
+  background:radial-gradient(ellipse at 50% 51%,#080c2344 15%,#080c2319 65%,#03081c70),
+             linear-gradient(180deg,#030817ee,#07132b24 28%,#09091b17 65%,#020613c4)
+}
+.scenery details{margin-top:.55rem}
+.scenery summary{font-size:.91em;cursor:pointer;min-height:42px;padding:.68em 0;border-bottom:1px solid var(--edge)}
+.scenery summary b{color:var(--ice);float:right;font-size:.93em}
+.placeGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:.6em 0}
+.placeGrid button{display:block;overflow:hidden;border:1px solid var(--edge);border-radius:10px;background:#0a162b;padding:0 0 7px;font-size:.8em;line-height:1.28}
+.placeGrid button[aria-pressed=true]{color:var(--ice);border-color:currentColor;box-shadow:0 0 0 1px currentColor}
+.placeGrid span{display:block;width:100%;background:var(--scene) var(--focus) center/cover;aspect-ratio:1.64;margin-bottom:6px}
+@media(max-width:385px){.placeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}

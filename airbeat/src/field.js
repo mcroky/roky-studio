@@ -192,10 +192,12 @@
       if(!down&&press===0&&(remaining>.44||remaining<-.16))return;
       c.save();
       if(remaining>0 && remaining<.44 && !pref.reduced){
-        this.arc(c,x,y,r*(1+remaining*.92),color+'ce',px(r*.035));
+        // Shrink to the rim on the beat. A white rim once appeared 155 ms early.
+        this.arc(c,x,y,r*(1.03+remaining*1.25),color+'ce',px(r*.048));
       }
-      if(remaining<.155 && remaining>-.16){
-        this.arc(c,x,y,r*1.03,'#ffffffe8',px(r*.055));
+      if(remaining<=0 && remaining>-.13){
+        c.globalAlpha=clamp(1+remaining*6,.28,1);
+        this.arc(c,x,y,r*1.03,'#ffffff',px(r*.092));
       }
       if(press>0 && !pref.reduced){
         c.globalAlpha=press;
