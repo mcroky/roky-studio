@@ -14,7 +14,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Record Letter · 레코드레터</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjIzIiBmaWxsPSIjZjU0ZTJmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmFmMyIgc3Ryb2tlLXdpZHRoPSIxLjQ1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNNiAyM2ExOCAxOCAwIDAgMSAxNi0xN00xMCAyM2ExNCAxNCAwIDAgMSAxMi0xM000MiAyNWExOCAxOCAwIDAgMS0xNiAxN00zOCAyNWExNCAxNCAwIDAgMS0xMiAxMyIvPgo8L2c+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjgiIGZpbGw9IiNmZmZhZjMiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIyLjUiIGZpbGw9IiNmNTRlMmYiLz4KPC9zdmc+Cg==">
-  <script data-view>if(location.hash.startsWith('#rl1='))document.documentElement.dataset.view='letter';</script>
+  <script data-view>if(location.hash==='#bloom'||location.hash.startsWith('#rl1='))document.documentElement.dataset.view='letter';</script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="canonical" href="https://mcroky.github.io/roky-studio/record-letter/">
@@ -74,6 +74,7 @@
         <button data-side="b" aria-pressed="false"><span>B</span> 뒷면</button>
       </div>
       <div class="actionset right">
+        <button id="deskKit" data-do="tools" aria-label="빠른 도구"><i data-icon="toolkit"></i><span>도구</span></button>
         <button data-do="shuffle" data-icon="dice" aria-label="다른 조합 뽑기" title="다른 조합 뽑기"></button>
         <button data-do="preview" data-icon="expand" aria-label="받는 화면 미리보기" title="받는 화면 미리보기"></button>
       </div>
@@ -86,7 +87,7 @@
         </button>
         <button id="sleeve" class="sleeve" data-do="flip" aria-label="뒤집어서 편지 보기" title="클릭해서 뒤집기">
           <span class="sleeve-3d">
-            <span class="face front"><canvas id="cover" width="1400" height="1400"></canvas></span>
+            <span class="face front"><canvas id="cover" width="1400" height="1400"></canvas><canvas id="weatherCover" width="704" height="704" aria-hidden="true" hidden></canvas></span>
             <span class="face rear"><canvas id="letter" width="1400" height="1400"></canvas></span>
           </span>
         </button>
@@ -128,6 +129,7 @@
       <button id="tab-music" role="tab" data-tab="music" aria-selected="false" aria-controls="panel-music"><i data-icon="music"></i>음악</button>
       <button id="tab-letter" role="tab" data-tab="letter" aria-selected="false" aria-controls="panel-letter"><i data-icon="mail"></i>편지</button>
     </nav>
+    <button id="kitLauncher" data-do="tools" aria-label="빠른 도구" aria-haspopup="dialog"><i data-icon="toolkit"></i>도구</button>
     </div>
     <button class="sheet-grip" id="sheetGrip" aria-label="편집 영역 펼치기" aria-expanded="false" aria-controls="panels"><span></span></button>
     <div class="panels" id="panels">
@@ -150,6 +152,8 @@
           </div>
         </div>
         <div class="group stacked">
+          <div id="weatherAndFilm"><button id="openWeather" data-do="weather"><i data-icon="sparkles"></i>움직이는 커버<span id="weatherName"></span><i data-icon="chevron"></i></button>
+          <button id="openFilm" data-do="film"><i data-icon="film"></i>필름 편지<span id="filmSize"></span></button></div>
           <div><div class="label-row title-bar"><label for="title">앨범 제목</label><span class="counter" id="titleCount"></span><button data-do="lettering" class="textbtn"><i data-icon="type"></i>제목 꾸미기</button></div>
             <input id="title" type="text" maxlength="36" placeholder="기억하고 싶은 순간" autocomplete="off" data-field="title">
           </div>
@@ -181,6 +185,7 @@
       </section>
       <section class="panel" id="panel-music" role="tabpanel" aria-labelledby="tab-music" hidden>
         <div class="tape-box"><button id="startTape" data-do="tape"><i data-icon="cassette"></i><span><strong>믹스테이프</strong><small id="tapeInfo"></small></span><i data-icon="chevron"></i></button><div id="tapeStrip" hidden></div></div>
+        <button id="openTone" data-do="tone"><i data-icon="pulse"></i><strong>사운드 스튜디오</strong><small id="toneInfo"></small><i data-icon="chevron"></i></button>
         <div id="trimStrip">
           <button class="trim-edit" data-do="trim">
             <i data-icon="scissors"></i>
