@@ -27,7 +27,8 @@
     <a class="studio-home" href="https://mcroky.github.io/roky-studio/" aria-label="Roky Studio로 돌아가기"><i data-icon="arrowLeft"></i>Roky Studio</a>
     <div>
       <button class="plain circle" id="getLetter" disabled aria-label="음악 엽서 저장" title="음악 엽서 저장"><i data-icon="download"></i></button>
-      <button class="light" id="replyLetter" hidden><i data-icon="reply"></i>답장</button>
+      <button class="plain" id="keepReceived" hidden aria-label="우편함에 저장" title="우편함에 저장"><i data-icon="bookmark"></i></button>
+      <button class="light" id="replyLetter" aria-label="답장" title="답장" hidden><i data-icon="reply"></i><span>답장</span></button>
       <button class="primary" id="createMine"><i data-icon="plus"></i>나도 만들기</button>
     </div>
   </header>
@@ -132,7 +133,11 @@
     <div class="panels" id="panels">
       <section class="panel" id="panel-cover" role="tabpanel" aria-labelledby="tab-cover">
         <div class="group">
-          <div class="group-head"><h2>커버 사진</h2><div class="cover-actions"><button class="textbtn" data-do="editions"><i data-icon="layers"></i>테마 모음</button></div></div>
+          <div class="group-head art-head"><h2>커버 사진</h2><div class="cover-actions">
+            <button class="textbtn" id="openLooks" data-do="looks"><i class="mini-prints" aria-hidden="true"><canvas id="lookSample" width="96" height="96"></canvas></i>스타일</button>
+            <button class="textbtn" id="openPress" data-do="press" aria-label="LP 꾸미기" title="LP 꾸미기"><canvas width="80" height="80" id="pressSample"></canvas>LP</button>
+            <button class="textbtn" data-do="editions" aria-label="테마 모음"><i data-icon="layers"></i>테마 모음</button>
+          </div></div>
           <div class="photo-strip">
             <button class="upload my-shot" data-do="photo" aria-label="내 사진 올리기"><i data-icon="imagePlus"></i><span>내 사진 올리기</span><b>내 사진</b></button>
             <div class="photos" id="photos" aria-label="커버 사진 선택"></div>
@@ -161,6 +166,7 @@
         <div class="group">
           <div class="group-head"><h2>레코드 색상</h2><span class="muted" id="discName"></span></div>
           <div id="colors" class="colors" role="group" aria-label="레코드 색상 선택"></div>
+          <button data-do="press" class="press-link"><i data-icon="sliders"></i>LP 꾸미기<span>재질과 라벨</span><i data-icon="chevron"></i></button>
         </div>
         <details id="details">
           <summary><i data-icon="layers"></i>레이아웃과 디테일<i class="end" data-icon="chevronDown"></i></summary>
@@ -174,6 +180,7 @@
         </details>
       </section>
       <section class="panel" id="panel-music" role="tabpanel" aria-labelledby="tab-music" hidden>
+        <div class="tape-box"><button id="startTape" data-do="tape"><i data-icon="cassette"></i><span><strong>믹스테이프</strong><small id="tapeInfo"></small></span><i data-icon="chevron"></i></button><div id="tapeStrip" hidden></div></div>
         <div id="trimStrip">
           <button class="trim-edit" data-do="trim">
             <i data-icon="scissors"></i>
@@ -218,6 +225,7 @@
           </label>
           <p class="notice" id="longLetter" hidden></p>
           <button class="cue-entry" data-do="cues" id="setCues"><i data-icon="pulse"></i><span>노래에 맞춰 읽기</span><b id="cueState"></b><i data-icon="chevron"></i></button>
+          <button class="cue-entry" data-do="verse" id="verseStart"><i data-icon="film"></i><span>한 줄씩 편지 영상 만들기</span><b>9:16</b><i data-icon="chevron"></i></button>
         </div>
         <div class="group">
           <div class="group-head"><h2>편지지</h2></div>
