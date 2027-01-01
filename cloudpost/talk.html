@@ -210,17 +210,14 @@ body:has(dialog[open]){overflow:hidden}
 .chat .pb-field textarea::placeholder{color:#b5cde5}
 .chat .pb-field span{font-size:18px}
 .chat .pb-limit,.chat .note{color:#bed6ee}
-.reply-live,.next-letter h3{display:flex;align-items:center;gap:8px;color:#a4edf8}
+.reply-live{display:flex;align-items:center;gap:8px;color:#a4edf8}
 .reply-live{font-size:13px;line-height:1.5;margin:0 4px 13px}
 .reply-live::before{content:"";background:#83eadb;border-radius:50%;width:7px;height:7px;flex:none;box-shadow:0 0 9px #83eadb6b}
 #replyContext{max-height:clamp(184px,39svh,360px);overflow-y:auto;overflow-anchor:none;padding:1px 4px 2px 1px;scrollbar-color:#6fbcd78a transparent;scrollbar-width:thin;align-content:start}
 #replyContext .speech{font-size:16px;line-height:1.55;padding:11px 14px}
 #replyContext .talk{max-width:95%}
 #replyContext .tools button{font-size:13px}
-.next-letter{margin:18px 0 12px;padding:15px 17px;border-radius:20px;border:1px solid #98e4fd4a;background:#0f3658}
-.next-letter h3{font-size:15px;font-weight:700;margin:0}
-.next-letter p,#replyUpdates p{font-size:16px;line-height:1.6;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
-.next-letter button{margin-top:13px}
+#replyUpdates p{font-size:16px;line-height:1.6;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
 #replyUpdates:not(:empty){margin:12px 0;background:#e1f5ff;color:#173f61;border-radius:15px;padding:12px 16px;font-size:14px}
 #otherStory[hidden]{display:none}
 .note{font-size:14px}
@@ -357,7 +354,7 @@ html:not(:lang(ko)) .pb-tabs button{font-size:14px}
 <div id="notice" role="status"></div>
 <noscript>편지를 열려면 JavaScript를 켜 주세요.</noscript>
 <script>const MEDIA={"robot":"./media/5bb44b005dd29764f26e.webp","postbox":"./media/d6a81186a83b2e93356f.webp","stamps":"./media/9baa28deb82918b998b6.webp"};
-const lexicon={"언어":["Language","言語","语言"],"몽실이":["Fluffy","もこちゃん","绵绵"],"첫 배달은 내가 맡을게요!":["First delivery is mine!","最初の配達は任せてね！","第一封信交给我！"],"꿈고래":["Dream whale","夢くじら","梦鲸"],"우리, 더 큰 꿈을 꾸자.":["Let's dream bigger.","もっと大きな夢を見よう。","一起做更大的梦吧。"],"하트 열기구":["Love balloon","ハート気球","爱心热气球"],"좋아하는 마음이 둥실.":["Love floats up.","好きな気持ちがふわり。","喜欢的心轻轻飘起。"],"달잠":["Moon nap","月の眠り","月眠"],"오늘은 푹 쉬어도 돼.":["Take a good rest today.","今日はゆっくり休んでね。","今天好好休息吧。"],"꽃마중":["Blossoms","花迎え","迎春花"],"너를 만나러 가는 봄.":["Spring comes to meet you.","春が君に会いに行く。","春天来见你。"],"설빔":["New Year","晴れ着","新衣"],"새해 복 많이 받으세요.":["Happy New Year!","明けましておめでとう。","新年快乐！"],"{0} 우표":["{0} stamp","{0}の切手","{0}邮票"],"새 탭에서 열기":["Opens a new tab","新しいタブで開く","在新标签页打开"],"번호를 복사했어요. 송금은 이루어지지 않았어요.":["Number copied. No transfer was made.","番号をコピーしました。送金は行われていません。","已复制账号，未转账。"],"선택된 번호를 직접 복사해 주세요.":["Copy the selected number manually.","選択された番号をコピーしてください。","请手动复制选中的账号。"],"휴먼AI 우체국":["HumanAI Post","ヒューマンAI郵便局","人类AI邮局"],"모두의 우체통":["Open mailbox","みんなのポスト","大家的信箱"],"메뉴":["Menu","メニュー","菜单"],"닫기":["Close","閉じる","关闭"],"개선 의견":["Feedback","ご意見・ご要望","意见反馈"],"전자책":["E-books","電子書籍","电子书"],"업데이트 내역":["What's new","更新履歴","更新记录"],"답장을 보내면 다른 사람의 편지를 먼저 보여 드려요.":["After you reply, you’ll see a letter from someone else first.","返信を送ると、別の人の手紙を先に表示します。","发送回复后，会优先显示其他人的信。"],"마음에 남은 말이 있다면 한 줄 적어 봐.":["Put a thought that stayed with you into words.","心に残ったことをひと言書いてみて。","写下留在心里的那句话吧。"],"대화로 이어지는 편지와 답장":["Letters and replies in one conversation","会話でつながる手紙と返事","像聊天一样的信和回复"],"우정 시상식":["Friendship awards","友情の表彰式","友情颁奖礼"],"새해 첫 약속표":["New Year plans","新年の約束","新年之约"],"더 좋은 앱을 위한 후원":["Support the app","アプリ開発を応援","支持应用开发"],"앱을 꾸준히 운영하고 개선하기 위한 자율 후원이에요. 모든 기능을 누구나 쓸 수 있어요.":["Optional support helps keep the app running and improve it. All features are open to everyone.","運営や改善のための任意の応援です。どなたでもすべての機能を使えます。","自愿支持可帮助维护和改进应用。所有人都能使用全部功能。"],"카카오뱅크":["KakaoBank","カカオバンク","KakaoBank"],"계좌번호 복사":["Copy account number","口座番号をコピー","复制账号"],"이 브라우저에 언어를 저장하지 못했어요.":["Language changes apply to this visit only.","言語の設定を保存できませんでした。","无法在此浏览器中保存语言。"],"새해를 맞은 너에게":["To you in the new year","新年を迎えた君へ","致迎来新年的你"],"혼자 새해를 맞는 너에게":["To you spending New Year alone","ひとりで新年を迎える君へ","致独自跨年的你"],"다시 시작하는 너에게":["To you starting over","もう一度始める君へ","致重新出发的你"],"쉬는 법을 잊은 너에게":["To you who forgot how to rest","休み方を忘れた君へ","致忘了休息的你"],"낯선 곳에 있는 너에게":["To you in a new place","見知らぬ街にいる君へ","致身在异乡的你"],"용기가 필요한 너에게":["To you who need a little courage","勇気がほしい君へ","致需要一点勇气的你"],"좋은 소식이 있는 너에게":["To you with good news","うれしい知らせがある君へ","致有好消息的你"],"내일이 걱정되는 너에게":["To you worried about tomorrow","明日が不安な君へ","致为明天担心的你"],"내 글을 관리하려면 이 사이트의 저장을 허용해 주세요. 아직 전송하지 않았어요.":["Allow site storage to manage your posts. Nothing was sent.","自分の投稿を管理するため、サイトの保存を許可してください。まだ送信されていません。","请允许网站存储数据，以便管理自己的留言。尚未发送。"],"글은 140자, 일곱 줄까지 쓸 수 있어요. 빈 글이나 꺾쇠는 올릴 수 없어요.":["Use up to 140 characters and seven lines. Blank messages and angle brackets are not allowed.","140文字、7行まで。空白だけの文や山かっこは使えません。","最多140个字符、7行。不能只写空格或使用尖括号。"],"연락처나 링크, 다른 사람을 해칠 수 있는 말은 빼고 다시 써 주세요.":["Please remove contact details, links or hurtful words and try again.","連絡先やリンク、人を傷つける言葉を除いて、もう一度お試しください。","请删除联系方式、链接或可能伤害他人的话后再试。"],"잠깐 쉬었다가 다시 시도해 주세요. 한 번에 너무 많은 요청이 왔어요.":["Too many requests. Give it a moment and try again.","操作が続いています。少し待ってからお試しください。","操作过于频繁，请稍后再试。"],"같은 글을 이미 올렸어요. 내가 쓴 글에서 확인해 보세요.":["You already posted this. Check My posts.","投稿済みです。「自分の投稿」をご覧ください。","这段话已经发过了，请查看“我的留言”。"],"이 글을 쓴 브라우저에서만 지울 수 있어요.":["Use the browser you posted from to delete this.","投稿したブラウザからのみ削除できます。","只能用发布时的浏览器删除。"],"지워졌거나 지금은 볼 수 없는 편지예요.":["This letter was removed or is unavailable.","この手紙は削除されたか、今は表示できません。","这封信已删除或暂时无法查看。"],"우체통에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.":["Couldn’t reach the mailbox. Check your connection and try again.","ポストに接続できません。接続を確認し、もう一度お試しください。","无法连接信箱，请检查网络后再试。"],"한 사람의 이야기를 들어볼래?":["Could you listen to someone for a moment?","誰かの話を聞いてみない？","愿意听听另一个人的故事吗？"],"짧은 한마디면 충분해.":["A few words are enough.","ひと言で十分だよ。","简单几句话就够了。"],"한 통 열어보기":["Open one letter","一通開く","打开一封信"],"다음에":["Maybe later","また今度","下次吧"],"첫 답장을 부탁해요.":["Write the first reply","最初のお返事をお願いします","请写下第一封回信"],"새 편지가 도착하면 자동으로 열어 드릴게요.":["The next letter will open here when it arrives.","新しい手紙が届いたら自動で開きます。","收到新信后将在这里自动打开。"],"아직 답장이 없는 글부터 열어 드려요. 원하면 다음 글로 넘어갈 수 있어요.":["We’ll start with messages still waiting for a reply. You can skip to another one.","まだ返事のない投稿からお見せします。次の投稿に進むこともできます。","优先显示还没有收到回复的消息，也可以跳到下一条。"],"여기에 쓰는 글은 누구나 읽을 수 있어요.":["Anyone can read what you post here.","ここに投稿した文は誰でも読めます。","在这里发布的内容，所有人都能阅读。"],"돌아가기":["Back","戻る","返回"],"새 답장이 도착했어요!":["You got a new reply!","新しい返事が届いたよ！","你有新回复！"],"답장을 기다리는 중":["Waiting for a reply","返事を待っています","正在等待回信"],"누군가의 이야기 듣기":["Listen to someone","誰かの話を聞く","听听别人的故事"],"다시 연결하는 중":["Reconnecting","再接続しています","正在重新连接"],"로키스튜디오에서 모두의 우체통을 열어 보세요.":["Open the shared mailbox at Roky Studio.","Roky Studioでみんなのポストを開きましょう。","在 Roky Studio 打开大家的信箱。"],"공개 우체통 열기":["Open the public mailbox","公開ポストを開く","打开公共信箱"],"다시 시도":["Try again","もう一度試す","再试一次"],"우체통으로":["Mailbox","ポストに戻る","回到信箱"],"편지를 꺼내고 있어요…":["Getting the letters…","手紙を取り出しています…","正在取信…"],"공개 중지":["Hidden","公開停止中","已隐藏"],"새 답장":["New reply","新しい返事","新回复"],"내 답장":["My reply","自分の返信","我的回复"],"내 편지":["My letter","自分の手紙","我的信"],"보낸 이":["From","差出人","寄件人"],"답장 {0}통":["Replies · {0}","返信 {0}通","回复 {0} 封"],"첫 답장 기다리는 중":["Waiting for a first reply","最初の返信待ち","等待第一封回信"],"내가 남긴 답장":["A reply I left","私が書いた返信","我写的回信"],"지금 하고 싶은 말":["What’s on your mind","今の気持ち","想说的话"],"삭제":["Delete","削除","删除"],"나만 뒤처진 것 같아.":["I feel left behind.","取り残された気がする。","好像只有我落后了。"],"왠지 외로운 밤이야.":["I feel lonely tonight.","今夜は少し寂しい。","今晚有点孤独。"],"좋은 일이 생겼어!":["I have good news!","いいことがあった！","有好消息！"],"안녕, 오늘은 어떤 하루였어?":["Hey, how was your day?","今日はどんな一日だった？","嗨，今天过得怎么样？"],"지금 마음에 걸리는 말 하나만 들려줘.":["Tell me one thing that’s been on your mind.","心に残っていることをひとつ聞かせて。","说说最近放在心上的一件事吧。"],"사실 나, 요즘…":["Lately, I’ve been…","実は最近ね…","其实，我最近…"],"다음":["Next","次へ","下一步"],"공개를 선택한 글은 누구나 읽을 수 있어요.":["Anyone can read what you choose to publish.","公開を選んだ投稿は誰でも読めます。","选择公开的内容，所有人都能阅读。"],"내가 쓴 글":["My posts","自分の投稿","我的留言"],"우체통 링크 복사":["Copy mailbox link","ポストのリンクをコピー","复制信箱链接"],"전체":["All","すべて","全部"],"첫 답장 대기":["No replies yet","返信待ち","等待回复"],"새로고침":["Refresh","更新","刷新"],"편지 {0}통 · 답장 {1}통":["Letters {0} · Replies {1}","手紙 {0}通 · 返信 {1}通","来信 {0} 封 · 回复 {1} 封"],"이 브라우저에서 공개한 편지와 답장이 여기에 모여요.":["Letters and replies posted from this browser appear here.","このブラウザから公開した手紙や返事がここに並びます。","从此浏览器公开的信和回复会显示在这里。"],"지금은 첫 답장을 기다리는 편지가 없어요.":["Every letter has a reply for now.","今は最初の返信を待つ手紙はありません。","目前没有等待第一封回复的信。"],"지금 꺼내 볼 수 있는 편지가 없어요.":["There are no letters to open right now.","今読める手紙はありません。","目前没有可打开的信。"],"이전 글 더 보기":["See earlier posts","以前の投稿を見る","查看更早的留言"],"이야기 남기기":["Share a thought","今の気持ちを書く","留下心事"],"공개 범위와 삭제 방법":["Who can read this and how to delete it","公開範囲と削除方法","公开范围与删除方式"],"직접 올린 편지와 답장은 서버에 보관되고 누구나 읽을 수 있어요.":["Letters and replies you publish are saved on the server for everyone to read.","投稿した手紙や返事はサーバーに保存され、誰でも読めます。","发布的信件和回复会保存在服务器上，所有人都可以阅读。"],"AI 답장을 선택하면 이 글만 Cloudflare Workers AI로 보내요. 대화마다 최대 두 통이며 생성이 어려우면 우체국의 준비된 문구를 보내요.":["If enabled, only this message goes to Cloudflare Workers AI. Up to two automatic replies per thread. If generation fails, the post office uses a prepared note.","希望した投稿だけをCloudflare Workers AIに送ります。自動返信は会話ごとに2通まで。生成できないときは郵便局の定型文が届きます。","仅在你选择时才将这条消息发给 Cloudflare Workers AI。每段对话最多两条自动回复。生成失败时会收到邮局的预设短笺。"],"사람과 AI의 답장은 같은 모습으로 도착해요.":["Replies from people and AI look the same.","人とAIの返信は同じ形式で届きます。","真人和 AI 的回信以相同的形式显示。"],"글과 쓰인 시각, 고른 받는 말, 작성자를 구별하는 임의 번호가 저장돼요. 이 브라우저의 관리 키를 지우면 직접 삭제할 수 없어요.":["We store the message, time, greeting and a random author ID. Clearing the management key in this browser removes your ability to delete your posts.","本文と日時、宛て先の選択、書き手を区別するランダムな番号を保存します。このブラウザの管理キーを消すと自分で削除できなくなります。","会保存内容、时间、所选称呼和随机作者编号。清除此浏览器的管理密钥后，无法自行删除留言。"],"내가 쓴 글에서 지우면 공개 우체통에서 사라져요. 원글을 지우면 달린 답장도 지워져요. 다른 사람이 복사한 내용은 남을 수 있어요.":["Deleting a letter from My posts also deletes its replies. Copies saved by other people may remain.","「自分の投稿」から削除すると、公開ポストから消えます。元の手紙を消すと返信も消えます。誰かが保存したコピーは残ることがあります。","在“我的留言”中删除后，内容将从公共信箱中消失。删除原信也会删除所有回复，其他人存下的副本可能仍会保留。"],"신고한 글은 내게 보이지 않아요. 서로 다른 두 브라우저에서 신고가 접수되면 모두에게 가려져요.":["Reported posts are hidden from you. Two reports from different browsers hide a post for everyone.","通報した投稿は自分には見えなくなります。異なる2つのブラウザからの通報で全員に非表示となります。","举报后该留言将对你隐藏。如果有两个不同浏览器举报，该内容将对所有人隐藏。"],"삭제 문의와 신고":["Ask for removal or report a post","削除の相談・通報","申请删除或举报"],"지금은 답장할 이야기가 없어요. 조금 뒤에 다시 와 주세요.":["There’s nothing to reply to yet. Check back later.","今は返事を待つお便りがありません。また来てね。","暂时没有可以回复的消息，稍后再来看看。"],"답장이 도착했어요.":["Your reply was delivered.","お返事を届けました。","回信已送达。"],"신고·숨기기":["Report & hide","通報して隠す","举报并隐藏"],"이 편지를 쓴 너에게":["To the writer of this letter","この手紙を書いた君へ","致写下这封信的你"],"이름 없이 보낼게요":["No name attached","名前は書かずに届けます","不署名寄出"],"나":["Me","私","我"],"도착한 답장":["Reply","届いた返事","收到的回复"],"다음 편지":["Next letter","次の手紙","下一封信"],"이 글에 답장하기":["Reply to this message","この言葉に返信する","回复这条消息"],"다른 편지가 오면 여기에 보여 드릴게요.":["Another letter will appear here when it arrives.","次の手紙が届いたらここに表示します。","有新信时会显示在这里。"],"한마디 덧붙이기":["Add a note","ひと言添える","补充几句"],"이야기 이어가기":["Continue the conversation","話を続ける","继续聊"],"편지 링크 복사":["Copy letter link","手紙のリンクをコピー","复制这封信的链接"],"한마디를 더 남겼어요.":["Your message was added.","言葉を添えました。","已补充留言。"],"이전 답장 더 보기":["See earlier replies","以前の返信を見る","查看更早的回复"],"새 답장이 오면 자동으로 보여 드려요.":["New replies will appear automatically.","新しい返信は自動的に表示されます。","收到新回复后会自动显示。"],"자동 답장 예약 중":["Automatic reply scheduled","自動返信を予約中","已预约自动回复"],"예약 취소":["Cancel","予約を取り消す","取消"],"이 편지에 AI 답장 요청하기":["Request an AI reply for this letter","この手紙にAIの返信を依頼する","请求 AI 回复这封信"],"다른 편지":["Another letter","別の手紙","换一封"],"이 말에 뭐라고 답해 주고 싶어?":["What would you like to say to them?","どんな言葉を返したい？","你想对这个人说些什么？"],"네 편지를 읽고 이런 생각이 들었어…":["Reading your letter made me think…","君の手紙を読んで、こんなことを思ったよ…","读完你的信，我想到了……"],"이름, 연락처, 링크는 적지 마세요.":["Leave out names, contact details and links.","名前・連絡先・リンクは書かないでください。","请勿填写姓名、联系方式和链接。"],"미리 보기":["Preview","プレビュー","预览"],"직접 쓴 글을 모두에게 공개할까요?":["Publish these words you wrote yourself?","自分で書いた言葉を公開しますか？","公开你亲手写下的文字吗？"],"서버에 저장되며 누구나 읽고 답할 수 있어요. 같은 브라우저의 ‘내가 쓴 글’에서 삭제할 수 있어요.":["This is saved on the server. Anyone can read and reply. Delete it from My posts in this browser.","サーバーに保存され、誰でも読んで返事を書けます。このブラウザの「自分の投稿」で削除できます。","内容将保存在服务器上，任何人都可阅读和回复。可以在此浏览器的「我的发布」中删除。"],"이렇게 도착해요.":["How it will look to them","相手にはこう届きます。","对方会这样看到你的回复。"],"어떤 답장이 오면 좋겠어?":["What would help right now?","どんな返事がほしい？","想收到什么样的回复？"],"그냥 들어줘.":["Just listen.","聞いてほしい。","听我说就好。"],"응원이 필요해.":["Cheer me on.","応援してほしい。","想要点鼓励。"],"조언을 부탁해.":["I’d like advice.","アドバイスがほしい。","想听建议。"],"답장이 늦으면 AI 답장 받기":["Get an AI reply if no one answers soon","返事が遅いときはAIの返信を受け取る","迟迟没有回信时接收 AI 回复"],"답장이 없으면 10~45초 뒤 이 글만 Cloudflare Workers AI로 보내요.":["After 10–45 seconds without a reply, only this message goes to Cloudflare Workers AI.","返信がなければ10〜45秒後にこの投稿だけをCloudflare Workers AIに送信します。","若没有收到回复，10 至 45 秒后仅将这条消息发给 Cloudflare Workers AI。"],"원래 편지를 지우면 답장도 함께 지워져요.":["Replies are deleted with the original letter.","元の手紙が削除されると返信も消えます。","原信删除后，回复也会一并删除。"],"수정하기":["Edit","編集","修改"],"답장 공개하기":["Publish reply","返信を公開","公开回信"],"편지 공개하기":["Publish letter","手紙を公開","公开信件"],"취소":["Cancel","キャンセル","取消"],"AI 답장 받기":["Get an AI reply","AIの返信を受け取る","接收 AI 回复"],"처리하고 있어요…":["Working…","処理中です…","正在处理……"],"신고하고 숨길까요?":["Report and hide?","通報して非表示にしますか？","举报并隐藏吗？"],"이 답장을 지울까요?":["Delete this reply?","この返信を削除しますか？","删除这条回复吗？"],"이 편지를 지울까요?":["Delete this letter?","この手紙を削除しますか？","删除这封信吗？"],"이 글은 내게 보이지 않게 돼요. 다른 브라우저에서도 신고하면 공개가 중지돼요.":["This hides the post from you. A report from another browser will hide it from everyone.","自分には表示されなくなります。他のブラウザからも通報があれば、公開を停止します。","该内容将对你隐藏。如果另一个浏览器也举报，就会停止公开。"],"삭제한 답장은 되돌릴 수 없어요.":["A deleted reply cannot be restored.","削除した返信は元に戻せません。","回复删除后无法恢复。"],"이 편지와 달린 답장을 모두 지워요. 되돌릴 수 없어요.":["This deletes the letter and every reply. It cannot be undone.","手紙とすべての返信を削除します。元には戻せません。","将删除原信及所有回复。此操作无法撤销。"],"지우기":["Delete","削除","删除"],"신고한 글을 숨겼어요.":["Reported and hidden.","通報した投稿を非表示にしました。","已举报并隐藏。"],"우체통에서 지웠어요.":["Deleted from the mailbox.","ポストから削除しました。","已从信箱删除。"],"링크를 복사했어요.":["Link copied.","リンクをコピーしました。","链接已复制。"],"공개 링크":["Public link","公開リンク","公开链接"],"선택된 링크를 직접 복사해 주세요.":["Copy the selected link manually.","選択したリンクを手動でコピーしてください。","请手动复制选中的链接。"]};
+const lexicon={"언어":["Language","言語","语言"],"몽실이":["Fluffy","もこちゃん","绵绵"],"첫 배달은 내가 맡을게요!":["First delivery is mine!","最初の配達は任せてね！","第一封信交给我！"],"꿈고래":["Dream whale","夢くじら","梦鲸"],"우리, 더 큰 꿈을 꾸자.":["Let's dream bigger.","もっと大きな夢を見よう。","一起做更大的梦吧。"],"하트 열기구":["Love balloon","ハート気球","爱心热气球"],"좋아하는 마음이 둥실.":["Love floats up.","好きな気持ちがふわり。","喜欢的心轻轻飘起。"],"달잠":["Moon nap","月の眠り","月眠"],"오늘은 푹 쉬어도 돼.":["Take a good rest today.","今日はゆっくり休んでね。","今天好好休息吧。"],"꽃마중":["Blossoms","花迎え","迎春花"],"너를 만나러 가는 봄.":["Spring comes to meet you.","春が君に会いに行く。","春天来见你。"],"설빔":["New Year","晴れ着","新衣"],"새해 복 많이 받으세요.":["Happy New Year!","明けましておめでとう。","新年快乐！"],"{0} 우표":["{0} stamp","{0}の切手","{0}邮票"],"새 탭에서 열기":["Opens a new tab","新しいタブで開く","在新标签页打开"],"번호를 복사했어요. 송금은 이루어지지 않았어요.":["Number copied. No transfer was made.","番号をコピーしました。送金は行われていません。","已复制账号，未转账。"],"선택된 번호를 직접 복사해 주세요.":["Copy the selected number manually.","選択された番号をコピーしてください。","请手动复制选中的账号。"],"휴먼AI 우체국":["HumanAI Post","ヒューマンAI郵便局","人类AI邮局"],"모두의 우체통":["Open mailbox","みんなのポスト","大家的信箱"],"메뉴":["Menu","メニュー","菜单"],"닫기":["Close","閉じる","关闭"],"개선 의견":["Feedback","ご意見・ご要望","意见反馈"],"전자책":["E-books","電子書籍","电子书"],"업데이트 내역":["What's new","更新履歴","更新记录"],"내 편지에 온 답장을 읽고, 원할 때 다른 사람에게 답할 수 있어요.":["Read your replies and write back to someone when you feel like it.","自分の手紙への返信を読んで、気が向いたら誰かに返事を書けます。","读完自己的回信后，可以在想写时给别人回信。"],"마음에 남은 말이 있다면 한 줄 적어 봐.":["Put a thought that stayed with you into words.","心に残ったことをひと言書いてみて。","写下留在心里的那句话吧。"],"대화로 이어지는 편지와 답장":["Letters and replies in one conversation","会話でつながる手紙と返事","像聊天一样的信和回复"],"우정 시상식":["Friendship awards","友情の表彰式","友情颁奖礼"],"새해 첫 약속표":["New Year plans","新年の約束","新年之约"],"더 좋은 앱을 위한 후원":["Support the app","アプリ開発を応援","支持应用开发"],"앱을 꾸준히 운영하고 개선하기 위한 자율 후원이에요. 모든 기능을 누구나 쓸 수 있어요.":["Optional support helps keep the app running and improve it. All features are open to everyone.","運営や改善のための任意の応援です。どなたでもすべての機能を使えます。","自愿支持可帮助维护和改进应用。所有人都能使用全部功能。"],"카카오뱅크":["KakaoBank","カカオバンク","KakaoBank"],"계좌번호 복사":["Copy account number","口座番号をコピー","复制账号"],"이 브라우저에 언어를 저장하지 못했어요.":["Language changes apply to this visit only.","言語の設定を保存できませんでした。","无法在此浏览器中保存语言。"],"새해를 맞은 너에게":["To you in the new year","新年を迎えた君へ","致迎来新年的你"],"혼자 새해를 맞는 너에게":["To you spending New Year alone","ひとりで新年を迎える君へ","致独自跨年的你"],"다시 시작하는 너에게":["To you starting over","もう一度始める君へ","致重新出发的你"],"쉬는 법을 잊은 너에게":["To you who forgot how to rest","休み方を忘れた君へ","致忘了休息的你"],"낯선 곳에 있는 너에게":["To you in a new place","見知らぬ街にいる君へ","致身在异乡的你"],"용기가 필요한 너에게":["To you who need a little courage","勇気がほしい君へ","致需要一点勇气的你"],"좋은 소식이 있는 너에게":["To you with good news","うれしい知らせがある君へ","致有好消息的你"],"내일이 걱정되는 너에게":["To you worried about tomorrow","明日が不安な君へ","致为明天担心的你"],"내 글을 관리하려면 이 사이트의 저장을 허용해 주세요. 아직 전송하지 않았어요.":["Allow site storage to manage your posts. Nothing was sent.","自分の投稿を管理するため、サイトの保存を許可してください。まだ送信されていません。","请允许网站存储数据，以便管理自己的留言。尚未发送。"],"글은 140자, 일곱 줄까지 쓸 수 있어요. 빈 글이나 꺾쇠는 올릴 수 없어요.":["Use up to 140 characters and seven lines. Blank messages and angle brackets are not allowed.","140文字、7行まで。空白だけの文や山かっこは使えません。","最多140个字符、7行。不能只写空格或使用尖括号。"],"연락처나 링크, 다른 사람을 해칠 수 있는 말은 빼고 다시 써 주세요.":["Please remove contact details, links or hurtful words and try again.","連絡先やリンク、人を傷つける言葉を除いて、もう一度お試しください。","请删除联系方式、链接或可能伤害他人的话后再试。"],"잠깐 쉬었다가 다시 시도해 주세요. 한 번에 너무 많은 요청이 왔어요.":["Too many requests. Give it a moment and try again.","操作が続いています。少し待ってからお試しください。","操作过于频繁，请稍后再试。"],"같은 글을 이미 올렸어요. 내가 쓴 글에서 확인해 보세요.":["You already posted this. Check My posts.","投稿済みです。「自分の投稿」をご覧ください。","这段话已经发过了，请查看“我的留言”。"],"이 글을 쓴 브라우저에서만 지울 수 있어요.":["Use the browser you posted from to delete this.","投稿したブラウザからのみ削除できます。","只能用发布时的浏览器删除。"],"지워졌거나 지금은 볼 수 없는 편지예요.":["This letter was removed or is unavailable.","この手紙は削除されたか、今は表示できません。","这封信已删除或暂时无法查看。"],"우체통에 연결하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.":["Couldn’t reach the mailbox. Check your connection and try again.","ポストに接続できません。接続を確認し、もう一度お試しください。","无法连接信箱，请检查网络后再试。"],"한 사람의 이야기를 들어볼래?":["Could you listen to someone for a moment?","誰かの話を聞いてみない？","愿意听听另一个人的故事吗？"],"짧은 한마디면 충분해.":["A few words are enough.","ひと言で十分だよ。","简单几句话就够了。"],"한 통 열어보기":["Open one letter","一通開く","打开一封信"],"다음에":["Maybe later","また今度","下次吧"],"첫 답장을 부탁해요.":["Write the first reply","最初のお返事をお願いします","请写下第一封回信"],"새 편지가 도착하면 자동으로 열어 드릴게요.":["The next letter will open here when it arrives.","新しい手紙が届いたら自動で開きます。","收到新信后将在这里自动打开。"],"아직 답장이 없는 글부터 열어 드려요. 원하면 다음 글로 넘어갈 수 있어요.":["We’ll start with messages still waiting for a reply. You can skip to another one.","まだ返事のない投稿からお見せします。次の投稿に進むこともできます。","优先显示还没有收到回复的消息，也可以跳到下一条。"],"여기에 쓰는 글은 누구나 읽을 수 있어요.":["Anyone can read what you post here.","ここに投稿した文は誰でも読めます。","在这里发布的内容，所有人都能阅读。"],"돌아가기":["Back","戻る","返回"],"새 답장이 도착했어요!":["You got a new reply!","新しい返事が届いたよ！","你有新回复！"],"답장을 기다리는 중":["Waiting for a reply","返事を待っています","正在等待回信"],"다시 연결하는 중":["Reconnecting","再接続しています","正在重新连接"],"로키스튜디오에서 모두의 우체통을 열어 보세요.":["Open the shared mailbox at Roky Studio.","Roky Studioでみんなのポストを開きましょう。","在 Roky Studio 打开大家的信箱。"],"공개 우체통 열기":["Open the public mailbox","公開ポストを開く","打开公共信箱"],"다시 시도":["Try again","もう一度試す","再试一次"],"우체통으로":["Mailbox","ポストに戻る","回到信箱"],"편지를 꺼내고 있어요…":["Getting the letters…","手紙を取り出しています…","正在取信…"],"공개 중지":["Hidden","公開停止中","已隐藏"],"새 답장":["New reply","新しい返事","新回复"],"내 답장":["My reply","自分の返信","我的回复"],"내 편지":["My letter","自分の手紙","我的信"],"보낸 이":["From","差出人","寄件人"],"답장 {0}통":["Replies · {0}","返信 {0}通","回复 {0} 封"],"첫 답장 기다리는 중":["Waiting for a first reply","最初の返信待ち","等待第一封回信"],"내가 남긴 답장":["A reply I left","私が書いた返信","我写的回信"],"지금 하고 싶은 말":["What’s on your mind","今の気持ち","想说的话"],"삭제":["Delete","削除","删除"],"나만 뒤처진 것 같아.":["I feel left behind.","取り残された気がする。","好像只有我落后了。"],"왠지 외로운 밤이야.":["I feel lonely tonight.","今夜は少し寂しい。","今晚有点孤独。"],"좋은 일이 생겼어!":["I have good news!","いいことがあった！","有好消息！"],"안녕, 오늘은 어떤 하루였어?":["Hey, how was your day?","今日はどんな一日だった？","嗨，今天过得怎么样？"],"지금 마음에 걸리는 말 하나만 들려줘.":["Tell me one thing that’s been on your mind.","心に残っていることをひとつ聞かせて。","说说最近放在心上的一件事吧。"],"사실 나, 요즘…":["Lately, I’ve been…","実は最近ね…","其实，我最近…"],"다음":["Next","次へ","下一步"],"공개를 선택한 글은 누구나 읽을 수 있어요.":["Anyone can read what you choose to publish.","公開を選んだ投稿は誰でも読めます。","选择公开的内容，所有人都能阅读。"],"내가 쓴 글":["My posts","自分の投稿","我的留言"],"우체통 링크 복사":["Copy mailbox link","ポストのリンクをコピー","复制信箱链接"],"전체":["All","すべて","全部"],"첫 답장 대기":["No replies yet","返信待ち","等待回复"],"새로고침":["Refresh","更新","刷新"],"편지 {0}통 · 답장 {1}통":["Letters {0} · Replies {1}","手紙 {0}通 · 返信 {1}通","来信 {0} 封 · 回复 {1} 封"],"이 브라우저에서 공개한 편지와 답장이 여기에 모여요.":["Letters and replies posted from this browser appear here.","このブラウザから公開した手紙や返事がここに並びます。","从此浏览器公开的信和回复会显示在这里。"],"지금은 첫 답장을 기다리는 편지가 없어요.":["Every letter has a reply for now.","今は最初の返信を待つ手紙はありません。","目前没有等待第一封回复的信。"],"지금 꺼내 볼 수 있는 편지가 없어요.":["There are no letters to open right now.","今読める手紙はありません。","目前没有可打开的信。"],"이전 글 더 보기":["See earlier posts","以前の投稿を見る","查看更早的留言"],"이야기 남기기":["Share a thought","今の気持ちを書く","留下心事"],"공개 범위와 삭제 방법":["Who can read this and how to delete it","公開範囲と削除方法","公开范围与删除方式"],"직접 올린 편지와 답장은 서버에 보관되고 누구나 읽을 수 있어요.":["Letters and replies you publish are saved on the server for everyone to read.","投稿した手紙や返事はサーバーに保存され、誰でも読めます。","发布的信件和回复会保存在服务器上，所有人都可以阅读。"],"AI 답장을 선택하면 이 글만 Cloudflare Workers AI로 보내요. 대화마다 최대 두 통이며 생성이 어려우면 우체국의 준비된 문구를 보내요.":["If enabled, only this message goes to Cloudflare Workers AI. Up to two automatic replies per thread. If generation fails, the post office uses a prepared note.","希望した投稿だけをCloudflare Workers AIに送ります。自動返信は会話ごとに2通まで。生成できないときは郵便局の定型文が届きます。","仅在你选择时才将这条消息发给 Cloudflare Workers AI。每段对话最多两条自动回复。生成失败时会收到邮局的预设短笺。"],"사람과 AI의 답장은 같은 모습으로 도착해요.":["Replies from people and AI look the same.","人とAIの返信は同じ形式で届きます。","真人和 AI 的回信以相同的形式显示。"],"글과 쓰인 시각, 고른 받는 말, 작성자를 구별하는 임의 번호가 저장돼요. 이 브라우저의 관리 키를 지우면 직접 삭제할 수 없어요.":["We store the message, time, greeting and a random author ID. Clearing the management key in this browser removes your ability to delete your posts.","本文と日時、宛て先の選択、書き手を区別するランダムな番号を保存します。このブラウザの管理キーを消すと自分で削除できなくなります。","会保存内容、时间、所选称呼和随机作者编号。清除此浏览器的管理密钥后，无法自行删除留言。"],"내가 쓴 글에서 지우면 공개 우체통에서 사라져요. 원글을 지우면 달린 답장도 지워져요. 다른 사람이 복사한 내용은 남을 수 있어요.":["Deleting a letter from My posts also deletes its replies. Copies saved by other people may remain.","「自分の投稿」から削除すると、公開ポストから消えます。元の手紙を消すと返信も消えます。誰かが保存したコピーは残ることがあります。","在“我的留言”中删除后，内容将从公共信箱中消失。删除原信也会删除所有回复，其他人存下的副本可能仍会保留。"],"신고한 글은 내게 보이지 않아요. 서로 다른 두 브라우저에서 신고가 접수되면 모두에게 가려져요.":["Reported posts are hidden from you. Two reports from different browsers hide a post for everyone.","通報した投稿は自分には見えなくなります。異なる2つのブラウザからの通報で全員に非表示となります。","举报后该留言将对你隐藏。如果有两个不同浏览器举报，该内容将对所有人隐藏。"],"삭제 문의와 신고":["Ask for removal or report a post","削除の相談・通報","申请删除或举报"],"지금은 답장할 이야기가 없어요. 조금 뒤에 다시 와 주세요.":["There’s nothing to reply to yet. Check back later.","今は返事を待つお便りがありません。また来てね。","暂时没有可以回复的消息，稍后再来看看。"],"답장을 보냈어요. 내 편지로 돌아왔어요.":["Reply sent. You’re back at your letter.","返信を送りました。自分の手紙に戻りました。","回复已发送，已回到你的信。"],"신고·숨기기":["Report & hide","通報して隠す","举报并隐藏"],"이 편지를 쓴 너에게":["To the writer of this letter","この手紙を書いた君へ","致写下这封信的你"],"이름 없이 보낼게요":["No name attached","名前は書かずに届けます","不署名寄出"],"나":["Me","私","我"],"도착한 답장":["Reply","届いた返事","收到的回复"],"한마디 덧붙이기":["Add a note","ひと言添える","补充几句"],"이야기 이어가기":["Continue the conversation","話を続ける","继续聊"],"이 글에 답장하기":["Reply to this message","この言葉に返信する","回复这条消息"],"편지 링크 복사":["Copy letter link","手紙のリンクをコピー","复制这封信的链接"],"한마디를 더 남겼어요.":["Your message was added.","言葉を添えました。","已补充留言。"],"답장이 도착했어요.":["Your reply was delivered.","お返事を届けました。","回信已送达。"],"이전 답장 더 보기":["See earlier replies","以前の返信を見る","查看更早的回复"],"새 답장이 오면 자동으로 보여 드려요.":["New replies will appear automatically.","新しい返信は自動的に表示されます。","收到新回复后会自动显示。"],"자동 답장 예약 중":["Automatic reply scheduled","自動返信を予約中","已预约自动回复"],"예약 취소":["Cancel","予約を取り消す","取消"],"이 편지에 AI 답장 요청하기":["Request an AI reply for this letter","この手紙にAIの返信を依頼する","请求 AI 回复这封信"],"다른 편지":["Another letter","別の手紙","换一封"],"이 말에 뭐라고 답해 주고 싶어?":["What would you like to say to them?","どんな言葉を返したい？","你想对这个人说些什么？"],"내 편지로 돌아가기":["Back to my letter","自分の手紙に戻る","回到我的信"],"네 편지를 읽고 이런 생각이 들었어…":["Reading your letter made me think…","君の手紙を読んで、こんなことを思ったよ…","读完你的信，我想到了……"],"이름, 연락처, 링크는 적지 마세요.":["Leave out names, contact details and links.","名前・連絡先・リンクは書かないでください。","请勿填写姓名、联系方式和链接。"],"미리 보기":["Preview","プレビュー","预览"],"직접 쓴 글을 모두에게 공개할까요?":["Publish these words you wrote yourself?","自分で書いた言葉を公開しますか？","公开你亲手写下的文字吗？"],"서버에 저장되며 누구나 읽고 답할 수 있어요. 같은 브라우저의 ‘내가 쓴 글’에서 삭제할 수 있어요.":["This is saved on the server. Anyone can read and reply. Delete it from My posts in this browser.","サーバーに保存され、誰でも読んで返事を書けます。このブラウザの「自分の投稿」で削除できます。","内容将保存在服务器上，任何人都可阅读和回复。可以在此浏览器的「我的发布」中删除。"],"이렇게 도착해요.":["How it will look to them","相手にはこう届きます。","对方会这样看到你的回复。"],"어떤 답장이 오면 좋겠어?":["What would help right now?","どんな返事がほしい？","想收到什么样的回复？"],"그냥 들어줘.":["Just listen.","聞いてほしい。","听我说就好。"],"응원이 필요해.":["Cheer me on.","応援してほしい。","想要点鼓励。"],"조언을 부탁해.":["I’d like advice.","アドバイスがほしい。","想听建议。"],"답장이 늦으면 AI 답장 받기":["Get an AI reply if no one answers soon","返事が遅いときはAIの返信を受け取る","迟迟没有回信时接收 AI 回复"],"답장이 없으면 10~45초 뒤 이 글만 Cloudflare Workers AI로 보내요.":["After 10–45 seconds without a reply, only this message goes to Cloudflare Workers AI.","返信がなければ10〜45秒後にこの投稿だけをCloudflare Workers AIに送信します。","若没有收到回复，10 至 45 秒后仅将这条消息发给 Cloudflare Workers AI。"],"원래 편지를 지우면 답장도 함께 지워져요.":["Replies are deleted with the original letter.","元の手紙が削除されると返信も消えます。","原信删除后，回复也会一并删除。"],"수정하기":["Edit","編集","修改"],"답장 공개하기":["Publish reply","返信を公開","公开回信"],"편지 공개하기":["Publish letter","手紙を公開","公开信件"],"취소":["Cancel","キャンセル","取消"],"AI 답장 받기":["Get an AI reply","AIの返信を受け取る","接收 AI 回复"],"처리하고 있어요…":["Working…","処理中です…","正在处理……"],"신고하고 숨길까요?":["Report and hide?","通報して非表示にしますか？","举报并隐藏吗？"],"이 답장을 지울까요?":["Delete this reply?","この返信を削除しますか？","删除这条回复吗？"],"이 편지를 지울까요?":["Delete this letter?","この手紙を削除しますか？","删除这封信吗？"],"이 글은 내게 보이지 않게 돼요. 다른 브라우저에서도 신고하면 공개가 중지돼요.":["This hides the post from you. A report from another browser will hide it from everyone.","自分には表示されなくなります。他のブラウザからも通報があれば、公開を停止します。","该内容将对你隐藏。如果另一个浏览器也举报，就会停止公开。"],"삭제한 답장은 되돌릴 수 없어요.":["A deleted reply cannot be restored.","削除した返信は元に戻せません。","回复删除后无法恢复。"],"이 편지와 달린 답장을 모두 지워요. 되돌릴 수 없어요.":["This deletes the letter and every reply. It cannot be undone.","手紙とすべての返信を削除します。元には戻せません。","将删除原信及所有回复。此操作无法撤销。"],"지우기":["Delete","削除","删除"],"신고한 글을 숨겼어요.":["Reported and hidden.","通報した投稿を非表示にしました。","已举报并隐藏。"],"우체통에서 지웠어요.":["Deleted from the mailbox.","ポストから削除しました。","已从信箱删除。"],"링크를 복사했어요.":["Link copied.","リンクをコピーしました。","链接已复制。"],"공개 링크":["Public link","公開リンク","公开链接"],"선택된 링크를 직접 복사해 주세요.":["Copy the selected link manually.","選択したリンクを手動でコピーしてください。","请手动复制选中的链接。"]};
 const $ = selector => document.querySelector(selector);
 const html = value => String(value).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const onWeb = /^https?:$/.test(location.protocol);
@@ -467,7 +464,7 @@ function header(){
    ${studioLink('https://www.threads.com/@loki60542','Threads',true)}
    ${studioWeb?studioLink('https://litt.ly/roky.studio',tr('전자책')):''}</div>
    <details><summary>${tr('업데이트 내역')}</summary>
-      <b>v2.4.1 · 2027.01.01</b><p>${tr('답장을 보내면 다른 사람의 편지를 먼저 보여 드려요.')}</p>
+      <b>v2.5.0 · 2027.01.01</b><p>${tr('내 편지에 온 답장을 읽고, 원할 때 다른 사람에게 답할 수 있어요.')}</p>
     <b>v2.2.0 · 2027.01.01</b><p>${tr('마음에 남은 말이 있다면 한 줄 적어 봐.')}</p>
     <b>v2.1.0 · 2027.01.01</b><p>${tr('대화로 이어지는 편지와 답장')}</p>
     <b>v2.0.0 · 2027.01.01</b><p>${tr('모두의 우체통')}</p>
@@ -496,7 +493,7 @@ const publicMail=(()=>{
   const topics=['새해를 맞은 너에게','혼자 새해를 맞는 너에게','다시 시작하는 너에게','쉬는 법을 잊은 너에게',
     '낯선 곳에 있는 너에게','용기가 필요한 너에게','좋은 소식이 있는 너에게','내일이 걱정되는 너에게'];
   const stamps=[5,0,4,3,1,2,4,3];
-  const home=postHome+'post.html',host=new URL(postHome);
+  const home=postHome+'inbox.html',host=new URL(postHome);
   const enabled=studioPages&&location.origin===host.origin&&location.pathname.startsWith(host.pathname)&&!document.documentElement.hasAttribute('data-play');
   const api='https://roky-studio-visits.cokyroky.workers.dev/cloudpost/v1';
   const valid=id=>typeof id==='string'&&/^[0-9a-f]{32}$/.test(id);
@@ -528,31 +525,39 @@ const publicMail=(()=>{
   function reset(){
     ++turn;controller?.abort();controller=null;pausePoll();
   }
-  // First-time readers stay with their own conversation. The separate #first
-  // link lets the initial volunteers opt in without exposing a menu shortcut.
-  let poll=0,eligible=false,volunteer=false,declined=false;
-  let participated=prefs.get('sentOnward',false)===true&&!!token();
-  const canChoose=()=>eligible||volunteer||participated;
-  const hasDesk=canChoose;
+  let poll=0,eligible=false,volunteer=false;
+  const hasDesk=()=>volunteer;
+  const savedInvites=prefs.get('answeredInvites',[]);
+  const dismissed=new Set(Array.isArray(savedInvites)?savedInvites.filter(valid):[]);
+  function dismiss(reply){
+    if(!valid(reply))return;
+    dismissed.add(reply);
+    prefs.set('answeredInvites',[...dismissed].slice(-24));
+  }
+  // Only public IDs are kept in this tab's navigation state.
+  function originFor(id){
+    const from=history.state?.postReturn;
+    return from?.target===id&&valid(from.letter)&&valid(from.reply)?from:null;
+  }
+  function invitationReply(){
+    if(!eligible||volunteer||!thread?.letter.mine||!thread.canDraw)return null;
+    const reply=thread.items.find(x=>!x.mine);
+    return reply&&!dismissed.has(reply.id)?reply.id:null;
+  }
   let recent=[];
   function remember(id){
     recent=[...recent.filter(x=>x!==id),id].slice(-12);
   }
-  function reading(id){
-    const data={act:'read',id,cursor:0};
-    if(recent.length)data.recent=recent;
-    if(thread?.letter.id===id&&thread.next)data.next=thread.next.id;
-    return data;
-  }
-  const canAnswer=()=>!!thread&&(thread.letter.mine||canChoose()||thread.joined||thread.items.some(x=>x.mine));
+  const canAnswer=()=>!!thread&&(thread.letter.mine||volunteer||thread.from||thread.joined||thread.items.some(x=>x.mine));
   function invitation(){
-    if(!eligible||declined||volunteer||participated||!thread.canDraw)return '';
+    const reply=invitationReply();
+    if(!reply)return '';
     return `<aside class="invitation">
       <img src="${MEDIA.postbox}" alt="">
       <div><h3>${tr('한 사람의 이야기를 들어볼래?')}</h3>
       <p>${tr('짧은 한마디면 충분해.')}</p>
-      <div>${button('draw',tr('한 통 열어보기'),'mail','accept')}
-      ${button('later',tr('다음에'),'','later')}</div></div>
+      <div>${button('draw',tr('한 통 열어보기'),'mail','accept',reply)}
+      ${button('later',tr('다음에'),'','later',reply)}</div></div>
     </aside>`;
   }
   function firstDesk(waiting=false){
@@ -590,7 +595,7 @@ const publicMail=(()=>{
   }
   function pollTarget(){
     if($('#awaitStory'))return {act:'draw',skip:''};
-    if(thread&&!thread.closed&&modal.querySelector('.pb-thread-top,#replyUpdates'))return reading(thread.letter.id);
+    if(thread&&!thread.closed&&modal.querySelector('.pb-thread-top,#replyUpdates'))return {act:'read',id:thread.letter.id,cursor:0};
     if($('#rack')&&view!=='mine')return {act:'list',view,cursor:0};
     if(!token())return null;
     return $('#rack')?{act:'mine',cursor:0}:{act:'pulse'};
@@ -631,11 +636,11 @@ const publicMail=(()=>{
         const messagesChanged=thread.letter.replies!==res.letter.replies||
           thread.items.slice(0,10).map(x=>x.id).join()!==res.items.map(x=>x.id).join();
         const changed=messagesChanged||thread.assist!==res.assist||thread.canDraw!==res.canDraw||
-          thread.joined!==res.joined||thread.next?.id!==res.next?.id||wasEligible!==eligible;
+          thread.joined!==res.joined||wasEligible!==eligible;
         if(changed){
           const before=thread.items[0]?.id;
           const fresh=res.items[0]&&!res.items[0].mine&&res.items[0].id!==before&&!thread.items.some(m=>m.id===res.items[0].id);
-          thread=mergePages(thread,res);
+          thread={...mergePages(thread,res),from:thread.from};
           if(editing){
             syncEditor(editing,messagesChanged,fresh);
             return;
@@ -660,8 +665,6 @@ const publicMail=(()=>{
         page.news=!!unreadId;page.unreadId=unreadId;
         if(typeof res.canDraw==='boolean'){
           page.canDraw=res.canDraw;
-          const invite=$('#homeInvite');
-          if(invite&&!!invite.firstChild!==!!(canChoose()&&res.canDraw))invite.innerHTML=canChoose()&&res.canDraw?button('draw',tr('누군가의 이야기 듣기'),'mail'):'';
         }
       }
     }catch(error){
@@ -710,10 +713,11 @@ const publicMail=(()=>{
     if(enabled&&location.hash.startsWith('#letter='))read(id);
     else open();
   }
-  function address(id=''){
+  function address(id='',from=null){
     if(!enabled)return;
     const hash=valid(id)?'#letter='+id:'';
-    if(location.hash!==hash)history.replaceState(null,'',location.pathname+hash);
+    const state=from?{postReturn:{...from,target:id}}:null;
+    if(location.hash!==hash||from||history.state?.postReturn)history.replaceState(state,'',location.pathname+hash);
   }
   function render(contents,again,kind='card'){
     screen++;pausePoll();
@@ -826,7 +830,6 @@ const publicMail=(()=>{
       <p class="privacy">${tr('공개를 선택한 글은 누구나 읽을 수 있어요.')}</p>
       <div class="prompts">${prompts.map((t,i)=>button('starter',tr(t),'','chip',i)).join('')}</div>
       <div class="entry-links">
-        <span id="homeInvite">${canChoose()&&page?.canDraw?button('draw',tr('누군가의 이야기 듣기'),'mail'):''}</span>
         ${button('tab',tr('내가 쓴 글'),'inbox','pb-quiet','mine')}
         ${hasDesk()?button('tab',tr('모두의 우체통'),'mail','pb-quiet','all'):''}
       </div>
@@ -882,12 +885,13 @@ const publicMail=(()=>{
       <p>${tr('신고한 글은 내게 보이지 않아요. 서로 다른 두 브라우저에서 신고가 접수되면 모두에게 가려져요.')}</p>
       <a href="${studioHome}#feedback" target="_blank" rel="noopener noreferrer">${tr('삭제 문의와 신고')} ↗</a></details>`;
   }
-  function draw(){
-    if(!canChoose())return;
+  function draw(reply=''){
+    const from=reply&&reply===invitationReply()?{letter:thread.letter.id,reply}:null;
+    if(!volunteer&&!from)return;
     const previous=thread;
     const before=thread?.letter?.id||'';
     request({act:'draw',skip:before,...(recent.length?{recent}:{})},res=>{
-      if(valid(res.picked))return read(res.picked,false,'relay');
+      if(valid(res.picked))return read(res.picked,false,'relay',from);
       if(previous){
         thread=previous;
         thread.canDraw=false;
@@ -896,21 +900,18 @@ const publicMail=(()=>{
       toast(tr('지금은 답장할 이야기가 없어요. 조금 뒤에 다시 와 주세요.'),3600);
     });
   }
-  function read(id,more=false,confirm=''){
+  function read(id,more=false,confirm='',from=originFor(id)){
     if(!valid(id))return info('missing');
     const prev=more?thread:null;
-    request(more?{act:'read',id,cursor:prev?.more||0}:reading(id),res=>{
-      thread={...res,...(prev?.next?{next:prev.next}:{}),items:[...(prev?.items||[]),...res.items]};
-      if(thread.joined)participated=true;
-      if(!thread.letter.mine&&(canChoose()||confirm==='relay'))remember(id);
-      if((confirm==='relay'||confirm==='next')&&!thread.letter.mine){
-        volunteer=true;
-        address(thread.letter.id);
-        compose(true);
-        if(confirm==='next')toast(tr('답장이 도착했어요.'));
-        return;
+    request({act:'read',id,cursor:prev?.more||0},res=>{
+      thread={...res,from:res.letter.mine?null:from,items:[...(prev?.items||[]),...res.items]};
+      if(!thread.letter.mine&&(volunteer||from))remember(id);
+      if(confirm==='relay'&&!thread.letter.mine){
+        address(id,from);
+        return compose(true);
       }
       showThread(confirm,more);
+      if(confirm==='returned')toast(tr('답장을 보냈어요. 내 편지로 돌아왔어요.'));
       if(more&&res.items.length)document.getElementById('msg-'+res.items[0].id)?.closest('.talk')?.focus();
 
     });
@@ -930,21 +931,12 @@ const publicMail=(()=>{
       <p class="speech" ${preview?'':`id="msg-${x.id}"`} dir="auto">${html(x.body)}</p>
       ${preview?'':`<div class="tools">${actions(x)}</div>`}</article>`;
   }
-  function nextLetter(){
-    const story=thread.next;
-    return `<section class="next-letter" aria-live="polite">
-      <h3>${icon('mail',18)} ${tr('다음 편지')}</h3>
-      ${story?`<p dir="auto">${html(story.body)}</p>
-        ${button('join',tr('이 글에 답장하기'),'write','pb-primary pb-full',story.id)}`:
-        `<p>${tr('다른 편지가 오면 여기에 보여 드릴게요.')}</p>`}
-    </section>`;
-  }
   function showThread(confirm='',moreRequested=false){
     const {letter:m,items,more}=thread;
-    address(m.id);
+    address(m.id,thread.from);
     const waiting=m.mine&&(!items.length||items[0].mine);
     const joined=!m.mine&&(thread.joined||items.some(x=>x.mine));
-    const replyLabel=waiting?tr('한마디 덧붙이기'):m.mine?tr('이야기 이어가기'):tr('이 글에 답장하기');
+    const replyLabel=waiting?tr('한마디 덧붙이기'):m.mine||joined?tr('이야기 이어가기'):tr('이 글에 답장하기');
     render(`<div class="pb-tail pb-thread-top">${button('list',hasDesk()?tr('우체통으로'):tr('내가 쓴 글'),'back')}${button('copy',tr('편지 링크 복사'),'link','pb-quiet',m.id)}</div>
       ${confirm==='reply'?`<div class="pb-success" role="status">${icon('check',20)}<span>${m.mine?tr('한마디를 더 남겼어요.'):tr('답장이 도착했어요.')}</span></div>`:''}
       <div class="conversation">
@@ -958,18 +950,16 @@ const publicMail=(()=>{
       ${waiting&&thread.assist==='pending'?`<div class="auto-state">${tr('자동 답장 예약 중')}${button('assist-off',tr('예약 취소'),'','pb-quiet')}</div>`:''}
       ${waiting&&thread.assist==='available'?button('assist-ask',tr('이 편지에 AI 답장 요청하기'),'sparkle','pb-quiet pb-full'):''}
       <div class="pb-pair">
-        ${canAnswer()?button('reply',joined?tr('이야기 이어가기'):replyLabel,'write','pb-primary'):''}
+        ${canAnswer()?button('reply',replyLabel,'write','pb-primary'):''}
         ${button('reread',tr('새로고침'),'repeat','pb-soft')}
       </div>
       ${m.mine?invitation():''}
-      ${joined?nextLetter():''}
       <div class="pb-tail">${button('open',tr('이야기 남기기'),'write')}
-        ${!m.mine&&canChoose()&&thread.canDraw&&!joined?button('draw',tr('다른 편지'),'sparkle'):''}</div>
+        ${!m.mine&&volunteer&&thread.canDraw?button('draw',tr('다른 편지'),'sparkle'):''}</div>
       ${policy()}`,()=>showThread(confirm),'card chat');
     if(items.length&&!moreRequested){
       const latest=document.getElementById('msg-'+items[0].id);
       if(latest.getBoundingClientRect().bottom>innerHeight-50)latest.scrollIntoView({block:'center'});
-      if(confirm==='reply'&&!m.mine)modal.querySelector('.next-letter')?.scrollIntoView({block:'nearest'});
     }
 
   }
@@ -1007,8 +997,8 @@ const publicMail=(()=>{
     const onward=!thread.letter.mine;
     const heading=onward?tr('이 말에 뭐라고 답해 주고 싶어?'):tr('이야기 이어가기');
     render(`<div class="pb-compose">
-      <div class="pb-tail pb-thread-top">${button('cancel',tr('돌아가기'),'back','pb-quiet',parent)}
-      ${onward&&canChoose()?`<span id="otherStory" ${thread.canDraw?'':'hidden'}>${button('draw',tr('다른 편지'),'repeat')}</span>`:''}</div>
+      <div class="pb-tail pb-thread-top">${button('cancel',thread.from?tr('내 편지로 돌아가기'):tr('돌아가기'),'back','pb-quiet',parent)}
+      ${onward&&volunteer?`<span id="otherStory" ${thread.canDraw?'':'hidden'}>${button('draw',tr('다른 편지'),'repeat')}</span>`:''}</div>
       <div class="reply-live">${tr('새 답장이 오면 자동으로 보여 드려요.')}</div>
       <div class="conversation" id="replyContext" role="log" aria-live="polite" tabindex="0">${recentConversation()}</div>
       <label class="pb-field" for="pbBody"><span>${heading}</span>
@@ -1017,7 +1007,7 @@ const publicMail=(()=>{
       <div id="pbAlert" role="alert"></div>
       <p class="note">${tr('공개를 선택한 글은 누구나 읽을 수 있어요.')}</p>
       <div class="pb-pair">${button('preview',tr('미리 보기'),'right','pb-primary')}</div>
-      ${onward&&canChoose()?button('desk',tr('모두의 우체통'),'inbox','pb-quiet pb-full'):''}${policy()}</div>`,redraw,'card chat');
+      ${onward&&volunteer?button('desk',tr('모두의 우체통'),'inbox','pb-quiet pb-full'):''}${policy()}</div>`,redraw,'card chat');
     const panel=$('#replyContext');
     if(!onward||thread.items.some(x=>x.mine))panel.scrollTop=panel.scrollHeight;
     const body=$('#pbBody'),next=modal.querySelector('[data-act="box-preview"]');
@@ -1111,12 +1101,14 @@ const publicMail=(()=>{
     if(parent&&(!canAnswer()||thread.letter.id!==parent))return;
     if(!draft.id)draft.id=random(16);
     const assist=$('#aiChoice')?.checked?language:false;
-    submit({act:'write',id:draft.id,body:fullText(draft),tag:draft.tag,parent,agreed:true,...(assist?{assist}:{})},res=>{
+    const from=parent&&thread.from;
+    submit({act:'write',id:draft.id,body:fullText(draft),tag:draft.tag,parent,agreed:true,
+      ...(assist?{assist}:{}),...(from?{origin:from.letter}:{})},res=>{
       drafts.delete(parent);view='mine';
-      if(parent&&!thread.letter.mine){
-        participated=true;
-        prefs.set('sentOnward',true);
-        if(valid(res.next))return read(res.next,false,'next');
+      if(from)dismiss(from.reply);
+      if(valid(res.home)){
+        volunteer=false;
+        return read(res.home,false,'returned');
       }
       read(res.parent||res.id,false,parent?'reply':'letter');
     });
@@ -1167,7 +1159,6 @@ const publicMail=(()=>{
       case 'box-desk':volunteer=true;return list('all');
       case 'box-list':return list(hasDesk()&&!thread?.letter.mine?'all':view);
       case 'box-refresh':return list(view);
-      case 'box-join':if(key===thread?.next?.id&&canChoose())return read(key,false,'relay');return;
       case 'box-retry':return lastError?.();
       case 'box-tab':return list(key);
       case 'box-more':return list(view,true);
@@ -1178,14 +1169,16 @@ const publicMail=(()=>{
       case 'box-reply':return compose(true);
       case 'box-preview':return preview(key);
       case 'box-edit':return key?compose(true):showHome();
-      case 'box-cancel':case 'box-back':return thread?showThread():showList();
+      case 'box-cancel':case 'box-back':
+        if(thread?.from&&$('.pb-compose'))return read(thread.from.letter);
+        return thread?showThread():showList();
       case 'box-publish':return publish(key);
       case 'box-assist-ask':return assistAsk();
       case 'box-assist-off':return assistToggle(false);
       case 'box-assist-on':return assistToggle(true);
       case 'box-first':volunteer=true;return draw();
-      case 'box-later':declined=true;$('.invitation')?.remove();return;
-      case 'box-draw':return draw();
+      case 'box-later':dismiss(key);$('.invitation')?.remove();return;
+      case 'box-draw':return draw(key);
       case 'box-copy':return copy(key);
       case 'box-report':case 'box-remove':return moderate(key,act==='box-report');
       case 'box-flag':case 'box-erase':return confirm(key,act==='box-flag');

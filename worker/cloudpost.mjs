@@ -60,7 +60,7 @@ export function publicText(raw){
 }
 const schema={
   list:['view','cursor'],read:['id','cursor','recent','next'],draw:['skip','recent'],mine:['cursor'],
-  write:['id','parent','tag','body','agreed','openedAt','assist'],assist:['id','assist'],pulse:[],remove:['id'],report:['id']
+  write:['id','parent','tag','body','agreed','openedAt','assist','origin'],assist:['id','assist'],pulse:[],remove:['id'],report:['id']
 };
 export async function cloudpost(request,env){
   if(new URL(request.url).pathname!=='/cloudpost/v1')return fail('path',404);
@@ -83,6 +83,7 @@ export async function cloudpost(request,env){
     if(act==='draw'&&data.skip!==''&&!idOK(data.skip))return fail('id');
     if(data.recent!==undefined&&(!Array.isArray(data.recent)||data.recent.length>12||!data.recent.every(idOK)))return fail('format');
     if(data.next!==undefined&&!idOK(data.next))return fail('id');
+    if(data.origin!==undefined&&(!data.parent||!idOK(data.origin)))return fail('id');
     if(act==='list'&&!['all','waiting'].includes(data.view))return fail('view');
     if((act==='assist'||data.assist!==undefined)&&data.assist!==false&&!allowedLang(data.assist))return fail('format');
     if(['write','remove','report','assist'].includes(act)&&!accept(request,true))return fail('limit',429);
@@ -179,14 +180,24 @@ export class CloudPostOffice {
       WHERE a.at>? AND a.parent<>'' AND a.held=0 AND m.held=0
         AND a.owner<>m.owner AND a.owner NOT IN (?,?) LIMIT 1`,now-600000,aiOwner,noteOwner);
   }
-  readyToReply(owner,canDraw){
+  readyToReply(owner){
     if(!owner)return false;
-    // A published letter is enough to join another conversation while waiting.
-    // Otherwise keep the invitation after the first visible, received reply.
-    return !!this.one(`SELECT 1 FROM messages t WHERE t.owner=? AND t.parent='' AND t.held=0
-      AND (? OR EXISTS(SELECT 1 FROM messages a WHERE a.parent=t.id AND a.held=0
-        AND a.owner<>t.owner AND a.seq<=t.seen AND NOT EXISTS(
-          SELECT 1 FROM flags f WHERE f.viewer=t.owner AND f.id=a.id))) LIMIT 1`,owner,canDraw?1:0);
+    return !!this.one(`SELECT 1 FROM messages t JOIN messages a ON a.parent=t.id
+      WHERE t.owner=? AND t.parent='' AND t.held=0 AND a.held=0 AND a.owner<>t.owner
+        AND a.seq<=t.seen AND NOT EXISTS(
+          SELECT 1 FROM flags f WHERE f.viewer=t.owner AND f.id=a.id) LIMIT 1`,owner);
+  }
+  // A reply receipt only points to a visible letter owned by this browser.
+  receipt({id,parent,owner,at,origin}){
+    const result={id,parent,at};
+    if(!parent||owner===aiOwner||owner===noteOwner)return result;
+    const root=this.thread(parent,owner);
+    if(!root||root.owner===owner)return result;
+    const from=origin&&this.thread(origin,owner);
+    const mine=from?.owner===owner?from:this.one(
+      `SELECT m.id FROM messages m WHERE ${firstLetter} AND m.owner=? ORDER BY m.seq DESC LIMIT 1`,owner,owner);
+    if(mine)result.home=mine.id;
+    return result;
   }
   // One pending job per conversation. The unique token also protects against
   // a stale inference completing after a new message or a cancellation.
@@ -297,8 +308,7 @@ export class CloudPostOffice {
       WHERE a.owner=? AND a.held=0 AND t.held=0 AND t.owner<>? ORDER BY a.seq DESC LIMIT 1`,owner,owner);
     return [owner,owner,current?.owner||'',last?.owner||'',owner];
   }
-  pick(args,recent,keep){
-    if(keep&&this.one(`SELECT 1 FROM messages m WHERE m.id=? AND ${availableStory}`,keep,...args))return keep;
+  pick(args,recent){
     // Give each writer a single chance, even if they published many letters.
     // Prefer people we have never answered, then the least recently answered.
     const avoid=recent.length?` AND m.owner NOT IN (
@@ -318,7 +328,7 @@ export class CloudPostOffice {
       args[0],...args,...params)?.id;
     return find(avoid,recent)||(recent.length&&find('',[]))||null;
   }
-  inbox({act,view,owner,id,skip,cursor,recent,next}){
+  inbox({act,view,owner,id,skip,cursor,recent}){
     const before=cursor||Number.MAX_SAFE_INTEGER;
     const n=pageSize+1;
     const summary=this.stats();
@@ -326,7 +336,7 @@ export class CloudPostOffice {
     const args=this.candidates(owner,id||skip);
     const canDraw=this.one(`SELECT 1 FROM messages m WHERE ${availableStory} LIMIT 1`,...args);
     const result={...summary,news:!!unreadId,unreadId,canDraw:!!canDraw};
-    if(act!=='read')result.canRelay=this.readyToReply(owner,canDraw);
+    if(act!=='read')result.canRelay=this.readyToReply(owner);
     if(act==='pulse')return respond(result);
     if(act==='draw')return respond({...result,picked:canDraw?this.pick(args,recent||[]):null});
     if(act==='read'){
@@ -341,17 +351,11 @@ export class CloudPostOffice {
         this.sql.exec('UPDATE messages SET seen=? WHERE owner=? AND parent=? AND seen<? AND seq<?',newest,owner,id,newest,newest);
       }
       const other=unreadId===id?this.unread(owner):unreadId;
-      // Previewing the next letter never marks that conversation as read.
       if(owner&&owner!==m.owner&&this.one(
         'SELECT 1 FROM messages WHERE parent=? AND owner=? AND held=0 LIMIT 1',id,owner)){
         result.joined=true;
       }
-      if(!cursor&&result.joined&&canDraw){
-        const picked=this.pick(args,recent||[],next);
-        const story=picked&&this.thread(picked,owner);
-        if(story)result.next={id:story.id,body:story.body};
-      }
-      return respond({...result,unreadId:other,news:!!other,canRelay:this.readyToReply(owner,canDraw),openedAt:Date.now(),
+      return respond({...result,unreadId:other,news:!!other,canRelay:this.readyToReply(owner),openedAt:Date.now(),
         ...(m.owner===owner?{assist:this.assistance(m)}:{}),letter:this.pack(m,owner),...this.page(replies,owner)});
     }
     const rows=act==='mine'
@@ -366,12 +370,12 @@ export class CloudPostOffice {
   updateTotals(letters,replies){
     this.sql.exec('UPDATE totals SET letters=letters+?, replies=replies+? WHERE row=1',letters,replies);
   }
-  write({id,owner,parent,body,tag,openedAt,assist},now){
+  write({id,owner,parent,body,tag,openedAt,assist,origin},now){
     const prior=this.one('SELECT * FROM messages WHERE id=?',id);
     // A lost response and a retry must leave exactly one letter behind.
     if(prior){
       if(prior.owner!==owner||prior.parent!==parent||prior.tag!==tag||prior.body!==body)return fail('duplicate',409);
-      return respond({id,parent,at:prior.at});
+      return respond(this.receipt({id,parent,owner,at:prior.at,origin}));
     }
     const root=parent&&this.thread(parent,owner);
     if(parent&&!root)return fail('missing',404);
@@ -394,14 +398,7 @@ export class CloudPostOffice {
     if(!bot&&assist&&(!parent||root.owner===owner))
       this.queue(root||{id,owner},id,assist,now);
     this.updateTotals(parent?0:1,parent?1:0);
-    const receipt={id,parent,at:now};
-    if(parent&&!bot&&root.owner!==owner){
-      // Move to a different author's letter after an explicit send. Keep the
-      // previous conversation unread until the participant opens it.
-      const next=this.pick(this.candidates(owner,parent),[]);
-      if(next)receipt.next=next;
-    }
-    return respond(receipt,201);
+    return respond(this.receipt({id,parent,owner,at:now,origin}),201);
   }
   takeDown(m,hold){
     this.sql.exec('DELETE FROM response_jobs WHERE root=? OR source=?',m.id,m.id);
