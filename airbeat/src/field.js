@@ -14,16 +14,22 @@
     }
     reset(){
       this.pressed=[-20,-20,-20,-20];this.judges=[];this.parts=[];this.danceHit=null;
+      this.progress=-1;this.remaining=-1;
       this.last=-1;this.burst=null;this.chain=-20;this.trails=[[],[]];this.hands=[];
     }
     resize(){
       const bounds=this.canvas.getBoundingClientRect();
       if(!bounds.width||!bounds.height)return;
       const w=this.w=bounds.width,h=this.h=bounds.height;
+      const ratio=A.pace.ratio(w,h,devicePixelRatio);
+      this.detail=A.pace.grade;this.lean=this.detail===2;this.shed=A.pace.shedding;
+      const mode=document.body.dataset.input;
+      const key=[w,h,ratio,this.detail,this.shed,mode,pref.reduced,pref.career.skin,this.track?.id,this.lesson].join('/');
+      if(key===this.layoutKey)return;
+      this.layoutKey=key;this.mode=mode;
       this.skin=A.career.skins[pref.career.skin];
       colors=this.skin.colors;
       light=colors.map(x=>'#'+[1,3,5].map(i=>Math.round(167+parseInt(x.slice(i,i+2),16)*.345).toString(16)).join(''));
-      const ratio=Math.min(devicePixelRatio||1,2,Math.sqrt(3000000/(w*h)));
       this.canvas.width=Math.round(w*ratio);this.canvas.height=Math.round(h*ratio);
       this.ctx.setTransform(ratio,0,0,ratio,0,0);
       const tall=w/h<.95;
@@ -39,14 +45,23 @@
         i,key,x:this.x+offX*(i<2?-1:1),y:this.y+offY*(i%2===0?-1:1),
         c:colors[i>>1],light:light[i>>1]
       }));
+      const count=this.shed?24:pref.reduced?40:[80,56,36][this.detail];
+      this.bars=Array.from({length:count},(_,i)=>({dx:Math.cos(TAU*i/count)*this.core,
+        dy:Math.sin(TAU*i/count)*this.core,bin:Math.floor(Math.abs(i-count/2)*68/count)}));
+      this.rings=[false,true].map(bright=>{
+        const cg=this.ctx.createLinearGradient(this.x-this.core,this.y,this.x+this.core,this.y);
+        cg.addColorStop(0,colors[0]);cg.addColorStop(.52,bright?'#fffb41':'#f2fcff');cg.addColorStop(1,colors[1]);
+        return cg;
+      });
       this.paintTrack();
     }
     paintTrack(){
       // The lights, guide rails and tick marks do not change between frames.
-      const layer=this.layer=document.createElement('canvas');
+      const layer=this.layer=A.$('guides');
       layer.width=this.canvas.width;layer.height=this.canvas.height;
       const c=layer.getContext('2d');
       c.setTransform(this.ctx.getTransform());
+      if((this.detail>0||pref.reduced)&&this.track&&!this.lesson)this.lighting(c,this.track,.33,{combo:0},null);
       const r=this.r;
       for(const pad of this.pads){
         const {x,y}=pad;
@@ -76,6 +91,7 @@
           c.beginPath();c.moveTo(x+Math.cos(angle)*a,y+Math.sin(angle)*a);
           c.lineTo(x+Math.cos(angle)*b,y+Math.sin(angle)*b);c.stroke();
         }
+        this.padBase(c,pad,false,0);
       }
     }
     symbol(c,x,y,r,color){
@@ -109,6 +125,7 @@
       c.beginPath();c.arc(x,y,r,start,end);c.stroke();
     }
     word(c,text,x,y,size,fill,wide=false,outline=0){
+      if(this.lean)size=Math.max(1,Math.round(size));
       c.font=wide?'820 '+size+'px Pretendard, Arial, sans-serif':'italic 800 '+size+'px Race, Impact, sans-serif';
       c.textAlign='center';c.textBaseline='middle';c.fillStyle=fill;
       if(outline){
@@ -128,18 +145,16 @@
       const high=run.combo>=20;
       c.save();
       this.disk(c,x,y,r*1.14,'#080c21e5');
-      const cg=c.createLinearGradient(x-r,y,x+r,y);
-      cg.addColorStop(0,colors[0]);cg.addColorStop(.52,high?'#fffb41':'#f2fcff');cg.addColorStop(1,colors[1]);
+      const cg=this.rings[+high];
       c.strokeStyle=cg;c.lineCap='round';c.lineWidth=px(r*.035);
-      const bars=pref.reduced?44:80;
-      for(let i=0;i<bars;i++){
-        const a=TAU*i/bars;
-        const value=fft?.[(Math.abs(i-bars/2)*.86)|0]||0;
+      c.beginPath();
+      for(const bar of this.bars){
+        const value=fft?.[bar.bin]||0;
         const stem=pref.reduced?.08:(.07+.26*(value/255)**2+.08*pulse);
-        const cos=Math.cos(a)*r,sin=Math.sin(a)*r;
-        c.beginPath();c.moveTo(x+cos*1.12,y+sin*1.12);
-        c.lineTo(x+cos*(1.12+stem),y+sin*(1.12+stem));c.stroke();
+        c.moveTo(x+bar.dx*1.12,y+bar.dy*1.12);
+        c.lineTo(x+bar.dx*(1.12+stem),y+bar.dy*(1.12+stem));
       }
+      c.stroke();
       this.arc(c,x,y,r*1.01,cg,px(r*.041));
       this.arc(c,x,y,r*.9,'#688ea37c',1.5);
       this.disk(c,x,y,r*.87,high?'#302737':'#0d1c38');
@@ -151,12 +166,8 @@
       this.word(c,run.learning?'STEP':'COMBO',x,y+r*.43,r*.225,high?'#fff8ba':'#a3d5ef',true);
       c.restore();
     }
-    pad(c,pad,time,beat,run){
-      const {x,y,key,i,c:color}=pad;
-      const pulse=pref.reduced?0:(1-beat)**3;
-      const r=this.r;
-      const down=run.down[i],press=clamp(1-(time-this.pressed[i])/.19,0,1);
-      const next=run.next(i),remaining=next?next.time-time:100;
+    padBase(c,pad,down,press){
+      const {x,y,key,i,c:color}=pad,r=this.r;
       c.save();
       this.disk(c,x,y,r,down?color+'72':'#060f28e8');
       this.arc(c,x,y,r,color,r*(.063+press*.052));
@@ -167,15 +178,24 @@
         const a=j*PI*.5;
         this.arc(c,x,y,r*1.074,down?'white':color,px(r*.035),a-angle,a+angle);
       }
-      this.disk(c,x,y,r*(.64+.025*pulse),color+(down?'85':'18'));
+      this.disk(c,x,y,r*.64,color+(down?'85':'18'));
+      if(this.mode==='cam'||A.pace.touch)this.mark(c,x,y,r*.45,i%2===0,down?'#fff':pad.light);
+      else this.word(c,key,x,y+r*.015,r*.74,down?'white':pad.light,true);
+      c.restore();
+    }
+    pad(c,pad,time,beat,run){
+      const {x,y,i,c:color}=pad,r=this.r;
+      const down=run.down[i],press=clamp(1-(time-this.pressed[i])/.19,0,1);
+      const next=run.next(i),remaining=next?next.time-time:100;
+      if(down)this.padBase(c,pad,true,press);
+      if(!down&&press===0&&(remaining>.44||remaining<-.16))return;
+      c.save();
       if(remaining>0 && remaining<.44 && !pref.reduced){
         this.arc(c,x,y,r*(1+remaining*.92),color+'ce',px(r*.035));
       }
       if(remaining<.155 && remaining>-.16){
         this.arc(c,x,y,r*1.03,'#ffffffe8',px(r*.055));
       }
-      if(run.mode==='cam')this.mark(c,x,y,r*.45,i%2===0,down?'#fff':pad.light);
-      else this.word(c,key,x,y+r*.015,r*.74,down?'white':pad.light,true);
       if(press>0 && !pref.reduced){
         c.globalAlpha=press;
         this.arc(c,x,y,r*(1.45-.4*press),'#fff',r*.062);
@@ -205,7 +225,7 @@
         c.lineWidth=s*.65;c.strokeStyle=color;c.stroke();
         c.lineWidth=s*.31;c.strokeStyle=dark;c.stroke();
         this.disk(c,tail.x,tail.y,s*.27,'white');
-      }else if(!pref.reduced){
+      }else if(!pref.reduced&&!this.shed){
         const a=point(Math.max(0,p-.23));
         const tail=c.createLinearGradient(a.x,a.y,x,y);
         tail.addColorStop(0,color+'00');tail.addColorStop(1,color+'ae');
@@ -213,8 +233,11 @@
         c.beginPath();c.moveTo(a.x,a.y);c.lineTo(x,y);c.stroke();
       }
       if(t<0&&n.state!==1&&!run.learning)c.globalAlpha=clamp(1+t*3.7,.33,1);
-      const b=c.createLinearGradient(x,y-s,x,y+s);
-      b.addColorStop(0,'#fff');b.addColorStop(.22,color);b.addColorStop(.78,color);b.addColorStop(1,dark);
+      let b=color;
+      if(!this.shed){
+        b=c.createLinearGradient(x,y-s,x,y+s);
+        b.addColorStop(0,'#fff');b.addColorStop(.22,color);b.addColorStop(.78,color);b.addColorStop(1,dark);
+      }
       if(n.wave!==undefined){
         this.arc(c,x,y,s*1.22,'#ffba10',s*.14);
         this.arc(c,x,y,s*1.34,'#fff19d',s*.045);
@@ -231,7 +254,7 @@
           this.arc(c,x,y,r*1.09,'#fff325',r*.105,-PI*.5,TAU*left-PI*.5);
         }
       }else {
-        if(run.mode==='manual')this.word(c,pad.key,x,y+s*.01,s*1.01,'#071528',true);
+        if(run.mode==='manual'&&!A.pace.touch)this.word(c,pad.key,x,y+s*.01,s*1.01,'#071528',true);
         else this.mark(c,x,y,s*.57,pad.i%2===0,'#071528');
       }
       c.restore();
@@ -250,7 +273,7 @@
       if(e.rank===3)return;
       this.chain=time;
       if(!pref.reduced){
-        const count=e.rank===0?15:9;
+        const count=this.shed?3:e.rank===0?[15,10,6][this.detail]:[9,7,4][this.detail];
         for(let i=0;i<count;i++){
           const variant=pref.tour.effect;
           const angle=TAU*(i+(variant?.5:Math.random()))/count;
@@ -264,7 +287,7 @@
     }
     hand(pose,time){
       this.hands=pose.hands.map(h=>({...h}));
-      if(pref.reduced||!this.pads)return;
+      if(pref.reduced||this.shed||!this.pads)return;
       this.hands.forEach((h,i)=>{
         if(!h.visible)return;
         const point=this.handPos(h,i);
@@ -415,8 +438,7 @@
       if(!this.w||!this.layer)return;
       const c=this.ctx;c.clearRect(0,0,this.w,this.h);
       const phase=A.pulseAt(track,time),beat=phase-Math.floor(phase);
-      this.lighting(c,track,phase,run,fft);
-      c.drawImage(this.layer,0,0,this.w,this.h);
+      if(!this.detail&&!pref.reduced)this.lighting(c,track,phase,run,fft);
       const approach=[1.46,1.14,.92][run.level];
       for(const p of this.pads)this.pad(c,p,time,beat,run);
       let j=run.first;

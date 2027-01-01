@@ -5,14 +5,30 @@
     && (p.visibility??1)>=q && (p.presence??1)>.35 && p.x>-.04&&p.x<1.04&&p.y>-.06&&p.y<1.06;
   const bound=(v,a,b)=>Math.min(b,Math.max(a,v));
 
+  // A borderline wrist may keep the display and an existing hold steady
+  // briefly. Require the measured point, elbow and two finger landmarks
+  // from the same hand. Never invent a wrist position from the old pose.
+  function supported(lm,index,aspect,span){
+    const wrist=lm?.[index];
+    if(!good(wrist,.24)||(wrist.presence??1)<.68||!good(lm[index-2],.55))return false;
+    let count=0;
+    for(const off of [2,4,6]){
+      const pt=lm[index+off];
+      if(!good(pt,.54))continue;
+      const d=Math.hypot((pt.x-wrist.x)*aspect,pt.y-wrist.y)/span;
+      if(d>.025&&d<.56)count++;
+    }
+    return count>=2;
+  }
+
   // Coordinates are mirrored like the front-facing video and expressed in shoulder spans.
   // A transition is emitted once. Holding still can sustain a tail, never farm fresh hits.
   class Hands{
     constructor(){this.reset();}
     reset(){
-      this.body=null;this.lastBody=-Infinity;
+      this.body=null;this.lastBody=-Infinity;this.lastAspect=0;
       this.stretch=[.65,.65];this.measurements=[];
-      this.hands=[0,1].map(()=>({lane:-1,x:0,y:0,stamp:-Infinity,visible:false,lastHit:-Infinity,peak:0,previous:0}));
+      this.hands=[0,1].map(()=>({lane:-1,x:0,y:0,stamp:-Infinity,visible:false,lastFirm:-Infinity,lastHit:-Infinity,peak:0,previous:0}));
       this.raised=false;
     }
     measure(){
@@ -24,12 +40,23 @@
       this.stretch=[0,1].map(side=>{
         const samples=this.measurements.map(m=>m[side]).sort((a,b)=>a-b);
         const width=samples[Math.floor(samples.length/2)]??.86;
-        return bound(bound(width*.78,.57,.92)*[.82,1,1.2][style],.46,1.10);
+        const reach=bound(bound(width*.78,.57,.92)*[.82,1,1.2][style],.46,1.10);
+        // In a narrow portrait view the edge can cut off one wrist first.
+        // Preserve the two explicit reach presets, and leave room to decelerate.
+        if(style!==1||!this.body?.room)return reach;
+        return Math.max(.46,Math.min(reach,this.body.room[side]*.74));
       });
       return this.stretch;
     }
     read(lm,aspect,stamp){
       const edges=[];
+      if(this.lastAspect&&Math.abs(aspect/this.lastAspect-1)>.12){
+        this.body=null;this.lastBody=-Infinity;this.measurements=[];
+        for(const hand of this.hands){
+          hand.stamp=hand.lastFirm=-Infinity;hand.wound=false;
+        }
+      }
+      this.lastAspect=aspect;
       let advice='showBody';
       const shoulders=good(lm?.[11])&&good(lm?.[12]);
       if(shoulders){
@@ -42,6 +69,7 @@
           if(this.body && stamp-this.lastBody<400){
             for(const k of ['x','y','span'])center[k]=this.body[k]*.66+center[k]*.34;
           }
+          center.room=[(.955-center.x)*aspect/center.span,(center.x-.045)*aspect/center.span];
           this.body=center;this.lastBody=stamp;
         }
       }
@@ -49,8 +77,14 @@
       for(let side=0;side<2;side++){
         const h=this.hands[side],old=h.lane,prevX=h.x,prevY=h.y,age=stamp-h.stamp;
         let strikeAgain=false;
-        const wrist=body?lm?.[(side?23-body.left:body.left)+4]:null;
-        if(body&&good(wrist,.37)){
+        const joint=body?(side?23-body.left:body.left)+4:-1;
+        const wrist=lm?.[joint];
+        const firm=body&&good(wrist,.37);
+        const soft=!firm&&body&&this.lastBody===stamp&&stamp-h.lastFirm<=205&&age>0&&age<=165
+          &&supported(lm,joint,aspect,body.span)
+          &&Math.hypot((body.x-wrist.x)*aspect/body.span*(side?1:-1)-prevX,(wrist.y-body.y)/body.span-prevY)<.32;
+        if(firm||soft){
+          if(firm)h.lastFirm=stamp;
           const x=(body.x-wrist.x)*aspect/body.span*(side?1:-1);
           const y=(wrist.y-body.y)/body.span;
           // Match the filter to elapsed time so low frame rates still capture a short jab.
@@ -73,7 +107,8 @@
           h.lane=h.x<reach&&!diagonal?-1:top?side*2:low?side*2+1:-1;
           // Permit a fresh outward jab or vertical accent without requiring a full return.
           // A small oscillation about a resting position cannot re-arm the strike.
-          if(h.lane>=0){
+          if(soft&&h.lane!==old)h.lane=-1;
+          if(h.lane>=0&&firm){
             const dir=h.lane%2?1:-1;
             const v=h.x*.81+dir*h.y*.59;
             if(old!==h.lane||age>140){h.peak=h.low=v;h.wound=false;}
@@ -95,8 +130,25 @@
           if(h.lane>=0){h.lastHit=stamp;edges.push([h.lane,true]);}
         }
       }
-      this.raised=!!body&&this.lastBody===stamp&&this.hands.every(h=>h.visible&&h.stamp===stamp&&h.y<-.08&&h.x>.29);
+      this.raised=!!body&&this.lastBody===stamp&&this.hands.every(h=>h.visible&&h.lastFirm===stamp&&h.stamp===stamp&&h.y<-.08&&h.x>.29);
       return {body, hands:this.hands, raised:this.raised, edges, stamp, advice};
+    }
+  }
+
+  // Accumulate only time supported by fresh samples. A single long gap
+  // cannot complete calibration or the raise-to-resume gesture.
+  class ReadyGate{
+    constructor(){this.reset();}
+    reset(){this.elapsed=0;this.last=null;this.frames=0;}
+    recent(stamp){return this.last!=null&&stamp>=this.last&&stamp-this.last<=170;}
+    update(stamp,raised){
+      if(!raised){this.reset();return 0;}
+      if(this.last!=null&&(stamp<this.last||stamp-this.last>460))this.reset();
+      if(this.last==null||stamp>this.last){
+        if(this.last!=null)this.elapsed+=Math.min(175,stamp-this.last);
+        this.frames++;this.last=stamp;
+      }
+      return Math.min(this.frames<7?.96:1,this.elapsed/1050);
     }
   }
 
@@ -129,6 +181,29 @@
         if(note&&note.time+latency<=pos+lead)mask|=lane>=4?4:1<<(lane>>1);
       }
       return mask;
+    }
+    // A single late callback may already contain a genuine on-time strike.
+    // Give only an in-flight observation a bounded chance to arrive. Stale
+    // samples never advance the lane, and a missing hold still stops at once.
+    waitForFrame(run,now,pos,latency,missing,packet){
+      if(!packet||missing&4||packet.age<0||packet.age>150)return false;
+      for(let lane=0;lane<4;lane++){
+        const side=lane>>1,bit=1<<side;
+        if(!(missing&bit))continue;
+        const n=run.next(lane);
+        if(!n||n.time+latency>pos+.12)continue;
+        if(n.state!==0||now-this.last[side]>415)return false;
+        const dt=pos-latency-n.time;
+        if(packet.pending){
+          if(dt>.035||now-this.last[side]>370)return false;
+        }else{
+          if(!(packet.mask&bit))return false;
+          const delta=dt-Math.min(.13,packet.age*.001)-.032;
+          if(delta<=-.08&&dt<0)continue;
+          if(run.down[lane]||Math.abs(delta)>run.win[1]||!packet.edges?.some(e=>e[0]===lane&&e[1]))return false;
+        }
+      }
+      return true;
     }
     advance(run,time,latency){
       for(let i=0;i<run.lanes.length;i++)run.updateLane(i,Math.min(time-.14,this.samples[i>=4?2:i>>1]-latency));
@@ -168,8 +243,9 @@
       if(!navigator.mediaDevices?.getUserMedia){this.status('missing',true);return;}
       this.status('permission',false);
       try{
+        const compact=A.pref?.visualMode===1||A.pref?.visualMode===0&&A.pace?.low;
         const stream=await navigator.mediaDevices.getUserMedia({
-          audio:false,video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:480},frameRate:{ideal:30,max:35}}
+          audio:false,video:{facingMode:{ideal:'user'},width:{ideal:compact?480:640},height:{ideal:compact?360:480},frameRate:{ideal:compact?24:30,max:35}}
         });
         if(id!==this.epoch){stopStream(stream);return;}
         this.stream=stream;
@@ -191,16 +267,17 @@
         if(id!==this.epoch)return;
         if(!ready)await this.mainThread(opts,id);
         if(id!==this.epoch)return;
-        this.live=true;
-        this.inFlight=false;this.lastTime=-1;this.lastFrame=performance.now();
+        this.live=true;this.cost=32;this.sampleWindow=null;this.rate=null;
+        this.inFlight=false;this.lastFresh=this.lastFrame=performance.now();
         this.status('showBody',false);
         this.schedule(id);
       }catch(e){if(id===this.epoch)this.fail(explain(e));}
     }
     resize(){
       const w=this.video.videoWidth||640,h=this.video.videoHeight||480;
-      this.aspect=w/h;
-      this.canvas.width=w;this.canvas.height=h;
+      this.width=w;this.height=h;this.aspect=w/h;
+      const scale=Math.min(1,(this.preview?320:640)/Math.max(w,h));
+      this.canvas.width=Math.round(w*scale);this.canvas.height=Math.round(h*scale);
       this.video.parentNode.style.aspectRatio=w+' / '+h;
       this.video.parentNode.style.setProperty('--camera-ratio',this.aspect);
     }
@@ -225,8 +302,12 @@
           if(id!==this.epoch||worker!==this.worker)return;
           const m=e.data;
           if(m.type==='ready')done(true);
-          else if(m.type==='error')problem();
-          else if(m.type==='frame')this.handle(m.landmarks,m.stamp);
+          else if(m.type==='error'){
+            problem();
+          }else if(m.type==='frame'&&this.live){
+            this.handle(m.landmarks,m.stamp);
+            if(id===this.epoch)this.pipe?.ready();
+          }
         };
         if(window.AIR_FILES){
           const embedded={module:A.bytes('vendor/vision_bundle.mjs'),loader:A.bytes('vendor/wasm/vision_wasm_internal.js'),
@@ -244,43 +325,90 @@
     }
     async fallback(id){
       if(!this.worker||id!==this.epoch)return;
+      this.pipe?.close();this.pipe=null;clearInterval(this.watch);
       this.worker.terminate();this.worker=null;
       this.inFlight=true;this.falling=true;
       try{
         await this.mainThread(config(),id);
-        if(id===this.epoch){this.inFlight=false;this.falling=false;this.lastFrame=performance.now();}
+        if(id===this.epoch){this.inFlight=false;this.falling=false;this.lastFrame=performance.now();if(this.live)this.schedule(id);}
       }catch{if(id===this.epoch)this.fail('broken');}
     }
     schedule(id){
-      this.raf=requestAnimationFrame(now=>{
+      const v=this.video;
+      this.pipe?.close();clearInterval(this.watch);
+      this.pipe=new A.FramePump(v,this.stream.getVideoTracks()[0],stamp=>{
         if(id!==this.epoch||!this.live)return;
-        this.schedule(id);
-        const v=this.video;
-        if(!this.falling && !document.hidden && now-this.lastFrame>6500){this.fail('busy');return;}
-        if(this.inFlight||v.readyState<2||this.lastTime===v.currentTime||now-this.lastStamp<30)return;
-        if(this.canvas.width!==v.videoWidth||this.canvas.height!==v.videoHeight)this.resize();
-        this.lastTime=v.currentTime;
-        this.inFlight=true;
-        const stamp=this.lastStamp=Math.max(this.lastStamp+1,performance.now());
-        if(this.worker){
-          const worker=this.worker;
-          createImageBitmap(v).then(frame=>{
-            if(id!==this.epoch||worker!==this.worker){frame.close();return;}
-            worker.postMessage({type:'detect',frame,stamp},[frame]);
-          }).catch(()=>this.fallback(id));
-        }else{
-          try{
-            const r=this.detector.detectForVideo(v,stamp);
-            this.handle(r.landmarks[0],stamp);
-          }catch{this.fail('broken');}
+        const preview=v.parentNode.parentNode.id==='camMount';
+        if(v.videoWidth&&(this.width!==v.videoWidth||this.height!==v.videoHeight||preview!==this.preview)){
+          this.preview=preview;this.resize();
         }
+        this.inFlight=true;
+        this.lastStamp=Math.max(stamp,this.lastStamp+.01);
+        this.dispatch(this.lastStamp,id);
+      },()=>{
+        const scene=document.body.dataset.scene;
+        if(scene==='paused'||scene==='finish')return 75;
+        return this.worker?(A.pref?.visualMode===1?41:33):Math.max(52,Math.min(105,(this.cost||32)+14));
       });
+      this.pipe.start();
+      this.watch=setInterval(()=>{
+        if(id!==this.epoch||!this.live||this.falling||document.hidden)return;
+        const elapsed=performance.now()-this.lastFrame;
+        if(elapsed>6500){this.fail('busy');return;}
+        if(performance.now()-this.lastFresh>6500){this.fail('slowCapture');return;}
+        if(elapsed>2450&&this.worker&&this.inFlight)this.fallback(id);
+      },450);
     }
+    source(){
+      const v=this.video,w=v.videoWidth,h=v.videoHeight;
+      const longest=A.pace?.shedding?384:A.pref?.visualMode===1||!this.worker?480:640;
+      if(!w||!h||Math.max(w,h)<=longest*1.1)return v;
+      // A phone can ignore ideal constraints. Bound the upload without cropping
+      // the body or changing the aspect of a portrait camera.
+      const c=this.scaler||(this.scaler=document.createElement('canvas'));
+      const scale=longest/Math.max(w,h),width=Math.round(w*scale),height=Math.round(h*scale);
+      if(c.width!==width||c.height!==height){c.width=width;c.height=height;}
+      c.getContext('2d',{alpha:false}).drawImage(v,0,0,c.width,c.height);
+      return c;
+    }
+    dispatch(stamp,id){
+      const worker=this.worker;
+      if(!worker){
+        try{
+          const t=performance.now(),result=this.detector.detectForVideo(this.source(),stamp);
+          this.cost=this.cost*.8+(performance.now()-t)*.2;
+          this.handle(result.landmarks[0],stamp);
+          if(id===this.epoch)this.pipe?.ready();
+        }catch{if(id===this.epoch)this.fail('broken');}
+        return;
+      }
+      const send=image=>{
+        if(id!==this.epoch||worker!==this.worker){image.close();return;}
+        try{worker.postMessage({type:'detect',frame:image,stamp},[image]);}
+        catch{image.close();this.fallback(id);}
+      };
+      try{createImageBitmap(this.source()).then(send).catch(()=>this.fallback(id));}
+      catch{this.fallback(id);}
+    }
+    readout(){return this.rate;}
     handle(lm,stamp){
       this.inFlight=false;this.lastFrame=performance.now();
+      const now=this.lastFrame;
+      if(!this.sampleWindow)this.sampleWindow={since:now,count:0,delay:0};
+      const win=this.sampleWindow;
+      win.count++;win.delay+=Math.max(0,now-stamp);
+      if(now-win.since>=1500){
+        this.rate={hz:Math.round(win.count*1000/(now-win.since)),ms:Math.round(win.delay/win.count)};
+        this.sampleWindow={since:now,count:0,delay:0};
+      }
+      // An old model result must not change the hand filter or arm a gesture.
+      if(now-stamp>=280)return;
+      this.lastFresh=now;
       const s=this.filter.read(lm,this.aspect,stamp);
       if(this.fullBody)s.lower=A.moves.measure(lm,this.aspect);
-      if(!this.video.parentNode.hidden)this.draw(lm,s);
+      if(!this.video.parentNode.hidden&&(!this.preview||!this.lastOverlay||now-this.lastOverlay>(A.pace?.shedding?95:48))){
+        this.draw(lm,s);this.lastOverlay=now;
+      }
       this.sample(s);
     }
     draw(lm,s){
@@ -335,7 +463,8 @@
     stop(){
       this.epoch++;this.live=false;this.falling=false;
       this.cancelInit?.();this.cancelInit=null;
-      cancelAnimationFrame(this.raf);
+      this.pipe?.close();this.pipe=null;clearInterval(this.watch);
+      this.preview=false;this.lastOverlay=0;this.scaler=null;this.width=0;this.height=0;this.rate=null;this.sampleWindow=null;
       this.worker?.terminate();this.worker=null;
       this.detector?.close();this.detector=null;
       stopStream(this.stream);this.stream=null;
@@ -343,6 +472,6 @@
       this.canvas.getContext('2d').clearRect(0,0,this.canvas.width,this.canvas.height);
     }
   }
-  if(typeof module!=='undefined'&&module.exports)module.exports={Hands,Tracker,WristGuard};
-  else Object.assign(A,{Hands,Tracker,WristGuard});
+  if(typeof module!=='undefined'&&module.exports)module.exports={Hands,Tracker,WristGuard,ReadyGate};
+  else Object.assign(A,{Hands,Tracker,WristGuard,ReadyGate});
 })(globalThis);

@@ -6,7 +6,8 @@
   const tracker=new A.Tracker($('video'),$('bones'),trackingState,readPose);
   const version=document.querySelector('[name=version]').content;
   let track=tracks.find(o=>o.id===pref.track)||tracks[0];
-  let scene='home',mode='manual',run=null,buffer=null,frameId=0,session=0,readySince=0,lastReady=0,lastSeen=0;
+  let scene='home',mode='manual',run=null,buffer=null,frameId=0,session=0,lastSeen=0;
+  const stance=new A.ReadyGate();
   const wrist=new A.WristGuard();
   let recovery=null,interruptions=[];
   let counter='',resumeAt=null,freeze=0,previewId=null,panelName='',recordMode='cam',recordLevel=pref.level;
@@ -239,8 +240,12 @@
   const range=(key,min,max,step,unit='%')=>'<label class="setting" for="opt-'+key+'">'+t(key)+'<output for="opt-'+key+'">'+pref[key]+unit+'</output></label>'+
     '<input type="range" id="opt-'+key+'" data-setting="'+key+'" data-unit="'+unit+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+pref[key]+'">';
   const toggle=key=>'<label class="setting">'+t(key)+'<input type="checkbox" data-setting="'+key+'" '+(pref[key]?'checked':'')+'></label>';
+  const detailKeys=['autoDetail','liteDetail','fineDetail'];
   function settingsHTML(){
-    return range('volume',0,100,1)+(A.hasContext?range('fx',0,100,1):'')+range('latency',-300,300,5,' ms')+
+    return '<fieldset class="visualPrefs"><legend>'+t('visualTitle')+'</legend>'+
+      choice('visual',[[0,t('visualAuto')],[1,t('visualLite')],[2,t('visualFine')]],pref.visualMode)+
+      '<p id="qualityNote" aria-live="polite" class="note">'+t(detailKeys[pref.visualMode])+'</p></fieldset>'+
+      range('volume',0,100,1)+(A.hasContext?range('fx',0,100,1):'')+range('latency',-300,300,5,' ms')+
       '<p class="note">'+t('latencyInfo')+'</p>'+(A.hasContext?'<button class="flat" data-panel="offsetTest">'+icon('timer')+t('offsetTest')+'</button>':
       '<p class="note">'+t('basicAudio')+'</p>')+toggle('reduced')+(navigator.vibrate?toggle('haptics'):'')+
       (scene==='home'?'<button class="flat transferLink" data-panel="transfer">'+icon('shield')+t('transfer')+icon('next')+'</button>':'')+
@@ -327,7 +332,7 @@
         '<h3>'+icon('pad')+t('manual')+'</h3><p>'+t('how3')+'</p>'+
         '<div class="keys">'+[['W','topLeft'],['I','topRight'],['S','bottomLeft'],['K','bottomRight']].map(([k,v])=>'<span><kbd>'+k+'</kbd>'+t(v)+'</span>').join('')+
         '</div><p class="note story">'+t('space')+'</p>';
-      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('tourRelease')+'</p><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
+      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('mobileRelease')+'</p><details class="pastRelease"><summary>v2.0.0 · 2027-01-01</summary><p class="note">'+t('tourRelease')+'</p></details><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
         '<p class="note story">'+t('cameraPrivacy')+' '+t('storage')+'</p><p class="note">MediaPipe Pose Landmarker · Pretendard · Barlow Condensed · QR Code Generator</p>';
       default:return '';
     }
@@ -418,11 +423,14 @@
     $('settings').hidden=next==='play'||next==='loading';
     $('lens').hidden=!(next==='setup'||(next==='play'&&mode==='cam'&&!pref.hideCam));
     $('viewCam').hidden=next!=='play'||mode!=='cam';
-    if(next==='setup')$('setupMount').appendChild($('lens'));
-    if(next==='play'&&mode==='cam')$('camMount').appendChild($('lens'));
+    const mount=next==='setup'?$('setupMount'):next==='play'&&mode==='cam'?$('camMount'):null;
+    if(mount&&$('lens').parentNode!==mount)mount.appendChild($('lens'));
     if(next!=='home')$('toast').hidden=true;
     if(next==='play'){
       $('stage').focus({preventScroll:true});
+      field.track=liveTrack;field.lesson=learning;
+      if(A.pace.option!==pref.visualMode)A.pace.start(pref.visualMode,mode==='cam'&&!tracker.worker);
+      A.pace.previous=null;A.pace.nextRender=0;A.pace.lastRender=-Infinity;
       field.resize();
     }else{
       const target={home:mode==='cam'?'cameraStart':'manualStart',paused:'resume',finish:learning?'goSong':'again',setup:'switch'}[next];
@@ -434,7 +442,7 @@
     session++;cancelAnimationFrame(frameId);tracker.stop();deck.stop();deck.stopPreview();
     recovery=null;interruptions=[];wrist.reset(0);
     activeInputs.clear();field.reset();run=null;buffer=null;resumeAt=null;
-    readySince=0;cameraStatus='';cameraFault=false;preparing=false;
+    stance.reset();cameraStatus='';cameraFault=false;preparing=false;
     reconnecting=false;pauseArmed=false;resumeHolds.clear();
   }
   function home(){
@@ -453,7 +461,7 @@
   }
   function reframe(){
     if(!run||!buffer){start('cam',practice,challenge,learning,activity);return;}
-    reconnecting=true;readySince=0;pauseArmed=false;
+    reconnecting=true;stance.reset();pauseArmed=false;
     screen('setup');showReach();$('handsReady').hidden=true;
     $('readyMeter').style.width='0%';$('retry').hidden=true;
     tracker.open();
@@ -468,15 +476,17 @@
       $('handResume').hidden=true;$('pauseInfo').textContent=t('reconnectResume');
     }
     $('signal').textContent=t(key);$('retry').hidden=!error;
-    if(error){readySince=0;$('readyMeter').style.width='0%';$('setup').scrollTop=0;}
+    if(error){stance.reset();$('readyMeter').style.width='0%';$('setup').scrollTop=0;}
   }
   // Check both render frames and arriving poses. Either callback can run first after a stall.
-  function protectPlay(now,pos){
+  function protectPlay(now,pos,packet){
     if(recovery||learning||resumeAt!==null)return;
     const missing=wrist.missing(now);
     if(!missing)return;
     const need=wrist.needed(run,pos,pref.latency/1000);
     if(!(need&missing))return;
+    if(wrist.waitForFrame(run,now,pos,pref.latency/1000,need&missing,
+      packet||(tracker.inFlight?{pending:true,age:now-tracker.lastStamp}:null)))return;
     const checkpoint=run.recover(pos,pref.latency/1000,60/liveTrack.bpm);
     if(checkpoint===null)return;
     deck.pause();freeze=checkpoint;deck.pausedTime=freeze;
@@ -501,7 +511,7 @@
     const seen=mask!==0;
     if(scene==='play'&&mode==='cam'&&!learning&&run){
       const pos=deck.position(),age=now-pose.stamp;
-      protectPlay(now,pos);
+      protectPlay(now,pos,{age,mask,edges:pose.edges});
       if(recovery){reacquire(now,(mask&recovery.need)===recovery.need);return;}
       if(!seen||age>=280)return;
       wrist.observe(mask,now,pos-clamp(age/1000,0,.13)-.032);
@@ -509,12 +519,9 @@
     if(seen)lastSeen=now;
     if(scene==='paused' && mode==='cam' && !$('panel').open && !document.hidden){
       if(pose.body&&pose.hands.every(h=>h.visible&&h.y>.03))pauseArmed=true;
-      if(pose.raised&&pauseArmed){
-        if(!readySince)readySince=pose.stamp;
-        if(pose.stamp-readySince>1050){
-          pauseArmed=false;readySince=0;resume();
-        }
-      }else readySince=0;
+      if(stance.update(pose.stamp,pose.raised&&pauseArmed)>=1){
+        pauseArmed=false;stance.reset();resume();
+      }
     }else if(scene==='setup'){
       $('handsReady').hidden=false;
       pose.hands.forEach((h,i)=>{
@@ -525,21 +532,20 @@
       // One dropped frame should not make the player restart the full stance.
       // Never arm on inferred or delayed wrists. A deliberate lowering still cancels at once.
       const unseen=!(mask&1)||!(mask&2)||(round.dance&&!(mask&4));
-      if(readySince&&unseen&&pose.stamp-lastReady<=135&&!document.hidden&&!$('panel').open)return;
+      if(unseen&&stance.recent(pose.stamp)&&!document.hidden&&!$('panel').open)return;
       tracker.filter.measure();
       const readyBody=!round.dance||bodySensor.setup(pose.lower,pose.raised);
-      if($('panel').open||document.hidden||!buffer||!pose.raised||unseen||!readyBody)readySince=0;
-      else {
-        if(!readySince||pose.stamp-lastReady>280)readySince=pose.stamp;
-        lastReady=pose.stamp;
-      }
-      const elapsed=readySince?(pose.stamp-readySince)/1050:0;
-      $('readyMeter').style.width=clamp(elapsed,0,1)*100+'%';
-      const key=!pose.body?pose.advice:!readyBody?'danceFrame':!pose.raised?'raise':!buffer?'loading':'ready';
+      const elapsed=stance.update(pose.stamp,!$('panel').open&&!document.hidden&&!!buffer&&pose.raised&&!unseen&&readyBody);
+      const value=Math.round(elapsed*100)+'%';
+      if($('readyMeter').style.width!==value)$('readyMeter').style.width=value;
+      const hands=mask&3;
+      const framing=hands===3?'raise':pose.body?.room?.some(x=>x<.82)?'shrink':
+        hands===1?'findRight':hands===2?'findLeft':'raise';
+      const key=!pose.body?pose.advice:!readyBody?'danceFrame':!pose.raised?framing:!buffer?'loading':'ready';
       if(key!==cameraStatus)trackingState(key,false);
       if(elapsed>=1&&(!round.dance||bodySensor.base)){
         tracker.filter.calibrate(pref.reach);
-        readySince=0;
+        stance.reset();
         if(reconnecting){
           reconnecting=false;screen('paused');resume();
         }else begin();
@@ -604,7 +610,7 @@
     let hint=run.message;
     if(time<.68&&mode==='cam')hint='returnHands';
     const message=run.step<4&&!run.nextAt&&hint!=='returnHands'
-      ? mode==='cam'?t('learnCam',t(hint).toLowerCase()):t('learnKey',A.keys[run.step],t(hint).toLowerCase())
+      ? mode==='cam'?t('learnCam',t(hint).toLowerCase()):A.pace.touch?t('learnTouch',t(hint).toLowerCase()):t('learnKey',A.keys[run.step],t(hint).toLowerCase())
       :t(hint);
     if($('guide').textContent!==message)$('guide').textContent=message;
     const score=num+' / '+run.total;
@@ -647,10 +653,11 @@
       ? levels[round.level]+' · '+Math.round(practice.speed*100)+'% · '+(practice.repeat?t('round',repeatScores.length+1):t('practice'))
       : levels[round.level]+' · '+(challenge?.type==='versus'?t('target')+' '+challenge.target.toLocaleString('en-US'):challenge?t('daily'):track.bpm+' BPM');
     $('hudArt').style.cssText=cover(track.art);
-    $('guide').textContent=t(mode==='cam'?'returnHands':'guideKeys');
+    $('guide').textContent=t(mode==='cam'?'returnHands':A.pace.touch?'guideTouch':'guideKeys');
     $('status').hidden=true;
     if(mode==='cam')previewCamera();
     $('stage').dataset.track=track.id;
+    A.pace.start(pref.visualMode,mode==='cam'&&!tracker.worker);
     updateHud();screen('play');
     const step=60/liveTrack.bpm;
     setCounter('');lastSeen=performance.now();
@@ -687,16 +694,20 @@
     $('counter').classList.add('pop');
     deck.click(value==='GO!'?'start':'tick',.45);
   }
-  function frame(){
+  function frame(tick){
     if(scene!=='play'||!run)return;
     const pos=deck.position(),step=60/liveTrack.bpm;
     const now=performance.now();
+    if(A.pace.observe(now))field.resize();
+    const paint=A.pace.draw(tick??now);
     if(mode==='cam'){
       protectPlay(now,pos);
       if(recovery){
         if(interruptions.length>3){pauseGame(t('repeatedLag'));return;}
         if(now-lastSeen>2800||now-recovery.start>2800){pauseGame(t('lost'));return;}
-        field.render(run,liveTrack,freeze,null);
+        if(!recovery.drawn||recovery.width!==field.w){
+          field.render(run,liveTrack,freeze,null);recovery.drawn=true;recovery.width=field.w;
+        }
         frameId=requestAnimationFrame(frame);return;
       }
     }
@@ -705,14 +716,18 @@
     if(mode==='cam'){
       if(now-lastSeen>2800){pauseGame(t('lost'));return;}
       const warn=learning||resumeAt!==null?0:wrist.missing(now,240)&wrist.needed(run,pos,pref.latency/1000,1.3);
-      $('status').hidden=!warn&&now-lastSeen<1000;
-      if(!$('status').hidden)$('status').textContent=t(warn&4?'danceFrame':['lost','findLeft','findRight','lost'][warn]);
+      const silent=!warn&&now-lastSeen<1000,notice=$('status');
+      if(notice.hidden!==silent)notice.hidden=silent;
+      if(!silent){
+        const message=t(warn&4?'danceFrame':['lost','findLeft','findRight','lost'][warn]);
+        if(notice.textContent!==message)notice.textContent=message;
+      }
     }
     if(resumeAt!==null){
       const delay=resumeAt-pos;
       if(delay>0){
         setCounter(String(Math.min(3,Math.ceil(delay/.55))));
-        field.render(run,liveTrack,freeze,deck.spectrum());
+        if(paint)field.render(run,liveTrack,freeze,pref.reduced||field.shed?null:deck.spectrum());
         frameId=requestAnimationFrame(frame);return;
       }
       resumeAt=null;setCounter('');
@@ -731,7 +746,7 @@
       run.update(pos);
       updateLesson(pos);
       if(!run.done){
-        field.render(run,liveTrack,pos,null);
+        if(paint)field.render(run,liveTrack,pos,null);
         frameId=requestAnimationFrame(frame);
       }
       return;
@@ -742,12 +757,17 @@
     else if(mode==='cam'&&pos>-.7&&$('guide').textContent!==t('guideCam'))$('guide').textContent=t('guideCam');
     // Do not expire a note while waiting for the corresponding camera frame.
     if(mode==='cam')wrist.advance(run,time,pref.latency/1000);
-    else run.update(time);
-    W.update(round,pos,run);
-    field.render(run,liveTrack,pos,deck.spectrum());
-    $('elapsed').style.transform='scaleX('+clamp(pos/liveTrack.duration,0,1)+')';
-    const remaining=timeText(Math.ceil(Math.max(0,liveTrack.duration-Math.max(0,pos))));
-    if($('remain').textContent!==remaining)$('remain').textContent=remaining;
+    else run.update(time-A.pace.touchGrace);
+    if(paint){
+      W.update(round,pos,run);
+      field.render(run,liveTrack,pos,pref.reduced||field.shed?null:deck.spectrum());
+      const progress=Math.round(clamp(pos/liveTrack.duration,0,1)*field.w*2)/(field.w*2);
+      if(field.progress!==progress){
+        field.progress=progress;$('elapsed').style.transform='scaleX('+progress+')';
+      }
+      const remaining=Math.ceil(Math.max(0,liveTrack.duration-Math.max(0,pos)));
+      if(field.remaining!==remaining){field.remaining=remaining;$('remain').textContent=timeText(remaining);}
+    }
     frameId=requestAnimationFrame(frame);
   }
   function pauseGame(reason=''){
@@ -756,8 +776,13 @@
     recovery=null;
     if(resumeAt===null)freeze=deck.pause();
     else deck.stop();
-    resumeAt=null;resumeHolds.clear();pauseArmed=false;readySince=0;
+    resumeAt=null;resumeHolds.clear();pauseArmed=false;stance.reset();
     $('calibrateAgain').hidden=mode!=='cam';
+    const perf=tracker.readout();
+    $('camRate').hidden=mode!=='cam'||!perf;
+    $('camRate').textContent=perf?t('camRate',perf.hz,perf.ms):'';
+    $('liteResume').hidden=mode!=='cam'||!tracker.live||pref.visualMode===1||
+      !(reason===t('repeatedLag')||perf&&perf.hz<13);
     $('handResume').hidden=mode!=='cam'||!tracker.live;
     $('handResume').textContent=t('raiseResume');
     for(const [k,lane] of activeInputs)trigger(k,lane,false,freeze-pref.latency/1000);
@@ -856,21 +881,28 @@
     if(continuous)startHands();
   }
 
+  function touchTime(e){
+    const age=performance.now()-e.timeStamp;
+    // A touch may wait for the previous frame. Use its original event time
+    // within a short bound. Other clocks (epoch time, synthetic input) fall back.
+    const lag=e.pointerType==='touch'&&age>0&&age<=140?Math.min(age,90)*.001:0;
+    return deck.position()-lag-pref.latency/1000;
+  }
   function onPress(e){
     const el=e.target.closest('[data-lane]');
     if(!el||mode!=='manual'||scene!=='play'||e.button>0)return;
     e.preventDefault();
-    el.setPointerCapture(e.pointerId);
-    trigger('p'+e.pointerId,+el.dataset.lane,true);
+    try{el.setPointerCapture(e.pointerId);}catch{}
+    trigger('p'+e.pointerId,+el.dataset.lane,true,touchTime(e));
   }
   function onRelease(e){
     const id='p'+e.pointerId;
-    if(activeInputs.has(id)||resumeHolds.has(id))trigger(id,activeInputs.get(id)??resumeHolds.get(id),false);
+    if(activeInputs.has(id)||resumeHolds.has(id))trigger(id,activeInputs.get(id)??resumeHolds.get(id),false,touchTime(e));
   }
   $('bodyControls').addEventListener('pointerdown',onPress);
-  for(const event of ['pointerup','pointercancel','lostpointercapture'])$('bodyControls').addEventListener(event,onRelease);
+  for(const event of ['pointerup','pointercancel','lostpointercapture'])window.addEventListener(event,onRelease,true);
   $('zones').addEventListener('pointerdown',onPress);
-  for(const event of ['pointerup','pointercancel','lostpointercapture'])$('zones').addEventListener(event,onRelease);
+
   $('zones').addEventListener('contextmenu',e=>e.preventDefault());
   document.addEventListener('keydown',e=>{
     if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
@@ -901,6 +933,11 @@
     const d=el.dataset;
     if(scene!=='play'&&!calibration.active&&el.id!=='calPad')deck.click('tick',.17);
     if(campaignClick(el))return;
+    if('visual' in d){
+      pref.visualMode=+d.visual;
+      for(const option of all('[data-visual]'))option.setAttribute('aria-pressed',option===el);
+      $('qualityNote').textContent=t(detailKeys[pref.visualMode]);save();return;
+    }
     if(d.learn){closePanel();start(d.learn,null,null,true);return;}
     if(d.contest){
       const task=panelName==='daily'?today:invite;
@@ -949,7 +986,7 @@
     }
     if(d.panel){showPanel(d.panel);return;}
     if('home' in d||el.id==='learnHome'){home();return;}
-    if('reach' in d){pref.reach=+d.reach;readySince=0;showReach();save();return;}
+    if('reach' in d){pref.reach=+d.reach;stance.reset();showReach();save();return;}
     if('level' in d){pref.level=+d.level;save();displayTrack();return;}
     if(d.lang){pref.lang=d.lang;save();closePanel();translate();return;}
     if(d.lib){library.click(d.lib);return;}
@@ -997,6 +1034,7 @@
       case 'goSong':start(mode);break;
       case 'pause':pauseGame();break;
       case 'resume':resume();break;
+      case 'liteResume':pref.visualMode=1;save();resume();break;
       case 'restart':case 'again':case 'learnBack':retryActivity(mode);break;
       case 'copyCard':copyChallenge();break;
       case 'coach':showPanel('practice');break;

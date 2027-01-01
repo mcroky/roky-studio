@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#051020">
-<meta name="version" content="2.0.0">
-<meta name="description" content="양손으로 비트를 터뜨려 보세요. 카메라로 즐기는 에어비트, 오리지널 100곡과 전신 댄스, 보스전과 운동 코스가 있는 월드 투어에서 50레벨에 도전하세요. 키보드와 터치도 지원합니다.">
+<meta name="version" content="2.1.0">
+<meta name="description" content="양손으로 비트를 터뜨려 보세요. 카메라로 즐기는 에어비트, 오리지널 100곡과 전신 댄스, 보스전과 운동 코스가 있는 월드 투어에서 50레벨에 도전하세요. 스마트폰에 맞춰 화면 품질을 자동 조절하고 키보드와 터치도 지원합니다.">
 <meta property="og:title" content="에어비트 · AIRBEAT">
 <meta property="og:description" content="국악·트로트부터 K-Pop과 록까지 100곡. 양손으로 비트를 치고 레벨을 올려 10개의 무대를 모으세요.">
 <meta property="og:type" content="website">
@@ -21,7 +21,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/art/icon-192.png">
 <link rel="stylesheet" href="style.css?v=975e323bc078">
-<link rel="stylesheet" href="stage.css?v=46d732be59b2">
+<link rel="stylesheet" href="stage.css?v=68d1ac3e9cd8">
 <link rel="stylesheet" href="extras.css?v=7773114b1197">
 <link rel="stylesheet" href="career.css?v=1ed7afbacb8c">
 <link rel="stylesheet" href="tour.css?v=8c84b40ad770">
@@ -102,7 +102,7 @@
           <button data-panel="records"><i data-icon="trophy"></i><span data-i="records"></span></button>
         </div>
       </div>
-      <button class="version" data-panel="about" data-label="about">v2.0.0</button>
+      <button class="version" data-panel="about" data-label="about">v2.1.0</button>
     </section>
     <section id="setup" class="scene" hidden aria-labelledby="setupHead">
       <div class="sheet booth">
@@ -133,6 +133,7 @@
     <div id="lens" hidden><video id="video" muted playsinline disablepictureinpicture></video><canvas id="bones" aria-hidden="true"></canvas></div>
     <section id="stage" class="scene" hidden tabindex="-1" data-label="game">
       <div id="backdrop"></div>
+      <canvas id="guides" aria-hidden="true"></canvas>
       <canvas id="field" aria-hidden="true"></canvas>
       <div id="zones">
         <button data-lane="0" data-label="topLeft">W</button>
@@ -157,12 +158,15 @@
     </section>
     <section class="shade" id="paused" hidden aria-labelledby="pauseHead">
       <div class="sheet mini">
-        <div class="eyebrow">PAUSE</div><h2 id="pauseHead" data-i="paused"></h2>
-        <p id="pauseInfo"></p><p id="handResume" hidden></p>
+        <div class="pauseCopy"><div class="eyebrow">PAUSE</div><h2 id="pauseHead" data-i="paused"></h2>
+        <p id="pauseInfo"></p><div id="camRate" hidden></div><p id="handResume" hidden></p></div>
+        <div class="pauseKeys">
         <button class="btn primary" id="resume"><i data-icon="play"></i><span data-i="resume"></span></button>
+        <button class="flat" id="liteResume" hidden><i data-icon="bolt"></i><span data-i="liteLink"></span></button>
         <button class="btn ghost" id="calibrateAgain" hidden><i data-icon="camera"></i><span data-i="restartCam"></span></button>
         <button class="btn ghost" id="restart"><i data-icon="again"></i><span data-i="restart"></span></button>
         <button class="flat" data-home><i data-icon="home"></i><span data-i="home"></span></button>
+        </div>
       </div>
     </section>
     <section id="finish" class="shade" hidden aria-labelledby="resultTitle">
@@ -223,17 +227,19 @@
 <!-- packaged assets -->
 <script src="src/disc.js?v=7fee06056762"></script>
 <script src="src/engine.js?v=a65287f4b963"></script>
-<script src="src/locale.js?v=be2a23b81f68"></script>
+<script src="src/locale.js?v=33e55e44bab8"></script>
 <script src="src/tour-text.js?v=662dca9054b7"></script>
 <script src="src/career.js?v=79e1e1556c3c"></script>
 <script src="src/tour.js?v=33b48bf6d02e"></script>
 <script src="src/moves.js?v=f8527d1d42df"></script>
-<script src="src/ui.js?v=4b55488605bd"></script>
+<script src="src/ui.js?v=1ac0f8b9cc7a"></script>
 <script src="src/audio.js?v=675964cfa208"></script>
 <script src="src/analyze.js?v=759ffb8ee72f"></script>
 <script src="src/library.js?v=58948de5e2e3"></script>
-<script src="src/motion.js?v=d8d0d8c103c3"></script>
-<script src="src/field.js?v=07c93a6d7013"></script>
+<script src="src/performance.js?v=b2562ee20552"></script>
+<script src="src/frame-pump.js?v=b2fd8e9fa4ee"></script>
+<script src="src/motion.js?v=45ab29ae7a2c"></script>
+<script src="src/field.js?v=53302ef11674"></script>
 <script src="src/practice.js?v=67b0e473175b"></script>
 <script src="src/lesson.js?v=17311d6b7dd8"></script>
 <script src="vendor/qrcode.js?v=18ae399f8118"></script>
@@ -245,5 +251,5 @@
 <script src="src/picker.js?v=907b4c1f7249"></script>
 <script src="src/world.js?v=a903ecb8c472"></script>
 <script src="src/league.js?v=8acd5181bd27"></script>
-<script src="src/app.js?v=86c2eb4ea183"></script>
+<script src="src/app.js?v=c5e472089db2"></script>
 </body></html>
