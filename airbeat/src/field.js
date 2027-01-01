@@ -15,12 +15,13 @@
     reset(){
       this.pressed=[-20,-20,-20,-20];this.judges=[];this.parts=[];this.danceHit=null;
       this.progress=-1;this.remaining=-1;
-      this.last=-1;this.burst=null;this.chain=-20;this.trails=[[],[]];this.hands=[];
+      this.last=-1;this.burst=null;this.chain=-20;
+      this.trails=[[],[]];this.hands=[new A.HandCursor(),new A.HandCursor()];
     }
     resize(){
       const bounds=this.canvas.getBoundingClientRect();
       if(!bounds.width||!bounds.height)return;
-      if(this.w!==bounds.width||this.h!==bounds.height){this.trails=[[],[]];this.parts=[];this.judges=[];}
+      if(this.w!==bounds.width||this.h!==bounds.height){this.trails=[[],[]];for(const h of this.hands)h.reset();this.parts=[];this.judges=[];}
       const w=this.w=bounds.width,h=this.h=bounds.height;
       const ratio=A.pace.ratio(w,h,devicePixelRatio);
       this.detail=A.pace.grade;this.lean=this.detail===2;this.shed=A.pace.shedding;
@@ -288,15 +289,16 @@
       }
       if(e.combo>0&&(e.combo===10||e.combo%25===0))this.burst={time,combo:e.combo};
     }
-    hand(pose,time){
-      this.hands=pose.hands.map(h=>({...h}));
-      if(pref.reduced||this.shed||!this.pads)return;
-      this.hands.forEach((h,i)=>{
-        if(!h.visible)return;
-        const point=this.handPos(h,i);
-        this.trails[i].push({time,...point});
-        if(this.trails[i].length>14)this.trails[i].shift();
-      });
+    hand(pose){
+      if(!this.pads)return;
+      const now=performance.now();
+      for(let i=0;i<2;i++){
+        const h=pose.hands[i],cursor=this.hands[i];
+        if(pose.reframed){cursor.reset();this.trails[i].length=0;}
+        if(h.visible&&h.stamp===pose.stamp){
+          cursor.target(this.handPos(h,i),pose.stamp,now,this.r,h.lane>=0);
+        }
+      }
     }
     handPos(h,i){
       const a=this.pads[i*2],b=this.pads[i*2+1];
@@ -308,27 +310,38 @@
       }
       return {x,y};
     }
-    drawHands(c,time){
-      this.hands.forEach((h,i)=>{
+    drawHands(c){
+      const now=performance.now();
+      for(let i=0;i<2;i++){
+        const h=this.hands[i],trail=this.trails[i];
+        if(!h.paint(now,pref.reduced)){trail.length=0;continue;}
         const color=pref.tour.gear?A.tour.bossList[pref.tour.gear-1].color:colors[i];
         c.save();
-        const trail=this.trails[i]=this.trails[i].filter(p=>time-p.time<.16);
+        if(pref.reduced||this.shed)trail.length=0;
+        else{
+          const limit=this.lean?5:9;
+          let spare;
+          while(trail.length&&(now-trail[0].time>145||trail.length>=limit))spare=trail.shift();
+          const prev=trail[trail.length-1];
+          if(!prev||Math.abs(prev.x-h.x)+Math.abs(prev.y-h.y)>1.2){
+            const point=spare||{};
+            point.time=now;point.x=h.x;point.y=h.y;trail.push(point);
+          }
+        }
         for(let j=1;j<trail.length;j++){
           const a=trail[j-1],b=trail[j];
           c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);
           c.lineCap='round';c.lineWidth=this.r*.18*j/trail.length;
           c.strokeStyle=color;c.globalAlpha=.76*j/trail.length;c.stroke();
         }
-        c.globalAlpha=1;
-        if(h.visible){
-          const {x,y}=this.handPos(h,i);
-          this.disk(c,x,y,this.r*.25,color);
-          this.arc(c,x,y,this.r*.26,'#fff',2.5);
-          if(pref.career.skin)this.symbol(c,x,y,this.r*.16,'#061123');
-          else this.disk(c,x,y,this.r*.105,'#061123');
-        }
+        c.globalAlpha=h.alpha;
+        const {x,y}=h;
+        this.disk(c,x,y,this.r*.25,color);
+        this.arc(c,x,y,this.r*.26,'#fff',2.5);
+        if(pref.career.skin)this.symbol(c,x,y,this.r*.16,'#061123');
+        else this.disk(c,x,y,this.r*.105,'#061123');
         c.restore();
-      });
+      }
     }
     drawEffects(c,time){
       this.parts=this.parts.filter(p=>time<p.time+p.life);
@@ -449,7 +462,7 @@
       for(let i=j-1;i>=run.first;i--)this.note(c,run.notes[i],time,approach,run);
       this.coreArt(c,time,beat,run,fft);
       if(run.steps)this.bodyCue(c,run,time);
-      if(run.mode==='cam')this.drawHands(c,time);
+      if(run.mode==='cam')this.drawHands(c);
       this.drawEffects(c,time);
     }
   }

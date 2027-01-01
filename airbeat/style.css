@@ -239,3 +239,9 @@ h1{font-size:inherit;margin:0}
   .menu{font-size:10px}
   .brand{width:68%}
 }
+
+.syncStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 .8em}
+.syncStats span{font-size:.82em;text-align:center;color:var(--muted);padding:.65em .15em;border:1px solid var(--edge);border-radius:12px;background:#09192b}
+.syncStats b{display:block;color:var(--ice);font-size:1.07em;margin-top:.28em;font-variant-numeric:tabular-nums}
+#resetSync{margin-bottom:.65em;width:100%;justify-content:center}
+#resetSync:disabled{display:none}

@@ -128,7 +128,7 @@
     constructor(deck){this.deck=deck;this.id=0;this.active=false;}
     html(){
       const {t,icon}=A;
-      return '<p>'+t('tapInfo')+'</p><button id="calPad" disabled>0 / 8</button>'+
+      return '<p>'+t('tapInfo')+t('syncManual')+'</p><button id="calPad" disabled>0 / 8</button>'+
         '<p id="calInfo" role="status" class="note"></p>'+
         '<div class="duo"><button id="calStart" class="btn ghost">'+icon('timer')+t('tapBegin')+'</button>'+
         '<button id="calApply" disabled class="btn primary">'+t('setOffset')+'</button></div>';

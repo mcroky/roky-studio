@@ -2,6 +2,9 @@
   'use strict';
   const {$,all,safe,icon,t,pref,save,record,recordKey,tracks,levels,clamp,timeText,scoreText,cover,toast}=A;
   const deck=new A.AudioDeck(), field=new A.Field($('field'));
+  const sync=new A.AutoSync(pref);
+  deck.onRoute=route=>sync.output(route);
+  if(!A.hasContext)sync.output('media');
   A.league.unlock=()=>deck.unlock();
   const tracker=new A.Tracker($('video'),$('bones'),trackingState,readPose);
   const version=document.querySelector('[name=version]').content;
@@ -247,14 +250,24 @@
     '<input type="range" id="opt-'+key+'" data-setting="'+key+'" data-unit="'+unit+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+pref[key]+'">';
   const toggle=key=>'<label class="setting">'+t(key)+'<input type="checkbox" data-setting="'+key+'" '+(pref[key]?'checked':'')+'></label>';
   const detailKeys=['autoDetail','liteDetail','fineDetail'];
+  function syncHTML(){
+    const cards=[['cam','cam'],['touch','syncTouch'],['keys','syncKeys']].map(([id,label])=>{
+      const v=sync.value(id);
+      return '<span>'+t(label)+'<b>'+(v==null?t('syncBase'):(v>0?'+':'')+v+' ms')+'</b></span>';
+    });
+    return '<p class="note">'+t('autoInfo')+'</p><div class="syncStats">'+cards.join('')+'</div>'+
+      '<button class="flat" id="resetSync" '+(Object.keys(sync.values).length?'':'disabled')+'>'+t('syncClear')+'</button>';
+  }
   function settingsHTML(){
     return '<fieldset class="visualPrefs"><legend>'+t('visualTitle')+'</legend>'+
       choice('visual',[[0,t('visualAuto')],[1,t('visualLite')],[2,t('visualFine')]],pref.visualMode)+
       '<p id="qualityNote" aria-live="polite" class="note">'+t(detailKeys[pref.visualMode])+'</p></fieldset>'+
       A.scenes.html(track)+
       (A.hasContext?toggle('noteGuide')+'<p class="note">'+t('guideInfo')+'</p>':'')+
-      range('volume',0,100,1)+(A.hasContext?range('fx',0,100,1):'')+range('latency',-300,300,5,' ms')+
-      '<p class="note">'+t('latencyInfo')+'</p>'+(A.hasContext?'<button class="flat" data-panel="offsetTest">'+icon('timer')+t('offsetTest')+'</button>':
+      range('volume',0,100,1)+(A.hasContext?range('fx',0,100,1):'')+
+      toggle('autoSync')+'<section id="autoInfo" aria-live="polite" '+(pref.autoSync?'':'hidden')+'>'+syncHTML()+'</section>'+
+      '<div id="manualTiming" '+(pref.autoSync?'hidden':'')+'>'+range('latency',-300,300,5,' ms')+
+      '<p class="note">'+t('latencyInfo')+'</p></div>'+(A.hasContext?'<button class="flat" data-panel="offsetTest">'+icon('timer')+t('offsetTest')+'</button>':
       '<p class="note">'+t('basicAudio')+'</p>')+toggle('reduced')+(navigator.vibrate?toggle('haptics'):'')+
       (scene==='home'?'<button class="flat transferLink" data-panel="transfer">'+icon('shield')+t('transfer')+icon('next')+'</button>':'')+
       toggle('handsFree')+'<p class="note">'+t('handsHint')+' '+t('freeSpecial')+'</p>'+A.offline.html()+'<p class="note story">'+t('cameraPrivacy')+' '+t('storage')+'</p>';
@@ -340,7 +353,7 @@
         '<h3>'+icon('pad')+t('manual')+'</h3><p>'+t('how3')+'</p>'+
         '<div class="keys">'+[['W','topLeft'],['I','topRight'],['S','bottomLeft'],['K','bottomRight']].map(([k,v])=>'<span><kbd>'+k+'</kbd>'+t(v)+'</span>').join('')+
         '</div><p class="note story">'+t('space')+'</p>';
-      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('beatRelease')+'</p><details class="pastRelease"><summary>v2.1.1 · 2027-01-01</summary><p class="note">'+t('slowPhoneRelease')+'</p></details><details class="pastRelease"><summary>v2.1.0 · 2027-01-01</summary><p class="note">'+t('mobileRelease')+'</p></details><details class="pastRelease"><summary>v2.0.0 · 2027-01-01</summary><p class="note">'+t('tourRelease')+'</p></details><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
+      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('syncRelease')+'</p><details class="pastRelease"><summary>v2.2.0 · 2027-01-01</summary><p class="note">'+t('beatRelease')+'</p></details><details class="pastRelease"><summary>v2.1.1 · 2027-01-01</summary><p class="note">'+t('slowPhoneRelease')+'</p></details><details class="pastRelease"><summary>v2.1.0 · 2027-01-01</summary><p class="note">'+t('mobileRelease')+'</p></details><details class="pastRelease"><summary>v2.0.0 · 2027-01-01</summary><p class="note">'+t('tourRelease')+'</p></details><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
         '<p class="note story">'+t('cameraPrivacy')+' '+t('storage')+'</p><p class="note">MediaPipe Pose Landmarker · Pretendard · Barlow Condensed · QR Code Generator</p>';
       default:return '';
     }
@@ -410,6 +423,10 @@
     if(!key)return;
     pref[key]=el.type==='checkbox'?el.checked:+el.value;
     if(el.type==='range')el.previousElementSibling.querySelector('output').textContent=el.value+el.dataset.unit;
+    if(key==='autoSync'){
+      sync.start(sync.input,sync.learn);
+      $('autoInfo').hidden=!pref.autoSync;$('manualTiming').hidden=pref.autoSync;
+    }
     if(key==='fx'||key==='volume'){pref.mute=false;syncSound();}
     document.body.classList.toggle('reduced',pref.reduced);save();
   });
@@ -446,7 +463,7 @@
     }
   }
   function dispose(){
-    stopHands();bodySensor.reset();
+    sync.save();stopHands();bodySensor.reset();
     session++;cancelAnimationFrame(frameId);tracker.stop();deck.stop();deck.stopPreview();
     recovery=null;interruptions=[];wrist.reset(0);
     activeInputs.clear();field.reset();run=null;buffer=null;resumeAt=null;
@@ -498,11 +515,11 @@
     if(recovery||learning||resumeAt!==null)return;
     const missing=wrist.missing(now);
     if(!missing)return;
-    const need=wrist.needed(run,pos,pref.latency/1000);
+    const need=wrist.needed(run,pos,sync.offset);
     if(!(need&missing))return;
-    if(wrist.waitForFrame(run,now,pos,pref.latency/1000,need&missing,
+    if(wrist.waitForFrame(run,now,pos,sync.offset,need&missing,
       packet||(tracker.inFlight?{pending:true,age:now-tracker.lastStamp}:null)))return;
-    const checkpoint=run.recover(pos,pref.latency/1000,60/liveTrack.bpm);
+    const checkpoint=run.recover(pos,sync.offset,60/liveTrack.bpm);
     if(checkpoint===null)return;
     deck.pause();freeze=checkpoint;deck.pausedTime=freeze;
     field.reset();activeInputs.clear();resumeHolds.clear();setCounter('');
@@ -527,10 +544,10 @@
     const seen=mask!==0;
     if(scene==='play'&&mode==='cam'&&!learning&&run){
       const pos=deck.position(),age=now-pose.stamp;
-      protectPlay(now,pos,{age,mask,edges:pose.edges});
+      protectPlay(now,pos,{age,mask,edges:pose.edges,capture:pose.capture});
       if(recovery){reacquire(now,(mask&recovery.need)===recovery.need);return;}
       if(!seen||age>=280)return;
-      wrist.observe(mask,now,pos-clamp(age/1000,0,.13)-.032);
+      wrist.observe(mask,now,pos-A.frameDelay(age,pose.capture));
     }
     if(seen)lastSeen=now;
     if(scene==='paused' && mode==='cam' && !$('panel').open && !document.hidden){
@@ -568,8 +585,8 @@
       }
     }else if(scene==='play'&&run){
       const time=deck.position();
-      field.hand(pose,time);
-      const adjusted=time-clamp((performance.now()-pose.stamp)/1000,0,.13)-.032-pref.latency/1000;
+      field.hand(pose);
+      const adjusted=time-A.frameDelay(performance.now()-pose.stamp,pose.capture)-sync.offset;
       if(round.dance){
         const hit=bodySensor.read(pose.lower,pose.stamp);
         if(hit&&resumeAt===null){
@@ -645,6 +662,7 @@
     $('accuracy').textContent=(run.seen?run.accuracy:100).toFixed(1)+'%';
   }
   function feedback(e){
+    sync.observe(e);
     if(e.kind==='judge'&&round.battle)round.battle.hit(e.note,e.rank,deck.position());
     field.feedback(e,deck.position());
     device.haptic(e);
@@ -667,6 +685,8 @@
       round.workout?T.trainingNotes(round.workout.current,round.level):A.chart(track,round.level));
     if(activity?.type==='fight')round.battle=new T.Battle(T.bossList[activity.index],notes,activity.trial);
     run=learning?new A.Lesson(mode,feedback):new A.Run(notes,round.level,mode,feedback);
+    sync.start(mode==='cam'?'cam':A.pace.touch?'touch':'keys',
+      !learning&&!practice&&!track.custom&&!round.league&&!round.battle&&!round.dance&&!challenge);
     W.intro(round,mode,run);
     field.reset();activeInputs.clear();resumeAt=null;
     $('hudTitle').textContent=learning?t('lesson'):(mix?mixNumber()+' · ':'')+track.title;
@@ -687,7 +707,7 @@
     else deck.start(buffer,round.workout?-3.5:-Math.min(3.6,4*step),0,playbackPlan());
     preparing=false;frame();
   }
-  function trigger(id,lane,down,stamp=deck.position()-pref.latency/1000){
+  function trigger(id,lane,down,stamp=deck.position()-sync.offset){
     if(scene!=='play'||!run||recovery)return;
     if(resumeAt!==null){
       if(down)resumeHolds.set(id,lane);else resumeHolds.delete(id);
@@ -736,7 +756,7 @@
     if(!learning&&resumeAt===null&&pos>=liveTrack.duration+.04){complete();return;}
     if(mode==='cam'){
       if(now-lastSeen>2800){pauseGame(t('lost'));return;}
-      const warn=learning||resumeAt!==null?0:wrist.missing(now,240)&wrist.needed(run,pos,pref.latency/1000,1.3);
+      const warn=learning||resumeAt!==null?0:wrist.missing(now,240)&wrist.needed(run,pos,sync.offset,1.3);
       const silent=!warn&&now-lastSeen<1000,notice=$('status');
       if(notice.hidden!==silent)notice.hidden=silent;
       if(!silent){
@@ -758,7 +778,7 @@
         }
       }
       for(const [id,lane] of resumeHolds){
-        if(run.next(lane)?.state===1)trigger(id,lane,true,freeze-pref.latency/1000);
+        if(run.next(lane)?.state===1)trigger(id,lane,true,freeze-sync.offset);
       }
       resumeHolds.clear();
     }
@@ -772,12 +792,12 @@
       }
       return;
     }
-    const time=pos-pref.latency/1000;
+    const time=pos-sync.offset;
     setCounter(pos<0?String(Math.min(4,Math.ceil(-pos/step))):pos<step*.9?'GO!':'');
     if(pos>1.05){if($('guide').textContent)$('guide').textContent='';}
     else if(mode==='cam'&&pos>-.7&&$('guide').textContent!==t('guideCam'))$('guide').textContent=t('guideCam');
     // Do not expire a note while waiting for the corresponding camera frame.
-    if(mode==='cam')wrist.advance(run,time,pref.latency/1000);
+    if(mode==='cam')wrist.advance(run,time,sync.offset);
     else run.update(time-A.pace.touchGrace);
     if(paint){
       W.update(round,pos,run);
@@ -799,6 +819,7 @@
     else deck.stop();
     resumeAt=null;resumeHolds.clear();pauseArmed=false;stance.reset();
     $('calibrateAgain').hidden=mode!=='cam';
+    sync.save();
     const perf=tracker.readout();
     $('camRate').hidden=mode!=='cam'||!perf;
     $('camRate').textContent=perf?t('camRate',perf.hz,perf.ms):'';
@@ -806,7 +827,7 @@
       !(reason===t('repeatedLag')||perf&&perf.hz<13);
     $('handResume').hidden=mode!=='cam'||!tracker.live;
     $('handResume').textContent=t('raiseResume');
-    for(const [k,lane] of activeInputs)trigger(k,lane,false,freeze-pref.latency/1000);
+    for(const [k,lane] of activeInputs)trigger(k,lane,false,freeze-sync.offset);
     activeInputs.clear();$('pauseInfo').textContent=reason||(learning?t('lesson'):track.title+' · '+levels[round.level]);
     if(round.workout)$('pauseInfo').textContent+=' · '+t('workoutRestart');
     screen('paused');
@@ -815,6 +836,7 @@
     if(scene!=='paused'||$('panel').open)return;
     if(mode==='cam'&&(!tracker.live||cameraFault)){reframe();return;}
     const id=session;
+    sync.start(sync.input,sync.learn);
     try{await deck.unlock();}catch{toast(t('noAudio'));return;}
     if(scene!=='paused'||id!==session)return;
     lastSeen=performance.now();
@@ -828,6 +850,7 @@
     if(scene!=='play'||run.settled)return;
     run.settled=true;
     run.update(Infinity);deck.stop();activeInputs.clear();
+    sync.save();
     let s=run.summary();
     const workout=round.workout;
     let logged=false;
@@ -909,7 +932,8 @@
     return age>0&&age<=140?Math.min(age,90)*.001:0;
   }
   function touchTime(e){
-    return deck.position()-eventLag(e)-pref.latency/1000;
+    if(e.type==='pointerdown'||e.type==='keydown')sync.select(e.pointerType==='touch'||e.pointerType==='pen'?'touch':'keys');
+    return deck.position()-eventLag(e)-sync.offset;
   }
   function onPress(e){
     const el=e.target.closest('[data-lane]');
@@ -955,6 +979,7 @@
     const el=e.target.closest('button');if(!el||el.disabled)return;
     const d=el.dataset;
     if(scene!=='play'&&!calibration.active&&el.id!=='calPad')deck.click('tick',.17);
+    if(el.id==='resetSync'){sync.reset();$('autoInfo').innerHTML=syncHTML();return;}
     if(campaignClick(el))return;
     if('placepick' in d){A.scenes.select(d.placepick,track);return;}
     if('visual' in d){
@@ -1069,7 +1094,7 @@
       case 'coach':showPanel('practice');break;
       case 'calStart':calibration.start();break;
       case 'calPad':if(!e.detail)calibration.tap(eventLag(e));break;
-      case 'calApply':pref.latency=calibration.value;save();showPanel('settings');break;
+      case 'calApply':pref.autoSync=false;pref.latency=calibration.value;save();showPanel('settings');break;
       case 'viewCam':pref.hideCam=!pref.hideCam;save();previewCamera();break;
     }
   });

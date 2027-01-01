@@ -31,6 +31,8 @@
         const Context=window.AudioContext||window.webkitAudioContext;
         const ctx=this.ctx=new Context({latencyHint:'interactive'});
         this.master=ctx.createGain();this.master.connect(ctx.destination);
+        ctx.addEventListener?.('sinkchange',()=>this.resetClock());
+        ctx.addEventListener?.('statechange',()=>this.resetClock());
         this.music=ctx.createGain();this.music.connect(this.master);
         this.effects=ctx.createGain();this.effects.connect(this.master);
         this.analyzer=ctx.createAnalyser();this.analyzer.fftSize=128;this.analyzer.smoothingTimeConstant=.76;
@@ -169,17 +171,48 @@
     }
     // Use the sample being presented to the listener, not the buffer being rendered.
     // Hardware timestamps already include device delay. Never subtract it twice.
+    resetClock(){
+      this.clockAt=null;this.measuredDelay=null;this.noTimestamp=false;
+      this.routeSince=null;this.route=null;
+    }
     audibleTime(){
-      const ctx=this.ctx,rendered=ctx.currentTime;
-      let current=rendered-clamp(ctx.outputLatency||0,0,.4);
+      const ctx=this.ctx,rendered=ctx.currentTime,now=performance.now();
+      // The base latency is a fallback, not an additional delay.
+      const reported=ctx.outputLatency>0?ctx.outputLatency:ctx.baseLatency||0;
+      let current=rendered-clamp(reported,0,.4),measured=false;
       if(ctx.state==='running'&&ctx.getOutputTimestamp&&!this.noTimestamp){
         try{
           const stamp=ctx.getOutputTimestamp();
-          const age=(performance.now()-stamp.performanceTime)/1000;
+          const age=(now-stamp.performanceTime)/1000;
           const sample=stamp.contextTime+age;
           if(stamp.contextTime>0&&stamp.performanceTime>0&&age>=-.02&&age<=.12&&
-             sample<=rendered+.005&&sample>=rendered-.45)current=Math.min(rendered,sample);
+             sample<=rendered+.005&&sample>=rendered-.45){
+            current=Math.min(rendered,sample);measured=true;
+          }
         }catch{this.noTimestamp=true;}
+      }
+      if(ctx.state==='running'){
+        // Ignore brief holes in output timestamps. Blend small discontinuities
+        // over a few frames but re-anchor immediately after a large interruption.
+        if(measured){
+          this.measuredDelay=rendered-current;this.measuredAt=now;
+        }else if(this.measuredDelay!=null&&now-this.measuredAt<240)current=rendered-this.measuredDelay;
+        const delay=rendered-current;
+        const route=delay>(this.route==='buffered'?.065:.09)?'buffered':'normal';
+        if(route===this.route)this.routeSince=null;
+        else{
+          this.routeSince??=now;
+          if(!this.route||now-this.routeSince>=450){
+            this.route=route;this.routeSince=null;this.onRoute?.(route);
+          }
+        }
+        if(this.clockAt!=null&&now>this.clockAt&&now-this.clockAt<100){
+          const dt=(now-this.clockAt)/1000,predicted=this.lastClock+dt;
+          if(Math.abs(current-predicted)<.027){
+            current=Math.min(rendered,predicted+(current-predicted)*Math.min(1,dt/.065));
+          }
+        }
+        this.clockAt=now;
       }
       // A route change or a coarse timestamp must not replay a hit.
       this.lastClock=Math.max(this.lastClock??current,current);

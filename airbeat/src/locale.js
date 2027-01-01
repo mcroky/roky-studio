@@ -4,6 +4,14 @@
   const names=['한국어','English','日本語','简体中文'];
   // Every row follows the language selector order.
   const rows={
+    autoSync:["자동 박자 보정","Auto timing","タイミング自動調整","自动节拍校准"],
+    autoInfo:["평소처럼 플레이하면 이 기기의 입력별로 보정해요. 일정한 박자가 9번 이상 쌓이면 조금씩 조정합니다.","Play normally. After 9 or more consistent hits, timing adjusts gradually for each input on this device.","いつも通りにプレイしてください。9回以上の安定した入力から、この端末の操作方法ごとに少しずつ調整します。","正常游玩即可。稳定击打至少9次后，本机将按输入方式逐步校准。"],
+    syncTouch:["터치","Touch","タッチ","触屏"],
+    syncKeys:["키보드","Keys","キー","键盘"],
+    syncBase:["기본","Default","標準","默认"],
+    syncClear:["학습값 초기화","Reset learning","学習値をリセット","重置校准值"],
+    syncRelease:["플레이하면서 이 기기의 카메라·터치·키보드 박자를 따로 보정해요. 스마트폰에서 손의 움직임이 더 부드럽게 이어지고, 카메라가 느릴 때도 촬영 시점을 반영합니다.","Timing adjusts separately for camera, touch and keys as you play on this device. Hand movements look smoother and capture timing is taken into account on slower phones.","カメラ・タッチ・キーのタイミングをこの端末で自動調整します。スマホでは手の表示を滑らかにし、撮影時刻も反映します。","在本机分别自动校准摄像头、触屏和键盘的时机。手机上的手部移动更流畅，摄像头处理较慢时也会考虑拍摄时间。"],
+    syncManual:[" 적용하면 자동 보정 대신 수동값을 사용해요."," Applying the result switches to manual timing."," 適用すると手動調整に切り替わります。"," 应用后将切换为手动校准。"],
     stageView:["무대 배경","Stage background","ステージ背景","舞台背景"],
     autoPlace:["곡별 자동","By song","曲ごと","按曲目"],
     shufflePlace:["매번 랜덤","Shuffle","ランダム","随机"],

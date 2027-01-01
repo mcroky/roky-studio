@@ -8,6 +8,9 @@
       this.closed=false;this.busy=false;this.pending=null;
       this.sent=-Infinity;this.latest=-Infinity;this.media=-1;
       this.accepted=0;this.dropped=0;
+      let fps=0;
+      try{fps=track?.getSettings?.().frameRate;}catch{}
+      this.period=fps>=10&&fps<=120?1000/fps:33;
     }
     start(){
       this.lastInput=performance.now();this.kind='video';
@@ -22,9 +25,10 @@
         if(duplicate)return;
         this.presented=meta.presentedFrames;this.media=meta.mediaTime;
         this.lastInput=performance.now();
-        // The media timestamp lives on a different clock. The callback time is
-        // high-resolution and comparable with performance.now() in the window.
-        this.offer(Math.min(now,this.lastInput));
+        // captureTime, when available, shares the window time origin. It
+        // describes acquisition, not decoder delivery, so keep it separate
+        // from the freshness deadline used by the inference queue.
+        this.offer(Math.min(now,this.lastInput),meta.captureTime);
       };
       try{this.callback=v.requestVideoFrameCallback(frame);}catch{this.poll();}
     }
@@ -61,8 +65,13 @@
         this.lastCount=count;
       }
     }
-    offer(stamp){
+    offer(stamp,capture){
       if(this.closed||stamp<=this.latest||document.hidden||this.track.muted||!this.track.enabled)return;
+      const elapsed=stamp-this.latest;
+      if(elapsed>=14&&elapsed<=100)this.period+=.12*(Math.min(elapsed,this.period*1.5)-this.period);
+      const age=stamp-capture;
+      this.pendingDelay=Number.isFinite(capture)&&capture>0&&age>=0&&age<=140
+        ?age:Math.min(50,Math.max(14,this.period*.82));
       this.latest=stamp;
       if(this.pending!=null)this.dropped++;
       this.pending=stamp;this.flush();
@@ -77,7 +86,7 @@
       const stamp=this.pending;this.pending=null;
       if(now-stamp>62||document.hidden||this.track.muted||!this.track.enabled){this.dropped++;return;}
       this.busy=true;this.sent=now;this.accepted++;
-      this.submit(stamp);
+      this.submit(stamp,this.pendingDelay);
     }
     ready(){
       this.busy=false;

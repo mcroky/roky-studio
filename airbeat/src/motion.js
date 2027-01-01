@@ -74,7 +74,8 @@
           const left=a.x>b.x?11:12;
           const center={x:(a.x+b.x)/2,y:(a.y+b.y)/2,span,left};
           if(this.body && stamp-this.lastBody<400){
-            for(const k of ['x','y','span'])center[k]=this.body[k]*.66+center[k]*.34;
+            const weight=bound(1-Math.pow(.66,(stamp-this.lastBody)/33),.18,.68);
+            for(const k of ['x','y','span'])center[k]=this.body[k]+weight*(center[k]-this.body[k]);
           }
           center.room=[(.955-center.x)*aspect/center.span,(center.x-.045)*aspect/center.span];
           this.body=center;this.lastBody=stamp;
@@ -96,7 +97,12 @@
           const x=(body.x-wrist.x)*aspect/body.span*(side?1:-1);
           const y=(wrist.y-body.y)/body.span;
           // Match the filter to elapsed time so low frame rates still capture a short jab.
-          const k=age>160?1:bound(1-Math.pow(.23,age/33),.70,.97);
+          // Suppress small landmark noise at rest, but keep fast strokes responsive.
+          const motion=Math.hypot(x-prevX,y-prevY);
+          const moving=bound((motion-.018)/.09,0,1);
+          const steady=bound(1-Math.exp(-age/105),.14,.72);
+          const quick=bound(1-Math.pow(.23,age/33),.70,.97);
+          const k=age>160?1:steady+(quick-steady)*moving;
           h.x=(1-k)*h.x+k*x;h.y=(1-k)*h.y+k*y;
           h.stamp=stamp;h.visible=true;
           // Allow a small approach margin only on an observed outward swing.
@@ -143,6 +149,40 @@
     }
   }
 
+  // Visual only. Sampled by the painter, never by Hands, WristGuard or Run.
+  class HandCursor{
+    constructor(){this.reset();}
+    reset(){this.seen=-Infinity;this.alpha=0;this.stamp=-Infinity;this.vx=this.vy=0;}
+    target(p,stamp,now,r,locked){
+      if(stamp<=this.stamp)return;
+      const dt=stamp-this.stamp;
+      if(now-this.seen>215||dt>235){
+        this.x=p.x;this.y=p.y;this.last=now;
+        this.vx=this.vy=0;
+      }else if(!locked&&!this.locked&&dt>=12&&dt<150){
+        const dx=p.x-this.tx,dy=p.y-this.ty;
+        const distance=Math.hypot(dx,dy);
+        const speed=distance<r*.075?0:Math.min(.72/dt,r*.30/(38*distance));
+        this.vx=dx*speed;this.vy=dy*speed;
+      }else this.vx=this.vy=0;
+      this.tx=p.x;this.ty=p.y;this.locked=locked;
+      this.stamp=stamp;this.seen=now;this.alpha=1;
+    }
+    paint(now,reduced=false){
+      const age=Math.max(0,now-this.seen);
+      if(age>=220){this.alpha=0;return false;}
+      const dt=bound(now-this.last,0,100);this.last=now;
+      // A short lead on a moving, unlocked hand. It fades to zero without
+      // another real observation. Lane changes never overshoot a target.
+      const lead=reduced?0:Math.min(38,age+12)*bound((110-age)/55,0,1);
+      const follow=reduced?1:1-Math.exp(-dt/(this.locked?17:28));
+      this.x+=follow*(this.tx+lead*this.vx-this.x);
+      this.y+=follow*(this.ty+lead*this.vy-this.y);
+      this.alpha=bound((220-age)/85,0,1);
+      return true;
+    }
+  }
+
   // Accumulate only time supported by fresh samples. A single long gap
   // cannot complete calibration or the raise-to-resume gesture.
   class ReadyGate{
@@ -162,6 +202,10 @@
 
   // A visible wrist on the other side cannot vouch for a missing one. The display
   // filter may coast briefly, but only a fresh observation advances a lane clock.
+  function frameDelay(age,capture){
+    return bound(age+(Number.isFinite(capture)?bound(capture,0,140):32),0,280)/1000;
+  }
+
   class WristGuard{
     constructor(){this.reset(0);}
     reset(now,position=-Infinity){this.last=[now,now,now];this.samples=[position,position,position];}
@@ -206,7 +250,7 @@
           if(dt>.035||now-this.last[side]>370)return false;
         }else{
           if(!(packet.mask&bit))return false;
-          const delta=dt-Math.min(.13,packet.age*.001)-.032;
+          const delta=dt-frameDelay(packet.age,packet.capture);
           if(delta<=-.08&&dt<0)continue;
           if(run.down[lane]||Math.abs(delta)>run.win[1]||!packet.edges?.some(e=>e[0]===lane&&e[1]))return false;
         }
@@ -348,13 +392,14 @@
     schedule(id){
       const v=this.video;
       this.pipe?.close();clearInterval(this.watch);
-      this.pipe=new A.FramePump(v,this.stream.getVideoTracks()[0],stamp=>{
+      this.pipe=new A.FramePump(v,this.stream.getVideoTracks()[0],(stamp,capture)=>{
         if(id!==this.epoch||!this.live)return;
         const preview=v.parentNode.parentNode.id==='camMount';
         if(v.videoWidth&&(this.width!==v.videoWidth||this.height!==v.videoHeight||preview!==this.preview)){
           this.preview=preview;this.resize();
         }
         this.inFlight=true;
+        this.captureDelay=capture;
         this.lastStamp=Math.max(stamp,this.lastStamp+.01);
         this.dispatch(this.lastStamp,id);
       },()=>{
@@ -417,6 +462,7 @@
       if(now-stamp>=280)return;
       this.lastFresh=now;
       const s=this.filter.read(lm,this.aspect,stamp);
+      s.capture=this.captureDelay;
       if(this.fullBody)s.lower=A.moves.measure(lm,this.aspect);
       if(!this.video.parentNode.hidden&&(!this.preview||!this.lastOverlay||now-this.lastOverlay>(A.pace?.shedding?95:48))){
         this.draw(lm,s);this.lastOverlay=now;
@@ -484,6 +530,6 @@
       this.canvas.getContext('2d').clearRect(0,0,this.canvas.width,this.canvas.height);
     }
   }
-  if(typeof module!=='undefined'&&module.exports)module.exports={Hands,Tracker,WristGuard,ReadyGate};
-  else Object.assign(A,{Hands,Tracker,WristGuard,ReadyGate});
+  if(typeof module!=='undefined'&&module.exports)module.exports={Hands,Tracker,WristGuard,ReadyGate,frameDelay,HandCursor};
+  else Object.assign(A,{Hands,Tracker,WristGuard,ReadyGate,frameDelay,HandCursor});
 })(globalThis);
