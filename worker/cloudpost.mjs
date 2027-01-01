@@ -1,4 +1,4 @@
-import {aiOwner,noteOwner,allowedLang,automaticNote,generate} from './postbox-ai.mjs';
+import {aiOwner,noteOwner,allowedLang,automaticNote,generate,makeQuestions,reactToAnswer} from './postbox-ai.mjs';
 // Only explicitly published New Year text belongs here. No letter import,
 // analytics credentials, device names, unsent drafts or attachments.
 const origin='https://mcroky.github.io';
@@ -59,7 +59,8 @@ export function publicText(raw){
   return body;
 }
 const schema={
-  list:['view','cursor'],read:['id','cursor','recent','next'],draw:['skip','recent'],mine:['cursor'],
+  list:['view','cursor'],read:['id','cursor','recent','next'],draw:['skip','recent','lang'],mine:['cursor'],
+  practice:['id','body','agreed'],
   write:['id','parent','tag','body','agreed','openedAt','assist','origin'],assist:['id','assist'],pulse:[],remove:['id'],report:['id']
 };
 export async function cloudpost(request,env){
@@ -69,7 +70,8 @@ export async function cloudpost(request,env){
   if(request.method==='OPTIONS')return new Response(null,{status:204,headers:cors});
   if(!['GET','POST'].includes(request.method))return fail('method',405);
   if(!accept(request,false))return fail('limit',429);
-  let body={act:new URL(request.url).searchParams.get('health')==='reply'?'health':'stats'};
+  const health=new URL(request.url).searchParams.get('health');
+  let body={act:health==='reply'?'health':health==='question'?'prepareQuestions':'stats'};
   if(request.method==='POST'){
     if(!/^application\/json(?:\s*;|$)/i.test(request.headers.get('Content-Type')||''))return fail('content',415);
     if(Number(request.headers.get('Content-Length'))>byteLimit)return fail('size',413);
@@ -81,16 +83,20 @@ export async function cloudpost(request,env){
     if(!integer(cursor,Number.MAX_SAFE_INTEGER))return fail('cursor');
     if(schema[act].includes('id')&&!idOK(data.id))return fail('id');
     if(act==='draw'&&data.skip!==''&&!idOK(data.skip))return fail('id');
+    if(data.lang!==undefined&&!allowedLang(data.lang))return fail('format');
     if(data.recent!==undefined&&(!Array.isArray(data.recent)||data.recent.length>12||!data.recent.every(idOK)))return fail('format');
     if(data.next!==undefined&&!idOK(data.next))return fail('id');
     if(data.origin!==undefined&&(!data.parent||!idOK(data.origin)))return fail('id');
     if(act==='list'&&!['all','waiting'].includes(data.view))return fail('view');
     if((act==='assist'||data.assist!==undefined)&&data.assist!==false&&!allowedLang(data.assist))return fail('format');
-    if(['write','remove','report','assist'].includes(act)&&!accept(request,true))return fail('limit',429);
+    if(['write','remove','report','assist','practice'].includes(act)&&!accept(request,true))return fail('limit',429);
     if(act==='write'){
       if(data.agreed!==true||!(data.parent===''||idOK(data.parent))||data.parent===data.id||
         !integer(data.tag,7)||(data.parent&&data.tag!==0))return fail('format');
       if(data.openedAt!==undefined&&(!data.parent||!integer(data.openedAt,Number.MAX_SAFE_INTEGER)))return fail('format');
+    }
+    if(act==='practice'&&data.agreed!==true)return fail('format');
+    if(act==='write'||act==='practice'){
       const valid=publicText(data.body);
       if(valid===null)return fail('length');
       if(valid===false)return fail('unsafe',422);
@@ -143,6 +149,9 @@ export class CloudPostOffice {
       'CREATE TABLE IF NOT EXISTS response_jobs(root TEXT PRIMARY KEY,source TEXT NOT NULL,lang TEXT NOT NULL,due INTEGER NOT NULL,ticket TEXT UNIQUE NOT NULL)',
       'CREATE INDEX IF NOT EXISTS response_due ON response_jobs(due)',
       'CREATE TABLE IF NOT EXISTS response_budget(id INTEGER PRIMARY KEY,day INTEGER NOT NULL,used INTEGER NOT NULL,probe TEXT NOT NULL)',
+      'CREATE TABLE IF NOT EXISTS practice_budget(id INTEGER PRIMARY KEY,day INTEGER NOT NULL,used INTEGER NOT NULL)',
+      'INSERT OR IGNORE INTO practice_budget VALUES(1,0,0)',
+      'CREATE TABLE IF NOT EXISTS questions(id TEXT PRIMARY KEY,lang TEXT NOT NULL,day INTEGER NOT NULL,body TEXT NOT NULL,generated INTEGER NOT NULL)',
       'CREATE INDEX IF NOT EXISTS threads ON messages(parent,held,seq DESC)',
       'CREATE INDEX IF NOT EXISTS unanswered ON messages(parent,held,replies,seq)',
       'CREATE INDEX IF NOT EXISTS by_writer ON messages(owner,seq DESC)',
@@ -153,6 +162,7 @@ export class CloudPostOffice {
     ])this.sql.exec(stmt);
     this.sql.exec('INSERT OR IGNORE INTO response_budget VALUES(1,0,0,?)',this.ai?'pending':'fallback');
     this.first=true;
+    this.loadingQuestions=new Map();
   }
   rows(query,...params){return Array.from(this.sql.exec(query,...params));}
   one(query,...params){return this.rows(query,...params)[0];}
@@ -245,6 +255,42 @@ export class CloudPostOffice {
     this.sql.exec('UPDATE response_budget SET used=used+1 WHERE id=1');
     return true;
   }
+  // Practice has its own budget. Even a busy practice desk leaves the budget
+  // for replies to public letters intact. No practice answer enters SQLite.
+  spendPractice(){
+    if(!this.ai)return false;
+    const day=Math.floor(Date.now()/86400000);
+    this.sql.exec('UPDATE practice_budget SET used=0,day=? WHERE id=1 AND day<>?',day,day);
+    if(this.one('SELECT used FROM practice_budget WHERE id=1').used>=40)return false;
+    this.sql.exec('UPDATE practice_budget SET used=used+1 WHERE id=1');
+    return true;
+  }
+  questions(lang){
+    const day=Math.floor(Date.now()/86400000);
+    const existing=this.rows('SELECT id,body,generated FROM questions WHERE lang=? AND day=?',lang,day);
+    if(existing.length)return existing;
+    // Concurrent visits in the same language share one model request.
+    if(!this.loadingQuestions.has(lang)){
+      const ai=this.spendPractice()?this.ai:null;
+      const task=makeQuestions(ai,lang,publicText).then(batch=>{
+        const entries=batch.map(q=>({...q,id:crypto.randomUUID().replaceAll('-','')}));
+        this.store.transactionSync(()=>{
+          this.sql.exec('DELETE FROM questions WHERE day<?',day-1);
+          for(const q of entries)this.sql.exec('INSERT INTO questions VALUES(?,?,?,?,?)',
+            q.id,lang,day,q.body,q.generated?1:0);
+        });
+        return entries;
+      }).finally(()=>this.loadingQuestions.delete(lang));
+      this.loadingQuestions.set(lang,task);
+    }
+    return this.loadingQuestions.get(lang);
+  }
+  async practice({id,body}){
+    const question=this.one('SELECT lang,body FROM questions WHERE id=?',id);
+    if(!question)return fail('missing',404);
+    const feedback=this.spendPractice()?await reactToAnswer(this.ai,question.lang,question.body,body,publicText):null;
+    return respond({feedback});
+  }
   jobInput(ticket){
     return this.one(`SELECT j.*,s.body,m.owner,m.held FROM response_jobs j
       JOIN messages m ON m.id=j.root AND m.held=0
@@ -327,7 +373,20 @@ export class CloudPostOffice {
       args[0],...args,...params)?.id;
     return find(avoid,recent)||(recent.length&&find('',[]))||null;
   }
-  inbox({act,view,owner,id,skip,cursor,recent}){
+  async draw(result,args,lang,recent){
+    const picked=result.canDraw&&this.pick(args,recent);
+    if(picked||!lang)return respond({...result,picked:picked||null});
+    const questions=await this.questions(lang);
+    // A real letter can arrive during inference. Prefer it before handing
+    // over a question, without interrupting an editor already on screen.
+    const next=this.pick(args,recent);
+    if(next)return respond({...result,canDraw:true,picked:next});
+    const available=questions.filter(q=>!recent.includes(q.id));
+    const pool=available.length?available:questions.filter(q=>q.id!==recent.at(-1));
+    const question=pool[Math.floor(Math.random()*pool.length)];
+    return respond({...result,picked:null,question:{id:question.id,body:question.body,generated:!!question.generated}});
+  }
+  inbox({act,view,owner,id,skip,cursor,recent,lang}){
     const before=cursor||Number.MAX_SAFE_INTEGER;
     const n=pageSize+1;
     const summary=this.stats();
@@ -337,7 +396,7 @@ export class CloudPostOffice {
     const result={...summary,news:!!unreadId,unreadId,canDraw:!!canDraw};
     if(act!=='read')result.canRelay=this.readyToReply(owner);
     if(act==='pulse')return respond(result);
-    if(act==='draw')return respond({...result,picked:canDraw?this.pick(args,recent||[]):null});
+    if(act==='draw')return this.draw(result,args,lang,recent||[]);
     if(act==='read'){
       const m=this.thread(id,owner);
       if(!m)return fail('missing',404);
@@ -455,6 +514,11 @@ export class CloudPostOffice {
     if(this.first){this.first=false;await this.arm();}
     if(data.act==='stats')return respond(this.stats());
     if(data.act==='health')return respond(this.one('SELECT probe FROM response_budget WHERE id=1'));
+    if(data.act==='prepareQuestions'){
+      const bank=await this.questions('ko');
+      return respond({generated:bank.filter(q=>q.generated).length,available:bank.length});
+    }
+    if(data.act==='practice')return this.practice(data);
     if(['write','remove','report','assist'].includes(data.act)){
       const response=this.store.transactionSync(()=>this.act(data));
       await this.arm();
