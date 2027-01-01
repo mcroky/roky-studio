@@ -43,9 +43,11 @@ const growthCore=(()=>{
     return !!v&&v.version===1&&welcomeCore.valid(v.welcome)&&num(v.dust,0,1e9)&&num(v.wins,0,1e9)&&num(v.day,0,1e6)&&
       (v.lesson===undefined||num(v.lesson,0,11))&&
       (v.dawn===undefined||v.dawn===true)&&
+      (v.finalReply===undefined||v.dawn&&num(v.finalReply,0,1))&&
       arr(v.daily,3,(x,i)=>num(x,0,tasks[i].need))&&arr(v.gear,12,x=>num(x,0,3))&&
       arr(v.heroes,6,h=>h&&num(h.xp,0,cap)&&arr(h.skills,4,x=>num(x,0,3))&&points(h)>=0&&
         (h.arc===undefined||num(h.arc,0,2))&&(h.stowed===undefined||typeof h.stowed==='boolean')&&(!v.dawn||h.arc===2)&&
+        (h.reply===undefined||h.arc&&num(h.reply,0,1))&&
         arr(h.slots,3,(x,i)=>x===-1||num(x,0,11)&&gear[x].slot===i&&v.gear[x]>0));
   }
   const open=storage=>duelStore.open('nexus.growth.v1',fresh,valid,storage);

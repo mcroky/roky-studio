@@ -235,6 +235,31 @@ function createRaidGame(fist){
       vol.gain.exponentialRampToValueAtTime(.0001,start+seconds);
       f.connect(vol);vol.connect(master);osc.start(start);osc.stop(start+seconds+.01);
     }
+    if(type==='guardian'){
+      // Foley on the entrance and phase change, away from the parry cue.
+      switch(event.id){
+        case 0: // two wings spread
+          sweep(330,3100,.25,.19,true);sweep(2200,260,.38,.18,true,.18);break;
+        case 1: // roots split the floor
+          sweep(220,47,.64,.25,true);
+          for(let i=0;i<5;i++)sweep(820-i*60,93,.061,.21,true,i*.067);break;
+        case 2: // escapement
+          for(const dt of [0,.26]){sweep(3300,1100,.055,.17,true,dt);sweep(650,210,.04,.1,false,dt);}
+          break;
+        case 3: // fractured reflections
+          sweep(5000,1330,.49,.123,true);
+          for(let i=0;i<4;i++)sweep(2800+i*390,2010+i*347,.14,.028,false,i*.047);
+          break;
+        case 4: // pressure inside the bell
+          sweep(370,70,.51,.21,true);sweep(121,89,.56,.22);
+          sweep(380,417,.54,.033,false,.04);break;
+        case 5: // chains slam down
+          sweep(155,34,.52,.5);sweep(1700,80,.32,.28,true);sweep(4300,1100,.17,.12,true,.12);break;
+        case 6: // ticket punch
+          sweep(4100,270,.086,.3,true);sweep(1300,160,.14,.18,true,.11);break;
+      }
+      return;
+    }
     if(type==='tap')sweep(790,410,.079,.23);
     if(type==='move')sweep(480,3100,.19,.24,true);
     if(type==='windup')sweep(210,880,.39,.16,true);
@@ -445,6 +470,7 @@ function createRaidGame(fist){
     scene.react(s,e);
     if(fist){
       if(e.type==='relay')hud.sync();
+      if(e.type==='phase'&&s.foe)fx('guardian',s.foe);
       hud.onEvent(e);fx(e.charged&&e.type==='punch'?'smash':e.type,e);
       if(s.school&&firstLesson.onEvent(s,e,growth))fx('gem');
       if(e.type==='end'){
@@ -562,10 +588,18 @@ function createRaidGame(fist){
     if(s.time>=u.messageUntil)u.hint.classList.remove('visible');
     if(s.time>=u.callUntil)u.call.classList.remove('show-call');
   }
-  function chapter(id,part){
-    if(!chronicleUI.ready(growth.read(),id,part)){show('worlds');return;}
-    const config=chronicle.config(id,part,crew(),prefs.mode,day());
-    start(null,false,{...config,chapter:true});
+  function chapter(id,part,retry=false,reply){
+    const v=growth.read();
+    if(!chronicleUI.ready(v,id,part)){show('worlds');return;}
+    const begin=answer=>{
+      const config=chronicle.config(id,part,crew(),prefs.mode,day());
+      start(null,false,{...config,chapter:true});
+      if(answer!=null)game.storyReply=answer;
+    };
+    if(retry||(id===6?v.dawn:chronicle.rank(v,id)>part)){begin(reply);return;}
+    unlock();
+    storyFilm.play({id,part,reduced:prefs.reduced,sound:fx,finish:begin,
+      back:()=>{location.hash=chronicleUI.href(id,part);}});
   }
   function start(rival=null,practice=false,options={}){
     if(!rival&&!options.team&&(!R.valid(selected)||pending!==-1))return;
@@ -578,6 +612,7 @@ function createRaidGame(fist){
     if(options.quick)game.quick=options.quick;
     if(options.school)firstLesson.begin(game,growth.read());
     if(options.chapter)game.chapter=true;
+    if(fist&&game.foe)fx('guardian',game.foe);
     game.rival=rival;mode='battle';swipe=pointer=powerSource=null;
     if(options.pattern||game.hunt&&game.drill)game.lesson=options;
     tape=fist&&!game.practice&&!game.memory?duelReplay.capture(game,runs.data.active):null;
@@ -1060,7 +1095,7 @@ function createRaidGame(fist){
         break;
       }
       case 'arcRetry':
-        if(fist&&mode==='result'&&game.chapter)chapter(game.foe.id,game.memory?0:1);
+        if(fist&&mode==='result'&&game.chapter)chapter(game.foe.id,game.memory?0:1,true,game.storyReply);
         break;
       case 'growth':{
         if(!fist)break;
@@ -1320,6 +1355,7 @@ function createRaidGame(fist){
     }
   }
   function keydown(e){
+    if(storyFilm.showing())return;
     if(e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
     if(panel){
       if(panel==='pause'&&e.code==='KeyP'&&!e.repeat){e.preventDefault();closePanel();}
@@ -1390,7 +1426,8 @@ function createRaidGame(fist){
     buttons[14]||=pad.axes[0]<-.5;buttons[15]||=pad.axes[0]>.5;
     buttons[12]||=pad.axes[1]<-.5;buttons[13]||=pad.axes[1]>.5;
     const press=i=>buttons[i]&&!lastButtons[i];
-    if(reel){
+    if(storyFilm.showing())storyFilm.pad(press);
+    else if(reel){
       if(press(1))playback('stopReplay');
       else if(press(9)&&game.outcome&&!reel.tail&&(reel.index===-4||reel.index===-3||reel.player.tape===duelReplay.example))tryDemo();
       else if(press(0)||press(9))playback('toggleReplay');
@@ -1444,7 +1481,7 @@ function createRaidGame(fist){
     if(!root)return;
     frame=requestAnimationFrame(tick);
     pollPad(now);
-    if(document.hidden||panel){previous=now;return;}
+    if(document.hidden||panel||storyFilm.showing()){previous=now;return;}
     const dt=Math.max(0,(now-previous)/1000);
     if(mode==='lobby'){
       if(dt<(prefs.reduced?.18:.031))return;
@@ -1466,7 +1503,12 @@ function createRaidGame(fist){
       R.advance(game,game.practice?Math.min(dt,.25):dt);flush();hudUpdate();
     }else if(mode==='ending'){
       deadTime-=dt;
-      if(deadTime<=0){mode='result';show('report');return;}
+      if(deadTime<=0){
+        mode='result';show('report');
+        if(game.chapter&&game.arcPrize)storyFilm.play({id:game.foe.id,part:game.memory?0:1,
+          end:true,pick:game.storyReply,reduced:prefs.reduced,sound:fx});
+        return;
+      }
     }
     scene.draw(game,dt);
   }

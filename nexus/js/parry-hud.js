@@ -222,9 +222,11 @@ const parryHud=(()=>{
         tell('danger','피격','주먹을 놓쳤어요','불이 들어올 때 막기');
       }else if(s.time<until&&recent==='phase'){
         if(s.reserve)tell('gold','후발대 합류','영웅 교대',s.team.map(n=>heroes[n].name).join(' · '));
+        else if(s.foe?.id<6)tell('danger',heroes[s.foe.id].name+'  ·  2단계',s.foe.name+' 폭주',storyScript.scripts[s.foe.id].phase);
         else tell('danger','2단계',s.foe?s.foe.name+' 폭주':'베른 폭주',s.foe&&s.foe.id<6?s.foe.tag:'2연타는 두 번 막기');
       }else if(s.time<until&&recent==='link'){
-        tell('gold',result+'  ·  '+integer(dmg)+' 피해',s.combo.name);
+        tell('gold',result+'  ·  '+integer(dmg)+' 피해',s.combo.name,
+          s.chapter&&s.stats.links===1?storyScript.scripts[s.foe.id].counter:'');
       }else if(s.time<until&&recent==='closed'){
         tell('warn','반격 종료','틈이 닫혔어요');
       }else if(s.time<until&&recent==='defended'){

@@ -230,6 +230,7 @@ function renderSaved(){
   </section>`;
 }
 function renderRoute(){
+  storyFilm.stop();
   closeReader();
   starChart.unmount();
   raidGame.unmount();
@@ -759,6 +760,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('hashchange',renderRoute);
 window.addEventListener('popstate',()=>{
+  storyFilm.stop();
   if(reader.open)closeReader(false);
 });
 if(history.state?.reader)history.replaceState(null,'');

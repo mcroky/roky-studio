@@ -7,16 +7,16 @@ function studioBrand(wordmark){
   const home='https://mcroky.github.io/roky-studio/';
   const copy={
     ko:['로키 스튜디오 메뉴','닫기','← 로키 스튜디오로 돌아가기','세계관 지도','의견 보내기','업데이트','전자책','새 탭에서 열기',
-      '스토리에서 여섯 영웅의 전용 장비와 스킬을 찾아보세요. 처음에는 전투 배우기 11단계로 결정 70개와 장비 2개를 받을 수 있어요.',
+      '스토리에서 영웅의 대답을 고르고 여섯 전장의 수문장에게 도전하세요. 처음이라면 전투 배우기에서 결정 70개와 장비 2개를 받을 수 있어요.',
       '진도와 장비는 이 브라우저에 저장됩니다. 사이트 데이터를 지우면 기록도 사라집니다.'],
     en:['Roky Studio menu','Close','← Back to Roky Studio','World map','Feedback','Updates','E-books','Opens in a new tab',
-      'Fight through six hero stories to unlock exclusive gear and skills. The 11 introductory lessons award 70 crystals and two items.',
+      'Choose how each hero answers, then face the guardians of six worlds. The tutorial awards 70 crystals and two items.',
       'Progress and equipment are saved in this browser. Clearing site data erases your progress. The game is in Korean.'],
     ja:['Roky Studio メニュー','閉じる','← Roky Studio に戻る','世界地図','ご意見','更新履歴','電子書籍','新しいタブで開く',
-      '6人の物語で戦い、専用装備とスキルを手に入れましょう。全11ステップの練習で結晶70個と装備2点を獲得できます。',
+      '物語の中で英雄の返事を選び、6つの世界の守護者に挑みましょう。戦闘訓練では結晶70個と装備2点が手に入ります。',
       '進捗と装備はこのブラウザに保存されます。サイトデータを消すと記録も失われます。ゲーム本編は韓国語です。'],
     zh:['Roky Studio 菜单','关闭','← 返回 Roky Studio','世界地图','意见反馈','更新日志','电子书','在新标签页中打开',
-      '在六位英雄的故事中战斗，解锁专属装备和技能。完成 11 步新手训练可获得 70 颗水晶和两件装备。',
+      '在故事中选择英雄的回答，挑战六个世界的守护者。完成战斗训练即可获得 70 颗水晶和两件装备。',
       '进度与装备保存在此浏览器中。清除网站数据会删除记录。游戏正文为韩语。']
   };
   let lang='ko';
@@ -40,7 +40,7 @@ function studioBrand(wordmark){
         return `<button type="button" data-language="${k}" lang="${k}" aria-pressed="${lang===k}">${label}</button>`;
       }).join('')}</div>
       <a class="rk-home" href="${home}">${back}</a>
-      <div class="rk-about"><b>NEXUS　v1.1.0　·　2027.01.01</b><p>${about}</p></div>
+      <div class="rk-about"><b>NEXUS　v1.2.0　·　2027.01.01</b><p>${about}</p></div>
       <nav><a href="#map">${map}</a>${link(home+'#feedback',feedback)}${link(home+'#nexus-release',updates)}
       ${link('https://litt.ly/roky.studio',ebook)}${link('https://x.com/loki60542','X',true)}
       ${link('https://www.threads.com/@loki60542','Threads',true)}</nav>

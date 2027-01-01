@@ -84,11 +84,13 @@ const chronicle=(()=>{
     book.change(v=>{
       if(id===6){
         if(v.dawn||count(v)!==6)return false;
+        if(s.storyReply!=null)v.finalReply=s.storyReply;
         v.dawn=true;prize='dawn';return;
       }
       const h=v.heroes[id];
       if(s.kind==='memory'){
         if(h.arc||s.memory?.count!==tales[id].need)return false;
+        if(s.storyReply!=null)h.reply=s.storyReply;
         h.arc=1;prize='gear';
       }else{
         if(h.arc!==1||!(s.mods?.[id]?.arc&1))return false;

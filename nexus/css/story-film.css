@@ -1,0 +1,92 @@
+/* Illustrated dialogue and combat transitions for the personal episodes. */
+.story-film{--gutter:clamp(20px,5vw,92px);--paper:#f4f5ff;--hue:#89f8ef;position:fixed;inset:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;background:#02050c;border:0;border-radius:0;color:var(--paper);overflow:hidden;font:inherit;word-break:keep-all;overflow-wrap:anywhere;text-align:left;line-height:1.48;overscroll-behavior:contain}
+.story-film::backdrop{background:#01040b}
+.story-film button{font:inherit;cursor:pointer;min-height:44px;touch-action:manipulation;border:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:750;letter-spacing:-.02em}
+.story-film button:focus-visible{outline:3px solid white;outline-offset:3px}
+.story-film button:disabled{visibility:hidden}
+.sf-frame{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;width:100%;height:100%;max-width:220vh;margin:auto;background:#030a17}
+.sf-art,.sf-weather,.sf-shot,.sf-base,.sf-frame:before,.sf-frame:after{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.sf-art{z-index:-3}
+.sf-weather{z-index:-2}
+.sf-frame:after{content:"";z-index:-1;background:linear-gradient(180deg,#010510c9,transparent 18%,transparent 47%,#00071685 67%,#010614eb 86%,#010410)}
+.sf-frame:before{content:"";z-index:1;border-block:clamp(6px,1.8vh,24px) solid #010209;box-sizing:border-box}
+.sf-shot{animation:sf-iris .48s cubic-bezier(.2,.7,0,1) both;overflow:hidden}
+.sf-base img,.sf-subject img,.sf-band img{width:100%;height:100%;object-fit:cover;display:block}
+.sf-base{height:92%}
+.sf-base img{object-position:50% 42%}
+.sf-hero .sf-base img,.sf-prize .sf-base img{object-position:66% 16%}
+.sf-wide .sf-base img{object-position:47% 52%}
+.sf-boss .sf-base,.sf-close .sf-base{filter:brightness(.64) saturate(.88)}
+.sf-close .sf-subject{position:absolute;top:0;right:0;height:95%;width:min(78vw,106vh);mask-image:linear-gradient(105deg,transparent 4%,#000 32%);animation:sf-in .65s ease-out both}
+.sf-close .sf-subject img{object-position:50% 30%}
+.sf-boss .sf-subject{position:absolute;right:6%;top:9%;height:99%;width:min(62vw,94vh);filter:drop-shadow(0 0 37px color-mix(in srgb,var(--hue) 42%,transparent));animation:sf-in .6s ease-out both}
+.sf-boss .sf-subject img{object-position:center top;object-fit:contain}
+.sf-rail{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(max(3.6vh,env(safe-area-inset-top)) + 5px) var(--gutter) 0;font-size:clamp(13px,1.3vw,18px);font-weight:700;text-shadow:0 1px 6px black}
+.sf-rail b{color:var(--hue);font-size:.8em;letter-spacing:.1em;margin-right:8px}
+.story-film .sf-skip,.sf-foot button:first-child{border:1px solid #d8e8ff54;background:#031022b8;border-radius:24px;padding:0 18px;white-space:nowrap;color:#fff}
+.sf-location,.sf-title{position:absolute;top:32%;left:var(--gutter);text-shadow:0 3px 26px #000,0 1px 5px #010f1a;animation:sf-letter .62s ease-out both}
+.sf-title{top:38%}
+.sf-location small,.sf-title small,.sf-relic small{font-size:clamp(14px,1.5vw,20px);color:var(--hue);font-weight:760;letter-spacing:.12em}
+.sf-location strong,.sf-title strong{display:block;letter-spacing:-.07em;font-weight:900;font-size:clamp(40px,6.6vw,114px);line-height:1.24}
+.sf-relic{position:absolute;top:38%;left:var(--gutter);display:flex;align-items:center;gap:16px;padding:16px 28px 16px 16px;background:linear-gradient(95deg,#051227f5,#06122794);border:1px solid #ccdfff44;border-left:3px solid var(--hue);border-radius:4px 18px 18px 4px;animation:sf-letter .55s ease-out both}
+.sf-relic .arc-emblem{width:clamp(46px,6vw,88px)}
+.sf-relic b{display:block;font-size:clamp(20px,2.3vw,39px);letter-spacing:-.045em}
+.sf-band{position:absolute;inset:16% 3% 32%;display:flex;gap:4px;transform:skewX(-9deg)}
+.sf-band>div{overflow:hidden;flex:1;border-top:2px solid #ffdeab;animation:sf-in .34s calc(var(--i)*.085s) ease-out both}
+.sf-band img{transform:skewX(9deg) scale(1.34);object-position:50% 36%}
+.sf-dialogue{display:flex;flex-direction:column;width:100%;padding:clamp(14px,2.4vh,36px) var(--gutter) calc(4vh + env(safe-area-inset-bottom));background:linear-gradient(102deg,#040d1aed 0%,#050c1bcc 58%,#071021a1);position:relative;box-shadow:0 -2px 64px #02071169;overflow-y:auto;scrollbar-width:thin}
+.sf-dialogue:before{content:"";position:absolute;top:0;left:var(--gutter);right:var(--gutter);background:linear-gradient(90deg,var(--hue) 0 65px,#b5daff42 65px);height:2px}
+.sf-name{display:flex;gap:14px;align-items:center}
+.sf-name strong{color:var(--hue);font-size:clamp(18px,1.6vw,26px);letter-spacing:-.035em}
+.sf-name span,.sf-foot span{color:#becde1;font-size:clamp(13px,1.05vw,16px);font-weight:550}
+.sf-name i{display:flex;gap:5px;margin-left:auto}
+.sf-name i b{display:block;width:clamp(13px,2vw,32px);height:3px;background:#ffffff38}
+.sf-name i b.done{background:var(--hue)}
+.sf-lines p{font-size:clamp(20px,2vw,34px);font-weight:610;line-height:1.52;letter-spacing:-.03em;margin:.46em 0 .55em;min-height:3.04em;animation:sf-ink .23s ease-out both;text-wrap:pretty}
+.sf-foot{display:flex;align-items:center;gap:14px}
+.sf-foot button:first-child{width:44px;height:44px;font-size:27px;padding:0 0 4px}
+.sf-foot button:disabled{display:none}
+.sf-foot .sf-next{margin-left:auto;background:var(--hue);color:#051221;padding:0 clamp(20px,3vw,54px);border-radius:9px;min-height:48px;flex-shrink:0}
+.sf-choices{display:flex;gap:12px;margin-bottom:8px}
+.sf-choices button{flex:1;padding:13px 18px;justify-content:start;border:1px solid color-mix(in srgb,var(--hue) 52%,transparent);border-radius:10px;background:color-mix(in srgb,var(--hue) 10%,#031024);font-size:clamp(15px,1.35vw,20px);text-align:left}
+.sf-choices i{font-size:.78em;font-style:normal;letter-spacing:.05em;color:var(--hue);margin-right:6px}
+.sf-choices button:hover,.sf-choices button:focus-visible{background:color-mix(in srgb,var(--hue) 24%,#031024)}
+.sf-next:hover,.sf-skip:hover{filter:brightness(1.18)}
+.sf-rewatch{display:flex;justify-content:center;gap:10px;margin:6px 0 0}
+.sf-rewatch button{display:flex;gap:5px;align-items:center;justify-content:center;min-height:42px;color:#c4ddf1;font-size:14px;font-weight:650;line-height:1.2}
+.sf-rewatch button:hover{color:var(--arc)}
+.sf-rewatch svg{color:var(--arc)}
+@keyframes sf-iris{from{clip-path:inset(37% 0);opacity:.16}to{clip-path:inset(0);opacity:1}}
+@keyframes sf-in{from{opacity:0;translate:32px 0}to{opacity:1;translate:none}}
+@keyframes sf-letter{from{opacity:0;translate:0 16px}to{opacity:1;translate:none}}
+@keyframes sf-ink{from{opacity:0;translate:0 5px}to{opacity:1;translate:none}}
+.story-film.still *{animation:none!important}
+@media(max-aspect-ratio:9/10){
+  .sf-base,.sf-close .sf-subject{height:72%}
+  .sf-close .sf-subject{width:100%;top:7%;mask-image:linear-gradient(180deg,transparent 0%,#000 13%,#000 68%,transparent 99%)}
+  .sf-boss .sf-subject{width:103%;height:76%;top:12%;right:-2%}
+  .sf-location{top:29%}
+  .sf-title,.sf-relic{top:47%}
+  .sf-relic{padding:9px 14px;gap:12px}
+  .sf-band{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;inset:14% 7% 36%}
+  .sf-rail .sf-skip{font-size:13px;padding:0 12px}
+  .sf-lines p{min-height:4.56em;font-size:clamp(17px,4.95vw,23px)}
+  .sf-foot{gap:10px}
+  .sf-choices{flex-direction:column;gap:8px}
+  .sf-choices button{padding:11px 14px}
+}
+@media(max-height:575px){
+  .story-film{--gutter:4vw}
+  .sf-rail{padding-top:9px}.sf-rail .sf-skip,.sf-foot .sf-next{min-height:38px;font-size:13px}
+  .sf-dialogue{padding-block:9px max(12px,env(safe-area-inset-bottom))}
+  .sf-lines p{min-height:0;margin:.22em 0 .4em;font-size:16px}
+  .sf-name strong{font-size:16px}.sf-name span,.sf-foot span{font-size:12px}
+  .sf-foot button:first-child{height:36px;min-height:36px;width:36px}
+  .sf-choices button{padding:7px 10px;font-size:14px}
+  .sf-name{gap:8px}
+  .sf-title,.sf-location,.sf-relic{top:24%}
+  .sf-title strong,.sf-location strong{font-size:34px}
+  .sf-relic{padding:6px 12px}.sf-relic small{font-size:12px}
+  .sf-band{inset:16% 9% 44%}
+}
+@media(prefers-reduced-motion:reduce){.story-film *{animation:none!important}}

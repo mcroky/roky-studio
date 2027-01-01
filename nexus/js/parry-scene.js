@@ -108,6 +108,7 @@ const parryScene=(()=>{
       hunt=s?.hunt||null;
       huntFX.reset(hunt);
       watch=s?.foe?.id<6?s.foe:null;
+      theatre.reset(s);
       station=load(hunt?'world-'+hunt.stage:watch?'world-'+watch.id:'station');
       if(watch){
         load(watch.art);
@@ -193,7 +194,9 @@ const parryScene=(()=>{
           b.drawImage(station,(w-bw)/2,(h-bh)*.49,bw,bh);
         }
         const vignette=b.createRadialGradient(mid,weak,1,mid,weak,Math.max(w*.69,u*.85));
-        vignette.addColorStop(0,hunt?hunt.color+'33':watch?watch.color+'50':'#254d6f91');vignette.addColorStop(.47,'#08142c89');vignette.addColorStop(1,'#030818d4');
+        vignette.addColorStop(0,theatre.active?theatre.tint+'13':hunt?hunt.color+'33':'#254d6f91');
+        vignette.addColorStop(.47,theatre.active?'#08142c37':'#08142c89');
+        vignette.addColorStop(1,theatre.active?'#03081897':'#030818d4');
         b.fillStyle=vignette;b.fillRect(0,0,w,h);
         if(lobby&&f.wide){
           const fog=b.createLinearGradient(0,0,mid,0);
@@ -218,16 +221,17 @@ const parryScene=(()=>{
         const b=warmPlate.getContext('2d',{alpha:false});
         b.drawImage(plate,0,0);b.scale(dpr,dpr);
         const fire=b.createRadialGradient(mid,weak,u*.12,mid,weak,Math.max(u,h));
-        fire.addColorStop(0,hunt?hunt.rage+'66':awakened?'#9545fe99':'#ff892595');
-        fire.addColorStop(.41,hunt?hunt.rage+'3d':awakened?'#461882aa':'#aa220b96');
-        fire.addColorStop(1,awakened?'#100728b5':'#4d1016a6');
+        fire.addColorStop(0,theatre.active?theatre.tint+'57':hunt?hunt.rage+'66':awakened?'#9545fe99':'#ff892595');
+        fire.addColorStop(.41,theatre.active?theatre.flare+'68':hunt?hunt.rage+'3d':awakened?'#461882aa':'#aa220b96');
+        fire.addColorStop(1,theatre.active?'#150d2b91':awakened?'#100728b5':'#4d1016a6');
         b.fillStyle=fire;b.fillRect(0,0,w,h);
-        stageLight(b,hunt?hunt.rage:awakened?'#9845ff':'#fc5620');
+        stageLight(b,theatre.active?theatre.flare:hunt?hunt.rage:awakened?'#9845ff':'#fc5620');
         if(awakened)stageLight(b,hunt?.rage||'#9536ff',.48*u,weak,settings.dim?.22:.71);
       }
       const dx=-Math.abs(offset)-offset,dw=w+Math.abs(offset)*2;
       if(hot<1)c.drawImage(plate,dx,0,dw,h);
       if(hot>.001){c.globalAlpha=hot;c.drawImage(warmPlate,dx,0,dw,h);c.globalAlpha=1;}
+      if(theatre.active)return;
       const clockColor=hunt?(hot>.45?hunt.rage:hunt.color):hot>.45?awakened?'#d397ff':'#ff9049':watch?.color||'#ffda88';
       c.save();c.translate(mid-shift*u*.062,top+u*.33);
       const r=u*.455;
@@ -342,18 +346,18 @@ const parryScene=(()=>{
       const drive=smooth((jump-.098)/.047);
       const front=smooth((jump-.52)/.075);
       const extent=Math.min(u*.426/(1-.585*jump),w*.86);
-      const hue=attacking&&a.tech?eclipseFX.hue(a):'#ff5022';
+      const hue=theatre.active?theatre.tint:attacking&&a.tech?eclipseFX.hue(a):'#ff5022';
       if(attacking)glow(px,py,initial*.45,hue,.62+wind*.29);
       if(drive<1){
         const rotation=-side*(.312+wind*.37-recoil*.87-fall*.782+drift);
-        if(watch)anchor(watchHands[0],px,py,initial*.96,.47,.175,-side,rotation,1-drive);
+        if(watch)anchor(theatre.finish(watchHands[0]),px,py,initial*.96,.47,.175,-side,rotation,1-drive);
         else anchor(awakened&&hot>.5||lobby&&side>0?eclipseFX.enchant(gloves[0]):gloves[0],px,py,initial,.419,.181,-side,rotation,1-drive);
       }
       if(drive>0&&front<1){
-        anchor(watch?watchHands[2]:awakened&&hot>.5?eclipseFX.enchant(driveArm):driveArm,px,py,Math.min(u*(.42+.34*jump),w*.82),watch?.75:.767,.24,-side,side*(.44-jump*.54),drive*(1-front));
+        anchor(watch?theatre.finish(watchHands[2]):awakened&&hot>.5?eclipseFX.enchant(driveArm):driveArm,px,py,Math.min(u*(.42+.34*jump),w*.82),watch?.75:.767,.24,-side,side*(.44-jump*.54),drive*(1-front));
       }
       if(front>0){
-        anchor(watch?watchHands[1]:awakened&&hot>.5?eclipseFX.enchant(gloves[1]):gloves[1],px,py,extent,watch?.625:.60,watch?.393:.414,-side,side*(.12-jump*.23),front);
+        anchor(watch?theatre.finish(watchHands[1]):awakened&&hot>.5?eclipseFX.enchant(gloves[1]):gloves[1],px,py,extent,watch?.625:.60,watch?.393:.414,-side,side*(.12-jump*.23),front);
       }
       if(drive>.12&&!settings.reduced){
         for(let j=0;j<7;j++){
@@ -524,6 +528,7 @@ const parryScene=(()=>{
     }
     function react(s,e){
       const when=(e.frame??s.frame)/parryCore.hz;
+      theatre.event(e,when);
       if(hunt)huntFX.event(e,when);
       relics.event(e,when);
       const m=director.push(e,when);
@@ -609,6 +614,7 @@ const parryScene=(()=>{
       }
     }
     const tools={c,settings,load,ready,coat,glow,circle,line,anchor,ringAccent,clamp,ease,smooth,seed};
+    const theatre=worldTheatre.create(tools);
     const huntFX=createHuntFX(tools);
     const relics=createRelicFX(tools);
     const marks=createImpactFX(tools);
@@ -680,7 +686,10 @@ const parryScene=(()=>{
       const shift=slipTime<1&&!settings.reduced?slip.side*(slip.full?1:.44)*Math.sin(Math.PI*slipTime**.7)*settings.shake:0;
       scenery(shift);
       const q=pose(s,shift);
-      if(hunt)huntFX.back(s,q,t,hot);
+      if(theatre.active){
+        theatre.lens(q,t);
+        theatre.back(q,s,t,hot);
+      }else if(hunt)huntFX.back(s,q,t,hot);
       else if(awakened)eclipseFX.back(s,q,t,hot);
       if(won)cinema.finishBack(stage,endAge);
       c.save();
@@ -693,6 +702,7 @@ const parryScene=(()=>{
       const primary=q.active?q.a.side:-1;
       incoming(s,q,-primary);
       const target=incoming(s,q,primary);
+      if(theatre.active)theatre.gauntlet(q,target,t,s);
       c.restore();
       // Only the upper and lower edges carry any shadow. Do not blend a
       // full-screen transparent rectangle over the combatants every frame.

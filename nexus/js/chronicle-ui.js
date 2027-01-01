@@ -76,6 +76,9 @@ const chronicleUI=(()=>{
       <div class="arc-script"><div>${done?(finale?'여섯 갈래의 선로에 첫 기차가 들어왔다. 이번에는 아무도 혼자 남지 않았다.':p?t.answer:t.echo):story}</div>
       <div class="arc-item">${emblem(i)}<div><small>${done?'획득 완료':finale?'합동 스킬':p?'고유 스킬':'전용 장비'}</small><b>${title(i,p)}</b><span>${effect(i,p)}</span></div></div>
       <div class="arc-hint">${p?foe(i).tip:t.how}</div>${action}
+      ${(done||ready(v,i,p))?`<div class="sf-rewatch">
+        <button data-action="reviewScene" data-id="${i}" data-part="${p}">${icon('play',14)} 전투 전 컷신</button>
+        ${done?`<button data-action="reviewScene" data-id="${i}" data-part="${p}" data-ending>${icon('play',14)} 승리 컷신</button>`:''}</div>`:''}
       ${done&&!p?'<button class="arc-skip" data-action="findScene" data-part="1">다음 전투 위치로 ↓</button>':''}</div></section>`;
   }
   function atlas(){
@@ -139,5 +142,5 @@ const chronicleUI=(()=>{
   function flash(c){
     return `${emblem(c.id)}<span><strong>${c.name}</strong><small>${c.text}</small></span>`;
   }
-  return {book,worlds,tile,banner,ribbon,scene,seek,atlas,mission,profile,result,flash,href,ready,lessonResult,title,tip};
+  return {book,worlds,tile,banner,ribbon,scene,seek,atlas,mission,profile,result,flash,href,ready,lessonResult,title,tip,emblem};
 })();

@@ -246,6 +246,7 @@ const serial=(()=>{
   const actions={
     series:()=>navigate('series'),episode:id=>openReader('episode',id),
     findScene:(_,btn)=>chronicleUI.seek(Number(btn.dataset.part)),
+    reviewScene:(id,btn)=>storyFilm.review(id,Number(btn.dataset.part),btn.hasAttribute('data-ending')),
     enterScene:(id,btn)=>navigate('raid','arc-'+id+'-'+btn.dataset.part),
     toggleOperation:(_,btn)=>{current().investigating=!btn.parentElement.open;},
     opSignal:opAction,opHint:()=>opAction('hint'),opSubmit:()=>opAction('submit'),
