@@ -1,3 +1,29 @@
+
+test('calendar lock blocks bytes, expiry starts on release, owner can recall early',async()=>{
+  const {call,post,box,packet,storage}=setup();
+  const day=86400000,opens=Date.now()+day;
+  for(const invalid of [0,'now',opens-2*day,opens+30*day,opens+'&open='+opens]){
+    assert.equal((await post(160,'1&open='+invalid)).status,400);
+  }
+  const {id,owner,expiry}=await (await post(160,'7&open='+opens)).json();
+  assert.equal(expiry,opens+7*day);
+  assert.equal(storage.alarm,expiry);
+  const dest=path+'/'+id;
+  const locked=await call(dest);
+  assert.equal(locked.status,423);
+  assert.deepEqual(await locked.json(),{error:'locked',opens});
+  assert.equal((await call(dest+'?open=0')).status,400);
+  assert.equal((await call(dest,'DELETE',null,{Authorization:'Bearer '+owner})).status,204);
+  assert.equal((await call(dest)).status,404);
+  assert.equal(box.first('SELECT count(*) AS n FROM scheduled').n,0);
+  const next=await (await post(160,'1&open='+opens)).json();
+  box.sql.exec('UPDATE scheduled SET opens=? WHERE id=?',Date.now()-1,next.id);
+  assert.deepEqual(new Uint8Array(await (await call(path+'/'+next.id)).arrayBuffer()),packet(160));
+  box.sql.exec('UPDATE inbox SET expiry=0 WHERE id=?',next.id);
+  await box.alarm();
+  assert.equal(box.first('SELECT count(*) AS n FROM scheduled').n,0);
+  assert.equal(storage.alarm,null);
+});
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';

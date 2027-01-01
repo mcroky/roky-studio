@@ -26,14 +26,14 @@ export default {
   async fetch(req,env){
     try{
       const {pathname,search}=new URL(req.url),m=req.method;
-      if(pathname==='/v1/status'&&m==='GET')return json({version:1,enabled:!!env.MAIL,max});
+      if(pathname==='/v1/status'&&m==='GET')return json({version:1,enabled:!!env.MAIL,max,capsule:true});
       if(req.headers.get('Origin')!==origin)return fail('origin',403);
       if(pathname!==base&&!letter.test(pathname))return fail('route',404);
       if(m==='OPTIONS')return empty();
       const send=pathname===base;
       if(send?m!=='POST':!['GET','DELETE'].includes(m))return fail('method',405);
       if(send){
-        if(!/^\?days=(1|7|30)$/.test(search))return fail('lifetime',400);
+        if(!/^\?days=(1|7|30)(&open=\d{13})?$/.test(search))return fail('lifetime',400);
         const n=Number(req.headers.get('Content-Length'));
         if(req.headers.get('Content-Type')!=='application/octet-stream'||req.headers.has('Content-Encoding'))return fail('type',415);
         if(!Number.isSafeInteger(n)||n<64||n>max)return fail('size',413);
@@ -56,6 +56,7 @@ export class SealedLetters {
     this.store=ctx.storage;
     this.sql=ctx.storage.sql;
     this.sql.exec('CREATE TABLE IF NOT EXISTS inbox(id TEXT PRIMARY KEY, receipt TEXT NOT NULL, expiry INTEGER NOT NULL, bytes INTEGER NOT NULL)');
+    this.sql.exec('CREATE TABLE IF NOT EXISTS scheduled(id TEXT PRIMARY KEY, opens INTEGER NOT NULL)');
     this.sql.exec('CREATE INDEX IF NOT EXISTS due ON inbox(expiry)');
     this.sql.exec('CREATE TABLE IF NOT EXISTS chunks(id TEXT, seq INTEGER, part BLOB NOT NULL, PRIMARY KEY(id,seq))');
     this.sql.exec('CREATE TABLE IF NOT EXISTS usage(k INTEGER PRIMARY KEY, bytes INTEGER, count INTEGER, today INTEGER, sent INTEGER)');
@@ -64,6 +65,7 @@ export class SealedLetters {
   first(q,...args){return Array.from(this.sql.exec(q,...args))[0]}
   remove(row){
     this.sql.exec('DELETE FROM chunks WHERE id=?',row.id);
+    this.sql.exec('DELETE FROM scheduled WHERE id=?',row.id);
     this.sql.exec('DELETE FROM inbox WHERE id=?',row.id);
     this.sql.exec('UPDATE usage SET bytes=bytes-?, count=count-1 WHERE k=1',row.bytes);
   }
@@ -86,20 +88,23 @@ export class SealedLetters {
       if(n<64||n>max||n!==Number(req.headers.get('Content-Length')))return fail('size',413);
       if(new DataView(buf).getUint32(0)!==0x524c3201)return fail('format',400);
       const id=key(16),owner=key(32),receipt=await digest(owner),now=Date.now();
-      const expiry=now+Number(url.searchParams.get('days'))*day;
+      const opens=Number(url.searchParams.get('open'));
+      if(url.searchParams.has('open')&&(!Number.isSafeInteger(opens)||opens<=now||opens>now+30*day))return fail('schedule',400);
+      const expiry=(opens||now)+Number(url.searchParams.get('days'))*day;
       const today=Math.floor(now/day);
       const saved=this.store.transactionSync(()=>{
         const used=this.first('SELECT * FROM usage WHERE k=1');
         const sent=used.today===today?used.sent:0;
         if(used.bytes+n>capacity||used.count>=3000||sent>=700)return false;
         this.sql.exec('INSERT INTO inbox VALUES(?,?,?,?)',id,receipt,expiry,n);
+        if(opens)this.sql.exec('INSERT INTO scheduled VALUES(?,?)',id,opens);
         for(let i=0;i<n;i+=block)this.sql.exec('INSERT INTO chunks VALUES(?,?,?)',id,i/block,buf.slice(i,i+block));
         this.sql.exec('UPDATE usage SET bytes=bytes+?,count=count+1,today=?,sent=? WHERE k=1',n,today,sent+1);
         return true;
       });
       if(!saved)return fail('capacity',507);
       await this.schedule();
-      return json({id,owner,expiry},201);
+      return json({id,owner,expiry,opens},201);
     }
     const id=letter.exec(url.pathname)[1];
     const proof=req.method==='DELETE'?await digest(req.headers.get('Authorization').slice(7)):null;
@@ -111,6 +116,8 @@ export class SealedLetters {
       await this.schedule();
       return empty();
     }
+    const schedule=this.first('SELECT opens FROM scheduled WHERE id=?',id);
+    if(schedule&&schedule.opens>Date.now())return json({error:'locked',opens:schedule.opens},423);
     const bytes=new Uint8Array(row.bytes);
     for(const item of this.sql.exec('SELECT seq,part FROM chunks WHERE id=? ORDER BY seq',id)){
       bytes.set(new Uint8Array(item.part),item.seq*block);
