@@ -2562,3 +2562,56 @@ dialog.print-lab{width:min(94vw,890px)}
   .press-settings{margin:0}
   .press-proof{position:sticky;top:0}
 }
+
+
+
+@media(max-width:735px) and (max-height:750px){
+  .export-view #exportPreview.gift:has(+#exportControls .sealed-box:not(.done)){display:none}
+  .export-view .sealed-box{gap:9px}
+  #sealNow{min-height:47px}
+  .sealed-box .eyebrow{display:none}
+}
+.sealed-box,.sent-pick{display:flex;flex-direction:column;gap:13px;min-width:0;word-break:keep-all;overflow-wrap:anywhere}
+.sealed-box p,.sealed-desk p{margin:0}
+.sealed-box button,.sealed-desk button{min-height:45px}
+.sealed-box .pack-option{margin:0}
+.sealed-box .seg{flex:1;display:flex}
+.sealed-box .seg button{flex:1;padding:5px 7px;font-size:14px}
+.sealed-expiry{display:flex;align-items:center;justify-content:space-between;gap:14px;font-weight:630;font-size:14px}
+.sealed-expiry>span{max-width:34%;line-height:1.4}
+.sealed-note,.seal-time{background:#eff5ed;color:#304f44;padding:13px;border-radius:14px;display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.55}
+.sealed-note svg,.seal-time svg{width:19px;height:19px;flex-shrink:0}
+.sealed-note p{margin-top:3px;color:#465d50}
+.sealed-box .note,.sealed-desk .note{font-size:13px;line-height:1.52;color:#625d55}
+#sealNow{min-height:52px}
+#sealProgress:empty,.sealed-buttons+#linkFeedback:empty{display:none}
+.sealed-box .seal-error,.sealed-desk .revoke{color:#ae2911}
+.sent-manage{color:#625d55;background:none;gap:6px;font-size:14px}
+.sealed-buttons{display:flex;gap:8px}
+.sealed-buttons button{flex:1;min-width:0;padding:10px 5px;gap:6px;word-break:normal;overflow-wrap:anywhere;height:auto;white-space:normal;font-size:14px}
+.sealed-buttons .share-native{color:#271d07;background:#fee500;border-radius:12px;font-weight:720}
+.sealed-buttons .share-native:hover{background:#fadc00}
+.sealed-box #linkText,.sent-pick #linkText{width:100%;text-overflow:ellipsis}
+.sealed-desk{width:min(456px,100%)}
+.sent-row,.sent-pick{margin-top:13px;border-radius:14px;background:#f6f3ed;padding:16px}
+.sent-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left}
+.sent-row span{min-width:0;flex:1}
+.sent-row svg{flex-shrink:0}
+.sent-row b,.sent-row small,.sent-pick small{display:block}
+.sent-row b{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.sent-row small,.sent-pick small,.sent-empty{font-size:13px;line-height:1.6;color:#5c5852}
+.sent-empty{padding:36px 0;text-align:center}
+.sealed-desk .copy{padding-bottom:20px}
+.sealed-desk .note{word-break:keep-all}
+@media(max-width:735px){
+  .export-view .export-grid:has(.sealed-box){gap:15px}
+  .export-view #exportPreview.gift:has(+#exportControls .sealed-box){max-height:clamp(110px,21svh,180px);aspect-ratio:auto;align-self:center;width:100%}
+  .export-view #exportPreview.gift:has(+#exportControls .sealed-box) canvas{width:auto;height:clamp(110px,21svh,180px);object-fit:contain;box-shadow:none}
+  .sealed-box{gap:10px}
+  #exportControls .sealed-box .ex-intro h3{margin:4px 0 0;font-size:19px}
+  .sealed-box.done .ex-intro p{margin:6px 0 0}
+  .sealed-note{padding:11px}
+  .sealed-box .pack-option{min-height:44px}
+  .sealed-buttons button{min-height:48px}
+  .sealed-desk #dialogBody{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}

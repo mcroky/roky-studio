@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#f8f7f3">
   <meta name="description" content="사진 한 장과 노래 한 곡, 마음을 담은 음악 엽서를 만들어 보세요.">
   <meta name="referrer" content="no-referrer">
-  <meta property="og:title" content="레코드레터 · Record Letter">
+  <meta property="og:title" content="레코드레터 · 음악 편지가 도착했어요">
   <meta property="og:type" content="website">
   <meta property="og:description" content="앞면에는 사진 한 장, 뒷면에는 손편지. 레코드를 돌리면 음악이 흘러요.">
   <meta property="og:url" content="https://mcroky.github.io/roky-studio/record-letter/">
@@ -14,12 +14,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Record Letter · 레코드레터</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjIzIiBmaWxsPSIjZjU0ZTJmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmFmMyIgc3Ryb2tlLXdpZHRoPSIxLjQ1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNNiAyM2ExOCAxOCAwIDAgMSAxNi0xN00xMCAyM2ExNCAxNCAwIDAgMSAxMi0xM000MiAyNWExOCAxOCAwIDAgMS0xNiAxN00zOCAyNWExNCAxNCAwIDAgMS0xMiAxMyIvPgo8L2c+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjgiIGZpbGw9IiNmZmZhZjMiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIyLjUiIGZpbGw9IiNmNTRlMmYiLz4KPC9zdmc+Cg==">
-  <script data-view>if(location.hash==='#bloom'||location.hash.startsWith('#rl1='))document.documentElement.dataset.view='letter';</script>
+  <script data-view>if(location.hash==='#bloom'||/^#rl[12]=/.test(location.hash)||new URLSearchParams(location.search).get('gift')==='2')document.documentElement.dataset.view='letter';</script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="canonical" href="https://mcroky.github.io/roky-studio/record-letter/">
   <link rel="preload" href="assets/webfonts/PressSans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?rl=150">
 </head>
 <body>
 <section id="postbox" aria-label="받은 레코드">
@@ -263,7 +263,7 @@
 </dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <noscript>이 앱은 자바스크립트를 켜고 사용해 주세요.</noscript>
-<script src="app.js" defer></script>
+<script src="app.js?rl=150" defer></script>
 <template id="fontLicenses">mp4-muxer 5.2.2
 MIT License
 
