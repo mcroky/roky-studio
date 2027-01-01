@@ -113,8 +113,8 @@ const firstLetter=`m.parent='' AND ${visible}`;
 const waiting=` AND NOT EXISTS(SELECT 1 FROM messages a WHERE a.parent=m.id AND a.held=0
   AND a.owner<>m.owner AND a.owner NOT IN ('${aiOwner}','${noteOwner}'))`;
 // A draw never reserves a letter. Any reader may join several discussions.
-const otherStory=`${firstLetter} AND m.owner<>? AND m.id<>?`;
-const untried=` AND NOT EXISTS(SELECT 1 FROM messages a WHERE a.parent=m.id AND a.owner=? AND a.held=0)`;
+const availableStory=`${firstLetter} AND m.owner NOT IN (?,?,?)
+  AND NOT EXISTS(SELECT 1 FROM messages a WHERE a.parent=m.id AND a.owner=? AND a.held=0)`;
 // Only the participant's latest contribution carries the unread marker.
 // Later replies from the writer and from other participants both count.
 const responseDue=`m.parent<>'' AND m.held=0 AND p.held=0 AND m.owner<>p.owner
@@ -173,37 +173,36 @@ export class CloudPostOffice {
   thread(id,owner){
     return this.one(`SELECT m.* FROM messages m WHERE m.id=? AND ${firstLetter}`,id,owner);
   }
-  // Reuse existing thread read markers. No read log, countdown or public score.
-  // A conversation is opened as a whole, including the replies fetched with it.
+  // Activity sets the delay for a new automatic reply.
   active(now=Date.now()){
     return !!this.one(`SELECT 1 FROM messages a JOIN messages m ON m.id=a.parent
       WHERE a.at>? AND a.parent<>'' AND a.held=0 AND m.held=0
         AND a.owner<>m.owner AND a.owner NOT IN (?,?) LIMIT 1`,now-600000,aiOwner,noteOwner);
   }
-  readyToReply(owner){
+  readyToReply(owner,canDraw){
     if(!owner)return false;
-    const received=this.rows(`SELECT 1 FROM messages t JOIN messages a ON a.parent=t.id
-      WHERE t.owner=? AND t.parent='' AND t.held=0 AND a.held=0 AND a.owner<>t.owner
-      AND a.seq<=t.seen AND NOT EXISTS(
-        SELECT 1 FROM flags f WHERE f.viewer=t.owner AND f.id=a.id)
-      LIMIT 2`,owner);
-    return received.length===2||(received.length===1&&!this.active());
+    // A published letter is enough to join another conversation while waiting.
+    // Otherwise keep the invitation after the first visible, received reply.
+    return !!this.one(`SELECT 1 FROM messages t WHERE t.owner=? AND t.parent='' AND t.held=0
+      AND (? OR EXISTS(SELECT 1 FROM messages a WHERE a.parent=t.id AND a.held=0
+        AND a.owner<>t.owner AND a.seq<=t.seen AND NOT EXISTS(
+          SELECT 1 FROM flags f WHERE f.viewer=t.owner AND f.id=a.id))) LIMIT 1`,owner,canDraw?1:0);
   }
   // One pending job per conversation. The unique token also protects against
   // a stale inference completing after a new message or a cancellation.
   assistance(m){
     if(!m||m.held)return 'off';
     if(this.one('SELECT 1 FROM response_jobs WHERE root=?',m.id))return 'pending';
-    if(this.one(`SELECT 1 FROM messages WHERE parent=? AND owner<>? AND owner NOT IN (?,?) AND held=0 LIMIT 1`,m.id,m.owner,aiOwner,noteOwner))return 'human';
-    const n=this.one('SELECT COUNT(*) AS n FROM messages WHERE parent=? AND owner IN (?,?)',m.id,aiOwner,noteOwner).n;
-    return n>=2?'done':n?'followup':'available';
+    const counts=this.one(`SELECT COUNT(*) AS total,COUNT(CASE WHEN owner IN (?,?) THEN 1 END) AS automated
+      FROM messages WHERE parent=? AND owner<>? AND held=0`,aiOwner,noteOwner,m.id,m.owner);
+    if(counts.automated>=2)return 'done';
+    return counts.total?'followup':'available';
   }
   queue(root,source,lang,now){
     if(!lang||!['available','followup'].includes(this.assistance(root)))return;
     if(this.one('SELECT COUNT(*) AS n FROM response_jobs').n>=500)return;
-    const active=this.active(now);
     this.sql.exec('INSERT INTO response_jobs(root,source,lang,due,ticket) VALUES(?,?,?,?,?)',
-      root.id,source,lang,now+(active?45000:10000),crypto.randomUUID());
+      root.id,source,lang,now+(this.active(now)?45000:10000),crypto.randomUUID());
   }
   setAssistance({id,owner,assist},now){
     const root=this.thread(id,owner);
@@ -241,7 +240,7 @@ export class CloudPostOffice {
       JOIN messages m ON m.id=j.root AND m.held=0
       JOIN messages s ON s.id=j.source AND s.held=0 AND s.owner=m.owner
       WHERE j.ticket=? AND NOT EXISTS(
-        SELECT 1 FROM messages a WHERE a.parent=m.id AND a.held=0
+        SELECT 1 FROM messages a WHERE a.parent=m.id AND a.held=0 AND a.seq>s.seq
           AND a.owner<>m.owner AND a.owner NOT IN (?,?))`,ticket,aiOwner,noteOwner);
   }
   async answer(job){
@@ -290,30 +289,46 @@ export class CloudPostOffice {
     ) ORDER BY pos DESC LIMIT 1`,owner,owner);
     return row?.id||null;
   }
-  pick(owner,skip,recent){
-    // Only public letter IDs from this tab. No reservations or pairings.
-    const avoid=recent.length?` AND m.id NOT IN (${recent.map(()=>'?').join(',')})`:'';
-    const find=(extra,params=[],oldest=false)=>this.rows(`SELECT m.id FROM messages m WHERE ${otherStory} ${extra}
-      ORDER BY m.seq ${oldest?'ASC':'DESC'} LIMIT 24`,owner,owner,skip,...params);
-    let pool=find(avoid+waiting,recent,true);
-    if(!pool.length)pool=find(avoid+untried,[...recent,owner]);
-    if(!pool.length)pool=find(avoid,recent);
-    if(!pool.length&&recent.length){
-      const available=new Set(find('').map(x=>x.id));
-      return recent.find(x=>available.has(x))||null;
-    }
-    return pool.length?pool[Math.floor(Math.random()*pool.length)].id:null;
+  // The browser only sees public letters. Resolve senders here and derive
+  // the last recipient from saved replies, including after a reload.
+  candidates(owner,skip){
+    const current=skip&&this.one("SELECT owner FROM messages WHERE id=? AND parent=''",skip);
+    const last=owner&&this.one(`SELECT t.owner FROM messages a JOIN messages t ON t.id=a.parent
+      WHERE a.owner=? AND a.held=0 AND t.held=0 AND t.owner<>? ORDER BY a.seq DESC LIMIT 1`,owner,owner);
+    return [owner,owner,current?.owner||'',last?.owner||'',owner];
+  }
+  pick(args,recent,keep){
+    if(keep&&this.one(`SELECT 1 FROM messages m WHERE m.id=? AND ${availableStory}`,keep,...args))return keep;
+    // Give each writer a single chance, even if they published many letters.
+    // Prefer people we have never answered, then the least recently answered.
+    const avoid=recent.length?` AND m.owner NOT IN (
+      SELECT owner FROM messages WHERE parent='' AND id IN (${recent.map(()=>'?').join(',')}))`:'';
+    const find=(filter,params)=>this.one(`WITH history AS (
+        SELECT t.owner AS recipient,MAX(a.seq) AS lastAnswer FROM messages a JOIN messages t ON t.id=a.parent
+        WHERE a.owner=? AND a.held=0 AND t.held=0 GROUP BY t.owner
+      ), authors AS (
+        SELECT m.owner,MIN(m.seq) AS firstLetter,
+          MIN(CASE WHEN 1 ${waiting} THEN m.seq END) AS unanswered
+        FROM messages m WHERE ${availableStory} ${filter} GROUP BY m.owner
+      )
+      SELECT m.id FROM authors s
+      JOIN messages m ON m.seq=COALESCE(s.unanswered,s.firstLetter)
+      LEFT JOIN history h ON h.recipient=s.owner
+      ORDER BY h.lastAnswer IS NOT NULL,s.unanswered IS NULL,h.lastAnswer,random() LIMIT 1`,
+      args[0],...args,...params)?.id;
+    return find(avoid,recent)||(recent.length&&find('',[]))||null;
   }
   inbox({act,view,owner,id,skip,cursor,recent,next}){
     const before=cursor||Number.MAX_SAFE_INTEGER;
     const n=pageSize+1;
     const summary=this.stats();
     const unreadId=this.unread(owner);
-    const canDraw=this.one(`SELECT 1 FROM messages m WHERE ${otherStory} LIMIT 1`,owner,owner,id||'');
+    const args=this.candidates(owner,id||skip);
+    const canDraw=this.one(`SELECT 1 FROM messages m WHERE ${availableStory} LIMIT 1`,...args);
     const result={...summary,news:!!unreadId,unreadId,canDraw:!!canDraw};
-    if(act!=='read')result.canRelay=this.readyToReply(owner);
+    if(act!=='read')result.canRelay=this.readyToReply(owner,canDraw);
     if(act==='pulse')return respond(result);
-    if(act==='draw')return respond({...result,picked:this.pick(owner,skip,recent||[])});
+    if(act==='draw')return respond({...result,picked:canDraw?this.pick(args,recent||[]):null});
     if(act==='read'){
       const m=this.thread(id,owner);
       if(!m)return fail('missing',404);
@@ -327,14 +342,16 @@ export class CloudPostOffice {
       }
       const other=unreadId===id?this.unread(owner):unreadId;
       // Previewing the next letter never marks that conversation as read.
-      if(!cursor&&recent&&owner&&owner!==m.owner&&canDraw&&this.one(
+      if(owner&&owner!==m.owner&&this.one(
         'SELECT 1 FROM messages WHERE parent=? AND owner=? AND held=0 LIMIT 1',id,owner)){
-        const keep=next&&next!==id&&this.thread(next,owner);
-        const picked=keep&&keep.owner!==owner?keep.id:this.pick(owner,id,recent);
+        result.joined=true;
+      }
+      if(!cursor&&result.joined&&canDraw){
+        const picked=this.pick(args,recent||[],next);
         const story=picked&&this.thread(picked,owner);
         if(story)result.next={id:story.id,body:story.body};
       }
-      return respond({...result,unreadId:other,news:!!other,canRelay:this.readyToReply(owner),openedAt:Date.now(),
+      return respond({...result,unreadId:other,news:!!other,canRelay:this.readyToReply(owner,canDraw),openedAt:Date.now(),
         ...(m.owner===owner?{assist:this.assistance(m)}:{}),letter:this.pack(m,owner),...this.page(replies,owner)});
     }
     const rows=act==='mine'
@@ -377,7 +394,14 @@ export class CloudPostOffice {
     if(!bot&&assist&&(!parent||root.owner===owner))
       this.queue(root||{id,owner},id,assist,now);
     this.updateTotals(parent?0:1,parent?1:0);
-    return respond({id,parent,at:now},201);
+    const receipt={id,parent,at:now};
+    if(parent&&!bot&&root.owner!==owner){
+      // Move to a different author's letter after an explicit send. Keep the
+      // previous conversation unread until the participant opens it.
+      const next=this.pick(this.candidates(owner,parent),[]);
+      if(next)receipt.next=next;
+    }
+    return respond(receipt,201);
   }
   takeDown(m,hold){
     this.sql.exec('DELETE FROM response_jobs WHERE root=? OR source=?',m.id,m.id);
