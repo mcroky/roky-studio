@@ -44,7 +44,6 @@
   #setup .rangeChoices{margin:.5em 0}
   #setupMount{max-width:min(100%,48vh);min-height:88px}
   #setupMount #lens{max-width:calc(var(--camera-ratio,1.33) * 35vh)}
-  .booth .smallActions .flat{min-height:37px}
   #signal{margin:.35em 0 0;line-height:1.25}
 }
 /* Daily challenge, awards, score card. */
