@@ -24,6 +24,7 @@ const storyFilm=(()=>{
       <canvas class="sf-weather" aria-hidden="true"></canvas>
       <div class="sf-rail">
         <div><b>EP. ${idTag}</b> ${saga.episodes[episode].title}</div>
+        <button class="sf-mute" data-cut="mute"></button>
         <button class="sf-skip" data-cut="skip">${skip} ${icon(viewer?'close':'right',17)}</button>
       </div>
       <div class="sf-dialogue"><div class="sf-lines" aria-live="polite" aria-atomic="true"></div>
@@ -33,8 +34,21 @@ const storyFilm=(()=>{
     const canvas=get('.sf-weather'),ctx=canvas.getContext('2d');
     const artBox=get('.sf-art'),lines=get('.sf-lines'),actions=get('.sf-actions');
     let raf,last=-100,start=performance.now(),sequence;
+    const clip=shot=>id+'.'+shot.key+(['reply','back'].includes(shot.key)?choice:'');
+    function soundButton(){
+      const b=get('.sf-mute'),mute=nexusMix.muted;
+      b.title=mute?'소리 켜기':'소리 끄기';
+      b.setAttribute('aria-label',b.title);
+      b.innerHTML=icon(mute?'silent':'sound',18);
+    }
+    function replayControl(shot){
+      if(!voiceIndex.has(clip(shot)))return '<small class="sf-caption">자막</small>';
+      return `<button class="sf-listen" data-cut="listen" aria-label="대사 다시 듣기">
+        <i aria-hidden="true"><b></b><b></b><b></b><b></b></i><em>다시 듣기</em></button>`;
+    }
     const cancel=()=>{
       cancelAnimationFrame(raf);
+      nexusMix.filmAt(null);
       film.close();film.remove();
       if(lastFocus?.isConnected)lastFocus.focus({preventScroll:true});
     };
@@ -81,6 +95,7 @@ const storyFilm=(()=>{
       const speaker=scene&&!end?'':shot.speaker;
       const detail=scene&&!end?f.world:(isHero&&id<6?people[id*3].role:place.site);
       lines.innerHTML=`<div class="sf-name"><strong>${speaker||place.site}</strong><span>${detail}</span>
+        ${replayControl(shot)}
         <i>${sequence.map((_,n)=>`<b class="${n<=page?'done':''}"></b>`).join('')}</i></div>
         <p>${shot.text}</p>`;
       actions.innerHTML=`${selecting?`<div class="sf-choices" role="group" aria-label="대답 고르기">
@@ -90,9 +105,21 @@ const storyFilm=(()=>{
           ${selecting?'':`<button class="sf-next" data-cut="next">${!tail?'다음':viewer?'닫기':end?'보상 확인':'전투 시작'} ${icon(tail&&!end&&!viewer?'swords':'right',17)}</button>`}
         </div>`;
       if(film.open)get(selecting?'[data-cut=choose]':'.sf-next').focus({preventScroll:true});
-      if(page)sound?.(prize?'gem':shot.type==='boss'?'guardian':'tap',f);
+      if(page&&!nexusMix.muted)sound?.(prize?'gem':shot.type==='boss'?'guardian':'tap',f);
+      nexusMix.speak(clip(shot));
+      const next=sequence[page+1];
+      if(selecting){
+        nexusMix.warm(id+'.reply0');nexusMix.warm(id+'.reply1');
+      }else if(next)nexusMix.warm(clip(next));
+      else if(!viewer&&!end)nexusMix.warm('fight'+id,true);
     }
     function step(cmd,n){
+      if(cmd==='listen'){nexusMix.repeat(clip(sequence[page]));soundButton();return;}
+      if(cmd==='mute'){
+        nexusMix.toggle();soundButton();
+        if(!nexusMix.muted)nexusMix.speak(clip(sequence[page]));
+        return;
+      }
       if(cmd==='skip'){close(true);return;}
       if(cmd==='prev'&&page>0){page--;render();return;}
       if(cmd==='choose'){
@@ -128,6 +155,7 @@ const storyFilm=(()=>{
     });
     film.addEventListener('cancel',e=>{e.preventDefault();close(false);});
     document.body.append(film);
+    nexusMix.filmAt(id);soundButton();
     current={cancel,pad};render();film.showModal();
     get('.sf-next').focus({preventScroll:true});
     const resize=()=>paint(performance.now());

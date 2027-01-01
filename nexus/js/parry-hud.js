@@ -45,6 +45,7 @@ const parryHud=(()=>{
         <div class="enemy-vital">
           <div><h1>${s.hunt?.name||s.foe?.name||'검표관 베른'}</h1><span id="phase-label">1단계</span><b id="enemy-value"></b></div>
           <div class="enemy-track" role="meter" aria-label="${s.hunt?.name||s.foe?.name||'베른'} 체력" aria-valuemin="0" aria-valuemax="100"><i></i><b></b></div>
+          <em class="foe-voice" hidden></em>
         </div>
         ${iconControl('pause','pause','일시 정지 (Esc)')}
       </div>

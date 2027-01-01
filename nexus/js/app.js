@@ -552,8 +552,20 @@ function searchFor(q){
   $('#matches').innerHTML=(quick+html)||'<div class="empty">검색 결과가 없어요.<br>다른 이름이나 키워드로 검색해 보세요.</div>';
 }
 
+function storyVolume(){
+  return iconBtn('storySound',nexusMix.muted?'silent':'sound',nexusMix.muted?'게임 소리 켜기':'게임 소리 끄기');
+}
+function readerScore(id){
+  const ambience=$('#ambience');
+  if(id!=null)ambience.pause();
+  else if(sound&&ambience.paused&&page!=='raid'){
+    ambience.play().catch(()=>{sound=false;renderHeader();});
+  }
+  nexusMix.reader(id);
+}
 function showReader(restore=false) {
   const {kind,id,scroll,focus,query,matchScroll,originOpen}=current(), w=worlds[id];
+  readerScore(kind==='episode'?Math.min(6,id):null);
   const types={
     world:()=>worldReader(w), person:()=>personReader(people[id]),event:()=>eventReader(w),encounter:()=>encounterReader(encounters[id]),
     mission:missionReader,finale:finaleReader,ending:()=>endingReader(id),afterword:afterwordReader,
@@ -566,6 +578,7 @@ function showReader(restore=false) {
   reader.innerHTML=`<div class="reader-scroll"><article class="reader-sheet">
     <div class="reader-tools">
       ${stack.length>1?iconBtn('previous','back','이전 기록'):''}<span></span>
+      ${kind==='episode'?storyVolume():''}
       ${key?bookmark(key+id,true):''}${iconBtn('close','close','닫기')}
     </div>${types[kind]()}
   </article></div><div class="modal-toast" role="status"></div>`;
@@ -620,6 +633,7 @@ function closeReader(moveBack=true){
   serial.savePosition();
   reader.close();
   reader.innerHTML='';
+  readerScore(null);
   stack=[];
   if(fromButton?.isConnected)fromButton.focus({preventScroll:true});
   fromButton=null;
@@ -696,6 +710,7 @@ const actions={
   bookmark:(_,btn)=>updateBookmark(btn.dataset.key),
   filter:(_,btn)=>setFilter(btn.dataset.filter),
   search:()=>openReader('search'),sound:toggleAudio,fullscreen,
+  storySound:()=>nexusMix.toggle(),
   world:id=>openReader('world',id),person:id=>openReader('person',id),event:id=>openReader('event',id),
   encounter:id=>openReader('encounter',id),focus:id=>focusPerson(id,true),
   network:id=>navigate('people','network/'+id),
@@ -706,6 +721,14 @@ const actions={
   afterword:()=>openReader('afterword'),
   close:()=>closeReader(),previous
 };
+document.addEventListener('nexusvolume',()=>{
+  const b=reader.querySelector('[data-action=storySound]');
+  if(b){
+    const focus=b===document.activeElement;
+    b.outerHTML=storyVolume();
+    if(focus)reader.querySelector('[data-action=storySound]').focus({preventScroll:true});
+  }
+});
 document.addEventListener('click',e=>{
   const btn=e.target.closest('[data-action]');
   if(btn && !btn.disabled)actions[btn.dataset.action]?.(Number(btn.dataset.id),btn);

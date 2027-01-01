@@ -177,7 +177,7 @@ function createRaidGame(fist){
   let engine,master,noise,impacts;
   const AudioOutput=window.AudioContext||window.webkitAudioContext;
   const coarsePointer=matchMedia('(pointer:coarse)');
-  const mix=()=>prefs.sfx?.31*prefs.fxLevel**2:0;
+  const mix=()=>prefs.sfx&&!nexusMix.muted?.31*prefs.fxLevel**2:0;
   let motor=null;
   function stopMotor(){
     if(!motor)return;
@@ -281,7 +281,7 @@ function createRaidGame(fist){
     }
   }
   const iconControl=(task,key,label)=>`<button class="raid-icon" data-raid="${task}" aria-label="${label}" title="${label}">${icon(key,20)}</button>`;
-  const volumeButton=()=>iconControl('volume',prefs.sfx?'sound':'silent',prefs.sfx?'효과음 끄기':'효과음 켜기');
+  const volumeButton=()=>iconControl('volume',nexusMix.muted?'silent':'sound',nexusMix.muted?'소리 켜기':'소리 끄기');
   const skillIcon=(id,size=16)=>icon(heroes[id].glyph,size);
   function pickBadge(id){
     const order=selected.indexOf(id);
@@ -314,6 +314,7 @@ function createRaidGame(fist){
       ${icon(done?'check':'ticket',17)}<span>오늘의 팀</span><strong>${heroes[id].name}</strong><em>${fist?'타격':'첫 타격'} +50%</em>${icon('right',14)}</button>`;
   }
   function lobby(){
+    nexusMix.start(null);
     stopMotor();
     tape=reel=null;
     mode='lobby';game=null;hud=null;pending=-1;pointer=null;root.classList.remove('sparring');
@@ -468,6 +469,7 @@ function createRaidGame(fist){
   function onEvent(e){
     const s=game;
     scene.react(s,e);
+    if(!reel)nexusMix.event(s,e);
     if(fist){
       if(e.type==='relay')hud.sync();
       if(e.type==='phase'&&s.foe)fx('guardian',s.foe);
@@ -541,6 +543,7 @@ function createRaidGame(fist){
     s.events.length=0;
   }
   function hudUpdate(force=false){
+    nexusMix.tick(game);
     if(fist){hud.update();return;}
     const s=game,u=hud;
     if(!force&&Math.floor(s.time*30)===u.frame)return;
@@ -619,6 +622,7 @@ function createRaidGame(fist){
     root.dataset.mode=mode;
     scene.reset(false,game);
     battleHud();
+    nexusMix.start(game);
     if(!fist){
       if(wantsTouch())setText(hud.lock.querySelector('small'),'가면 터치');
       setText(hud.hint,wantsTouch()?'움직일 선로를 터치!':'← → 이동　·　1 2 3 스킬');
@@ -841,7 +845,9 @@ function createRaidGame(fist){
   function settings(){
     return `${!AudioOutput?'<p class="raid-note sound-unavailable">이 브라우저에서는 전투 효과음을 재생할 수 없습니다. 소리 설정은 저장됩니다.</p>':''}
       <div class="switch-list">
-      <label>전투 효과음<input type="checkbox" data-pref="sfx" ${prefs.sfx?'checked':''}></label>
+      <label>게임 소리<input type="checkbox" data-mix-master ${nexusMix.muted?'':'checked'}></label>
+      ${nexusMix.controls(mode==='lobby')}
+      <label>전투 효과음<input type="checkbox" data-pref="sfx" ${nexusMix.muted?'disabled':prefs.sfx?'checked':''}></label>
       <label>효과음 크기 <span><output>${Math.round(prefs.fxLevel*100)}%</output>
         <input type="range" min="0" max="100" step="5" data-pref="fxLevel" value="${Math.round(prefs.fxLevel*100)}"></span></label>
       <label>화면 흔들림 <span><output>${Math.round(prefs.shake*100)}%</output>
@@ -856,6 +862,7 @@ function createRaidGame(fist){
   }
   function closePanel(){
     if(!dialog?.open)return;
+    nexusMix.stopSample();nexusMix.rest(false);
     const close=panel;panel='';dialog.close();dialog.innerHTML='';
     viaWelcome=false;
     previous=performance.now();
@@ -874,6 +881,8 @@ function createRaidGame(fist){
     if(!dialog.open)oldFocus=document.activeElement;
     panelDown=null;
     if(!['growth','hunts'].includes(key))viaWelcome=false;
+    nexusMix.stopSample();
+    if(mode==='battle')nexusMix.rest(true);
     panel=key;
     const label={welcome:'출격 보상',growth:'영웅 성장',hunts:'보스 도전',worlds:'영웅 스토리 · 세계 원정',mission:fist?duelModes.foes[missionId].name:'',rush:'오늘의 연전',leaveRun:'연전 포기',guide:'조작법',records:'전투 기록',replays:'내 전투 다시 보기',skills:fist?'영웅 도감':'영웅 스킬',settings:'전투 설정',pause:'일시 정지',report:game?titleFor(game):'',today:'오늘의 팀',ticket:'새벽선 승차권',versus:'친구 대결'}[key];
     const content={
@@ -1043,14 +1052,22 @@ function createRaidGame(fist){
     if(!prefs.rumble)stopMotor();
     const volume=sel('[data-raid="volume"]');
     if(volume){
-      const title=prefs.sfx?'효과음 끄기':'효과음 켜기';
+      const title=nexusMix.muted?'소리 켜기':'소리 끄기';
       volume.setAttribute('aria-label',title);volume.title=title;
-      volume.innerHTML=icon(prefs.sfx?'sound':'silent',20);
+      volume.innerHTML=icon(nexusMix.muted?'silent':'sound',20);
+    }
+    const check=sel('[data-mix-master]');
+    if(check)check.checked=!nexusMix.muted;
+    const effects=sel('[data-pref=sfx]');
+    if(effects){
+      effects.checked=prefs.sfx&&!nexusMix.muted;
+      effects.disabled=nexusMix.muted;
     }
   }
   function preference(e){
     if(e.target.hasAttribute('data-invite')){previewInvite();return;}
     const input=e.target,option=input.dataset.pref;
+    if(input.hasAttribute('data-mix-master')){nexusMix.toggle();return;}
     if(!['sfx','reduced','dim','shake','fxLevel','rumble'].includes(option))return;
     if(option==='shake'||option==='fxLevel'){
       prefs[option]=clamp(Number(input.value)/100,0,1);
@@ -1081,7 +1098,7 @@ function createRaidGame(fist){
       combat(action,id);return;
     }
     if(action==='volume'){
-      prefs.sfx=!prefs.sfx;refreshSettings();persist();
+      nexusMix.toggle();
     }
     unlock();
     if(!['start','awaken','huntStart','huntLab','swapPattern','nextLevel'].includes(action))fx('tap');
@@ -1526,6 +1543,7 @@ function createRaidGame(fist){
     root.classList.toggle('parry-mode',fist);
     controller=new AbortController();
     const opt={signal:controller.signal};
+    document.addEventListener('nexusvolume',refreshSettings,opt);
     root.addEventListener('click',click,opt);
     root.addEventListener('input',preference,opt);
     root.addEventListener('change',previewVolume,opt);
@@ -1573,6 +1591,7 @@ function createRaidGame(fist){
   }
   function unmount(){
     if(!root)return;
+    nexusMix.start(null);
     stopMotor();
     controller.abort();resizeObserver.disconnect();
     cancelAnimationFrame(frame);
