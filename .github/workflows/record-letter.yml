@@ -1,0 +1,27 @@
+name: Record Letter delivery
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'worker/record-letter/**'
+      - '.github/workflows/record-letter.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: record-letter-delivery
+  cancel-in-progress: false
+jobs:
+  delivery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check or provision the private Record Letter bucket
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_RECORD_LETTER_TOKEN || secrets.CF_WORKER_DEPLOY_TOKEN }}
+        run: node worker/record-letter/bucket.mjs
