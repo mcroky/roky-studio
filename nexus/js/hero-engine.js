@@ -103,7 +103,7 @@ const heroCore=(()=>{
     }
     function damage(s,n,type,detail){
       const value=Math.min(s.boss,n);
-      s.boss-=value;
+      if(!s.memory)s.boss-=value;
       send(s,type,{...detail,value});
       if(!s.boss)finish(s,'win');
       return value;

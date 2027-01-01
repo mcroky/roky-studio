@@ -35,7 +35,7 @@ const serial=(()=>{
   function link(id){
     const e=episodes[id];
     return `<button class="series-link" data-action="episode" data-id="${id}">
-      ${art(e.art,'',true)}<span class="row-text"><small>새벽선 · ${label(e)}</small><strong>${e.title}</strong></span>${icon('right',18)}</button>`;
+      ${art(e.art,'',true)}<span class="row-text"><small>새벽선 · ${label(e)} · 전투 ${chronicle.rank(chronicleUI.book.data,id)}/2</small><strong>${e.title}</strong></span>${icon('right',18)}</button>`;
   }
   function tile(e){
     const {hero,id,title,art:img,intro}=e;
@@ -49,7 +49,7 @@ const serial=(()=>{
         </span>
         <span class="episode-meta">${label(e)}${w?`<i></i>${w.name}`:''}</span>
         <strong>${title} ${icon('arrow',20)}</strong><span class="episode-intro">${intro}</span>
-      </button>${bookmark('s'+id,true)}
+      </button>${chronicleUI.tile(id)}${bookmark('s'+id,true)}
     </article>`;
   }
   const badge=()=>`<span class="reading-score">${icon('book',17)} ${progress.read.length} / 9화 읽음</span>`;
@@ -73,6 +73,7 @@ const serial=(()=>{
         <button data-action="mission">${icon('shard',17)} 프롤로그 <strong>사라진 7초</strong>${icon('right',15)}</button>
         <span>${progress.seen.length?`선택한 결말 ‘${endings[progress.choice].title}’에서 이어집니다.`:'개인편부터 읽어도 좋아요. 모든 회차가 열려 있습니다.'}</span>
       </div>
+      ${chronicleUI.banner()}
       <div class="series-title"><h2>영웅 개인편 <small>6편</small></h2>${badge()}</div>
       <div class="episodes-grid">${episodes.slice(0,6).map(tile).join('')}</div>
       <div class="series-title"><h2>새벽선 연합전 <small>3편</small></h2><span class="series-note">7화부터 여섯 이야기가 이어집니다</span></div>
@@ -175,9 +176,11 @@ const serial=(()=>{
             `<button data-action="vern">${icon('people',17)} 검표관 베른 ${icon('right',15)}</button>`}
           <button data-action="typeSize" aria-pressed="${progress.large}">${icon('type',16)} 큰 글씨</button>
         </div>
+        ${chronicleUI.ribbon(id)}
         <div class="prose episode-text ${progress.large?'large':''}">${e.scenes.map(scene=>{
           const line=Array.isArray(scene)?scene[progress.choice]:scene;
           if(line==='@operation')return `<div id="operation">${operation()}</div>`;
+          if(line.startsWith('@'))return chronicleUI.scene(id,line==='@relicBattle'?0:1);
           return line.startsWith('*')?`<h3>${line.slice(1)}</h3>`:`<p>${line}</p>`;
         }).join('')}</div>
         <div id="episode-end">${icon('sparkle',17)}${n?`${id+1}화 끝`:'새벽선 완결'}</div>
@@ -242,6 +245,8 @@ const serial=(()=>{
   document.addEventListener('visibilitychange',()=>{if(document.hidden)savePosition();});
   const actions={
     series:()=>navigate('series'),episode:id=>openReader('episode',id),
+    findScene:(_,btn)=>chronicleUI.seek(Number(btn.dataset.part)),
+    enterScene:(id,btn)=>navigate('raid','arc-'+id+'-'+btn.dataset.part),
     toggleOperation:(_,btn)=>{current().investigating=!btn.parentElement.open;},
     opSignal:opAction,opHint:()=>opAction('hint'),opSubmit:()=>opAction('submit'),
     vern:()=>openReader('vern'),coda:()=>{if(progress.messages.length===6)openReader('coda');},

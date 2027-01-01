@@ -61,6 +61,11 @@ const parryCore=(()=>{
       stats:{parries:0,perfect:0,blocked:0,hits:0,missed:0,punches:0,links:0,charged:0,bestStreak:0,attempts:0,techniques:0,unions:0}
     };
     s.build=options.build||null;
+    if(practice&&s.kind==='arcLesson')s.arcLesson=options.arcLesson;
+    if(options.memory){
+      s.memory={...options.memory};
+      s.left=s.span=1.45;
+    }
     s.mods=s.build?growthCore.unpack(s.build,[...s.team,...(s.reserve||[])]):null;
     s.gearCue=null;
     if(s.build&&!s.mods)throw Error('Invalid hero setup');
@@ -128,7 +133,7 @@ const parryCore=(()=>{
     }
     let window=s.level.window+(s.team.includes(2)?.07:0);
     if(first&&s.difficulty===0&&!s.drill)window=.56;
-    if(s.practice&&!s.drill)window=.68;
+    if(s.practice&&!s.drill)window=s.arcLesson===3?s.perfectWindow:.68;
     if(s.perks.includes(3))window+=.08;
     if(s.arsenal.slow>0){s.arsenal.slow--;duration+=.33;window+=.25;}
     const attack=s.attack={side,kind,step,num,duration,window,first,rhythm};
@@ -185,7 +190,7 @@ const parryCore=(()=>{
     if(s.guardLock>0||s.strikeLock>.05||s.flow==='swing'&&s.attack.guarded)return false;
     s.stats.attempts++;
     if(inWindow(s)){
-      const perfect=s.left<=s.perfectWindow&&(!s.practice||s.drill);
+      const perfect=s.left<=s.perfectWindow&&(!s.practice||s.drill||s.arcLesson===3);
       judge(s,perfect?'perfect':'parry',s.left);
       s.stats.parries++;s.streak++;
       s.stats.bestStreak=Math.max(s.stats.bestStreak,s.streak);
@@ -194,6 +199,7 @@ const parryCore=(()=>{
       s.guardTimer=0;s.guardLock=.187;
       const more=s.attack.step<s.attack.num;
       send(s,'parry',{side:s.attack.side,perfect,more,margin:s.left});
+      if(s.memory&&chronicle.goal(s)){finish(s,'win');return true;}
       if(s.eclipse)eclipse.defend(s,'parry',perfect);
       else if(!s.drill)arsenal.defend(s,perfect);
       if(s.outcome)return true;
@@ -268,11 +274,12 @@ const parryCore=(()=>{
     const technique=s.arsenal.last?.id===id&&s.arsenal.primed;
     const growth=s.mods?growthCore.strike(s,id,count,charged,technique):0;
     const value=Math.min(s.boss,growth+overflow+arsenal.punch(s,count,charged)+Math.round(power*(s.critical?1+s.perfectBonus/100:armored?.65:1)*(s.perks.includes(8)?1.3:1)));
-    s.boss-=value;
+    if(!s.memory)s.boss-=value;
     s.stats.punches++;s.strikeLock=technique?.10:hitInterval;
     const side=s.stats.punches%2?-1:1;
     send(s,'punch',{value,hero:id,slot,side,count,finisher,charged,critical:s.critical,restore,barrier,armored,overflow,technique});
     if(finisher)send(s,'link',{hero:id,side,charged,team:s.slots.map(i=>s.team[i]),enhanced:s.arsenal.primed,combo:s.combo});
+    if(s.memory&&chronicle.goal(s,id,count,charged)){finish(s,'win');return true;}
     if(finisher&&s.arsenal.primed)arsenal.union(s,charged);
     if(s.boss<=0){finish(s,'win');return true;}
     if(finisher&&s.arsenal.primed)return true;
@@ -384,7 +391,7 @@ const parryCore=(()=>{
     }
     if(s.practice&&!s.drill){
       if(s.school)firstLesson.hold(s);
-      if(s.flow==='swing')s.left=Math.max(s.left,.18);
+      if(s.flow==='swing')s.left=Math.max(s.left,s.arcLesson===3?.1:.18);
       if(s.flow==='open')s.left=Math.max(s.left,1.22);
     }
     if(s.flow==='technique'||s.flow==='union')arsenal.tick(s);

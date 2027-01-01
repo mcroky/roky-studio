@@ -133,14 +133,25 @@ const parryHud=(()=>{
         put(clock,remain<9.99?remain.toFixed(1):Math.ceil(remain));
         clock.parentNode.classList.toggle('hurry',remain<=10);
       }
-      const enemyRatio=s.boss/s.level.hp;
-      if(bar.dataset.hp!==String(s.boss)){
-        put(enemy,integer(s.boss));
-        bar.dataset.hp=s.boss;
-        bar.style.transform=lag.style.transform=`scaleX(${enemyRatio})`;
-        meter.setAttribute('aria-valuenow',Math.ceil(enemyRatio*100));
+      if(s.memory){
+        const m=s.memory,t=chronicle.tales[m.id];
+        put(find('.enemy-vital h1'),t.goal);put(stage,'기억 전투');put(enemy,`${m.count} / ${m.need}`);
+        bar.style.transform=lag.style.transform=`scaleX(${m.count/m.need})`;
+        meter.setAttribute('aria-valuenow',Math.round(100*m.count/m.need));
+        meter.setAttribute('aria-label',t.goal);
+      }else{
+        const enemyRatio=s.boss/s.level.hp;
+        if(bar.dataset.hp!==String(s.boss)){
+          put(enemy,integer(s.boss));
+          bar.dataset.hp=s.boss;
+          bar.style.transform=lag.style.transform=`scaleX(${enemyRatio})`;
+          meter.setAttribute('aria-valuenow',Math.ceil(enemyRatio*100));
+        }
+        if(s.kind==='arcLesson'){
+          put(find('.enemy-vital h1'),chronicleUI.title(s.arcLesson,1));
+          put(stage,'스킬 연습');
+        }else if(!variant)put(stage,s.kind==='rush'?`${s.round+1}/3 연전`:s.phase===2?'폭주':s.foe?.tag||'1단계');
       }
-      if(!variant)put(stage,s.kind==='rush'?`${s.round+1}/3 연전`:s.phase===2?'폭주':s.foe?.tag||'1단계');
       stage.classList.toggle('rage',s.phase===2);
       put(hp,s.hp);put(shield,s.shield?'+'+s.shield:'');
       health.style.transform=`scaleX(${s.hp/100})`;
@@ -174,9 +185,15 @@ const parryHud=(()=>{
       const announced=variant?.update(pad,charging,recent,until);
       if(relics.update(pad,summary)||announced)return;
       if(s.outcome){
-        if(s.outcome==='win')tell('gold','K.O.','가면 파괴!');
-        else if(s.outcome==='trained')tell('gold',result,s.stats.charged?'강타 성공!':'연합기 성공!');
+        if(s.outcome==='win')tell('gold',s.memory?'기억 전투':'K.O.',s.memory?'목표 달성!':'가면 파괴!');
+        else if(s.kind==='arcLesson'){
+          const name=chronicleUI.title(s.arcLesson,1);
+          tell('gold',name,s.arcUsed?.has(name)?'스킬 발동!':'다시 도전!');
+        }else if(s.outcome==='trained')tell('gold',result,s.stats.charged?'강타 성공!':'연합기 성공!');
         else tell('danger','',s.outcome==='timeout'?'시간 종료':'쓰러졌다');
+      }else if(s.memory&&s.flow==='ready'){
+        const t=chronicle.tales[s.memory.id];
+        tell('wait',t.scene,t.goal+' '+t.need+'회','두 원이 겹치면 막기');
       }else if(charging){
         const late=s.wind.age>R.chargeLimit(s);
         const guide=primed?'강타 · 피해 ×'+s.chargeFactor:late?s.powerLesson?'손을 떼고 다시 모으세요':'지금 떼면 일반 타격':'금색 구간에서 손을 떼세요';
@@ -188,14 +205,15 @@ const parryHud=(()=>{
         const method=pad?'A 버튼으로 공격':matchMedia('(pointer:coarse)').matches?s.hunt?'보스나 공격 버튼을 누르세요':'가면이나 공격 버튼을 누르세요':'좌클릭 또는 J';
         const note=variant?variant.counterText():precision?`완벽 패링  ·  피해 +${s.perfectBonus}%`:s.practice?'패링 성공':`패링 성공 · ${parryCoach.distance(s.timings.at(-1))}`;
         const power=remaining===1&&s.left>R.chargeStart+.1;
-        const lastTitle=power&&s.powerLesson?'공격을 꾹 누르세요':title;
+        const lastTitle=power&&(s.powerLesson||s.memory?.id===5)?'공격을 꾹 누르세요':title;
         const hint=power?(retryHint||'길게 눌렀다 떼면 강타'):s.slots.length?lastHit:method;
         if(playback)tell('gold',note,`반격 ${s.slots.length} / 3`,lastHit||s.combo.name,s.left/s.span);
+        else if(s.kind==='arcLesson')tell('gold',chronicleUI.tip(s.arcLesson),lastTitle,power&&s.powerLesson?hint:method,s.left/s.span);
         else tell('gold',note,lastTitle,relics.hint(pad,hint,remaining),s.left/s.span);
       }else if(can){
         const method=pad?'LB 버튼으로 막기':matchMedia('(pointer:coarse)').matches?'왼쪽 막기 버튼 터치':'Space 또는 우클릭';
         const timing=playback?`충돌까지 ${Math.round(s.left*1000)}ms`:s.practice||a.first?method:'';
-        tell('mint',a.num>1?`${a.step} / ${a.num} 연속 공격`:'두 원이 겹쳤다',playback?'패링 구간':'지금 막기!',timing,s.left/a.window);
+        tell('mint',s.arcLesson===3?'완벽 패링 구간':a.num>1?`${a.step} / ${a.num} 연속 공격`:'두 원이 겹쳤다',playback?'패링 구간':'지금 막기!',timing,s.left/a.window);
       }else if(near||s.time<until&&recent==='early'){
         tell('warn','일반 방어','조금 빨랐어요','다음엔 원이 겹칠 때 막기');
       }else if(s.flow==='rebound'){

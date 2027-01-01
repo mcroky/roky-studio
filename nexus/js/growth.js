@@ -42,8 +42,10 @@ const growthCore=(()=>{
   function valid(v){
     return !!v&&v.version===1&&welcomeCore.valid(v.welcome)&&num(v.dust,0,1e9)&&num(v.wins,0,1e9)&&num(v.day,0,1e6)&&
       (v.lesson===undefined||num(v.lesson,0,11))&&
+      (v.dawn===undefined||v.dawn===true)&&
       arr(v.daily,3,(x,i)=>num(x,0,tasks[i].need))&&arr(v.gear,12,x=>num(x,0,3))&&
       arr(v.heroes,6,h=>h&&num(h.xp,0,cap)&&arr(h.skills,4,x=>num(x,0,3))&&points(h)>=0&&
+        (h.arc===undefined||num(h.arc,0,2))&&(h.stowed===undefined||typeof h.stowed==='boolean')&&(!v.dawn||h.arc===2)&&
         arr(h.slots,3,(x,i)=>x===-1||num(x,0,11)&&gear[x].slot===i&&v.gear[x]>0));
   }
   const open=storage=>duelStore.open('nexus.growth.v1',fresh,valid,storage);
@@ -130,12 +132,27 @@ const growthCore=(()=>{
       const h=v.heroes[id];
       return [level(h.xp),...h.skills,...h.slots.map(n=>n<0?0:1+n%4+4*(v.gear[n]-1))];
     });
-    if(rows.every(a=>sum(a)===1))return null;
-    return rows.flat().map(n=>digits[n]).join('');
+    // Old builds keep the original eight-character row. A tagged extension
+    // freezes story gear, unlocked talents and the six-hero finale in replays.
+    const arcs=team.map(id=>{
+      const h=v.heroes[id];
+      return (h.arc&&!h.stowed?1:0)+(h.arc===2?2:0);
+    });
+    const extra=arcs.some(Boolean)?'R'+arcs.join('')+(v.dawn?'D':''):'';
+    if(!extra&&rows.every(a=>sum(a)===1))return null;
+    return rows.flat().map(n=>digits[n]).join('')+extra;
   }
   function unpack(code,team){
-    if(typeof code!=='string'||code.length!==team.length*8||!/^[0-9A-C]+$/.test(code))return null;
+    if(typeof code!=='string')return null;
+    const size=team.length*8,extra=code.slice(size);
+    if(extra&&(!(new RegExp('^R[0-3]{'+team.length+'}D?$')).test(extra)||!/[1-3]/.test(extra)))return null;
+    code=code.slice(0,size);
+    if(code.length!==size||!/^[0-9A-C]+$/.test(code))return null;
     const mods=[],stars=[];
+    if(extra.endsWith('D')){
+      if(/[01]/.test(extra))return null;
+      mods.dawn=true;
+    }
     for(let i=0;i<team.length;i++){
       const id=team[i],row=Array.from(code.slice(i*8,i*8+8),c=>digits.indexOf(c));
       const lvl=row[0],skills=row.slice(1,5);
@@ -152,6 +169,7 @@ const growthCore=(()=>{
       if(stars.includes(-1))return null;
       mods[id]={lvl,skills,items,gearIds,basic:(lvl-1)*3+skills[0]*12,
         specialty:specialty[id][1]*skills[1],art:65*skills[2],refund:3*skills[2],link:22*skills[3]};
+      if(extra)mods[id].arc=Number(extra[i+1]);
     }
     return mods;
   }
@@ -179,6 +197,7 @@ const growthCore=(()=>{
     }
     if(count===3)bonus+=s.team.reduce((n,i)=>n+s.mods[i].link,0)*(skill||s.arsenal.primed?2:1);
     if(active.length)s.gearCue={id,active,until:s.time+.72};
+    if(m.arc||s.express||s.mods.dawn)bonus+=chronicle.strike(s,id,count,charged);
     return bonus;
   }
   return {gear,slots,power,price,drops,level,points,training,thresholds,tasks,bounty,progress,

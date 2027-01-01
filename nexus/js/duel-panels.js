@@ -13,9 +13,9 @@ const duelPanels=(()=>{
   const card=(f,label,action)=>`<button class="stage-tile" ${color(f)} data-raid="${action}" data-id="${f.id}">
     ${bg(f)}<span class="stage-caption"><small>${label}</small><b>${f.name}</b></span></button>`;
   function paths(v,run){
-    const completed=v.stages.filter(s=>s.mask).length;
+    const completed=chronicle.progress(chronicleUI.book.data);
     return `<div class="duel-paths">
-      <button data-raid="worlds">${icon('globe',18)}세계 원정 <small>${completed}/7</small></button>
+      <button data-raid="worlds" aria-label="영웅 스토리와 세계 원정">${icon('globe',18)}스토리 <small>${completed}/13</small></button>
       <button data-raid="rush">${icon('flame',18)}오늘의 연전 <small>${run?run.wait?'보상':(run.round+1)+'/3':'3전'}</small></button>
       <button class="classic-go" data-raid="start" title="기존 패링과 3연타">${icon('guard',17)}기본전</button>
     </div>`;
@@ -23,7 +23,7 @@ const duelPanels=(()=>{
   function atlas(book){
     const v=book.read(),last=M.foes[6],can=M.unlocked(v,6);
     const wins=v.stages.slice(0,6).filter(s=>s.mask).length;
-    return `<div class="atlas-label"><p>여섯 수문장을 꺾고 베른을 만나세요.</p><b>★ ${M.stars(v)} / 21</b></div>
+    return `${chronicleUI.atlas()}<div class="atlas-label"><p>세계 원정 · 수문장 ${wins}/6</p><b>★ ${M.stars(v)} / 21</b></div>
       <div class="stage-grid">${M.foes.slice(0,6).map(f=>`<div>
         ${card(f,`${f.world} · ${name(f.id)}`,'mission')}
         ${rank(v.stages[f.id].mask)}
@@ -50,6 +50,7 @@ const duelPanels=(()=>{
       ${reserve?`<div class="stage-line"><b>후발대</b>${crew(reserve)}</div>`:''}
       <div class="stage-line"><b>${levels[d].name} · 최고 기록</b><span>${best?(best/hz).toFixed(2)+'초':'기록 없음'}</span></div>
       ${tasks(f,v.mask)}
+      ${chronicleUI.mission(f.id)}
       <button class="primary wide" data-raid="sortie" data-id="${f.id}">${icon('play',18)} ${f.name} 도전</button>
       ${v.mask?`<details class="coach-detail"><summary>${icon('ticket',17)} 승리 후 이야기 ${icon('down',14)}</summary><p>${f.outro}</p></details>`:''}
       ${storyline(f)}`;

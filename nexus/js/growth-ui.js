@@ -1,7 +1,7 @@
 'use strict';
 const growthUI=(()=>{
   const G=growthCore,{heroes}=parryCore;
-  const tabs=['장비','스킬 강화','오늘의 의뢰'];
+  const tabs=['장비','스킬 강화','오늘의 의뢰','개인편'];
   const gem=n=>`${icon('shard',15)}${n}`;
   const stars=n=>`<span class="g-stars" aria-label="${n}성">${'★'.repeat(n)}</span>`;
   const bonus=(item,n)=>`+${G.power(item.id,n)}${item.unit}`;
@@ -17,7 +17,7 @@ const growthUI=(()=>{
     return `<span class="g-wallet">${icon('shard',17)} 결정 <b>${v.dust.toLocaleString('ko-KR')}</b></span>`;
   }
   function view(v,id,tab){
-    return {id,tab:tab==='skill'?1:0,item:Math.max(0,v.heroes[id].slots[0]),message:''};
+    return {id,tab:tab==='skill'?1:tab==='arc'?3:0,item:Math.max(0,v.heroes[id].slots[0]),message:''};
   }
   function act(book,u,action,id,data){
     const slot=G.gear[u.item].slot;
@@ -32,6 +32,11 @@ const growthUI=(()=>{
       case 'growTab':if(tabs[id])u.tab=id;return false;
       case 'growSlot':if(G.slots[id])choose(id);return false;
       case 'growItem':if(G.gear[id])u.item=id;return false;
+      case 'arcEquip':
+        if(id===u.id&&chronicle.toggle(book,id)){
+          u.message=book.data.heroes[id].stowed?'전용 장비 해제':'전용 장비 장착';return true;
+        }
+        break;
       case 'growSkill':
         if(G.train(book,u.id,id)){
           u.message=id<0?'포인트를 모두 돌려받았습니다.':`${skillNames(u.id)[id]} ${book.data.heroes[u.id].skills[id]}단계 달성`;
@@ -147,8 +152,8 @@ const growthUI=(()=>{
           ${art('person-'+i*3)}<span>${name}<small>Lv.${G.level(hero.xp)}</small></span>${n?'<i></i>':''}</button>`;
       }).join('')}</div>
       ${profile(v,id,team)}
-      <div class="g-tabs">${tabs.map((name,i)=>`<button data-raid="growTab" data-id="${i}" aria-pressed="${u.tab===i}">${icon(['gem','bolt','daily'][i],16)}${name}${i===1&&G.points(h)?'<b>'+G.points(h)+'</b>':''}</button>`).join('')}</div>
-      ${u.tab===0?equipment(v,u,team):u.tab===1?skills(v,id):daily(v,day)}
+      <div class="g-tabs">${tabs.map((name,i)=>`<button data-raid="growTab" data-id="${i}" aria-pressed="${u.tab===i}">${icon(['gem','bolt','daily','book'][i],16)}${name}${i===1&&G.points(h)?'<b>'+G.points(h)+'</b>':''}</button>`).join('')}</div>
+      ${u.tab===0?equipment(v,u,team):u.tab===1?skills(v,id):u.tab===2?daily(v,day):chronicleUI.profile(v,id)}
       ${book.warning?`<p class="g-warning">${book.warning}</p>`:''}
       <div class="g-status" role="status">${u.message?icon('check',15)+u.message:'실전 승리 시 100~130 XP · 결정 3~5개'}</div>
     </div>`;
@@ -163,6 +168,7 @@ const growthUI=(()=>{
         ${r.heroes.some(p=>p.before<p.after)?'+'+r.xp+' XP':'최고 레벨'} <span>${gem('+'+r.dust)}</span></div>
       <div class="g-team">${r.heroes.map(({id,before,after})=>`<button style="--accent:${heroes[id].color}" data-raid="growth" data-id="${id}" data-tab="skill">
         ${art('person-'+id*3)}<span>${heroes[id].name} <b>Lv.${G.level(after)}${G.level(before)<G.level(after)?' ↑':''}</b>${meter(after)}</span></button>`).join('')}</div>
+      ${s.arcUsed?.size?`<div class="arc-procs">${icon('bolt',16)}<span>이번에 발동한 스킬<b>${[...s.arcUsed].join(' · ')}</b></span></div>`:''}
       ${r.items.map(id=>`<button class="g-earned" data-raid="growth" data-id="${r.heroes[0].id}" data-item="${id}">${art('gear-'+id)}
         <b>${G.gear[id].name}</b> ${id===0&&r.auto!=null?heroes[r.auto].name+' 자동 장착':'획득'}${icon('right',15)}</button>`).join('')}
       ${r.tasks.length?`<small>오늘의 의뢰 완료 · ${r.tasks.map(i=>G.tasks[i].name).join(' · ')}</small>`:''}
@@ -182,11 +188,13 @@ const growthUI=(()=>{
     el.className='g-proc';el.hidden=true;live.append(el);
     let previous;
     return ()=>{
-      const cue=s.gearCue;
-      const hidden=!cue||s.outcome||s.time>=cue.until||s.flow==='union'||s.flow==='cast';
+      const cue=s.arcCue?.until>s.time?s.arcCue:s.gearCue;
+      const hidden=!cue||s.outcome||s.time>=cue.until||!cue.special&&(s.flow==='union'||s.flow==='cast');
       if(el.hidden!==!!hidden)el.hidden=!!hidden;
       if(hidden||cue===previous)return;
       previous=cue;
+      el.classList.toggle('arc-flash',!!cue.name);
+      if(cue.name){el.innerHTML=chronicleUI.flash(cue);return;}
       const gear=G.gear[cue.active[0]];
       el.style.setProperty('--item',gear.color);
       el.innerHTML=cue.active.map(id=>art('gear-'+id)).join('')+'<b>'+gear.name+'</b>';

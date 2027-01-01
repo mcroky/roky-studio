@@ -84,6 +84,7 @@ function renderHeader(){
 }
 function cast(w){
   return `<div class="cast-section"><div class="cast-head"><h3 class="section-title">주요 인물</h3>
+    <button class="inline-link arc-map" data-action="episode" data-id="${w.id}" aria-label="${people[w.people[0]].name} 개인편 전투">${icon('swords',16)} 개인편 전투 ${chronicle.rank(chronicleUI.book.data,w.id)}/2</button>
     <button class="inline-link" data-action="cast" data-id="${w.id}">전체 보기 ${icon('right',14)}</button></div>
     <div class="cast">${w.people.map(id=>`<button class="cast-item" data-action="person" data-id="${id}">${portrait(people[id])}<span>${people[id].name}</span></button>`).join('')}</div></div>`;
 }
@@ -255,8 +256,10 @@ function renderRoute(){
   if(chips && active)chips.scrollLeft=active.offsetLeft-chips.clientWidth/2;
   window.scrollTo(0,0);
   if(page==='series'&&value==='episode'&&/^[0-8]$/.test(id)){
+    const part=location.hash.split('/')[3];
     history.replaceState(null,'','#series');
     openReader('episode',Number(id));
+    if(/^[01]$/.test(part))chronicleUI.seek(Number(part));
   }
 }
 function navigate(key,category='all'){
@@ -507,7 +510,7 @@ function guideReader(){
     <p class="intro">${lore.prologue}</p>
     <ol class="guide-list">
       <li>${icon('map')}<div><strong>행성을 골라 보세요</strong><p>이름이나 행성을 누르면 세계 정보가 바뀝니다. 지도를 확대하고 드래그하거나 방향키로 세계를 옮겨 다니세요.</p></div></li>
-      <li>${icon('series')}<div><strong>새벽선에 탑승하세요</strong><p>주인공 여섯 명의 개인편과 검표관 베른에 맞서는 연합전 세 편을 순서대로 읽을 수 있어요.</p></div></li>
+      <li>${icon('series')}<div><strong>새벽선에 탑승하세요</strong><p>여섯 영웅의 개인편에서 직접 전투에 뛰어드세요. 전용 장비와 스킬을 얻고 9화에서 검표관 베른에게 도전할 수 있어요.</p></div></li>
       <li>${icon('daily')}<div><strong>오늘의 사건을 푸세요</strong><p>매일 자정에 새로운 추리 문제가 도착합니다. 가짜 신호를 찾으면 유실물에 담긴 이야기도 열려요.</p></div></li>
       <li>${icon('people')}<div><strong>인물의 인연을 따라가세요</strong><p>초상화를 누르면 그 인물의 능력과 다른 세계로 이어지는 관계가 나타납니다.</p></div></li>
       <li>${icon('shard')}<div><strong>사라진 7초를 복원하세요</strong><p>각 세계의 이야기를 읽고 단서를 수집하면 마지막 선택이 열립니다. 보관함에서 두 결말을 모두 다시 읽을 수 있어요.</p></div></li>
