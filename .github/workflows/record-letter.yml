@@ -20,8 +20,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check or provision the private Record Letter bucket
-        env:
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CF_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_RECORD_LETTER_TOKEN || secrets.CF_WORKER_DEPLOY_TOKEN }}
-        run: node worker/record-letter/bucket.mjs
+      - name: Validate the encrypted mailbox
+        run: node --test worker/record-letter/index.test.mjs
+      - name: Deploy Record Letter on Workers Free
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CF_WORKER_DEPLOY_TOKEN }}
+          accountId: ${{ vars.CF_ACCOUNT_ID }}
+          wranglerVersion: '4'
+          workingDirectory: worker/record-letter
+          command: deploy

@@ -1,0 +1,15 @@
+{
+  "name": "roky-record-letter",
+  "main": "index.mjs",
+  "compatibility_date": "2026-10-21",
+  "workers_dev": true,
+  "observability": { "enabled": false },
+  "durable_objects": {
+    "bindings": [{ "name": "MAIL", "class_name": "SealedLetters" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SealedLetters"] }],
+  "ratelimits": [
+    { "name": "SEND_LIMIT", "namespace_id": "8401", "simple": {"limit": 6, "period": 60} },
+    { "name": "OPEN_LIMIT", "namespace_id": "8402", "simple": {"limit": 60, "period": 60} }
+  ]
+}
