@@ -159,7 +159,6 @@ export class CloudPostOffice {
   pack(m,owner){
     const {id,parent,tag,body,at,replies}=m;
     return {id,parent,tag,body,at,replies,mine:m.owner===owner,writer:!!m.writer,
-      ...(m.owner===aiOwner?{by:'ai'}:m.owner===noteOwner?{by:'note'}:{}),
       ...(m.opened?{openedAt:m.opened}:{}),
       unread:m.owner===owner&&(m.latest>m.seen||!!m.due),held:!!m.held,closed:!!m.closed};
   }
