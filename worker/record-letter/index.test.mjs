@@ -38,7 +38,8 @@ test('create, read exact bytes, separate owner credential and revoke',async()=>{
   assert.deepEqual(new Uint8Array(await got.arrayBuffer()),packet(len));
   assert.equal((await call(dest,'DELETE')).status,403);
   assert.equal((await call(dest,'DELETE',null,{Authorization:'Bearer '+'0'.repeat(64)})).status,403);
-  assert.equal((await call(dest,'DELETE',null,{Authorization:'Bearer '+owner})).status,204);
+  assert.equal((await call(dest,'DELETE',new Uint8Array(5),{Authorization:'Bearer '+owner})).status,400);
+  assert.equal((await call(dest,'DELETE',new Uint8Array(0),{Authorization:'Bearer '+owner})).status,204);
   assert.equal((await call(dest)).status,404);
   assert.equal(storage.alarm,null);
   assert.equal(box.first('SELECT bytes FROM usage').bytes,0);

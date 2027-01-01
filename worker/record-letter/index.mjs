@@ -37,12 +37,17 @@ export default {
         const n=Number(req.headers.get('Content-Length'));
         if(req.headers.get('Content-Type')!=='application/octet-stream'||req.headers.has('Content-Encoding'))return fail('type',415);
         if(!Number.isSafeInteger(n)||n<64||n>max)return fail('size',413);
-      }else if(search||req.body)return fail('format',400);
+      }else if(search||Number(req.headers.get('Content-Length')||0)!==0)return fail('format',400);
       if(m==='DELETE'&&!/^Bearer [a-f0-9]{64}$/.test(req.headers.get('Authorization')||''))return fail('owner',403);
       const limiter=send?env.SEND_LIMIT:env.OPEN_LIMIT;
       const ip=req.headers.get('CF-Connecting-IP')||'unknown';
       if(!(await limiter.limit({key:ip})).success)return fail('rate',429);
-      return await env.MAIL.get(env.MAIL.idFromName('sealed-v1')).fetch(req);
+      // The edge may expose an empty DELETE as a non-null stream. Never
+      // forward that stream, cookies or any unrelated client headers.
+      const mail=env.MAIL.get(env.MAIL.idFromName('sealed-v1'));
+      if(send)return await mail.fetch(req);
+      const headers=m==='DELETE'?{Authorization:req.headers.get('Authorization')}:{};
+      return await mail.fetch(new Request(req.url,{method:m,headers}));
     }catch{return fail('busy',503)}
   }
 };
