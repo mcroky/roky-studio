@@ -1,0 +1,155 @@
+/* Hero actions keep the existing palms and center lane. */
+.guard-key>img{display:none;object-fit:contain;pointer-events:none;width:calc(var(--hand)*.68);height:calc(var(--hand)*.68);filter:drop-shadow(0 0 5px color-mix(in srgb,var(--relic) 42%,transparent))}
+.fist-hud[data-relic=choose] .guard-key,.fist-hud[data-relic=cast] .guard-key{--rim:var(--relic);--accent:var(--relic);--base:color-mix(in srgb,var(--relic) 26%,#050c1a);--under:color-mix(in srgb,var(--relic) 42%,#040a13)}
+:is([data-relic=choose],[data-relic=cast]) .guard-key>img{display:block}
+:is([data-relic=choose],[data-relic=cast]) .guard-key>.icon{display:none}
+.eclipse-hud.casting .fight-tray{opacity:1}
+.eclipse-hud.casting .fight-tray :is(.your-hp,.eclipse-row,.strike-key){opacity:.42}
+.eclipse-hud.casting .fist-team button.can-switch{border-color:#ffe49e;box-shadow:0 0 0 2px #fff4ce,0 0 22px var(--hero)}
+.eclipse-hud.casting .fist-team button.can-switch small{display:block;line-height:1.1;color:#ffe291;font-weight:850;background:linear-gradient(transparent,#081129 55%);font-size:clamp(10px,1.78dvh,16px)}
+.enhanced-art .fight-signal strong{color:#ffe389}
+.fight-signal[data-tone=relic]{--tone:var(--relic)}
+.fist-hud[data-relic=union] .fight-signal strong{font-size:clamp(19px,min(7vw,4.55dvh),52px)}
+.fist-hud[data-relic=union] .chain-medal,.fist-hud[data-relic=trial] .chain-medal{display:none}
+[data-relic=union] .palm,[data-relic=trial]:not(.relic-left) .guard-key{opacity:.45}
+.relic-left .guard-key,.relic-right .strike-key,.union-lit .strike-key{--rim:var(--relic);--accent:var(--relic);color:#091729;border-color:white;background:linear-gradient(135deg,#fff,var(--accent) 60%);box-shadow:0 3px var(--under),0 0 22px color-mix(in srgb,var(--accent) 48%,transparent)}
+.union-lit .strike-key{--accent:#ffd575;--rim:#ffbe57}
+.union-lit .fist-help b{color:#fff5cc;text-shadow:0 0 10px #ffa33d}
+.relic-track{position:relative;width:min(64%,280px);height:clamp(7px,1.2dvh,14px);background:linear-gradient(to right,#69839d63 var(--a),#f1a336 var(--a),#ffe39a var(--b),#69839d63 var(--b));border-radius:8px;margin:.55dvh 0;box-shadow:0 0 0 2px #091328}
+.relic-track i{display:none}
+.relic-track b{position:absolute;width:5px;border-radius:2px;height:180%;top:-40%;transform:translateX(-50%);background:white;box-shadow:0 0 0 2px #10243a}
+.relic-track.on{box-shadow:0 0 14px #ffcb4f,inset 0 0 0 2px #ffffce}
+.relic-track.on b{background:#ffdf7a}
+@media(max-width:700px),(pointer:coarse){.guard-key>img{width:calc(var(--hand)*.57);height:calc(var(--hand)*.57)}}
+@media(max-height:510px) and (orientation:landscape){
+  [data-relic=trial] .fight-signal .relic-track:not([hidden])~div{display:none}
+  .guard-key>img{width:calc(var(--hand)*.72);height:calc(var(--hand)*.72)}
+}
+/* Training and the twenty authored trios */
+.fist-game .skill-book,.raid-root .skill-book:has(.icon+.icon){color:#ffe2a5}
+.raid-panel.hero-skills{width:min(94vw,756px);max-height:94dvh;background:radial-gradient(ellipse at 12% 0,#123f51 0,transparent 40%),#081323}
+.hero-skills .panel-head{margin-bottom:11px}
+.book-tabs,.book-note,.relic-picks,.hero-preview,.art-pair,.union-preview,.union-grid,.lab-recap{display:grid;gap:10px}
+.book-tabs,.art-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.book-tabs{border-bottom:1px solid #6c8bd244}
+.book-tabs button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:43px;border-bottom:3px solid transparent;color:#b1c1db;font-size:16px;font-weight:720}
+.book-tabs button[aria-pressed=true]{border-color:var(--aqua);color:var(--aqua);background:linear-gradient(transparent,#46e7d61a)}
+.book-tabs em{font:730 13px/1 var(--eng);color:inherit}
+.book-note{grid-template-columns:1fr auto;align-items:center;color:#c7d5ed;font-size:14px;font-weight:550;margin:16px 0 12px;word-break:keep-all}
+.book-note small{font-size:13px;color:#dbbbff}
+.raid-skill-list.relic-picks{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 13px}
+.relic-picks button{position:relative;overflow:hidden;background:#07101f;border-radius:11px;border:1px solid #707d9859;height:78px}
+.relic-picks button[aria-pressed=true]{border-color:var(--hero);box-shadow:0 0 0 1px var(--hero),0 0 11px color-mix(in srgb,var(--hero) 30%,transparent)}
+.relic-picks button img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;border:0;border-radius:0}
+.relic-picks button b{display:flex;align-items:end;justify-content:center;background:linear-gradient(transparent,#050d1cb0 57%,#050d1cf5);font-size:13px;position:absolute;inset:30% 0 0;color:white;padding-bottom:6px}
+.relic-picks button[aria-pressed=true] b{color:var(--hero)}
+.book-tick{display:inline-grid;vertical-align:middle;place-items:center;background:var(--aqua);border-radius:50%;width:16px;height:16px;color:#091522;flex:none}
+.relic-picks .book-tick{position:absolute;top:4px;right:4px}
+.hero-preview,.union-preview{overflow:hidden;border:1px solid color-mix(in srgb,var(--hero,#ffcf70) 27%,#0f2238);background:linear-gradient(111deg,color-mix(in srgb,var(--hero,#ffcf70) 16%,#081628),#0d192b);border-radius:14px;grid-template-columns:46% 1fr;color:white;gap:0}
+.hero-paint{position:relative;isolation:isolate;overflow:hidden;min-height:147px}
+.hero-paint:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(13deg,#020617ee,transparent 66%),linear-gradient(90deg,transparent 76%,#0c162a66)}
+.hero-paint img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 30%;z-index:-2}
+.hero-paint img:last-child{position:absolute;width:38%;height:76%;object-fit:contain;right:3%;bottom:4%;filter:drop-shadow(0 1px 8px #000c) drop-shadow(0 0 4px color-mix(in srgb,var(--hero) 56%,transparent));transform:rotate(8deg)}
+.hero-paint strong{position:absolute;left:7%;bottom:13%;line-height:1.12;font-size:25px;font-weight:850;text-shadow:0 2px 6px black}
+.hero-paint small{display:block;color:var(--hero);font-weight:680;font-size:14px;margin-top:6px}
+.hero-moves,.art-pair>div,.union-preview>div:last-child{padding:15px 17px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;line-height:1.35;word-break:keep-all}
+.hero-moves span,.art-pair span,.union-preview span{color:#c2cfeb;font-size:13px;font-weight:640}
+.hero-moves p,.art-pair p,.union-preview p,.book-explain{color:#cedbf0;font-size:14px;line-height:1.45}
+.hero-moves b{display:flex;align-items:center;gap:5px;color:var(--hero);font-size:18px;margin-top:7px}
+.hero-moves strong{font-size:16px}
+.art-pair{margin:10px 0}
+.art-pair>div{border:1px solid #517aa854;border-radius:12px;background:#101f33;justify-content:flex-start;padding-block:12px}
+.art-pair>div+div{background:#201d37;border-color:#a67bdf50}
+.art-pair span{color:#8dceff}
+.art-pair>div+div span{color:#dfbaff}
+.art-pair em{font-style:normal;color:#fff4c9;font-weight:750}
+.art-pair b{font-size:17px}
+.hero-skills .hero-cta :is(.primary,.secondary){padding-inline:5px}
+.hero-skills .hero-cta{grid-template-columns:1.15fr .87fr 1.05fr}
+@media(max-width:505px){.hero-skills .hero-cta .icon{display:none}}
+.book-explain{margin:10px 0;text-align:center;font-size:13px;color:#c8d5ec;word-break:keep-all}
+.book-formation{padding:14px 0;border-block:1px solid #688cb62e;margin:15px 0}
+.book-formation h3{font-size:16px;margin:0;color:#e1ebff}
+.book-formation .order-damage+.raid-note{margin-bottom:0}
+.hero-skills .raid-note .icon{vertical-align:middle;color:var(--aqua)}
+.hero-skills .secondary.wide{margin-top:10px}
+.union-faces{display:flex;min-height:146px}
+.union-faces>div{position:relative;flex:1;overflow:hidden;border-right:2px solid #090f1f}
+.union-faces img{position:absolute;height:100%;width:100%;object-fit:cover;object-position:center 24%}
+.union-faces span{position:absolute;inset:auto 0 0;text-align:center;color:var(--hero);padding:40px 0 11px;background:linear-gradient(transparent,#030815ef 85%)}
+.union-preview strong{font-size:25px;line-height:1.18;letter-spacing:-.03em;color:#ffe098}
+.union-order{display:flex;gap:3px;flex-wrap:wrap;margin-top:4px}
+.union-order i{display:grid;place-items:center;width:32px;height:32px;border-radius:7px;background:#06111e;border:1px solid color-mix(in srgb,var(--hero) 58%,transparent)}
+.union-order img{width:27px;height:27px}
+.union-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}
+.union-grid button{display:flex;align-items:center;gap:6px;min-height:50px;padding:5px 9px;background:#101f33;border:1px solid #b1cbf024;border-radius:10px;font-size:14px;text-align:left;font-weight:650;word-break:keep-all;line-height:1.2}
+.union-grid button[aria-pressed=true]{border-color:#f8c858;background:#342822;color:#ffde95}
+.union-grid button>i:first-child{display:flex;flex:none}
+.union-grid img{height:25px;width:25px;object-fit:contain;filter:drop-shadow(0 1px 2px #020714)}
+.union-grid img+img{margin-left:-7px}
+.union-grid .book-tick{margin-left:auto}
+:is(.relic-picks,.union-grid,.book-tabs) button:hover{filter:brightness(1.22)}
+.hero-result{font-size:14px;margin:15px 0;background:#15304a77;border:1px solid #4077a259;border-radius:12px;padding:12px 14px;text-align:center;line-height:1.43}
+.hero-result b{color:#c7eaff}
+.hero-result p{color:#ffde95}
+.hero-result button{display:flex;align-items:center;justify-content:center;gap:5px;color:var(--aqua);min-height:36px;width:100%;font-weight:650}
+.hero-result .icon{vertical-align:middle}
+.book-guide{border-top:1px solid #4a6f8b66;padding-bottom:7px}
+.book-guide>div{display:flex;align-items:flex-start;gap:12px;margin-top:16px}
+.book-guide>div>.icon{color:var(--gold);flex:none}
+.book-guide p{color:#cbdaee;line-height:1.5;font-size:14px;margin:5px 0}
+.book-guide small{color:var(--aqua);font-size:13px}
+.lab-recap{margin:16px 0;background:#10223a;padding:14px;border-radius:12px}
+.lab-recap div{display:flex;justify-content:space-between;gap:5px;color:#ccdbf5;font-size:14px}
+.lab-recap b{color:var(--aqua)}
+@media(max-width:650px){
+  .hero-skills .panel-content{padding:16px 13px 18px}
+  .book-tabs button{font-size:14px;gap:6px;min-height:39px}
+  .book-tabs em{font-size:12px}
+  .book-note{font-size:12px;margin:10px 0;gap:4px}
+  .book-note small{font-size:11px}
+  .raid-skill-list.relic-picks{gap:5px;margin-bottom:9px}
+  .relic-picks button{height:clamp(54px,17vw,78px);border-radius:8px}
+  .relic-picks button b{font-size:clamp(10px,3vw,13px);padding-bottom:4px}
+  .hero-preview,.union-preview{grid-template-columns:39% 1fr;border-radius:11px}
+  .hero-paint{min-height:121px}
+  .hero-paint strong{font-size:18px;bottom:9%;left:9%}
+  .hero-paint small{font-size:11px;margin-top:3px}
+  .hero-paint img:first-child{object-position:var(--focus,56%) 30%}
+  .hero-paint img:last-child{width:47%;height:50%;right:1%;bottom:17%}
+  .hero-moves,.art-pair>div,.union-preview>div:last-child{padding:10px;gap:3px}
+  .hero-moves b,.art-pair b{font-size:15px}
+  .hero-moves b{margin-top:4px}
+  .hero-moves strong{font-size:13px}
+  .hero-moves span,.art-pair span,.union-preview span{font-size:11px}
+  .hero-moves p,.art-pair p,.union-preview p,.book-explain{font-size:12px}
+  .art-pair{gap:6px;margin:7px 0}
+  .hero-cta{gap:6px}
+  .hero-skills .hero-cta button{font-size:13px;gap:4px;min-height:44px}
+  .union-preview{grid-template-columns:100%}
+  .union-faces{height:clamp(68px,19vw,109px);min-height:0}
+  .union-faces img{object-position:center 28%}
+  .union-faces span{padding:18px 0 4px}
+  .union-preview>div:last-child{padding:10px 12px}
+  .union-preview strong{font-size:21px}
+  .union-order i{width:28px;height:28px}
+  .union-order img{width:24px;height:24px}
+  .union-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .union-grid button{padding:5px 6px;min-height:45px;font-size:12px;gap:4px}
+  .union-grid img{width:20px;height:20px}
+  .book-formation h3{font-size:15px}
+}
+@media(max-width:380px){
+  .union-grid img{width:17px;height:17px}
+  .union-grid button{padding:5px 4px}
+  .book-tick{height:13px;width:13px}
+  .hero-skills .hero-cta button{font-size:12px}
+  .hero-skills .hero-cta .icon{display:none}
+  .hero-skills .order-controls img{width:44px;height:44px}
+  .hero-skills .order-controls button{width:29px}
+}
+@media(max-height:510px) and (orientation:landscape){
+  .hero-skills .panel-head{margin-bottom:3px}
+  .book-note{margin:8px 0}
+  .relic-picks button{height:55px}
+}

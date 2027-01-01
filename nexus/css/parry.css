@@ -1,0 +1,174 @@
+/* Close-quarters mode. Mint mirrors a live guard. Gold mirrors a real opening. */
+.parry-mode .raid-title p b:last-child{color:var(--gold)}
+.parry-mode .how-to:disabled{opacity:.48}
+.parry-mode .raid-overline{letter-spacing:.025em}
+.parry-mode .change-battle{margin-top:18px}
+.parry-mode .raid-brand>span{white-space:nowrap}
+.parry-mode[data-wide=true] .raid-title h1{font-size:clamp(48px,min(6.33vw,9.5dvh),112px)}
+.training-note{font-size:16px;line-height:1.62;color:#c6d7f0;text-align:center;max-width:380px;margin:14px auto 24px}
+.fist-hud{--tray:min(95vw,870px,106dvh);--edge:clamp(11px,1.83dvh,23px);--hand:clamp(66px,9.65dvh,104px);--tag:clamp(13px,1.7dvh,18px);--shine:#7ffff0}
+.fist-hud .enemy-line{width:min(94vw,960px,120dvh)}
+.sparring .time-box{color:var(--aqua)}
+.sparring .time-box b{font:800 clamp(16px,2.35dvh,24px)/1.2 sans-serif}
+.arena-hit{position:absolute;inset:0;pointer-events:auto;cursor:crosshair;touch-action:none}
+/* Keep the up event on the same surface as the final press. The controller
+   already locks input after the winning blow. */
+.raid-root.parry-mode[data-mode=ending] .fist-hud button{pointer-events:auto}
+.fist-hud.win-shot :is(.chain-medal,.fight-signal small,.move-order,.eclipse-row,.fight-controls,.fist-help,.your-hp){opacity:0}
+.fist-hud.win-shot .fight-signal small{display:none}
+.fist-hud.win-shot .fight-signal{background:none;min-height:0}
+.fist-hud.win-shot .fight-signal strong{font-size:clamp(24px,4.7dvh,50px);text-shadow:0 2px 5px #120922,0 2px 20px #190503}
+@media(max-aspect-ratio:7/10){
+  .raid-root .fist-hud.win-shot .fight-signal{top:calc(34% + 29vw)}
+  .fist-hud.win-shot .fight-signal strong{font-size:min(8vw,4.7dvh)}
+}
+.chain-medal{position:absolute;right:max(4vw,calc(50% - 470px));top:14%;display:grid;text-align:center;color:var(--aqua);filter:drop-shadow(1px 3px 6px #000)}
+.chain-medal[hidden]{display:none}
+.chain-medal b{font:850 italic clamp(34px,5.6dvh,62px)/1.08 var(--eng);letter-spacing:-.055em}
+.chain-medal span{font-size:var(--tag);font-weight:740}
+.fight-signal{
+  --tone:#f5f8ff;
+  position:absolute;z-index:2;left:50%;top:59.6%;transform:translate(-50%,-50%);
+  width:min(96vw,58dvh,620px);min-height:clamp(86px,14.3dvh,161px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(3px,.54dvh,8px);
+  background:linear-gradient(90deg,transparent,#050d1cd4 24%,#040b17e8 48%,#050d1cd4 76%,transparent);
+  text-align:center;text-shadow:0 1px 8px #000,0 1px 2px #000;letter-spacing:-.025em;
+}
+.fight-signal small,.fight-signal span{font-size:clamp(14px,1.92dvh,21px);font-weight:670;color:#e4eeff;line-height:1.22}
+.fight-signal small{color:var(--tone);font-size:clamp(13px,1.82dvh,19px)}
+.fight-signal :is(small,span):empty{display:none}
+.fight-signal strong{font-size:clamp(29px,5.19dvh,58px);line-height:1.16;font-weight:900;letter-spacing:-.055em;color:var(--tone)}
+.fight-signal>div{display:none;height:5px;width:54%;background:#fff2;border-radius:8px;overflow:hidden;margin-top:.55dvh}
+.fight-signal.bar-on>div{display:block}
+.fight-signal i,.your-hp i b{display:block;background:var(--tone);width:100%;height:100%;transform-origin:left}
+.fight-signal[data-tone=warn]{--tone:#ffbd7b}
+.fight-signal[data-tone=danger]{--tone:#ff846b}
+.fight-signal[data-tone=mint]{--tone:var(--shine)}
+.fight-signal[data-tone=gold]{--tone:#ffdb78}
+.vulnerable .fight-signal.last-strike span{color:var(--last-color)}
+.fight-signal[data-tone=wait] strong{font-size:clamp(23px,3.65dvh,42px)}
+.fight-signal[data-tone=wait]{min-height:clamp(64px,10dvh,111px)}
+.fight-tray{position:absolute;z-index:3;left:50%;width:var(--tray);transform:translateX(-50%);bottom:max(var(--edge),calc(var(--safe) + 8px))}
+.your-hp,.fight-controls,.fist-team,.palm,.fist-help{display:flex;align-items:center}
+.your-hp{width:95%;gap:10px;margin:0 auto clamp(9px,1.2dvh,17px);color:var(--aqua);font-size:var(--tag);font-weight:750;letter-spacing:-.02em;line-height:1.1;text-shadow:0 2px 4px #000}
+.your-hp i{flex:1;height:clamp(9px,1.15dvh,14px);background:#1e2b40;border-radius:9px;overflow:hidden;box-shadow:0 0 0 2px #020918af,0 0 6px #020817}
+.your-hp i b{background:linear-gradient(90deg,#20c6c9,#7cffe0);border-radius:9px}
+.your-hp i.low b{background:#ff785c}
+.your-hp strong,.your-hp em{font:750 1.15em/1 var(--eng);color:white}
+.your-hp em{color:#9ad4ff}
+.your-hp em:empty{display:none}
+.fight-controls{gap:clamp(10px,2.3vw,46px);justify-content:space-between}
+.palm{
+  --rim:#3fcbbb;--accent:var(--aqua);--base:#0a353e;--under:#0e5659;--dark:#021415;
+  color:var(--accent);background:linear-gradient(137deg,var(--base),#061424f2);
+  border:2px solid var(--rim);border-radius:clamp(12px,2.1dvh,21px);
+  box-shadow:inset 0 1px 0 #fffe,0 4px var(--under),0 6px 21px #0007;
+  height:var(--hand);flex:1;gap:min(1.14vw,16px);justify-content:center;
+  transition:background-color .075s,box-shadow .09s;
+}
+.palm b{font-size:clamp(21px,min(2.65vw,3.49dvh),35px);font-weight:860;letter-spacing:-.05em}
+.palm .icon{height:min(4.1dvh,4.45vw);width:min(4.1dvh,4.45vw);stroke-width:1.85}
+.strike-key{--rim:#e7aa49;--base:#402213;--accent:#ffdb85;--under:#7f4813;--dark:#341704}
+.palm kbd,.fist-team kbd{display:grid;place-items:center;padding:4px 7px;font:720 clamp(12px,1.63dvh,17px)/1 var(--eng);height:clamp(23px,3.2dvh,31px);min-width:27px;border:1px solid currentColor;border-radius:6px;box-shadow:0 1px 0 currentColor}
+.can-parry .guard-key,.vulnerable .strike-key{color:var(--dark);border-color:#fff;background:linear-gradient(135deg,#fff,var(--accent) 35%,var(--rim));box-shadow:0 4px var(--under),inset 1px 1px white,0 0 22px color-mix(in srgb,var(--accent) 46%,transparent)}
+.palm:active,.palm.holding{transform:translateY(3px);box-shadow:0 1px var(--under),inset 0 3px 8px #0004}
+.fist-team{gap:clamp(5px,.8vw,13px);height:var(--hand)}
+.fist-team button{
+  position:relative;overflow:hidden;border:1.5px solid var(--hero);width:calc(var(--hand)*.93);height:100%;
+  background:#0b1024;border-radius:clamp(10px,1.63dvh,18px);isolation:isolate;
+  box-shadow:0 5px 10px #01091c80;
+}
+.fist-team img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%;z-index:-1}
+.fist-team small{position:absolute;inset:auto 0 0;font-weight:760;font-size:clamp(12px,1.7dvh,17px);background:linear-gradient(transparent,#04091ee0 64%,#040e1e);padding:23% 0 6%;text-shadow:0 1px 3px black}
+.fist-team kbd{position:absolute;left:4px;top:4px;box-shadow:none;border:1px solid #bddaff75;background:#000e1dc9;color:white;min-width:19px;height:19px;font-size:12px;padding:1px 3px;border-radius:5px}
+.fist-team i{display:none;color:var(--hero)}
+.fist-team button.next{box-shadow:0 0 0 2px white,0 2px 22px var(--hero);transform:translateY(-4px)}
+.fist-team button.used i{display:grid;place-items:center;position:absolute;inset:0;background:#050e22b8}
+.fist-team button.used i .icon{stroke-width:3px;width:42%;height:auto}
+.fist-help{justify-content:space-between;font-size:clamp(12px,1.62dvh,17px);font-weight:560;line-height:1.3;text-shadow:0 1px 6px #000;color:#b1c5dc;gap:10px;margin-top:clamp(10px,1.54dvh,17px);text-align:center}
+.fist-help span{flex:1}
+.fist-help b{width:calc(3.1 * var(--hand));color:var(--gold);font-weight:680}
+@keyframes punchTap{from{filter:brightness(1.55);box-shadow:0 2px var(--under),inset 0 0 14px #fff}to{filter:none}}
+.parry-mode:not(.reduce-motion,.dim-flash) .pop-hit{animation:punchTap .14s ease-out}
+@media(hover:hover){.palm:hover,.fist-team button:hover{filter:brightness(1.15)}}
+@media(pointer:coarse){
+  .fist-hud kbd,.fist-help span{display:none}
+  .fist-help{justify-content:center}
+  .fist-help b{width:auto}
+}
+@media(max-width:899px){
+  .parry-mode[data-wide=true] .raid-brand>span{display:none}
+  .fist-hud{--hand:clamp(60px,min(10.3vw,9.7dvh),85px)}
+  .palm{gap:1vw}
+}
+@media(max-width:710px){
+  .fist-hud{--hand:clamp(53px,min(13.7vw,9.5dvh),78px);--tray:94vw;--edge:2.4dvh}
+  .fight-signal{top:58%;min-height:clamp(81px,14dvh,119px)}
+  .fight-signal strong{font-size:clamp(28px,min(9.55vw,5.8dvh),44px)}
+  .fight-signal small,.fight-signal span{font-size:clamp(12px,min(3.7vw,1.95dvh),16px)}
+  .fight-controls{gap:clamp(7px,2.7vw,15px)}
+  .your-hp{font-size:14px;width:100%;margin-bottom:1.65dvh;gap:7px}
+  .palm{flex-direction:column;height:calc(var(--hand) * 1.33);gap:3px;border-radius:15px}
+  .palm b{font-size:clamp(17px,5.1vw,23px);line-height:1.12}
+  .palm .icon{width:calc(var(--hand) * .51);height:auto}
+  .fist-hud kbd,.fist-help span{display:none}
+  .fist-team button{width:clamp(41px,12.6vw,72px)}
+  .fist-team small{font-size:11px}
+  .fist-help{justify-content:center;margin-top:5px}
+  .fist-help b{font-size:13px;width:auto}
+  .chain-medal{top:12%;right:5%}
+  .chain-medal b{font-size:31px}
+  .chain-medal span{font-size:11px}
+}
+@media(max-width:375px){
+  .parry-mode[data-wide=false] .bar-controls :is(.raid-icon,button){width:30px;min-width:30px}
+  .parry-mode[data-wide=false] .deploy{padding-inline:10px}
+  .parry-mode[data-wide=false] .how-to{padding-inline:8px}
+}
+@media(max-height:600px) and (orientation:landscape){
+  .parry-mode[data-wide=true] .raid-title h1{font-size:min(6vw,9.4dvh)}
+  .fist-hud{--hand:clamp(37px,12.8dvh,65px);--tray:min(93vw,153dvh);--edge:1.7dvh}
+  .fist-hud .enemy-line{width:min(90vw,156dvh)}
+  .fight-signal{top:58.3%;gap:2px;width:min(64vw,90dvh);min-height:19dvh}
+  .fight-signal[data-tone=wait]{min-height:14dvh}
+  .fight-signal small,.fight-signal span{font-size:clamp(10px,3.22dvh,14px)}
+  .fight-signal strong,.fight-signal[data-tone=wait] strong{font-size:clamp(18px,5.9dvh,29px)}
+  .fight-signal>div{height:3px;margin-top:1px}
+  .palm{gap:8px;flex-direction:row;border-radius:9px;height:var(--hand)}
+  .palm b{font-size:clamp(16px,4.5dvh,22px)}
+  .palm .icon{width:calc(var(--hand)*.5);height:auto}
+  .palm kbd{font-size:11px;min-width:20px;height:18px;padding:2px 4px}
+  .fist-team button{width:var(--hand);border-radius:8px}
+  .fist-team small,.fist-team kbd,.fist-help{display:none}
+  .your-hp{font-size:12px;width:98%;gap:6px;margin-bottom:1.4dvh}
+  .your-hp i{height:6px}
+  .chain-medal{top:16%;right:5%}
+  .chain-medal b{font-size:27px}
+  .chain-medal span{font-size:11px}
+}
+.parry-mode .hero-mark b{font:850 clamp(12px,1.65dvh,16px)/1 var(--eng)}
+.order-controls{display:flex;gap:4px;align-items:center;margin-top:13px}
+.order-controls>div{display:grid;flex:1;gap:6px;justify-items:center;line-height:1.2}
+.order-controls img{width:65px;height:65px;border-radius:14px;border:1.5px solid var(--hero);object-fit:cover;object-position:center 25%}
+.order-controls b{font-size:13px;font-weight:660;color:var(--hero)}
+.order-controls button{display:grid;place-items:center;border-radius:10px;background:#183248;border:1px solid #6298ac66;color:var(--aqua);width:38px;height:38px}
+.order-controls button:hover{background:#244461}
+.order-damage{display:flex;justify-content:center;align-items:center;gap:10px;font-size:14px;line-height:1.3;margin:17px 0 10px;font-weight:560;color:#d2e4f1}
+.order-damage b{font:710 1.2em/1 var(--eng);color:var(--aqua)}
+.order-damage span{display:flex;align-items:center;gap:9px;border-left:1px solid #43536a;padding-left:11px}
+.order-damage span b{color:var(--gold)}
+.order-damage+.raid-note{margin-bottom:18px}
+.video-challenge{margin:16px 0 12px;padding:14px 16px;display:flex;align-items:center;gap:14px;width:100%;border:1px solid #fcc56862;background:linear-gradient(125deg,#432c16a3,#090f1c);border-radius:13px;color:var(--gold);text-align:left}
+.video-challenge span:nth-child(2){display:grid;gap:4px;flex:1}
+.video-challenge strong{font-size:18px;font-weight:760;color:#ffdc98}
+.video-challenge small{font-size:13px;font-weight:600}
+.video-challenge small:last-child{color:#ccdaeb;font-weight:480}
+.video-challenge:hover{border-color:var(--gold)}
+@media(max-width:420px){
+  .order-controls{gap:2px}
+  .order-controls b{font-size:11px;white-space:nowrap}
+  .order-controls img{width:52px;height:52px}
+  .order-controls button{width:32px;height:36px}
+  .order-damage{font-size:12px;gap:6px}
+  .order-damage span{gap:6px;padding-left:7px}
+}

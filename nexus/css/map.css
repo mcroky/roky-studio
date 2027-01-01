@@ -1,0 +1,220 @@
+.atlas{
+  --card-w:clamp(338px,26.4vw,430px);
+  --gap:clamp(14px,1.4vw,27px);
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) var(--card-w);
+  padding-right:var(--pad);align-items:center;gap:var(--gap);
+  height:calc(100dvh - var(--header));min-height:650px;isolation:isolate;overflow:hidden
+}
+.chart{position:relative;height:100%;min-width:0;pointer-events:none}
+.chart-head{position:absolute;top:clamp(27px,4.75vh,72px);left:var(--pad);z-index:3}
+.chart-title{display:flex;align-items:center;gap:10px}
+.chart-title .icon-btn{width:28px;height:28px;color:#a3b3c7;pointer-events:auto}
+.chart-title .page-title{text-shadow:0 2px 14px #03070f}
+.map-game{pointer-events:auto;position:absolute;right:10px;top:clamp(27px,4.75vh,72px);display:flex;align-items:center;gap:9px;min-height:43px;padding:8px 13px;border-radius:12px;color:#ffda9e;background:linear-gradient(115deg,#2c221ee8,#151b28dc);border:1px solid #f6b26852;backdrop-filter:blur(13px);font-size:14px;font-weight:660;z-index:3}
+.map-game.solved{color:#84e7db;border-color:#59c8bd47;background:#0d2027b8}
+@media(hover:hover){.map-game:hover{border-color:currentColor}}
+.legend{display:flex;gap:18px;align-items:center;margin-top:14px;pointer-events:auto}
+.legend button{display:inline-flex;align-items:center;gap:8px;color:#b5c3d6;font-size:14px;font-weight:510;height:26px;transition:opacity .2s,color .2s}
+.legend button[aria-pressed=true]{color:var(--text)}
+.legend:has([aria-pressed=true]) button[aria-pressed=false]{opacity:.5}
+.legend .dot{width:8px;height:8px}
+.viewport{position:absolute;inset:0;pointer-events:auto;touch-action:pan-y;container-type:size;user-select:none;-webkit-user-select:none}
+.viewport.can-pan{cursor:grab;touch-action:none}
+.viewport.panning{cursor:grabbing}
+.plane{position:absolute;inset:0;transform-origin:50% 50%;transition:transform .26s cubic-bezier(.22,.68,.32,1)}
+.panning .plane{transition:none}
+.paths{position:absolute;inset:0;overflow:visible;width:100%;height:100%;pointer-events:none}
+.paths path,.orbit-paths ellipse{fill:none;stroke:#a5c5ef;stroke-width:1;stroke-opacity:.37;vector-effect:non-scaling-stroke}
+.paths path{stroke-dasharray:3 6;stroke-linecap:round;transition:stroke .4s,stroke-opacity .4s}
+.paths path.lit{stroke:#68dded;stroke-opacity:.68;stroke-dasharray:4 5}
+.orbit-paths ellipse{stroke-opacity:.15;stroke-width:.85}
+.orbit-paths ellipse:nth-child(3){stroke-dasharray:1.2 5;stroke-opacity:.28}
+.orbit-paths ellipse:nth-child(2){stroke-opacity:.09}
+.signal{color:#adc7f3;opacity:.62}
+.signal.lit{color:#71f6ff;opacity:1;filter:drop-shadow(0 0 5px #36fbfc)}
+.planet{
+  --d:calc(var(--diameter) * min(1cqw,1.22cqh));--size:clamp(66px,var(--d),232px);
+  position:absolute;transform:translate(-50%,-50%);width:var(--size);aspect-ratio:1;display:grid;
+  place-items:center;z-index:1;border-radius:50%;transition:opacity .3s,filter .3s;isolation:isolate;overflow:visible;
+  touch-action:inherit
+}
+.planet.muted{opacity:.24;filter:saturate(.3)}
+.planet.active,.planet:focus-visible{z-index:2}
+.orb{width:100%;height:100%;position:relative;display:block;color:var(--hue);transition:transform .35s cubic-bezier(.2,.7,.2,1);border-radius:50%;box-shadow:0 0 calc(var(--size)*.32) color-mix(in srgb,var(--hue) 28%,transparent),0 0 calc(var(--size)*.09) color-mix(in srgb,var(--hue) 30%,transparent)}
+.sphere{width:100%;height:100%;position:absolute;inset:0;clip-path:circle(49.65%);z-index:1;pointer-events:none}
+.orb:after{content:'';position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 1px 1px color-mix(in srgb,var(--hue) 45%,transparent),inset 0 -4px 14px color-mix(in srgb,var(--hue) 11%,transparent);z-index:2}
+.active .orb{box-shadow:0 0 calc(var(--size)*.57) color-mix(in srgb,var(--hue) 35%,transparent),0 0 24px color-mix(in srgb,var(--hue) 40%,transparent)}
+.saturn,.front{position:absolute;inset:-50%;width:200%;height:200%;transform:rotate(-21deg);pointer-events:none;color:#c29aff}
+.front{clip-path:inset(50% 0 0);z-index:3}
+.front .saturn{inset:0;width:100%;height:100%;transform:none}
+.sight{position:absolute;inset:-17%;color:var(--mint);fill:none;stroke:currentColor;pointer-events:none;opacity:0;transition:opacity .3s,transform .3s;transform:scale(.87);z-index:4;filter:drop-shadow(0 0 6px #50fdf378)}
+.active .sight{opacity:1;transform:none}
+.scanner{animation:orbit-spin 48s linear infinite;transform-origin:50% 50%}
+@keyframes orbit-spin{to{transform:rotate(360deg)}}
+.planet-label{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap;top:calc(100% + 12px);width:max-content;left:50%;transform:translateX(-50%);text-shadow:0 1px 4px #020610,0 1px 9px #020610,0 0 14px #020610;transition:top .3s}
+.planet-label strong{display:flex;align-items:center;gap:7px;font-size:clamp(16px,1.3vw,22px);font-weight:680;line-height:1.25;letter-spacing:-.025em}
+.planet-label small{font:550 clamp(10.5px,.81vw,14px)/1.4 var(--eng);color:#a4b8d0;letter-spacing:.11em}
+.planet-label .dot{width:7px;height:7px}
+.visited .planet-label strong:after{content:'';position:absolute;left:calc(100% + 7px);width:12px;height:12px;border-radius:50%;background:var(--mint);clip-path:polygon(4% 48%,18% 35%,39% 57%,83% 10%,97% 22%,40% 86%)}
+.active .planet-label{top:calc(115% + 11px)}
+.active .planet-label strong{font-size:clamp(18px,1.55vw,25px);font-weight:720}
+.active .planet-label small{color:var(--mint)}
+.chart-foot{position:absolute;bottom:clamp(22px,4.3vh,64px);left:var(--pad);right:10px;display:flex;justify-content:space-between;gap:8px;align-items:center;z-index:3}
+.zoom-tools{display:flex;gap:10px;align-items:center;pointer-events:auto}
+.zoom-bar,.zoom-tools>.icon-btn,.mission-button{display:inline-flex;align-items:center;color:#d8e2f0;border-radius:12px;border:1px solid var(--border);background:var(--control);backdrop-filter:blur(16px);height:45px;box-shadow:0 4px 20px #0002}
+.zoom-bar{padding:0 2px;gap:1px}
+.zoom-bar .icon-btn{width:38px;height:37px;border-radius:9px}
+#zoom-value{font:600 14px/1 var(--eng);letter-spacing:.02em;min-width:49px;height:100%}
+.zoom-tools>.icon-btn{width:45px;justify-content:center}
+.mission-button{pointer-events:auto;padding:0 14px 0 16px;gap:12px;height:48px;position:relative}
+.mission-button>.icon:first-child{color:var(--mint);filter:drop-shadow(0 0 9px #69ebff50)}
+.mission-button strong{font-size:15px;font-weight:650;color:#f1f5fc}
+.mission-count{font:500 14px var(--eng);color:#a4b2c7;border-left:1px solid var(--border);padding-left:13px;letter-spacing:.06em}
+.mission-count b{font-weight:700;color:var(--mint)}
+.mission-button>.icon:last-child{color:var(--quiet)}
+.mission-button.ready{border-color:#51edd980;box-shadow:0 0 22px -5px #25c9bb4a}
+.preview{pointer-events:auto;min-width:0;position:relative;z-index:4}
+.world-card{--inset:clamp(23px,1.9vw,34px);position:relative;border-radius:22px;border:1px solid #a7c5ea38;background:linear-gradient(150deg,#111e2e,#0c1421 64%,#0a121e);overflow:hidden;box-shadow:0 25px 80px #0006}
+.scene{position:relative;isolation:isolate}
+.scene-image{display:block;width:100%;height:clamp(190px,min(30vh,16.9vw),293px);cursor:zoom-in;overflow:hidden;position:relative}
+.scene-image img{width:100%;height:100%;object-position:52% 36%;transition:transform .75s}
+.scene-image:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 54%,#101c2b24 68%,#0f1a29 100%)}
+.scene-image:focus-visible{outline-offset:-5px}
+.scene .icon-btn{position:absolute;top:17px;right:17px;width:39px;height:39px}
+.card-body{position:relative;margin-top:-18px;padding:0 var(--inset) var(--inset);background:linear-gradient(to bottom,transparent,#0f1a29 18px,transparent)}
+.world-code{font:650 13px/1.35 var(--eng);letter-spacing:.135em;color:var(--mint);display:flex;gap:8px;align-items:center}
+.card-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 13px}
+.card-heading h2{font-size:clamp(29px,2.3vw,38px);font-weight:760;letter-spacing:-.04em}
+.card-intro{font-size:clamp(15px,1.1vw,17px);font-weight:430;color:#c2cddd;line-height:1.72;text-wrap:pretty;min-height:5.16em}
+.cast-section{border-top:1px solid var(--line);margin:clamp(18px,2.6vh,32px) 0 clamp(22px,3.2vh,35px);padding-top:clamp(18px,2.55vh,28px)}
+.cast-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cast-head .inline-link{font-size:13px}
+.cast{display:flex;align-items:flex-start;gap:clamp(12px,1.75vw,34px)}
+.cast-item{display:flex;flex-direction:column;gap:8px;align-items:center;min-width:20%;font-size:14px;line-height:1.3;color:#e1eaf8;font-weight:540;border-radius:7px}
+.cast-item img{width:clamp(52px,4.1vw,66px);aspect-ratio:1;border-radius:50%;border:1px solid #b1c9e04a;transition:transform .24s,border-color .24s}
+.card-body>.primary{width:100%;justify-content:space-between;padding-inline:21px;min-height:53px}
+.appear{animation:appear .35s ease-out}
+@keyframes appear{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(hover:hover){
+  .planet:hover .orb{transform:scale(1.06)}
+  .planet:hover .planet-label strong,.legend button:hover,.cast-item:hover{color:var(--mint)}
+  .planet.muted:hover{opacity:.8;filter:none}
+  .cast-item:hover img{transform:translateY(-2px);border-color:var(--mint)}
+  .mission-button:hover{background:#122336;border-color:#73fff557}
+  .scene-image:hover img{transform:scale(1.04)}
+}
+@media(min-width:881px) and (max-width:1150px){
+  .map-game{right:0;font-size:13px;gap:5px;padding-inline:10px}
+  .atlas{--card-w:clamp(310px,31vw,345px);--gap:12px}
+  .chart-foot{right:0}
+  .world-card{--inset:21px}
+  .card-intro{font-size:14.5px}
+  .card-heading h2{font-size:28px}
+  .legend{gap:13px}.legend button{font-size:13px}
+  .planet-label strong{font-size:15px}.planet-label small{font-size:10px}
+  .cast{gap:22px}
+}
+@media(min-width:881px) and (max-height:790px){
+  .map-game{top:26px;min-height:37px}
+  .atlas{min-height:580px}
+  .world-card{--inset:21px;border-radius:18px}
+  .chart-head{top:26px}.chart-foot{bottom:22px}
+  .chart-title .page-title{font-size:32px}
+  .legend{margin-top:9px}
+  .scene-image{height:clamp(151px,25.6vh,203px)}
+  .card-heading{margin:6px 0 9px}.card-heading h2{font-size:28px}
+  .card-intro{line-height:1.55;min-height:4.65em;font-size:15px}
+  .cast-section{margin:16px 0 19px;padding-top:15px}
+  .cast-head{margin-bottom:12px}.cast-item img{width:47px}
+  .cast-item{font-size:13px;gap:7px}.card-body>.primary{min-height:46px}
+  .planet-label{top:calc(100% + 9px)}.active .planet-label{top:calc(115% + 7px)}
+  .planet-label strong{font-size:16px}.active .planet-label strong{font-size:18px}
+  .planet-label small{font-size:10px}
+}
+.narrow .planet-label strong{font-size:14px;gap:5px}
+.narrow .planet-label small{font-size:9px}
+.narrow .active .planet-label strong{font-size:16px}
+.narrow .planet-label .dot{width:5px;height:5px}
+.narrow .planet-label{top:calc(100% + 7px);gap:2px}
+.narrow .active .planet-label{top:calc(115% + 5px)}
+@media(min-width:881px) and (max-height:644px){
+  .map-game{top:17px;min-height:34px}
+  :root{--header:54px}
+  .atlas{min-height:516px}.world-card{--inset:17px}
+  .chart-head{top:17px}.chart-foot{bottom:15px}
+  .chart-title .page-title{font-size:28px}.legend{margin-top:5px}
+  .brand img{width:35px;height:35px}.wordmark{width:104px}
+  .scene-image{height:clamp(125px,23vh,150px)}
+  .card-heading h2{font-size:25px}.card-intro{font-size:14px}
+  .cast-section{margin:13px 0 15px;padding-top:12px}
+  .cast-head{margin-bottom:10px}.cast-item img{width:43px}
+  .card-body>.primary{min-height:42px;padding:10px 16px}
+}
+@media(max-width:880px){
+  .map-game{right:var(--pad);top:22px;font-size:13px;padding:7px 10px;gap:6px;min-height:36px;border-radius:10px}
+  .atlas{display:block;padding:0;height:auto;min-height:0;--banner:clamp(148px,20svh,202px)}
+  .chart{height:clamp(390px,calc(100svh - var(--header) - var(--nav) - var(--banner) - 5px),690px);max-width:700px;margin:auto}
+  .chart-head{top:23px}.chart-title{gap:6px}
+  .legend{gap:13px;margin-top:6px}.legend button{font-size:12px;gap:6px}
+  .legend .dot{width:6px;height:6px}
+  .viewport{inset:44px 0 24px}
+  .planet{--size:clamp(42px,var(--d),156px)}
+  .planet-label strong{font-size:15px}.planet-label small{font-size:10px}
+  .chart-foot{right:var(--pad);bottom:9px}
+  .zoom-tools{gap:6px}.zoom-bar,.zoom-tools>.icon-btn,.mission-button{height:40px;border-radius:10px}
+  .zoom-bar .icon-btn{width:32px;height:34px}.zoom-tools>.icon-btn{width:40px}
+  #zoom-value{font-size:12px;min-width:38px}
+  .mission-button{gap:7px;padding:0 10px}
+  .mission-button>.icon:first-child{width:19px}
+  .mission-count{font-size:12px;padding-left:8px}
+  .mission-button strong{font-size:13px}
+  .preview{margin:8px auto 28px;width:calc(100% - var(--pad)*2);max-width:650px}
+  .world-card{--inset:21px;border-radius:18px}
+  .scene-image{height:var(--banner)}
+  .scene-image:after{background:linear-gradient(180deg,transparent 25%,#060f1d66 48%,#0f1a29ef 86%,#0f1a29 100%)}
+  .scene .icon-btn{top:12px;right:13px;width:36px;height:36px}
+  .card-intro{min-height:0}.card-body{margin-top:-66px;background:transparent;pointer-events:none}
+  .card-body>*{pointer-events:auto}
+  .card-body>.world-code{font-size:11px;pointer-events:none}
+  .card-heading{margin:4px 0 18px;justify-content:flex-start;pointer-events:none}
+  .card-heading h2{font-size:25px}
+  .cast-section{margin:18px 0 22px;padding-top:17px}
+  .cast-item{min-width:62px}.cast{gap:18px}.cast-head{margin-bottom:12px}
+  .card-body>.primary{position:absolute;top:3px;right:var(--inset);padding:11px 15px;min-height:44px;width:auto;font-size:14px;gap:8px}
+  .card-body>.primary .icon{width:17px;height:17px}
+}
+@media(max-width:615px){
+  .map-game{top:16px;font-size:12px;gap:5px;padding:6px 10px;min-height:33px}
+  .map-game .icon:last-child{display:none}
+  .viewport{inset:62px 0 38px}
+  .chart-head{top:18px}
+  .chart-title .page-title{font-size:25px}
+  .narrow .planet-label strong{font-size:13px}
+  .narrow .active .planet-label strong{font-size:15px}
+  .narrow .planet-label small{font-size:8.5px}
+  .narrow .planet{--size:clamp(41px,var(--d),105px)}
+  .mission-button>.icon:last-child{display:none}
+  .preview{margin-top:6px}.world-card{--inset:17px}
+  .card-heading h2{font-size:23px}.card-heading{gap:6px}
+  .card-heading .state{font-size:10px;gap:5px;padding:4px 7px}
+  .card-body>.primary{padding:11px 12px;font-size:13px;gap:5px}
+}
+@media(max-width:370px){
+  .mission-button{padding:0 8px;gap:5px}.zoom-tools{gap:4px}
+  .zoom-bar .icon-btn{width:30px}.zoom-tools>.icon-btn{width:35px}
+  .mission-button strong{font-size:12px}.mission-count{padding-left:5px}
+  .cast{gap:10px}.cast-item{min-width:55px}
+  .card-heading .state{display:none}
+  .card-heading h2{font-size:21px}
+  .world-card{--inset:14px}
+}
+@media(max-height:720px) and (max-width:880px){
+  .map-game{top:8px;min-height:32px}
+  .chart-head{top:10px}.chart-title .page-title{font-size:22px}.legend{margin-top:1px}
+  .viewport{inset:53px 0 53px}
+  .narrow .planet-label{gap:1px;top:calc(100% + 5px)}
+  .narrow .active .planet-label{top:calc(115% + 4px)}
+  .narrow .planet-label small{font-size:8px}
+  .narrow .planet-label strong{font-size:12px}
+  .narrow .active .planet-label strong{font-size:14px}
+}

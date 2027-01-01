@@ -1,0 +1,35 @@
+.rk-launch{min-height:44px;justify-content:flex-start;text-align:left}
+.rk-launch span,.rk-launch svg,.rk-launch small{display:block}
+.rk-launch small{font:700 clamp(10px,1vw,12px)/1.05 var(--eng);color:#87eadf;letter-spacing:.02em;margin-top:4px;white-space:nowrap}
+.rk-launch:hover small{color:white}
+#rk-menu{width:min(398px,94vw);max-height:90dvh;margin:auto;color:#f2f6ff;background:linear-gradient(145deg,#142b45,#091121 52%);border:1px solid #486178;border-radius:20px;padding:12px 20px 20px;box-shadow:0 22px 90px #0009;overflow:auto}
+#rk-menu::backdrop{background:#030919c4;backdrop-filter:blur(6px)}
+#rk-menu :is(button,a){min-height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-size:14px;font-weight:690;line-height:1.25;text-align:center}
+#rk-menu :is(button,a):focus-visible,.rk-launch:focus-visible{outline:2px solid white;outline-offset:2px}
+#rk-menu :is(button,a):hover{filter:brightness(1.18);text-decoration:underline}
+.rk-head,.rk-lang{display:flex;align-items:center;justify-content:space-between}
+.rk-head{font-size:20px}
+#rk-menu .rk-head button{width:44px;font-size:26px;font-weight:500}
+.rk-lang{background:#040d1b;border-radius:11px;margin:9px 0 13px}
+#rk-menu .rk-lang button{flex:1;color:#aec6df;font-size:13px}
+#rk-menu .rk-lang button[aria-pressed=true]{color:#8affed;background:#1c4054}
+#rk-menu .rk-home{background:#74f5e0;color:#082133;font-size:16px}
+.rk-about{margin:20px 0 14px;font-size:14px;line-height:1.5}
+.rk-about b{color:#ffda94;font-size:13px}
+.rk-about p{margin-top:6px}
+#rk-menu nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+#rk-menu nav a{background:#182a43;border:1px solid #334762;padding:4px}
+.rk-info{margin-top:14px;font-size:13px;line-height:1.5;color:#abc3df}
+@media(max-width:400px),(max-height:574px){
+  .rk-launch small{font-size:9px;margin-top:2px;letter-spacing:0}
+  #rk-menu{padding:8px 12px 14px}
+}
+@media(max-height:574px) and (orientation:landscape){
+  .raid-brand .rk-launch{min-height:min(44px,var(--bar-h));justify-content:center}
+}
+@media(max-width:605px) and (orientation:landscape){
+  .parry-mode[data-wide=true] .rk-launch{flex-direction:column;gap:1px}
+  .parry-mode[data-wide=true] .rk-launch img{width:18px;height:18px}
+  .parry-mode[data-wide=true] .rk-launch span{line-height:0}
+  .parry-mode[data-wide=true] .rk-launch small{font-size:8px}
+}
