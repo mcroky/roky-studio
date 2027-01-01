@@ -1509,7 +1509,293 @@ html:not(:lang(ko)) .guide{word-break:normal;overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){
  .friend-tab.offered img{animation:none}
 }
+
+/* A friend's award is always optional and never covers the reply action. */
+.award-strip{position:relative;isolation:isolate;margin-top:14px;animation:stub-in .41s .48s backwards}
+.friend-tab.award-tab{background:linear-gradient(116deg,#fff2b8,#ffe2b6 78%,#ffe9d2);border-color:#efbc71;margin:0;gap:8px;padding:11px 54px 10px 5px;animation:none}
+.award-tab img{width:24%;max-width:78px;aspect-ratio:1.14}
+.award-tab>span{padding:0 0 0 10px}
+.award-swap{display:flex;flex-direction:column;gap:3px;position:absolute;right:7px;top:50%;transform:translateY(-50%);height:auto;min-height:55px;width:44px;border:0;border-left:1px dashed #dcab72;border-radius:0 12px 12px 0;color:#873f22;font-size:11.5px;font-weight:750;letter-spacing:-.05em;line-height:1.25;white-space:normal;overflow-wrap:anywhere}
+.award-swap:hover,.award-swap:focus-visible{background:#fff9e6}
+.award-swap svg{flex:none;transition:transform .23s}
+.award-swap:active svg{transform:rotate(70deg)}
+.award-tab:focus-visible,.award-swap:focus-visible{outline:3px solid #084674;outline-offset:2px}
+.award-tab em,.award-reason{display:block;font:600 14px/1.38 Pretendard,sans-serif;letter-spacing:-.026em;text-wrap:pretty;word-break:keep-all;overflow-wrap:anywhere}
+.award-tab em{margin-top:3px;color:#563624}
+.award-tab small{color:#933614;display:flex;align-items:center;gap:4px;margin-top:6px;font-weight:790}
+.award-tab small svg{flex:none}
+.award-reason{color:#fff;margin:9px auto 0;max-width:320px;text-wrap:balance}
+.pair-forward.with-award .pair-art{aspect-ratio:1.14;margin-bottom:6px}
+.pair-forward.with-award .pair-head{padding-block:16px 22px}
+@media(max-height:740px),(max-width:375px){
+ .award-strip{margin-top:11px}
+ .friend-tab.award-tab{padding:8px 51px 8px 4px;gap:5px}
+ .award-tab>span{padding-left:6px}
+ .award-swap{right:5px}
+ .award-tab em,.award-reason{font-size:13px}
+ .award-tab small{margin-top:4px}
+ .pair-forward.with-award .pair-art{width:64px}
+ .pair-forward.with-award .pair-head{padding-block:11px 17px}
+}
+
+.award-attach{min-height:48px;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:1px solid #ebc283;border-radius:14px;background:#ffefca;margin-top:12px;color:#733516;font-size:14px;line-height:1.3;font-weight:650;white-space:normal;padding:3px 10px}
+.award-attach img{width:40px;aspect-ratio:1.14;flex:none;margin:0 0 0 -2px;object-fit:contain}
+.award-attach:hover,.award-attach:focus-visible{background:#ffe5a6}
+.award-attach b{font-size:15px;letter-spacing:-.025em}
+.award-attach b:empty{display:none}
+.award-attach svg{flex:none}
+@media(max-height:750px),(max-width:350px){
+ .award-attach{padding:4px 7px;margin-top:9px;font-size:13px}
+ .award-attach b{font-size:14px}
+ .pair-invite:has(.award-attach) .pair-preview{width:min(80%,30dvh,236px)}
+}
+@media(max-height:500px) and (min-aspect-ratio:94/100){
+ .pair-invite:has(.award-attach) .pair-preview{grid-row:1/8;width:100%}
+ .award-attach{margin:0}
+}
+
+@media(max-height:460px) and (min-aspect-ratio:94/100){
+ .award-strip{margin-top:4px}
+ .award-tab>span{padding-left:5px}
+ .pair-forward.with-award .pair-art{width:min(30%,68px)}
+}
+
+/* A folded note in the award, written afresh each time. */
+.award-write{display:flex;position:relative;width:min(100%,330px);align-items:center;margin:12px auto 0;text-align:left;color:#d3effe}
+.award-write svg{position:absolute;left:12px;pointer-events:none}
+.award-write input{color:#fff;border:1px solid #c5e8ff99;background:#06254c54;height:44px;padding:6px 48px 6px 35px;min-width:0;width:100%;border-radius:13px}
+.award-write input::placeholder{color:#e1f3ff;font-size:14px;font-weight:530;opacity:1}
+.award-write input:focus{outline:2px solid #ffdf79;outline-offset:2px;background:#082543a8}
+.award-write>span{position:absolute;right:10px;font:600 11px/1 Pretendard,sans-serif;pointer-events:none}
+.award-open .pair-head,.award-done .pair-head{
+ background:radial-gradient(ellipse at 50% -15%,#9682db69,transparent 69%),
+ radial-gradient(ellipse at 47% 49%,#f1a5212e,transparent 55%),
+ linear-gradient(158deg,#18204e,#263c78 65%,#165683)}
+.award-open .pair-head{padding:14px 20px 20px}
+.award-open .pair-art{aspect-ratio:1.14;object-fit:contain;display:block;width:min(42%,17dvh,129px);margin:0 auto 2px;animation:award-arrive .55s cubic-bezier(.16,.82,.36,1.24) both}
+.award-gift{position:relative;isolation:isolate}
+.award-label{display:flex;align-items:center;justify-content:center;gap:10px;text-transform:uppercase;color:#ffe6a1;font-size:12px;line-height:1.45;font-weight:780;letter-spacing:.1em}
+.award-label:before,.award-label:after{content:"";width:32px;height:1px;background:#eac47f}
+.award-open .friend-quote{display:block;background:none;padding:0;margin:4px auto;color:#ffedab;font:400 clamp(25px,7.9vw,35px)/1.18 Jua,Pretendard,sans-serif;letter-spacing:-.036em;text-shadow:0 3px 0 #49182366;animation:stub-in .34s .12s both}
+.award-open .award-reason{font-size:15px;line-height:1.4;margin:4px auto 0;color:#fffdf2}
+.award-inscription{display:table;margin:12px auto 0;max-width:100%;padding:9px 14px;border-radius:5px 14px 14px 14px;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance;font:400 clamp(17px,4.8vw,20px)/1.4 Jua,Pretendard,sans-serif;letter-spacing:-.018em;color:#6c341d;background:#fff0c8;box-shadow:0 3px 0 #3c295330;animation:stamp-note .35s .3s both}
+.award-open .pair-head h2{margin-top:16px;padding-top:13px;border-top:1px dashed #ffebbd66;color:#fffefa;font-size:clamp(21px,6.05vw,27px);text-wrap:balance}
+.award-open .pair-head p{font-size:14px;font-weight:560;color:#def4ff}
+.award-gift:before,.award-gift:after{position:absolute;font-size:24px;color:#ffdf79;content:"✦";text-shadow:22px 22px #fff9b6,-17px -17px #ffdc7850;left:18%;top:-52px;pointer-events:none;animation:award-stars 1.5s .21s both}
+.award-gift:after{right:18%;left:auto;top:-79px;animation-delay:.36s}
+@keyframes award-arrive{from{opacity:0;transform:translateY(-15px) rotate(-9deg) scale(.81)}}
+@keyframes stamp-note{from{opacity:0;transform:translateY(8px) rotate(-3deg)}}
+@keyframes award-stars{0%{opacity:0;transform:rotate(-40deg) scale(.6)}34%{opacity:1;transform:scale(1.1)}100%{opacity:.7;transform:scale(.72)}}
+.award-done .pair-head{padding:15px 18px 20px}
+.award-done .pair-head p{max-width:calc(100% - 74px);margin:2px 0 9px}
+.award-earned{display:flex;align-items:center;gap:12px;text-align:left;max-width:336px;width:100%}
+.award-earned img{width:min(27%,88px);aspect-ratio:1.14;object-fit:contain;filter:drop-shadow(0 4px 5px #1020404f)}
+.award-earned strong{color:#ffe9a5;display:block;font:400 clamp(21px,5.7vw,26px)/1.24 Jua,Pretendard,sans-serif;letter-spacing:-.03em;text-wrap:balance}
+.award-earned span{display:block;font-size:14px;font-weight:560;line-height:1.35;text-wrap:pretty;margin-top:4px}
+.award-done .award-inscription{margin-top:9px;padding:7px 11px;font-size:17px}
+.award-done .pair-head h2{font-size:22px;margin-top:13px}
+.award-done .pair-body{padding-top:13px}
+.award-done .pair-seat{padding-block:8px}
+@media(max-height:790px){
+ .award-open .pair-art{width:min(39%,15dvh,105px)}
+ .award-open .pair-head h2{margin-top:12px;padding-top:10px}
+ .pair-forward.with-award .pair-art{width:70px}
+ .with-award .friend-bet{margin-top:11px}
+ .with-award .pair-body{padding-block:14px 15px}
+ .with-award .pair-guide{margin:11px 0}
+}
+@media(max-height:685px){
+ .award-open .pair-head{padding:9px 15px 14px}
+ .award-open .pair-art,.with-award .pair-art{width:75px}
+ .award-open .pair-head p,.award-label{font-size:12px}
+ .award-open .friend-quote{font-size:24px;margin:3px 0}
+ .award-open .award-reason{font-size:14px}
+ .award-inscription{margin-top:8px;padding-block:6px;font-size:16px}
+ .award-gift:after{top:-48px;right:22%}
+ .award-gift:before{top:-34px;left:22%}
+ .award-done .pair-head{padding:10px 16px 15px}
+ .award-done .pair-head h2{font-size:19px;margin-top:9px}
+ .award-earned img{max-width:65px}
+ .award-earned strong{font-size:20px}
+ .award-earned span{font-size:13px}
+ .with-award .pair-options button{min-height:52px;gap:2px;padding-block:6px}
+ .with-award .pair-options button svg{height:26px}
+ .award-write{margin-top:9px}
+}
+@media(max-height:565px){
+ .award-done .pair-head p{display:block;margin:5px 0 10px}
+ .award-open .pair-art{display:block;width:65px}
+ .award-open .pair-head h2{font-size:20px}
+ .award-open .award-reason{font-size:13px}
+ .award-open .award-label{letter-spacing:.04em}
+ .award-done .pair-head h2{margin-inline:0}
+ .award-open .friend-quote{margin:4px 0;font-size:21px}
+ .award-gift:after,.award-gift:before{display:none}
+}
+@media(max-height:460px) and (min-aspect-ratio:94/100){
+ .pair-forward.with-award .pair-head{padding:10px}
+ .with-award .pair-body{padding-block:9px}
+ .with-award .pair-guide{margin:6px 0}
+ .award-write input{padding-left:10px}
+ .award-write svg{display:none}
+ .award-open .pair-head{padding-inline:15px}
+ .award-open .pair-head h2{margin-inline:0}
+ .award-earned{max-width:435px}
+}
+@media(prefers-reduced-motion:reduce){
+ .award-open .pair-art,.award-open .friend-quote,.award-inscription,.award-gift:before,.award-gift:after,.award-strip{animation:none}
+}
+
+/* Keep the next gift in view on compact phones without shrinking tap targets. */
+@media(max-height:735px) and (max-aspect-ratio:94/100){
+ .pair-result .pair-head{padding-block:10px 14px}
+ .pair-result:not(.award-done) .pair-art{width:124px;margin:0 auto 4px}
+ .pair-result .pair-head h2{font-size:21px}
+ .pair-result .pair-head p{margin:3px 0 6px}
+ .pair-result.guess-result .pair-head p{display:block;margin:0 0 6px;font-size:16px;max-width:calc(100% - 72px)}
+ .pair-result .pair-body{padding-top:10px}
+ .pair-result .pair-stub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:8px}
+ .pair-result .pair-seat{display:flex;position:relative;flex-direction:column;gap:4px;text-align:center;padding:8px 5px;margin:0}
+ .pair-result .pair-seat .seat-name{display:block;line-height:1.25;padding:0 1px}
+ .pair-result .seat-icon{width:34px;border-radius:9px}
+ .pair-result .seat-icon .stamp-tile{width:32px}
+ .pair-result .seat-change{position:absolute;right:1px;top:1px;min-height:44px;min-width:44px;border-radius:12px;margin:0;background:transparent}
+ .pair-result .pair-seat .pair-answer{font-size:clamp(16px,4.8vw,19px);line-height:1.19}
+ .pair-result .pair-ending{grid-column:1/-1;margin-top:9px;padding-top:15px}
+ .pair-result .pair-ending>span:last-child{font-size:14px}
+ .pair-result .pair-ending strong{font-size:20px}
+ .pair-result .pair-guide{font-size:13px;margin:7px 0}
+ .pair-result.award-done .pair-head h2{font-size:18px;margin:8px auto 0}
+ .award-done .award-earned img{width:20%}
+ .award-done .award-earned{gap:8px}
+ .award-done .award-inscription{padding:6px 10px;font-size:16px;margin:7px auto 0}
+ .award-strip{margin-top:10px}
+}
+@media(max-height:635px) and (max-aspect-ratio:94/100){
+ .pair-result .pair-head .icon-close{right:6px;top:6px}
+ .award-done .pair-head p{display:block;margin:5px auto 9px}
+ .pair-result.award-done .pair-head h2{position:absolute;width:90%;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+ .pair-result .pair-head .pair-art{display:none}
+ .pair-result:not(.award-done) .pair-head h2{margin-inline:32px}
+ .pair-result .pair-seat{gap:2px;padding-block:6px}
+ .pair-result .pair-guide{margin:5px 0}
+ .pair-result .pair-actions .pair-main{min-height:44px}
+ .pair-result .pair-body{padding-inline:12px}
+ .award-done .award-earned span{font-size:12.5px}
+ .award-done .award-earned strong{font-size:18px}
+ .award-open .pair-head h2{margin-top:9px;padding-top:8px}
+ .pair-forward.with-award .pair-art{display:none}
+ .with-award .friend-bet{margin-top:8px}
+ .with-award .friend-bet legend{font-size:17px;padding-bottom:4px}
+ .with-award .pair-options button{min-height:46px;font-size:14px}
+ .with-award .pair-body{padding-top:11px}
+ .with-award .pair-head h2{margin-inline:46px}
+ .with-award .pair-guide{margin:8px auto}
+}
+@media(max-height:540px) and (max-aspect-ratio:94/100){
+ .pair-result .pair-seat .seat-icon{display:none}
+ .pair-result .pair-seat{justify-content:center;min-height:52px}
+ .pair-result .pair-seat:nth-child(2):has(.seat-change){padding-inline-end:41px}
+ .pair-result .pair-seat .seat-change{right:0}
+ .pair-result .award-earned{padding-inline-end:6px}
+ .pair-result.award-done .award-earned span{display:none}
+ .pair-result .award-earned img{max-width:46px}
+ .pair-result .pair-ending>span:last-child{display:none}
+}
+
+@media(max-height:460px) and (min-aspect-ratio:94/100){
+ dialog.award-open{width:min(760px,calc(100vw - 24px));display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);align-items:center}
+ .award-open .pair-head{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding-inline:14px}
+ .award-open .pair-head:after{display:none}
+ .award-open .pair-head .pair-art{width:min(32%,74px);margin:0 auto 4px}
+ .award-open .pair-body{padding:12px}
+ .award-open .pair-name{margin-bottom:9px}
+ .award-open .pair-options button{min-height:48px;font-size:14px}
+ .award-open .pair-custom{margin-top:9px}
+ .award-open .award-label{font-size:11px}
+ .award-open .award-label:before,.award-open .award-label:after{width:15px}
+ .award-open .award-inscription{padding:6px 9px;margin-top:7px;font-size:15px;align-self:center}
+ .award-open .pair-head h2{margin-top:10px;padding-top:9px;font-size:19px}
+ .pair-result.award-done .pair-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5px 11px;padding:9px 57px 15px 14px}
+ .award-done .award-earned{grid-row:1 / span 2;grid-column:1;gap:8px}
+ .award-done .award-earned img{width:23%;max-width:60px}
+ .award-done .award-earned strong{font-size:18px}
+ .award-done .award-earned span{font-size:12px;margin-top:1px}
+ .pair-result.award-done .pair-head p{display:block;max-width:100%;font-size:14px;padding:0;margin:0 auto;color:#ffe4a2;background:none;line-height:1.24}
+ .award-done .award-inscription{margin:0 auto;font-size:14px;padding:4px 9px}
+ .pair-result.award-done .pair-head h2{font-size:16px;margin:0}
+ .award-done .award-inscription+h2{position:absolute;clip-path:inset(50%);width:90%;height:1px;overflow:hidden}
+ .pair-result .pair-body{padding:9px 12px;gap:4px 10px}
+ .pair-result .pair-body .pair-stub{align-self:start}
+ .pair-result .pair-actions{flex-direction:row}
+ .pair-result .pair-actions button{min-height:44px;padding:6px;font-size:14px}
+ .pair-result .pair-actions button svg{display:none}
+ .pair-result .pair-actions .soft{flex:1 0 30%;white-space:normal}
+ .pair-result .pair-seat{padding:6px 9px}
+ .pair-result .pair-ending{margin-top:15px;padding-top:14px}
+ .pair-result .pair-seat .pair-answer{font-size:17px}
+ .pair-result .pair-guide{font-size:12px}
+ .pair-result .pair-next{margin-top:0}
+}
+@media(max-height:460px) and (max-width:580px) and (min-aspect-ratio:94/100){
+ dialog.award-open .pair-head{padding-top:52px;justify-content:flex-start}
+ .award-open .pair-head .pair-art{display:none}
+ .award-open .pair-head .language-short{left:6px;top:5px}
+ .award-open .pair-head .icon-close{right:6px;top:5px}
+ .award-open .friend-quote{font-size:18px}
+ .award-open .pair-options button span,.award-open .pair-options button{font-size:12px}
+ .award-open .pair-name{gap:5px;font-size:13px}
+ .pair-result.award-done .pair-head{padding-inline:9px 55px}
+ .award-done .award-earned img{display:none}
+ .pair-result .pair-actions .soft{flex-basis:31%}
+ .pair-result .pair-actions button{font-size:12px}
+ .pair-result .pair-stub .seat-icon{display:none}
+ .pair-result .pair-ending strong{font-size:17px}
+}
+
+@media(max-height:565px){
+ .pair-choose.with-greeting .pair-head:has(.language-short){padding-inline:15px}
+ .with-greeting:not(.award-open) .friend-quote{max-width:calc(100% - 105px);margin-inline:auto}
+ .with-greeting:not(.award-open) .pair-head h2{margin-top:12px}
+}
+@media(max-height:460px) and (max-width:600px){
+ .award-open .pair-head .pair-art{width:min(24%,58px)}
+}
+
+button.award-earned{border-radius:13px;color:white;white-space:normal;letter-spacing:inherit;padding:0;min-height:44px}
+.award-earned div{flex:1;min-width:0}
+.award-earned small{min-height:48px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;background:#ffffff16;border:1px solid #ffefc766;border-radius:12px;color:#fff1c6;padding:5px 4px;font-size:11px;font-weight:700;width:55px;line-height:1.2;text-align:center}
+.award-earned:hover small,.award-earned:focus-visible small{background:#ffffff30}
+.award-earned:focus-visible{outline:3px solid #ffe9a5;outline-offset:3px}
+dialog.keepsake-sheet{padding:16px 20px 18px}
+.keepsake-sheet .modal-bar{margin:0 0 12px}
+.keepsake-sheet .modal-bar h2{font-size:23px;color:#172f4f;text-align:left}
+.keepsake-sheet .icon-close{background:#efe9dc}
+.award-photo{display:block;width:min(100%,43dvh,355px);aspect-ratio:4/5;margin:auto;border-radius:18px;box-shadow:0 6px 16px #11284d24}
+.award-tools{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px}
+.award-tools button{min-height:44px;padding:6px 9px;font-size:14px;white-space:normal;flex:1}
+.award-tools svg{flex:none}
+.keepsake-sheet .pair-guide{line-height:1.45;text-wrap:balance;margin:12px 0}
+@media(max-height:680px),(max-width:360px){
+ .award-earned small{width:46px;font-size:10.5px}
+ .award-earned{gap:7px}
+ .award-done .award-earned strong{font-size:18px}
+ .keepsake-sheet .pair-main{font-size:16px;min-height:46px}
+}
+@media(max-height:515px) and (min-aspect-ratio:94/100){
+ dialog.keepsake-sheet{width:min(680px,calc(100vw - 26px));display:grid;grid-template-columns:min(40%,57dvh) minmax(0,1fr);gap:6px 13px;align-items:center;padding:12px 14px}
+ .keepsake-sheet .award-photo{grid-column:1;grid-row:1/span 5;width:100%}
+ .keepsake-sheet>:not(.award-photo){grid-column:2}
+ .keepsake-sheet .modal-bar,.keepsake-sheet .pair-guide,.keepsake-sheet .pair-text,.keepsake-sheet .award-tools{margin:0}
+ .keepsake-sheet .modal-bar h2{font-size:19px}
+ .award-earned small{width:44px;white-space:normal;overflow-wrap:anywhere}
+}
+
+
+
+
 </style>
+<meta name="cloudpost-pages" content="1.1">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16328,8 +16614,8 @@ function findAlignmentPattern(matrix, alignmentPatternQuads, topRight, topLeft, 
 });;
   return module.exports;
 })();
-const MEDIA = {"meadow":"./media/2161621d8116ecff7a46.webp","meadow-tall":"./media/2202106e329088551a3a.webp","meadow-card":"./media/0860abe3a490e320d354.webp","sunset":"./media/b843712203462d97eaef.webp","sunset-tall":"./media/d314cb2355444bcfd7e7.webp","sunset-card":"./media/ee500b47937cf85cb6e7.webp","aurora":"./media/18fa4aef24b4510100c1.webp","aurora-tall":"./media/d471696609fa2b44dcf6.webp","aurora-card":"./media/3ed0fce04858d631c317.webp","rail":"./media/c0f3397ae1931a6516a6.webp","rail-tall":"./media/9537791a1e448e3d510a.webp","rail-card":"./media/c817b065beacd68f97fa.webp","ocean-wide":"./media/043d79cea65194043cab.webp","ocean-square":"./media/2e0a6372e653fd1ea4c9.webp","ocean-tall":"./media/947199ce4e4887a0a8b1.webp","ocean-card":"./media/dff64461e5a828dc4940.webp","post":"./media/edffaa20272c7fa5503c.webp","flock":"./media/6b12bcb1bad285a44423.webp","sleep":"./media/6c016f37607ce9c79494.webp","wool":"./media/b3ac9f90195a2a98dc89.webp","stamps":"./media/9baa28deb82918b998b6.webp","friends":"./media/4673d09c639de10d88b1.webp","capsule":"./media/ccf85114931f7e8ae273.webp","pair":"./media/ae56a373d0fabed4c881.webp","friend":"./media/c0bfe6f6b4a4c8bfd74a.webp","sky":"./media/879eb81a17c8bc8a8785.mp3","paper":"./media/1eeee68af9121a216595.mp3","bleat":"./media/0810b1e95fec55b55e6a.mp3","flutter":"./media/32e858a08411d78645fe.mp3","score":"./media/c8c1ebb209c96d64249a.aac"};
-const lexicon = {"양떼구름 우체국":["Cloud Post","ひつじ雲郵便局","羊云邮局"],"양떼구름 우체국 홈":["Cloud Post home","ひつじ雲郵便局のホーム","羊云邮局首页"],"하늘에 모여 숫자 2027을 만든 양 떼":["A flock of sheep forming 2027 in the sky","空で2027の形に集まるひつじたち","在天空中排成2027的羊群"],"우체국 메뉴":["Post office menu","郵便局メニュー","邮局菜单"],"편지함":["Inbox","郵便箱","信箱"],"소리 켜기":["Sound on","音をオン","开启声音"],"소리 끄기":["Sound off","音をオフ","关闭声音"],"사용법과 설정":["Help & settings","使い方と設定","帮助与设置"],"내 답 고르기":["Make my pick","自分の答えを選ぶ","选我的答案"],"편지 쓰기":["Write a letter","手紙を書く","写信"],"다 같이 쓰기":["Group letter","みんなで書く","一起写"],"하늘과 질문 고르기":["Choose a sky and question","空と質問を選ぶ","选择天空和问题"],"양 떼를 꾹 눌러 보세요":["Hold the flock","ひつじを長押し","长按羊群"],"클릭하거나 양 떼를 꾹 눌렀다 놓아 보세요":["Click or hold the flock, then release","ひつじをクリック、または長押しして離す","点击或长按羊群后松开"],"손그림 그리기 영역":["Drawing area","お絵描きエリア","绘画区域"],"여기에 쓱쓱 그려 보세요":["Draw here","ここに描いてね","在这里画画"],"편지 만들기":["Make a letter","手紙を作る","制作信件"],"도착한 편지":["Received letter","届いた手紙","收到的信"],"맑은 낮":["Day","青空","晴天"],"분홍 노을":["Dusk","夕焼け","晚霞"],"오로라 밤":["Aurora","オーロラ","极光"],"꿈바다":["Sea","夢の海","梦海"],"눈꽃열차":["Train","雪列車","雪列车"],"언어":["Language","言語","语言"],"닫기":["Close","閉じる","关闭"],"돌아가기":["Back","戻る","返回"],"도움말":["Help","使い方","使用说明"],"설정":["Settings","設定","设置"],"움직임 줄이기":["Reduce motion","動きを減らす","减少动态效果"],"이 브라우저에서는 소리를 켤 수 없어요.":["Your browser couldn't play audio.","このブラウザでは音を再生できません。","此浏览器无法播放声音。"],"움직임 줄이기를 사용 중이에요.":["Reduced motion is on.","動きを減らす設定です。","已开启减少动态效果。"],"하늘 꾸미기":["Design the sky","空を飾る","装扮天空"],"편지 열기 버튼을 눌러 주세요.":["Tap Open letter.","「手紙を開く」を押してください。","请点“打开信件”。"],"양 떼를 쓸어 편지를 열어 보세요.":["Swipe the flock to open your letter.","ひつじをなでて手紙を開いてね。","滑过羊群打开信件。"],"새 탭에서 열기":["Opens a new tab","新しいタブで開く","在新标签页打开"],"개선 의견":["Feedback","ご意見・ご要望","意见反馈"],"전자책":["E-books","電子書籍","电子书"],"업데이트 내역":["What's new","更新履歴","更新记录"],"새해 첫 약속표와 친구의 답 맞히기, 사진 속 QR로 같은 질문을 시작할 수 있어요.":["Make a New Year plan, guess a friend's pick, or scan a ticket to try the same question.","新年の約束券を作り、友達の答えを予想。写真のQRから同じ質問も始められます。","制作新年约定票、猜朋友的选择，或扫描票上的二维码回答同一个问题。"],"더 좋은 앱을 위한 후원":["Support the app","アプリ開発を応援","支持应用开发"],"앱을 꾸준히 운영하고 개선하기 위한 자율 후원이에요. 모든 기능을 누구나 쓸 수 있어요.":["Optional support helps keep the app running and improve it. All features are open to everyone.","運営や改善のための任意の応援です。どなたでもすべての機能を使えます。","自愿支持可帮助维护和改进应用。所有人都能使用全部功能。"],"카카오뱅크":["KakaoBank","カカオバンク","KakaoBank"],"계좌번호 복사":["Copy account number","口座番号をコピー","复制账号"],"번호를 복사했어요. 송금은 이루어지지 않았어요.":["Number copied. No transfer was made.","番号をコピーしました。送金は行われていません。","已复制账号，未转账。"],"선택된 번호를 직접 복사해 주세요.":["Copy the selected number manually.","選択された番号をコピーしてください。","请手动复制选中的账号。"],"이 브라우저에 언어를 저장하지 못했어요.":["Language changes apply to this visit only.","言語の設定を保存できませんでした。","无法在此浏览器中保存语言。"],"주말에 우리 뭐 할까?":["Weekend plans?","週末、何する？","周末一起做什么？"],"우리 뭐 먹으러 갈까?":["What shall we eat?","何を食べに行く？","一起去吃什么？"],"우리 같이 뭘 볼까?":["What shall we see?","一緒に何を観る？","一起看什么？"],"둘이 뭘 배워 볼까?":["What shall we learn?","二人で何を習う？","一起学点什么？"],"우리 올해 어디 갈까?":["Where to this year?","今年どこに行く？","今年一起去哪儿？"],"잔디밭 피크닉":["Park picnic","芝生でピクニック","草地野餐"],"하루 종일 만화방":["Manga café day","一日マンガ喫茶","泡一天漫画店"],"자전거로 강 한 바퀴":["Riverside ride","川沿いサイクリング","沿河骑行"],"둘이서 필름 사진":["Film photos","フィルム写真","拍胶片照"],"시장 떡볶이":["Tteokbokki","市場のトッポッキ","市场炒年糕"],"한밤중의 라면":["Midnight ramen","夜中のラーメン","深夜拉面"],"딸기 가득 케이크":["Strawberry cake","いちごのケーキ","草莓蛋糕"],"동네 단골집":["Our usual spot","行きつけのお店","常去的小店"],"쏟아지는 별똥별":["Meteor shower","流星群","流星雨"],"한밤의 영화 한 편":["Late movie","深夜の映画","午夜电影"],"바다 위 해돋이":["Seaside sunrise","海の日の出","海上日出"],"최애 밴드 공연":["Favorite band","推しのライブ","最爱的乐队现场"],"물에 둥둥 뜨기":["Float in a pool","水に浮く練習","学会漂浮"],"도자기 컵 만들기":["Pottery mugs","陶芸でカップ","做陶杯"],"기타 한 곡":["Guitar song","ギターで一曲","学一首吉他曲"],"따끈한 빵 굽기":["Bake bread","パン作り","烤面包"],"첫차 타고 바다":["Train to the sea","始発で海へ","坐早班车看海"],"눈 내리는 숲":["Snowy woods","雪の降る森","飘雪的森林"],"낯선 동네 빵집":["A new bakery","知らない街のパン屋","陌生街区的面包店"],"마음 가는 역":["Any station","気ままに途中下車","随心挑一站"],"{0} 고르면 둘만의 약속표가 생겨요.":["One pick each, one plan to share.{0}","一つずつ選んで二人の約束券に。{0}","每人选一个，合成一张约定票。{0}"],"같이 보내고 싶은 주말을 골라요.":["Pick a weekend for two.","一緒に過ごしたい週末を選ぼう。","选一个想一起度过的周末。"],"같이 먹고 싶은 걸 골라요.":["Pick a bite to share.","一緒に食べたいものを選ぼう。","选一种想一起吃的美食。"],"함께 보고 싶은 장면을 골라요.":["Pick a sight to share.","一緒に観たいものを選ぼう。","选择想一起看的场景。"],"둘이 배워 보고 싶은 걸 골라요.":["Pick something to learn together.","二人で習いたいことを選ぼう。","选一件想一起学的事。"],"같이 가고 싶은 곳을 골라요.":["Pick a place to go together.","一緒に行きたい場所を選ぼう。","选一个想一起去的地方。"],"고르면 {0}의 답도 같이 열려요.":["Pick to reveal what {0} chose.","選ぶと{0}の答えも開きます。","选好就能看到{0}的答案。"],"친구가 보내 준 답을 골라요.":["Enter your friend's reply.","友達から届いた答えを選ぼう。","填入朋友发来的答案。"],"내 이름":["Your name","自分の名前","我的名字"],"친구 이름":["Friend's name","友達の名前","朋友的名字"],"선택":["Optional","任意","可选"],"별명도 좋아요":["Nickname is fine","ニックネームでもOK","昵称也可以"],"친구":["your friend","友達","朋友"],"친구 답 직접 쓰기":["Enter friend's answer","友達の答えを入力","填写朋友的答案"],"내 답 직접 쓰기":["Write your own answer","自分の答えを入力","自填答案"],"직접 적기 · 24자":["My own · 24 chars","自由に入力・24文字","自己写 · 24字"],"직접 적은 답 고르기":["Use this answer","この答えにする","选择这个答案"],"약속표로 돌아가기":["Back to the ticket","約束券に戻る","返回约定票"],"내 초대장으로":["Back to my invite","招待状に戻る","返回邀请函"],"내 답 없이 먼저 보기":["Peek before picking","先に答えを見る","先看朋友的选择"],"내 답을 고른 뒤 친구 한 명에게 전해요.":["Make your pick and invite a friend.","一つ選んで友達一人に贈ろう。","选好自己的答案，邀请一位朋友。"],"보이는 글자로 한 줄을 적어 주세요.":["Type a visible answer on one line.","見える文字で一行書いてください。","请输入一行可见文字。"],"둘이 고른 답이 한 장의 약속표가 됐어요.":["Two picks, one ticket.","二人の答えが一枚の約束券に。","两人的答案合成了一张约定票。"],"{0}의 답이 기다려요.":["A pick from {0} is waiting.","{0}の答えが待っています。","{0}的答案在等你。"],"내 답을 접어 두었어요.":["Your pick is tucked away.","答えをそっとしまいました。","你的答案已经折好。"],"약속표 펼치기":["Open ticket","約束券を開く","展开约定票"],"초대장 보기":["View invite","招待状を見る","查看邀请函"],"이 브라우저에 저장되지 않아요. 지금 그림이나 파일을 받아 두세요.":["This browser can't save it. Download a picture or file now.","このブラウザでは保存できません。今のうちに画像かファイルで保存してください。","此浏览器无法保存。请立即下载图片或文件。"],"친구에게 물어보기":["Ask a friend","友達に聞く","问问朋友"],"질문과 링크 복사":["Copy invite link","質問とリンクをコピー","复制问题和链接"],"초대장 그림 저장":["Save invite","招待画像を保存","保存邀请图"],"친구에게 물어볼까요?":["Ask a friend?","友達に聞いてみる？","问问朋友吗？"],"내 답":["My pick","自分の答え","我的答案"],"다시 고르기":["Change","選び直す","重选"],"친구가 볼 초대장 크게 보기":["Enlarge the invite your friend will see","友達に届く画像を拡大","放大朋友看到的邀请函"],"초대장을 그리는 중…":["Drawing your invite…","招待状を作成中…","正在绘制邀请图…"],"링크를 열면 친구가 직접 고를 수 있어요.":["Your friend can pick on the link.","リンクを開くと友達も選べます。","朋友打开链接就能选择。"],"친구에게 그림을 보내고 번호로 답을 받아요.":["Send the picture and ask for a number.","画像を送り、番号で答えてもらおう。","发图片给朋友，请对方回复编号。"],"그림 저장":["Save image","画像保存","保存图片"],"문구 복사":["Copy text","文をコピー","复制文案"],"친구가 보낸 답으로 완성하기":["Enter a friend's reply","友達の返事を入れて完成","填入朋友发来的答案"],"다른 방법으로 전하기":["More ways to send","ほかの渡し方","其他分享方式"],"링크나 HTML 파일을 열면 두 답을 펼칠 수 있어요. 내 답이 포함되니 가까운 사람에게만 전해 주세요.":["Links and HTML files contain your pick. Share only with someone you trust.","リンクとHTMLには答えが入っています。信頼できる人だけに渡してください。","链接和HTML文件包含你的答案，请只发给信任的人。"],"HTML 파일을 열면 두 답을 펼칠 수 있어요. 내 답이 포함되니 가까운 사람에게만 전해 주세요.":["HTML files contain your pick. Share only with someone you trust.","HTMLには答えが入っています。信頼できる人だけに渡してください。","HTML文件包含你的答案，请只发给信任的人。"],"링크 복사":["Copy link","リンクをコピー","复制链接"],"HTML 저장":["Save HTML","HTML保存","保存HTML"],"그림으로 물어보기":["Send picture","画像で聞く","发送图片"],"초대장을 그리지 못했어요. 문구를 복사해 주세요.":["Couldn't draw the invite. Copy the text instead.","画像を作れません。文をコピーしてください。","无法绘图，请复制文案。"],"내가 고른 거 어떻게 알았어?":["How did you know I'd pick that?","私の答え、どうして分かったの？","你怎么知道我会选这个？"],"내가 고른 건 좀 의외지?":["Didn't expect my pick, did you?","この答え、意外だった？","没想到我会选这个吧？"],"네가 뭘 고를지도 찍어 뒀어. 내가 맞혔을까?":["I made a guess about your pick. Was I right?","君の答えも予想したよ。当たるかな？","我还猜了你会选什么。我猜对了吗？"],"나도 하나 골라 뒀어. 너도 고르면 두 답이 같이 보여!":["I picked one. Pick yours to see both!","一つ選んでおいたよ。君も選ぶと二人の答えが見えるよ！","我已经选好了。你选完就能看见两人的答案！"],"네가 뭘 고를지도 찍어 뒀어. 번호로 알려 줘!":["I guessed your pick. Send me a number!","君の答えも予想したよ。番号で教えてね！","我猜你会选哪一个了。回复编号吧！"],"나도 하나 골라 뒀어. 번호나 네가 하고 싶은 걸 알려 줘!":["I picked one. Send a number or your own idea!","一つ選んだよ。番号か、やりたいことを教えて！","我已经选好了。回复编号或你自己的想法吧！"],"저장한 그림을 친구와의 대화에 붙여 주세요.":["Send the saved picture to your friend.","保存した画像を友達に送ってね。","把保存的图片发给朋友吧。"],"우리 둘의 약속표":["A plan for two","二人の約束券","两人的约定票"],"친구가 보는 초대장":["Your friend's view","友達に届く招待状","朋友看到的邀请"],"{0}의 답이에요.":["{0} picked this.","{0}の答えです。","这是{0}的答案。"],"나도 고르기":["Make my pick","私も選ぶ","我也选"],"두 번째 답 다시 고르기":["Change the second pick","二番目の答えを変更","修改第二个答案"],"약속표 그림 저장":["Save ticket","約束券を保存","保存约定票"],"약속표 돌려주기":["Send ticket back","約束券を返す","发回约定票"],"완성 링크 복사":["Copy reply link","返信リンクをコピー","复制回信链接"],"두 사람이 고른 답을 한 장에 담았어요.":["Both picks are on this ticket.","二人の答えを一枚に。","一张票上，两个答案。"],"링크를 친구에게 보내면 둘 다 볼 수 있어요.":["Send the link back so you can both see it.","リンクを送り返すと二人で見られます。","把链接发回给朋友，两人就都能看见。"],"그림을 저장해서 친구에게 보내 주세요.":["Save the picture and send it back.","画像を保存して友達に送ろう。","保存图片并发回给朋友。"],"친구에게도 결과를 알려 주세요.":["Let your friend know the result.","結果を友達にも教えよう。","告诉朋友结果吧。"],"날짜 묻기":["Ask when","日を聞く","约时间"],"약속표 미리보기와 파일 저장":["Preview and save","プレビューと保存","预览和保存文件"],"그림의 QR은 같은 질문을 새로 열어요. 원본 PNG와 HTML에는 두 사람의 이름과 답이 들어 있어요.":["The QR starts the question afresh. Original PNG and HTML files contain both names and picks.","QRは同じ質問を新しく開きます。元のPNGとHTMLには二人の名前と答えが入っています。","二维码打开同一个新问题。原始PNG和HTML文件包含两人的名字和答案。"],"그림 보기":["Preview","画像を見る","查看图片"],"완성한 그림을 친구에게도 전해 주세요.":["Send your friend the finished picture.","完成した画像を友達にも送ろう。","把完成的图片发给朋友。"],"HTML 파일을 브라우저로 열면 바로 볼 수 있어요.":["Open the HTML file in a browser.","HTMLをブラウザで開いてください。","用浏览器打开HTML文件即可查看。"],"전하지 못했어요. 다른 방법으로 시도해 주세요.":["Couldn't send. Try another method.","送れませんでした。別の方法をお試しください。","发送失败，请尝试其他方式。"],"둘의 약속표":["Our ticket","二人の約束券","约定票"],"친구 답 넣기":["Add reply","返事を入れる","填入回复"],"몽실이 편지":["Fluffy’s mail","もこちゃん便","绵绵来信"],"{0} 다시 보기":["Reopen {0}","{0}をもう一度見る","重新打开{0}"],"배달양이 가져온 예시 편지 열어 보기":["Open an example letter from the post sheep","ひつじが届けた見本の手紙を開く","打开绵羊邮递员的示例来信"],"이 브라우저에 남아 있는 약속표가 없어요.":["No ticket on this browser yet.","このブラウザに約束券はありません。","此浏览器里还没有约定票。"],"약속표 완성":["Complete","完成した約束券","已完成"],"받은 초대장":["Invitation","届いた招待状","收到的邀请"],"내 초대장":["My invite","自分の招待状","我的邀请"],"{0}의 약속표":["Ticket for {0}","{0}の約束券","{0}的约定票"],"{0}의 질문":["Question from {0}","{0}からの質問","{0}的问题"],"다음 질문":["Next","次の質問","下一题"],"내 답 하나로 생긴 약속 {0}장":["One pick, {0} plans","一つの答えから生まれた約束 {0}枚","我的同一个答案，{0}份约定"],"이 브라우저에 모인 완성표예요.":["This collection stays on this browser.","この一覧はこのブラウザだけにあります。","这些约定票只保存在本浏览器。"],"친구에게는 둘이 만든 한 장만 보여요.":["Friends only see the ticket you send them.","友達に届くのは二人で作った一枚だけです。","朋友只会看到你发给对方的那一张。"],"돗자리에 같이 누울 친구는?":["Who'd share your picnic blanket?","一緒に芝生で寝転びたい人は？","谁愿意一起躺在野餐垫上？"],"만화책 취향이 딱 맞는 친구는?":["Who loves the same comics?","マンガの好みが合う人は？","谁和你喜欢同样的漫画？"],"강바람 같이 맞고 싶은 친구는?":["Who'd ride by the river with you?","一緒に川風を感じたい人は？","想和谁一起吹河风？"],"필름 한 롤을 다 써도 좋을 친구는?":["Who could fill a roll of film?","フィルム一本撮りたい相手は？","愿为谁拍完一卷胶片？"],"떡볶이 국물에 튀김 찍어 줄 친구는?":["Who shares your love for spice?","トッポッキを分け合うなら誰？","谁会陪你分享炒年糕？"],"밤에 라면 먹자면 나올 친구는?":["Who'd join a midnight ramen run?","夜中のラーメンに来てくれる人は？","谁会深夜出来吃拉面？"],"마지막 딸기를 양보할 친구는?":["Who gets the last strawberry?","最後のいちごをあげたい人は？","会把最后一颗草莓让给谁？"],"단골집에 꼭 데려가고 싶은 친구는?":["Who needs to try your favorite spot?","行きつけに連れていきたい人は？","想带谁去你的私藏小店？"],"별똥별을 보면 전화하고 싶은 친구는?":["Who'd you call after a shooting star?","流れ星を見たら電話したい人は？","看见流星想打给谁？"],"엔딩 크레딧까지 같이 볼 친구는?":["Who stays for the credits?","エンドロールまで一緒に見る人は？","谁会陪你看完片尾字幕？"],"해 뜨기 전에 깨워도 되는 친구는?":["Who'd wake up before sunrise?","夜明け前に起こせる友達は？","天没亮就能叫醒谁？"],"첫 소절부터 같이 부를 친구는?":["Who'd sing from the first line?","最初から一緒に歌う人は？","谁会从第一句就一起唱？"],"물장구만 쳐도 재밌는 친구는?":["Who's fun to splash around with?","水遊びだけでも楽しい相手は？","和谁光是玩水也很开心？"],"삐뚤빼뚤한 컵도 아껴 줄 친구는?":["Who'd treasure a wonky mug?","ゆがんだカップも大事にする人は？","谁会珍藏歪歪扭扭的杯子？"],"첫 연주를 들려주고 싶은 친구는?":["Who gets your first concert?","初演を聴いてほしい人は？","想把第一次演奏送给谁？"],"첫 빵을 나눠 먹고 싶은 친구는?":["Who'd share your first loaf?","初めてのパンを分けたい人は？","想和谁分享第一炉面包？"],"바다 가자면 첫차 탈 친구는?":["Who'd catch the first train to the sea?","始発で海に行ける人は？","谁愿意赶早班车去看海？"],"첫눈 오면 같이 걷고 싶은 친구는?":["Who'd walk with you in the first snow?","初雪の日に一緒に歩きたい人は？","初雪时想和谁散步？"],"빵 냄새만 나도 생각나는 친구는?":["Who comes to mind at a bakery?","パンの香りで思い出す友達は？","闻到面包香会想起谁？"],"아무 역에 내려도 좋을 친구는?":["Who's good company anywhere?","どの駅でも一緒なら楽しい人は？","和谁在哪站下车都开心？"],"이걸 또 누구랑 해 보고 싶어?":["Who else would you try this with?","ほかに誰とやってみたい？","还想和谁一起试试？"],"다른 친구라면 뭘 고를까?":["What would another friend pick?","ほかの友達なら何を選ぶ？","换个朋友会选什么？"],"나도 다른 친구 답 맞혀 보기":["Guess another friend's pick","別の友達の答えを予想","我也来猜猜别的朋友"],"내 답으로 다른 친구 초대하기":["Invite a friend with my pick","自分の答えで次の友達を誘う","用我的答案邀请另一位朋友"],"내가 고른 답은?":["Which pick was yours?","自分が選んだのは？","哪个是你的答案？"],"새 초대장엔 내 답 하나만 담아요.":["Only your pick goes into the new invite.","新しい招待状には自分の答えだけ。","新邀请只带上你的答案。"],"친구에게 건네기":["Invite a friend","友達を誘う","邀请朋友"],"초대 문구와 링크 복사":["Copy note and link","招待文とリンクをコピー","复制邀请语和链接"],"새 초대장 그림 저장":["Save a new invite","新しい招待画像を保存","保存新邀请图"],"친구는 뭘 고를까?":["Guess their pick","友達ならどれ？","猜猜朋友会选什么？"],"친구의 답을 미리 맞혀 보거나 바로 건네세요.":["Make a guess or just send your invite.","友達の答えを予想しても、そのまま送ってもOK。","可以预先猜一猜，也可以直接发送。"],"초대장에 쓸 한마디":["Choose a note","招待状の一言","选择邀请语"],"앞 친구의 이름과 답은 새 표에 담지 않아요.":["The last friend's name and pick stay behind.","前の友達の名前と答えは含まれません。","不会带上上一位朋友的名字和答案。"],"친구가 완성표를 돌려주면 맞혔는지 보여요.":["Find out when they send the ticket back.","約束券が戻ると結果が分かります。","朋友发回约定票时就知道猜对没。"],"번호로 답을 받아 넣으면 맞혔는지 보여요.":["Enter their number to see if you were right.","返事の番号を入れると結果が分かります。","填入朋友回复的编号就能看到结果。"],"이거 보자마자 네 생각 났어.":["This made me think of you.","見た瞬間、君を思い出したよ。","一看到这个就想起你。"],"우리 맨날 보자고만 했잖아.":["Let's finally make that plan.","今度こそ会おうよ。","这次真的约起来吧。"],"왠지 우린 같은 걸 고를 것 같아.":["I bet we'll pick the same one.","同じものを選びそうだね。","我猜你跟我选得一样。"],"내가 맞혔다! 역시 {0}":["I knew it! {0}","当たった！やっぱり{0}","猜中了！果然是{0}"],"내 예상은 ‘{0}’였는데!":["I guessed “{0}”","私の予想は「{0}」！","我猜的是“{0}”！"],"내 취향을 딱 맞혔어!":["You know me so well!","好みを当ててくれた！","你真懂我！"],"친구의 예상은 ‘{0}’":["They guessed “{0}”","友達の予想は「{0}」","朋友猜的是“{0}”"],"예상 적중! ":["Right guess! ","正解！ ","猜中了！ "],"친구의 예상 · ":["Guess · ","友達の予想 · ","朋友的猜测 · "],"친구가 네 답도 찍어 뒀어. 맞혔을까?":["They guessed your pick. Are they right?","君の答えも予想したよ。当たるかな？","朋友猜了你的选择，猜对了吗？"],"먼저 고른 답":["First pick","最初の答え","第一个答案"],"이어 고른 답":["Second pick","次の答え","第二个答案"],"←  새 약속표 만들기   ·   양떼구름 우체국":["←  Make a new ticket   ·   Cloud Post","←  新しい約束券を作る   ·   ひつじ雲郵便局","←  制作新约定票   ·   羊云邮局"],"양떼구름 우체국   ·   2027":["Cloud Post   ·   2027","ひつじ雲郵便局   ·   2027","羊云邮局   ·   2027"],"2027   ·   우리 둘의 약속표":["2027   ·   A plan for two","2027   ·   二人の約束券","2027   ·   两人的约定票"],"2027  ·  우리 둘의 약속표":["2027  ·  A plan for two","2027  ·  二人の約束券","2027  ·  两人的约定票"],"{0}의 초대장":["An invite from {0}","{0}からの招待状","来自{0}的邀请"],"네가 고를 답도 찍어 뒀어. 맞혔을까?":["I guessed your pick. Am I right?","君の答えも予想したよ。当たるかな？","我猜你会选什么了。猜对了吗？"],"나도 하나 골라 뒀어. 너는?":["I've picked mine. You?","私は選んだよ。君は？","我选好了，你呢？"],"번호로 답해 줘. 너만의 답도 좋아!":["Send a number or your own idea!","番号か、君だけの答えを教えて！","回复编号或写下自己的想法吧！"],"서로 좋아하는 간식 한 개씩 싸 오자.":["Let's pack each other's favorite snack.","お互いの好きなおやつを持ち寄ろう。","各带一份对方爱吃的零食吧。"],"돗자리 펴고 만화책 바꿔 읽자.":["Trade comics on a picnic blanket?","シートを敷いてマンガを交換しよう。","铺开野餐垫，交换漫画看吧。"],"자전거에 도시락 싣고 강으로!":["Pack lunch and bike to the river!","お弁当を積んで自転車で川へ！","带上便当，骑车去河边！"],"돗자리에 누워 서로 한 컷씩.":["Let's take portraits on the blanket.","シートに寝転んでお互いを一枚ずつ。","躺在野餐垫上互拍一张。"],"만화방 구석에 나란히 눕자.":["Two cozy spots in the manga café.","マンガ喫茶の隅で並んでごろり。","并排窝在漫画店的角落。"],"강 한 바퀴 돌고 만화방에 눕자.":["A ride, then a lazy manga break.","川を一周したらマンガ喫茶でごろり。","绕河一圈，再窝进漫画店。"],"만화 속 한 장면처럼 찍어 보자.":["Let's recreate a comic panel!","マンガの一コマみたいに撮ろう。","拍张漫画分镜般的照片吧。"],"강바람 맞고 라면까지 먹자.":["River breeze, then a bowl of ramen.","川風を浴びたらラーメンも食べよう。","吹完河风，再来碗拉面。"],"강 따라 달리다 멈춰서 한 컷.":["Stop for a photo on our bike ride.","川沿いを走って、ひと休みして一枚。","沿河骑一程，停下来拍张照。"],"필름 한 롤, 반씩 나눠 찍자.":["One roll of film, half each.","フィルム一本を半分ずつ使おう。","一卷胶片，一人一半。"],"떡볶이 한 접시에 튀김도 같이!":["Tteokbokki and crispy fritters!","トッポッキに天ぷらもつけよう！","炒年糕再配一份炸物！"],"오늘은 떡볶이에 라면 사리 추가!":["Ramen noodles in our tteokbokki!","トッポッキにラーメンを追加！","炒年糕里加一份拉面！"],"떡볶이로 맵게, 딸기로 달게.":["Spicy rice cakes, sweet berries.","辛いトッポッキの後は甘いいちご。","先吃辣年糕，再吃甜草莓。"],"네 단골집 들렀다 시장 한 바퀴.":["Your usual spot, then the market.","君の行きつけから市場を一周。","先去你的老店，再逛市场。"],"한밤에 라면 두 개, 계란도 두 개.":["Midnight ramen, an egg for each.","真夜中にラーメン二つと卵二つ。","午夜两碗面，再加两个蛋。"],"라면 먹고 딸기 케이크 반씩!":["Ramen, then half a cake each!","ラーメンの後はケーキを半分こ！","吃完拉面，平分草莓蛋糕！"],"단골집에서 놀다 야식은 라면!":["Our usual spot, then midnight ramen.","行きつけで遊んで夜食はラーメン！","在老地方坐坐，夜宵吃拉面！"],"제일 큰 딸기는 반으로 나누자.":["Split the biggest strawberry.","一番大きないちごは半分こ。","最大的草莓一人一半。"],"단골집 옆에서 딸기 케이크 찾기.":["Let's hunt for cake near your spot.","行きつけの近くでいちごケーキ探し。","在老地方附近找草莓蛋糕。"],"이번엔 네 단골집, 다음엔 내 단골집.":["Your favorite this time, mine next.","今度は君の行きつけ、次は私の番。","这次去你的老店，下次去我的。"],"별똥별 먼저 본 사람이 알려 주기.":["First to spot a meteor calls it out!","流れ星を先に見たら教えてね。","先看到流星的人记得喊一声。"],"영화 끝나면 밤하늘 올려다보자.":["Look up at the stars after the film.","映画の後は夜空を見上げよう。","看完电影一起仰望夜空。"],"별이 지고 해가 뜰 때까지 같이.":["From the last star to the first ray.","星が沈んで日が昇るまで一緒に。","从星星落下，一起等到日出。"],"공연 끝나고 별 보며 걷자.":["A starlit walk after the concert.","ライブの帰りは星を見ながら歩こう。","散场后看着星星散步。"],"맨 뒷줄 두 자리, 팝콘은 반반!":["Back row for two, popcorn to share!","最後列に二席、ポップコーンは半分！","最后一排两个座，爆米花平分！"],"심야 영화 보고 해 뜨는 바다로.":["Late movie, then sunrise by the sea.","深夜映画の後は朝日の海へ。","看完午夜电影，去海边看日出。"],"좋아하는 밴드의 공연 영화 어때?":["A concert film of our favorite band?","推しのバンドのライブ映画はどう？","看场最爱乐队的演唱会电影？"],"해 뜨는 바다에 보온병 하나 들고.":["Bring a flask to the sunrise.","水筒を一つ持って日の出の海へ。","带一壶热饮去海边看日出。"],"최애 밴드 노래 틀고 바다에서 해맞이!":["Watch the sunrise to our band.","好きな曲を流して海で日の出を！","放着乐队的歌在海边迎日出！"],"서로 제일 좋아하는 곡 따라 부르자.":["Sing along to each other's favorites.","お互いの好きな曲を歌おう。","一起唱彼此最喜欢的歌。"],"나란히 물에 떠서 천장 보기!":["Float side by side and look up.","並んで浮いて天井を見よう！","并排漂在水上看天花板。"],"수영 뒤엔 우리가 빚은 컵에 코코아.":["Hot cocoa in handmade mugs after a swim.","泳いだ後は手作りカップでココア。","游完泳，用亲手做的杯子喝可可。"],"낮엔 물에 둥둥, 저녁엔 기타 둥둥.":["Float by day, play guitar by night.","昼はぷかぷか、夜はギター。","白天漂浮，晚上弹吉他。"],"수영 끝나고 직접 구운 빵 한입.":["Fresh bread after a swim.","泳いだら手作りパンを一口。","游完泳，咬一口自己烤的面包。"],"서로에게 어울리는 컵을 빚어 주자.":["Make each other the perfect mug.","お互いに似合うカップを作ろう。","为彼此做一个合适的杯子。"],"직접 빚은 컵에 차 한 잔, 기타 한 곡.":["Tea in our mugs and a guitar tune.","手作りのカップでお茶とギター一曲。","用手作杯喝茶，再弹一曲吉他。"],"우리가 빚은 컵과 구운 빵으로 아침을.":["Breakfast with our own mugs and bread.","手作りカップと焼きたてパンで朝食。","用亲手做的杯子配自烤面包吃早餐。"],"한 곡씩 배워서 둘만의 공연 열자.":["One song each, a concert for two.","一曲ずつ覚えて二人の演奏会を。","一人学一首，办场两人演奏会。"],"빵이 부푸는 동안 기타 한 곡.":["Play a tune while the dough rises.","生地が膨らむ間にギターを一曲。","趁面团发酵，弹一首吉他曲。"],"첫 빵은 반으로 갈라 나눠 먹자.":["Let's split our first warm loaf.","最初のパンを二人で半分こ。","把第一炉面包分着吃吧。"],"둘 다 바다네! 첫차에서 만나자.":["Both picked the sea! First train?","二人とも海！始発で会おう。","都选了海！早班车上见。"],"눈 내린 숲을 지나 겨울 바다로.":["Through snowy woods to the winter sea.","雪の森を抜けて冬の海へ。","穿过雪林，去看冬天的海。"],"그럼 빵 사서 바다 갈까?":["Grab some bread and head to the sea?","パンを買って海に行こうか？","买好面包，一起去看海吧？"],"바다가 보이는 역에서 내리자.":["Hop off where we spot the sea.","海の見える駅で降りよう。","在能看到海的那一站下车。"],"눈밭에 우리 발자국을 나란히.":["Two sets of footprints in the snow.","雪の上に二人の足跡を並べよう。","雪地上留下两排并肩的脚印。"],"따끈한 빵 하나 들고 눈꽃 산책!":["Warm bread and a snowy walk!","温かいパンを片手に雪の中を散歩！","带块热面包，去雪里散步！"],"눈 쌓인 역에서 숲까지 걸어 보자.":["Walk from a snowy station to the woods.","雪の駅から森まで歩こう。","从落雪的车站走到森林。"],"서로 골라 준 빵을 반씩 나누자.":["Pick bread for each other and share.","選び合ったパンを半分こしよう。","交换彼此挑的面包，一人一半。"],"처음 내린 역에서 동네 빵집 찾기!":["Find a bakery by a brand-new stop!","初めての駅で街のパン屋探し！","在陌生的车站找一家面包店！"],"둘 다 끌리는 역이 나오면 내리자.":["Hop off at a stop we both like.","二人が気になる駅で降りよう。","遇到都心动的站就下车。"],"우리 같은 생각이었네!":["We had the same idea!","同じこと考えてたね！","想到一起去了！"],"주말 두 번이면 되겠다!":["That's two weekends sorted!","週末が二回あればいいね！","两个周末都有安排啦！"],"우리 어느 주말에 만날까?":["Which weekend works?","どの週末に会う？","哪个周末见？"],"둘 다 이게 먹고 싶었구나!":["We both wanted this!","二人ともこれが食べたかったんだ！","原来我们都想吃这个！"],"우리 먹고 싶은 거 하나씩 먹자.":["Let's try one of each.","一つずつ食べよう。","想吃的各来一份。"],"언제 같이 먹으러 갈까?":["When shall we eat?","いつ食べに行く？","什么时候一起吃？"],"같은 장면을 골랐네!":["We want to see the same thing!","同じものを選んだね！","想看的竟然一样！"],"함께 볼 게 두 개나 생겼어!":["Two things to see together!","一緒に観たいものが二つも！","有两样可以一起看啦！"],"언제 같이 볼까?":["When shall we go see it?","いつ一緒に観る？","什么时候一起看？"],"첫 수업은 같이 듣자!":["Let's take our first class together!","最初の授業は一緒に！","第一节课一起上！"],"하나씩 번갈아 배워 보자.":["Let's take turns learning both.","一つずつ交代で習おう。","轮流学一学吧。"],"우리 언제 시작할까?":["When do we start?","いつ始める？","什么时候开始？"],"우리 같은 곳을 골랐어!":["We picked the same place!","同じ場所を選んだね！","选中了同一个地方！"],"갈 곳이 두 군데나 생겼어!":["Two places to explore!","行き先が二つもできた！","有两个地方可以去啦！"],"우리 언제 떠날까?":["When do we go?","いつ出かける？","我们什么时候出发？"],"직접 복사하기":["Copy manually","手動でコピー","手动复制"],"선택된 내용을 복사해 상대에게 보내 주세요.":["Copy the selected text and send it to your friend.","選択された内容をコピーして相手に送ってください。","复制选中内容并发给对方。"],"편지 복사":["Copy letter","手紙をコピー","复制信件"],"전체 선택":["Select all","すべて選択","全选"],"복사했어요.":["Copied. Paste it in your chat.","コピーしました。チャットに貼り付けてね。","已复制，粘贴到聊天中吧。"],"우리 올해 뭐 할까?":["What shall we do this year?","今年は何しよう？","今年做什么？"],"한 사람을 떠올려요":["Think of a friend","一人を思い浮かべて","想起一位朋友"],"하늘을 바꾸면 질문도 달라져요. 답 하나를 고르고 초대 링크나 질문 그림을 건네세요.":["Change the sky to change the question. Make a pick, then send a link or picture to one friend.","空を変えると質問も変わります。一つ選んで友達にリンクか画像を渡してね。","切换天空来换问题。选一个答案，把邀请链接或图片发给一位朋友。"],"두 답을 한 장에 담아요":["Bring two picks together","二人の答えを一枚に","合成一张约定票"],"친구가 링크에서 답을 고르면 완성표가 열려요. 완성표를 다시 보내야 둘 다 볼 수 있어요. 번호로 답을 받았다면 첫 화면에서 ‘친구 답 넣기’를 누르세요.":["A friend picks on the link, then sends the finished ticket back so both of you can see it. Got a number instead? Tap Add reply on the home screen.","リンクで答えを選ぶと約束券が開きます。送り返せば双方が見られます。番号で返事が来たらホームの「返事を入れる」へ。","朋友在链接里选好后会看到约定票。发回成品后两人都能看到。若收到编号，请在首页点“填入回复”。"],"다른 친구의 답도 맞혀 봐요":["Guess another friend's pick","次の友達の答えを予想","猜另一位朋友的选择"],"노란 모자 양을 누르면 내 답만 담은 새 초대장이 생겨요. 친구의 답을 미리 찍어 보세요. 그림의 QR은 아무 답도 없는 같은 질문을 열어요.":["Tap the yellow hat for a new invite with just your pick. Guess what this friend will choose. The photo QR opens the same question with a clean slate.","黄色い帽子を押すと自分の答えだけの招待状に。友達の答えも予想してみよう。写真のQRは同じ質問を白紙で開きます。","点黄帽子绵羊，只带自己的答案重新邀请。猜猜朋友会选什么。图片上的二维码会打开同一道空白问题。"],"편지와 엽서 사용법":["Letters and postcards","手紙とはがきの使い方","信件和明信片指南"],"하늘을 꾸며요":["Design the sky","空を飾る","装扮天空"],"양 떼를 길게 눌렀다 놓아 보세요. 글씨나 손그림으로 편지의 하늘을 꾸밀 수도 있어요.":["Hold the flock and let go. Draw or type a shape for your letter's sky.","ひつじを長押しして離そう。文字や絵で手紙の空を飾れます。","长按羊群后松开。还可以用文字或手绘装扮信纸的天空。"],"편지에 우표를 붙여요":["Choose a stamp","切手を貼る","贴上邮票"],"편지 쓰기에서 우표를 누르세요. 완성한 편지의 우표는 편지함의 우표첩에 모여요.":["Tap the stamp in the letter editor. Finished letters add stamps to your album in the inbox.","手紙作成で切手を選びます。完成した手紙の切手は郵便箱のアルバムに集まります。","写信时轻点邮票。完成后邮票会收集在信箱的集邮册里。"],"배달을 꾸며요":["Make delivery special","届け方を選ぶ","设计投递方式"],"숨은 몽실이 찾기와 개봉 시각을 고를 수 있어요. 받는 기기의 시계로 기다려요. 자동 발송이나 암호화 기능은 없어요.":["Hide Fluffy or set an opening time. Timing uses the recipient's clock. No automatic delivery or encryption.","もこちゃん探しや開封時刻を選べます。受け手の時計で待ちます。自動送信や暗号化はありません。","可设置寻找绵绵和开信时间，以收件设备时钟为准。不会自动发送或加密。"],"목소리를 담아요":["Add your voice","声を添える","附上语音"],"혼자 쓰는 편지에는 10초까지 녹음할 수 있어요. HTML이나 PNG를 파일로 건네 주세요. 사진으로 전송하면 소리가 사라질 수 있어요.":["Record up to 10 seconds on a solo letter. Send the HTML or original PNG as a file. Sending as a photo may remove the recording.","一人の手紙には最大10秒の声を添えられます。HTMLかPNGをファイルで送ってください。写真だと音が消える場合があります。","单人信可以录音10秒。请以文件形式发送HTML或PNG原图。作为照片发送可能丢失声音。"],"여섯 명까지 이어 써요":["Write with up to six people","六人まで一緒に書く","最多六人接力写"],"같은 초대장을 나누고 답장을 돌려받아 ‘따로 쓴 답장 모으기’에서 합치거나 한 명씩 이어 쓰세요.":["Share an invitation and combine the replies with Collect replies, or pass one letter from person to person.","招待状を共有して「返事を集める」で合体するか、一人ずつ書いて回そう。","分享同一张邀请，请大家发回回复，在“收集回复”中合并，也可以逐人接力写。"],"편지함에서 QR 사진이나 엽서 PNG 원본을 열 수 있어요. 영상은 ‘저장·공유’에서 만들어요.":["Open a QR photo or an original PNG in the inbox. Make a video in Save & share.","郵便箱でQR写真や元のPNGを開けます。動画は「保存・共有」で作れます。","可在信箱中打开二维码照片或原始PNG。在“保存与分享”中制作视频。"],"마음을 전해요":["Send a keepsake","気持ちを届ける","传递心意"],"링크와 HTML의 접힌 답은 암호화되지 않아요. 편지함은 이 브라우저에만 남고 자동으로 동기화되지 않아요. 중요한 편지는 파일로 보관해 주세요.":["Hidden picks in links and HTML aren't encrypted. Your inbox stays on this browser and doesn't sync. Save important letters as files.","リンクとHTMLの答えは暗号化されていません。郵便箱はこのブラウザだけに保存され、同期されません。大切な手紙はファイルで保管してください。","链接和HTML中折起的答案未加密。信箱只保存在此浏览器，不会自动同步。重要信件请另存为文件。"],"소중한 너":["you","大切な君","亲爱的你"],"나":["Me","私","我"],"기다리는 편지":["Waiting","開封待ち","等待开启"],"예약한 편지":["Timed","時刻指定","定时信"],"목소리":["Voice","音声","语音"],"완성":["Complete","完成","完成"],"이어쓰기":["In progress","リレー中","接力中"],"{0}명":["{0} writers","{0}人","{0}人"],"받은 편지":["Received","受信","收到"],"쓴 편지":["Written","作成","写过"],"{0}의 편지":["From {0}","{0}から","来自{0}"],"{0}에게":["To {0}","{0}へ","致{0}"],"{0} 개봉":["Opens {0}","{0}に開封","{0}开启"],"{0} 삭제":["Delete {0}","{0}を削除","删除{0}"],"내 편지함":["My inbox","郵便箱","我的信箱"],"전체":["All","すべて","全部"],"아직 받은 편지가 없어요":["No letters received yet","まだ手紙は届いていません","还没有收到信件"],"아직 쓴 편지가 없어요":["You haven't written a letter yet","まだ手紙を書いていません","还没有写过信件"],"아직 편지가 없어요":["No letters yet","まだ手紙はありません","还没有信件"],"첫 편지 쓰기":["Write a first letter","最初の手紙を書く","写第一封信"],"몽실이의 예시 편지 읽기":["Read Fluffy's sample letter","もこちゃんの見本を読む","阅读绵绵的示例信"],"엽서·QR·편지 파일이나 코드로 열기":["Open image, QR, file or code","画像・QR・ファイル・コードを開く","打开图片、二维码、文件或代码"],"이 브라우저에 최근 편지 60통까지 보관해요.":["The last 60 letters stay in this browser.","このブラウザに最近の60通まで保存します。","本浏览器最多保留最近60封信。"],"편지를 지울까요?":["Delete this letter?","手紙を削除しますか？","删除这封信？"],"이 편지함에서 지운 편지는 되돌릴 수 없어요. 이미 보낸 편지나 따로 저장한 파일은 그대로 남아요.":["This removes it from this inbox permanently. Copies you sent or saved remain.","この郵便箱からの削除は取り消せません。送信済みの手紙や保存したファイルは残ります。","从此信箱删除后无法恢复。已发送的信和另存的文件不受影响。"],"취소":["Cancel","キャンセル","取消"],"지우기":["Delete","削除","删除"],"편지함에서 지웠어요.":["Removed from this inbox.","郵便箱から削除しました。","已从信箱删除。"],"이 브라우저에서는 지울 수 없어요.":["This browser couldn't remove it.","このブラウザでは削除できません。","无法在此浏览器中删除。"],"받은 편지 열기":["Open a letter","届いた手紙を開く","打开收到的信"],"엽서·QR 사진 또는 편지 파일 열기":["Open a postcard, QR or letter file","はがき・QR写真・手紙を開く","打开明信片、二维码或信件文件"],"우체국의 PNG·HTML 원본 또는 QR이 보이는 사진":["An original PNG, HTML file or a clear QR photo","元のPNG・HTMLまたはQR写真","邮局生成的PNG或HTML原件，或清晰的二维码照片"],"또는 받은 편지 링크나 ‘양편지-’, ‘YANG27-’ 코드를 붙여 넣어 주세요.":["Or paste the full link or code from your friend.","または届いたリンクやコードを貼り付けてください。","也可粘贴完整链接或代码。"],"편지 코드 또는 링크":["Letter code or link","手紙のコード・リンク","信件代码或链接"],"양편지-…":["YANG27-…","YANG27-…","YANG27-…"],"코드로 열기":["Open code","コードを開く","打开代码"],"편지를 찾고 있어요…":["Looking for a letter…","手紙を探しています…","正在查找信件…"],"편지를 찾지 못했어요. PNG·HTML 원본이나 QR 전체가 선명하게 보이는 사진을 넣어 주세요.":["No letter found. Use the original PNG, HTML or a clear photo of the whole QR.","手紙が見つかりません。元のPNG・HTMLかQR全体が鮮明な写真を選んでください。","未找到信件。请选择原始PNG、HTML或完整清晰的二维码照片。"],"코드가 잘렸거나 형식이 달라요. 처음부터 끝까지 붙여 넣어 주세요.":["That code looks incomplete. Paste it in full.","コードが不完全です。全体を貼り付けてください。","代码不完整或格式有误，请完整粘贴。"],"편지가 온전히 도착하지 않았어요. 링크 전체를 확인해 주세요.":["The letter is incomplete. Check the full link.","手紙が不完全です。リンク全体を確認してください。","信件不完整，请检查链接。"],"누군가":["a friend","誰か","一位朋友"],"새해 편지가 완성됐어요.":["Your New Year letter is ready.","新年の手紙が完成しました。","新年信件已完成。"],"{0}의 편지가 도착했어요.":["A letter from {0} has arrived.","{0}から手紙が届きました。","{0}的信到了。"],"편지 미리보기":["Preview letter","手紙を確認","预览信件"],"편지 열기":["Open letter","手紙を開く","打开信件"],"수정하기":["Edit","編集","修改"],"저장·공유":["Save & share","保存・共有","保存与分享"],"나도 편지 쓰기":["Write my own","私も書く","我也写信"],"답장 쓰기":["Reply","返信する","写回信"],"몽실이 찾기":["Find Fluffy","もこちゃん探し","找绵绵"],"완성한 새해 편지":["My New Year letter","新年の手紙","已写好的新年信"],"새해 편지가 왔어요":["New Year mail","新年の便りです","新年信件来了"],"편지 다시 읽기":["Read again","もう一度読む","重新阅读"],"몽실이가 새해 편지를 배달했어요.":["Fluffy delivered a New Year letter.","もこちゃんが年賀状を届けたよ。","绵绵送来了新年信件。"],"엽서 저장":["Save card","はがき保存","保存明信片"],"보낸 이":["From","差出人","寄件人"],"편지함에 저장하지 못했어요. 엽서를 따로 저장해 주세요.":["Inbox unavailable. Save a copy.","郵便箱に保存できません。別に保存してください。","无法存入信箱，请另存明信片。"],"쓰던 편지가 있어요":["Resume your draft?","下書きがあります","有一封未完成的信"],"이 탭에서 쓰던 편지를 이어서 만들까요? 새로 쓰면 아직 완성하지 않은 내용은 사라져요.":["Continue the letter in this tab? Starting over clears the draft.","このタブの下書きを続けますか？新しく書くと下書きは消えます。","继续在此标签页写信吗？新建会丢弃未完成内容。"],"새로 쓰기":["Start over","新しく書く","重新写"],"이어서 쓰기":["Continue","続ける","继续写"],"몽실이":["Fluffy","もこちゃん","绵绵"],"꿈고래":["Dream whale","夢くじら","梦鲸"],"하트 열기구":["Love balloon","ハート気球","爱心热气球"],"달잠":["Moon nap","月の眠り","月眠"],"꽃마중":["Blossoms","花迎え","迎春花"],"설빔":["New Year","晴れ着","新衣"],"첫 배달은 내가 맡을게요!":["First delivery is mine!","最初の配達は任せてね！","第一封信交给我！"],"우리, 더 큰 꿈을 꾸자.":["Let's dream bigger.","もっと大きな夢を見よう。","一起做更大的梦吧。"],"좋아하는 마음이 둥실.":["Love floats up.","好きな気持ちがふわり。","喜欢的心轻轻飘起。"],"오늘은 푹 쉬어도 돼.":["Take a good rest today.","今日はゆっくり休んでね。","今天好好休息吧。"],"너를 만나러 가는 봄.":["Spring comes to meet you.","春が君に会いに行く。","春天来见你。"],"새해 복 많이 받으세요.":["Happy New Year!","明けましておめでとう。","新年快乐！"],"{0} 우표":["{0} stamp","{0}の切手","{0}邮票"],"우표 고르기":["Pick a stamp","切手を選ぶ","选邮票"],"새해 기념우표":["New Year stamps","新年の記念切手","新年纪念邮票"],"이 우표 붙이기":["Use this stamp","この切手を貼る","贴这张邮票"],"내 우표첩":["Stamp album","切手帳","集邮册"],"편지함에 우표 {0}종을 모았어요. 우표를 누르면 그 그림이 찍힌 편지를 볼 수 있어요.":["You've collected {0} stamps. Tap a stamp to see its letters.","集めた切手は{0}種類。選ぶとその切手の手紙が見られます。","已收集{0}种邮票。点邮票查看相应信件。"],"{0}통":["{0} letters","{0}通","{0}封"],"아직 없어요":["None yet","まだなし","暂无"],"편지함으로":["Back to inbox","郵便箱へ","返回信箱"],"{0} 우표만 보기":["Only {0}","{0}だけ表示","只看{0}"],"{0}명이 함께 쓴 새해 편지예요.":["A New Year letter from {0} people.","{0}人で書いた新年の手紙です。","{0}人一起写的新年信。"],"{0}명이 이어 쓰는 편지예요. 한마디 보태 주세요.":["A letter from {0} people. Add your message.","{0}人のリレー手紙です。一言添えてね。","{0}人接力写信，请加一句吧。"],"양 떼 속에 몽실이가 편지를 들고 숨어 있어요.":["Fluffy is hiding with your letter.","手紙を持ったもこちゃんが隠れています。","绵绵带着信藏在羊群中。"],"{0} 개봉 · 보낸 이 미리보기":["Opens {0} · Sender preview","{0} 開封・差出人プレビュー","{0}开启 · 寄件人预览"],"약속한 시각이 지나 이제 편지를 열 수 있어요.":["Your letter is ready to open.","開封時刻になりました。","时间到了，可以打开信件。"],"편지 안에 목소리가 담겨 있어요.":["There's a voice message inside.","声のメッセージが入っています。","里面有一段语音。"],"약속한 시각까지 조금만 기다려 주세요.":["Please wait until the opening time.","開封時刻まで待ってね。","请等到约定的开信时间。"],"손그림을 따라 모여든 양 떼":["Sheep following a drawing","手描きの形に集まるひつじ","根据手绘图案聚集的羊群"],"하늘에 모여 ‘{0}’ 모양을 만든 양 떼":["Sheep forming “{0}” in the sky","空に集まって「{0}」を作るひつじ","羊群在空中排成“{0}”的形状"],"손그림":["Drawing","手描き","手绘"],"하트":["Heart","ハート","爱心"],"별":["Star","星","星星"],"미소":["Smile","笑顔","微笑"],"고양이":["Cat","猫","猫咪"],"꽃":["Flower","花","花朵"],"내 답으로 다음 친구 취향 맞히기":["Guess your next friend's pick","次の友達の答えを予想","猜猜下一位朋友的选择"]};
+const MEDIA = {"meadow":"./media/2161621d8116ecff7a46.webp","meadow-tall":"./media/2202106e329088551a3a.webp","meadow-card":"./media/0860abe3a490e320d354.webp","sunset":"./media/b843712203462d97eaef.webp","sunset-tall":"./media/d314cb2355444bcfd7e7.webp","sunset-card":"./media/ee500b47937cf85cb6e7.webp","aurora":"./media/18fa4aef24b4510100c1.webp","aurora-tall":"./media/d471696609fa2b44dcf6.webp","aurora-card":"./media/3ed0fce04858d631c317.webp","rail":"./media/c0f3397ae1931a6516a6.webp","rail-tall":"./media/9537791a1e448e3d510a.webp","rail-card":"./media/c817b065beacd68f97fa.webp","ocean-wide":"./media/043d79cea65194043cab.webp","ocean-square":"./media/2e0a6372e653fd1ea4c9.webp","ocean-tall":"./media/947199ce4e4887a0a8b1.webp","ocean-card":"./media/dff64461e5a828dc4940.webp","post":"./media/edffaa20272c7fa5503c.webp","flock":"./media/6b12bcb1bad285a44423.webp","sleep":"./media/6c016f37607ce9c79494.webp","wool":"./media/b3ac9f90195a2a98dc89.webp","stamps":"./media/9baa28deb82918b998b6.webp","friends":"./media/4673d09c639de10d88b1.webp","capsule":"./media/ccf85114931f7e8ae273.webp","pair":"./media/ae56a373d0fabed4c881.webp","friend":"./media/c0bfe6f6b4a4c8bfd74a.webp","award":"./media/e2edf0d638a8a2797f78.webp","sky":"./media/879eb81a17c8bc8a8785.mp3","paper":"./media/1eeee68af9121a216595.mp3","bleat":"./media/0810b1e95fec55b55e6a.mp3","flutter":"./media/32e858a08411d78645fe.mp3","score":"./media/c8c1ebb209c96d64249a.aac"};
+const lexicon = {"돗자리 정착상":["Just One More Hour","帰りたくないで賞","野餐续摊奖"],"잠깐만 눕자더니 같이 노을까지 본 너.":["We lay down for a minute and stayed till sunset.","ちょっと寝転ぶはずが、夕焼けまで一緒にいたね。","说好躺一会儿，结果一起看到了日落。"],"눈빛만으로 웃긴상":["Silent Comedy Duo","無言でも笑えるで賞","无声喜剧奖"],"조용한 데서 눈만 마주쳐도 웃기는 너.":["One glance in a quiet room and we both lose it.","静かな場所で目が合うだけで笑っちゃうね。","越是安静的地方，咱俩越是一对视就笑。"],"나란히 걷기상":["Right Beside Me","ペースを合わせてくれたで賞","一路等我奖"],"내가 느려지면 슬쩍 같이 느려지는 너.":["When I slow down, you quietly slow down too.","私が遅くなるとそっとペースを合わせてくれるね。","我慢下来的时候，你也悄悄放慢了脚步。"],"인생샷 장인상":["Best Shot Ever","奇跡の一枚賞","人生照片大师奖"],"내 사진 한 장에 무릎까지 꿇어 주는 너.":["You get down on one knee just to get my best angle.","私のために膝をついて撮ってくれる名カメラマン。","为了把我拍好看，你连单膝跪地都愿意。"],"한입 구조대상":["Snack Rescue","ひと口レスキュー賞","一口救场奖"],"내가 맵다고 할 때 이미 우유 따고 있는 너.":["I say it’s spicy. You’re already opening the milk.","辛いって言う前に牛乳を開けてくれるね。","我刚说辣，你已经在开牛奶了。"],"야식 출동상":["Midnight Rescue","夜食出動賞","夜宵出动奖"],"밤 열한 시에 “먹을래?” 하면 “어디야?” 하는 너.":["At eleven I text “Hungry?” and you reply “Where?”","夜11時の「食べる？」に「どこ？」って返す君。","夜里十一点问你“吃吗”，你只回“在哪”。"],"마지막 딸기상":["The Last Strawberry","最後のいちご賞","最后一颗草莓奖"],"마지막 딸기를 꼭 내 쪽으로 밀어 주는 너.":["You always slide the last strawberry my way.","最後のいちごをそっと私にくれる君。","你总把最后一颗草莓推到我这边。"],"메뉴판 면제상":["Knows My Order","注文おまかせ賞","不用看菜单奖"],"내가 늦어도 내 몫은 정확히 시켜 놓는 너.":["Even when I’m late, you know exactly what to order for me.","私が遅れても好みどおりに頼んでくれるね。","就算我迟到，你也能点准我想吃的那份。"],"하늘 제보상":["Look Up!","空のお知らせ賞","抬头看天奖"],"하늘 예쁜 날 “야 밖에 봐” 하고 연락 주는 너.":["When the sky turns pink, you always text “Look outside!”","空がきれいだと「外見て！」って教えてくれるね。","天空一好看，你就发消息喊我快看窗外。"],"엔딩 뒤 두 시간상":["After the Credits","映画のあとも二時間賞","散场再聊两小时奖"],"영화보다 영화 끝나고 너랑 떠든 게 더 재밌어.":["Talking with you after the movie beats the movie.","映画のあとの君とのおしゃべりが本編より楽しい。","电影散场后跟你聊的那两个小时更精彩。"],"인간 알람상":["Wake-up MVP","早起きの味方賞","叫醒服务冠军"],"알람 다 꺼도 네 전화는 받는 나를 봐.":["I snooze every alarm, but I pick up when you call.","アラームは全部止めても、君の電話には出ちゃう。","所有闹钟都能按掉，你的电话我一定接。"],"첫 소절 떼창상":["First-Note Duet","イントロで合唱賞","前奏合唱奖"],"전주만 나와도 서로 마이크부터 찾는 우리.":["The intro starts and we’re both reaching for a mic.","イントロが流れた瞬間、二人でマイクを探すよね。","前奏刚响，咱俩就开始找麦克风。"],"같이 망해도 웃긴상":["Best Blooper Buddy","失敗も笑えるで賞","翻车也开心奖"],"둘 다 못하는데 너랑 하면 그게 제일 재밌어.":["We’re both terrible at it. That’s why it’s so fun with you.","二人とも下手なのに、君とだとそれが一番楽しい。","明明咱俩都不擅长，跟你一起却最好玩。"],"내 작품 1호 팬상":["My First Fan","ファン第1号賞","头号粉丝奖"],"내가 만든 삐뚤빼뚤한 것도 탐내 주는 너.":["You call dibs even when the things I make turn out crooked.","私の不格好な作品も欲しがってくれる君。","我做得歪歪扭扭，你却抢着想要。"],"방구석 기립박수상":["Standing Ovation","おうちで拍手喝采賞","客厅起立鼓掌奖"],"처음 해 본 거 보여 주면 일단 박수부터 치는 너.":["I show you my first try and you’re already applauding.","初挑戦を見せたら真っ先に拍手してくれるね。","我才第一次尝试，你就先给我鼓掌。"],"첫입 예약상":["First Bite","ひと口目の予約賞","第一口预定奖"],"뭘 만들어도 제일 먼저 먹여 보고 싶은 너.":["Whenever I make something, you get the first bite.","何を作っても、一番に食べてもらいたいのは君。","不管做什么，第一口总想先给你尝。"],"일단 출발상":["Ready Before Me","即出発賞","说走就走奖"],"“야, 바다 갈래?”에 “첫차 몇 시?”부터 묻는 너.":["I say “Beach?” You ask “When’s the first train?”","「海行く？」に「始発何時？」って返す君。","我问“去海边吗”，你先问“头班车几点”。"],"첫눈 속보상":["First Snow Alert","初雪速報賞","初雪快报奖"],"첫눈 오면 창문보다 네 톡을 먼저 봐.":["At the first snow, I see your text before I see a snowflake.","初雪は窓の外より先に君のメッセージで知るよ。","每年初雪，我先看到你的消息，才看到雪。"],"빵 앞에선 한마음상":["Bakery Accomplice","パン屋の共犯者賞","面包店同伙奖"],"하나만 사자더니 집에 갈 땐 양손 가득.":["We said “just one” and left the bakery with both hands full.","一つだけって言ったのに、帰りは二人とも両手いっぱい。","说好只买一个，回家时却都拎了满手。"],"길 잃어도 신나는 상":["Best Detour","迷子も楽しいで賞","迷路也开心奖"],"잘못 내렸는데 “여기도 좋다” 하는 너.":["We get off at the wrong stop and you say “I like it here!”","降り間違えても「ここもいいね」って言える君。","明明下错站，你却说“这里也不错”。"],"막차까지 수다상":["Last Train Club","終電までおしゃべり賞","末班车畅聊奖"],"한 시간만 보자더니 또 같이 막차 탄 우리.":["We said “just an hour” and caught the last train again.","一時間だけのはずが、また一緒に終電だね。","说好只见一小时，咱俩又一起坐上末班车。"],"무조건 내 편상":["Always in My Corner","いつでも味方賞","永远站我这边奖"],"무슨 일인지도 모르면서 일단 내 편인 너.":["Even before you hear the story, you’re on my side.","まだ事情も聞かずに、まず味方でいてくれる君。","事情都还没听完，你就先站在我这边。"],"어제 본 사이상":["Like Yesterday","昨日も会ったみたいで賞","一见如昨奖"],"몇 달 만에 봐도 어제 하던 얘기처럼 이어져.":["Months apart and we pick up mid-sentence.","何か月ぶりでも昨日の話の続きみたいに話せるね。","隔了几个月，见面却能接着昨天的话聊。"],"웃음 버튼상":["One Look and I Laugh","笑いのツボ賞","一眼破功奖"],"화나서 전화했는데 끊을 땐 배 아프게 웃어.":["I call you furious and hang up laughing till it hurts.","怒って電話したのに、切る頃にはお腹が痛いほど笑ってる。","打给你时气呼呼，挂电话时已经笑到肚子疼。"],"말없이 옆자리상":["Quiet Company","隣にいてくれるで賞","安静陪伴奖"],"괜찮냐고 묻는 대신 조용히 옆에 앉아 준 너.":["You skipped the questions and just sat next to me.","何も聞かずに、そっと隣に座ってくれたね。","你没有追问，只是安静地坐在我身边。"],"조만간 졸업상":["Let’s Finally Meet","今年こそ会いま賞","今年一定见奖"],"우리 작년에도 “조만간 보자”만 열 번은 했잖아.":["We said “let’s catch up soon” at least ten times last year.","去年も「近いうちに会おう」って十回は言ったよね。","去年咱们至少说了十次“改天约”。"],"이 상 줄 친구 떠올랐어?":["Who would you give this to?","この賞、誰にあげる？","想把这个奖颁给谁？"],"다른 친구에게 이 상 주기":["Give this to another friend","別の友達にこの賞を贈る","颁给另一位朋友"],"다음 친구에게 이 상 주기":["Pass this award to a friend","次の友達にこの賞を贈る","给下一位朋友颁奖"],"너라서 주는 상":["An award just for you","君だから贈りたい賞","专门颁给你的奖"],"상 없이 초대하기":["Invite without an award","賞なしで誘う","只发邀请"],"이 상은 딱 너다 🏅":["This award has your name on it 🏅","この賞、君にぴったりだよ 🏅","这个奖非你莫属 🏅"],"상장과 약속표 보내기":["Share award and invitation","賞状と招待状を贈る","发送奖状和邀请"],"상장과 초대 링크 복사":["Copy award invitation","賞状付きリンクをコピー","复制奖状邀请链接"],"상장 초대장 저장":["Save award invitation","賞状付き招待状を保存","保存奖状邀请"],"상장 열고 우리 약속도 하나 골라 줘.":["Open your award and pick a plan for us.","賞状を開いて二人の予定も選んでね。","打开你的奖状，选一个我们一起做的事。"],"다른 상":["Next","次の賞","换一个"],"다른 친구가 떠오르는 상 보기":["See another award for a friend","ほかの友達に贈る賞を見る","看看适合其他朋友的奖"],"추천":["For you","おすすめ","推荐"],"우리 사이":["Friends","二人のこと","我们的故事"],"선물할 상 고르기":["Pick a friendship award","贈る賞を選ぶ","选一份友情奖"],"둘만 아는 한마디 · 선택":["A line just for them · optional","二人だけの一言・任意","只有你们懂的一句话 · 选填"],"둘만 아는 한마디 · 선택 · 32자":["Personal note · optional · 32 characters","二人だけの一言・任意・32文字","悄悄话 · 选填 · 32字"],"한마디는 링크나 파일을 열면 보여요.":["Your note appears inside the link or file.","ひとことはリンクかファイルの中に届きます。","打开链接或文件就能看到留言。"],"한마디는 초대장 그림에도 보여요.":["Your note will appear on the invitation picture too.","ひとことは招待画像にも載ります。","留言也会显示在邀请图片上。"],"상장에 너한테만 쓴 한 줄이 있어.":["I wrote a line for you on the award.","賞状に君へのひとことも書いたよ。","奖状里还藏着专门写给你的一句话。"],"네 상이랑 우리 약속, 열어 볼래?":["Want to see your award and pick a plan?","君への賞と二人の約束、開けてみる？","打开你的奖状，选个约定吧？"],"상장에 담은 한마디":["A note for you","賞状に添えたひとこと","奖状留言"],"너에게 주는 우정상":["A friendship award for you","君に贈る友情賞","送给你的友情奖"],"이 상, 나한테 딱이네 🏅":["That award is so me 🏅","この賞、私にぴったり 🏅","这奖太适合我了 🏅"],"상 잘 받았어 🏅":["Got my award 🏅","賞、受け取ったよ 🏅","奖状收到啦 🏅"],"{0} 받았어 🏅":["I got the {0} award 🏅","{0}、受け取ったよ 🏅","我收到了{0} 🏅"],"한마디는 링크에 들어가요. 가까운 친구에게만 보내세요.":["The link contains your note. Share it with a trusted friend.","リンクにはひとことも入るので、親しい人にだけ送ってね。","链接含留言，请只发给信任的朋友。"],"글자가 보이는 한마디를 써 주세요.":["Please write a visible note.","ひとことは読める文字で書いてね。","请输入可见文字。"],"네 상장에 한 줄 더 적었어.":["I wrote you a note on the award.","賞状にひとこと添えたよ。","我在奖状上给你留了一句话。"],"상장 받은 날":["Award day","受賞の記念日","获奖纪念"],"친구에게 받은 상":["A friend’s award for you","友達からもらった賞","朋友送你的奖"],"내가 건넨 상":["My award for a friend","友達に贈った賞","我送出的奖"],"우리의 우정상":["Our friendship award","二人の友情賞","我们的友情奖"],"우리 둘의 약속":["Our plan","二人の約束","我们的约定"],"한마디는 상장에만, 이전 친구의 이름과 답은 빼고 보내요.":["Include only your new note. Previous names and answers stay here.","今回の一言だけを添え、前の友達の名前と答えは送りません。","仅附上新留言，不会发送上一位朋友的名字和答案。"],"상장만 보기":["View award","賞状を見る","看奖状"],"상장만 저장":["Save award","賞状を保存","保存奖状"],"상장 사진 공유":["Share award picture","賞状の画像を共有","分享奖状图片"],"상장 미리보기":["Award preview","賞状プレビュー","奖状预览"],"이 상 친구에게 주기":["Give a friend this award","この賞を友達に贈る","把这个奖颁给朋友"],"이 그림에는 이름, 두 사람의 답, 직접 쓴 한마디가 없어요.":["This picture leaves out names, answers and personal notes.","この画像には名前、二人の答え、手書きの一言は入りません。","这张图不含姓名、双方的答案或留言。"],"이 상과 함께 보낼 내 답을 골라요.":["Pick a plan to go with this award.","賞状に添える自分の答えを選んでね。","选择一份与奖状一起送出的约定。"],"상장을 준비하지 못했어요. 다시 눌러 주세요.":["Couldn’t draw the award. Please try again.","賞状を作れませんでした。もう一度お試しください。","未能生成奖状，请重试。"],"이 상은 누구한테 줄까?":["Who deserves this award?","誰にこの賞を贈る？","你想把这个奖颁给谁？"],"QR로 이 상 선물하기":["Scan to give this award","QRでこの賞を贈る","扫码送出这个奖"],"상장과 약속표에는 한마디도 함께 보여요.":["The personal note is visible on the invitation and ticket.","ひとことは招待状と約束のチケットにも表示されます。","邀请和约定卡上都会显示留言。"],"친구와 만든 약속표":["Our ticket","二人の約束のチケット","我们的约定卡"],"사진으로 간직하기":["Save as a picture","画像で保存","保存为图片"],"친구와 만든 약속표 그림에는 이름과 답, 직접 쓴 한마디가 들어가요.":["Your ticket picture includes names, answers and your note.","約束の画像には、名前と答え、書き添えた一言が入ります。","约定卡图片含姓名、答案和留言。"],"상장 사진에는 우정상 이름과 기본 문구만 담아요.":["The picture shows the award and its original caption.","画像には賞の名前と元の文だけが入ります。","图片只包含奖名和默认赠词。"],"친구에게 우정상을 건네요":["Give a friend an award","友達に友情賞を贈ろう","送朋友一份友情奖"],"완성표에서 금메달을 누르면 내 답에 상장을 붙일 수 있어요. ‘다른 상’으로 바꾸거나 한마디를 적고 친구의 답을 맞혀 보세요.":["Tap the medal on a finished ticket. Find an award, write a note or guess a friend’s pick.","完成したチケットのメダルから、賞状を添えて友達を誘えます。賞を変えたり、一言添えたり、答えの予想もできます。","点完成卡上的奖章，可以选奖、留言，也可以猜一猜朋友会选什么。"],"26가지 우정상 중 하나를 골라 한마디와 함께 선물해요. 이름과 답을 뺀 상장 그림의 QR로 또 다른 친구를 초대할 수 있어요.":["Give one of 26 friendship awards with a note. The award-only picture has a QR to start fresh without sharing names or answers.","26種類の友情賞に一言添えて贈れます。賞状だけの画像には名前も答えも入らず、QRから新しい招待を始められます。","从26份友情奖中选一份，附上一句话送给朋友。单独保存的奖状不含姓名和答案，扫码即可开启新邀请。"],"상장도 붙일까?":["Add an award?","賞状も添える？","要附上奖状吗？"],"상장 고치기":["Edit award","賞状を編集","编辑奖状"],"상장 고르고 한마디 적기":["Pick an award and write a note","賞を選んで一言添える","选奖并留言"],"상장과 초대장에는 한마디가 보여요.":["The invitation picture includes your note.","招待画像にもひとことが載ります。","邀请图片也会显示留言。"],"내 이름과 답은 그대로, 상장만 새로 골라요.":["Keep your name and pick. Choose an award to go with them.","名前と答えはそのまま、賞状を選べます。","保留姓名和选择，换一份奖状。"],"상장을 받으면 내 답으로 또 다른 친구에게 상을 줄 수 있어요.":["After you pick an answer, you can give another friend an award.","自分の答えを選ぶと、別の友達に賞を贈れます。","选好自己的答案后，也能把奖颁给另一位朋友。"],"약속표 저장":["Save ticket","約束を保存","保存约定卡"],"답장에는 두 답과 상장에 적은 말이 담겨요.":["Your reply includes both answers and the note.","返信には二人の答えとひとことが入ります。","回复会包含双方的答案和留言。"],"약속표를 저장하면 이름과 답, 한마디도 보여요.":["The ticket shows names, answers and the note.","約束の画像には名前、答え、ひとことが入ります。","约定卡会显示姓名、答案和留言。"],"양떼구름 우체국":["Cloud Post","ひつじ雲郵便局","羊云邮局"],"양떼구름 우체국 홈":["Cloud Post home","ひつじ雲郵便局のホーム","羊云邮局首页"],"하늘에 모여 숫자 2027을 만든 양 떼":["A flock of sheep forming 2027 in the sky","空で2027の形に集まるひつじたち","在天空中排成2027的羊群"],"우체국 메뉴":["Post office menu","郵便局メニュー","邮局菜单"],"편지함":["Inbox","郵便箱","信箱"],"소리 켜기":["Sound on","音をオン","开启声音"],"소리 끄기":["Sound off","音をオフ","关闭声音"],"사용법과 설정":["Help & settings","使い方と設定","帮助与设置"],"내 답 고르기":["Make my pick","自分の答えを選ぶ","选我的答案"],"편지 쓰기":["Write a letter","手紙を書く","写信"],"다 같이 쓰기":["Group letter","みんなで書く","一起写"],"하늘과 질문 고르기":["Choose a sky and question","空と質問を選ぶ","选择天空和问题"],"양 떼를 꾹 눌러 보세요":["Hold the flock","ひつじを長押し","长按羊群"],"클릭하거나 양 떼를 꾹 눌렀다 놓아 보세요":["Click or hold the flock, then release","ひつじをクリック、または長押しして離す","点击或长按羊群后松开"],"손그림 그리기 영역":["Drawing area","お絵描きエリア","绘画区域"],"여기에 쓱쓱 그려 보세요":["Draw here","ここに描いてね","在这里画画"],"편지 만들기":["Make a letter","手紙を作る","制作信件"],"도착한 편지":["Received letter","届いた手紙","收到的信"],"맑은 낮":["Day","青空","晴天"],"분홍 노을":["Dusk","夕焼け","晚霞"],"오로라 밤":["Aurora","オーロラ","极光"],"꿈바다":["Sea","夢の海","梦海"],"눈꽃열차":["Train","雪列車","雪列车"],"언어":["Language","言語","语言"],"닫기":["Close","閉じる","关闭"],"돌아가기":["Back","戻る","返回"],"도움말":["Help","使い方","使用说明"],"설정":["Settings","設定","设置"],"움직임 줄이기":["Reduce motion","動きを減らす","减少动态效果"],"이 브라우저에서는 소리를 켤 수 없어요.":["Your browser couldn't play audio.","このブラウザでは音を再生できません。","此浏览器无法播放声音。"],"움직임 줄이기를 사용 중이에요.":["Reduced motion is on.","動きを減らす設定です。","已开启减少动态效果。"],"하늘 꾸미기":["Design the sky","空を飾る","装扮天空"],"편지 열기 버튼을 눌러 주세요.":["Tap Open letter.","「手紙を開く」を押してください。","请点“打开信件”。"],"양 떼를 쓸어 편지를 열어 보세요.":["Swipe the flock to open your letter.","ひつじをなでて手紙を開いてね。","滑过羊群打开信件。"],"새 탭에서 열기":["Opens a new tab","新しいタブで開く","在新标签页打开"],"개선 의견":["Feedback","ご意見・ご要望","意见反馈"],"전자책":["E-books","電子書籍","电子书"],"업데이트 내역":["What's new","更新履歴","更新记录"],"새해 첫 약속표와 친구의 답 맞히기, 사진 속 QR로 같은 질문을 시작할 수 있어요.":["Make a New Year plan, guess a friend's pick, or scan a ticket to try the same question.","新年の約束券を作り、友達の答えを予想。写真のQRから同じ質問も始められます。","制作新年约定票、猜朋友的选择，或扫描票上的二维码回答同一个问题。"],"더 좋은 앱을 위한 후원":["Support the app","アプリ開発を応援","支持应用开发"],"앱을 꾸준히 운영하고 개선하기 위한 자율 후원이에요. 모든 기능을 누구나 쓸 수 있어요.":["Optional support helps keep the app running and improve it. All features are open to everyone.","運営や改善のための任意の応援です。どなたでもすべての機能を使えます。","自愿支持可帮助维护和改进应用。所有人都能使用全部功能。"],"카카오뱅크":["KakaoBank","カカオバンク","KakaoBank"],"계좌번호 복사":["Copy account number","口座番号をコピー","复制账号"],"번호를 복사했어요. 송금은 이루어지지 않았어요.":["Number copied. No transfer was made.","番号をコピーしました。送金は行われていません。","已复制账号，未转账。"],"선택된 번호를 직접 복사해 주세요.":["Copy the selected number manually.","選択された番号をコピーしてください。","请手动复制选中的账号。"],"이 브라우저에 언어를 저장하지 못했어요.":["Language changes apply to this visit only.","言語の設定を保存できませんでした。","无法在此浏览器中保存语言。"],"주말에 우리 뭐 할까?":["Weekend plans?","週末、何する？","周末一起做什么？"],"우리 뭐 먹으러 갈까?":["What shall we eat?","何を食べに行く？","一起去吃什么？"],"우리 같이 뭘 볼까?":["What shall we see?","一緒に何を観る？","一起看什么？"],"둘이 뭘 배워 볼까?":["What shall we learn?","二人で何を習う？","一起学点什么？"],"우리 올해 어디 갈까?":["Where to this year?","今年どこに行く？","今年一起去哪儿？"],"잔디밭 피크닉":["Park picnic","芝生でピクニック","草地野餐"],"하루 종일 만화방":["Manga café day","一日マンガ喫茶","泡一天漫画店"],"자전거로 강 한 바퀴":["Riverside ride","川沿いサイクリング","沿河骑行"],"둘이서 필름 사진":["Film photos","フィルム写真","拍胶片照"],"시장 떡볶이":["Tteokbokki","市場のトッポッキ","市场炒年糕"],"한밤중의 라면":["Midnight ramen","夜中のラーメン","深夜拉面"],"딸기 가득 케이크":["Strawberry cake","いちごのケーキ","草莓蛋糕"],"동네 단골집":["Our usual spot","行きつけのお店","常去的小店"],"쏟아지는 별똥별":["Meteor shower","流星群","流星雨"],"한밤의 영화 한 편":["Late movie","深夜の映画","午夜电影"],"바다 위 해돋이":["Seaside sunrise","海の日の出","海上日出"],"최애 밴드 공연":["Favorite band","推しのライブ","最爱的乐队现场"],"물에 둥둥 뜨기":["Float in a pool","水に浮く練習","学会漂浮"],"도자기 컵 만들기":["Pottery mugs","陶芸でカップ","做陶杯"],"기타 한 곡":["Guitar song","ギターで一曲","学一首吉他曲"],"따끈한 빵 굽기":["Bake bread","パン作り","烤面包"],"첫차 타고 바다":["Train to the sea","始発で海へ","坐早班车看海"],"눈 내리는 숲":["Snowy woods","雪の降る森","飘雪的森林"],"낯선 동네 빵집":["A new bakery","知らない街のパン屋","陌生街区的面包店"],"마음 가는 역":["Any station","気ままに途中下車","随心挑一站"],"{0} 고르면 둘만의 약속표가 생겨요.":["One pick each, one plan to share.{0}","一つずつ選んで二人の約束券に。{0}","每人选一个，合成一张约定票。{0}"],"같이 보내고 싶은 주말을 골라요.":["Pick a weekend for two.","一緒に過ごしたい週末を選ぼう。","选一个想一起度过的周末。"],"같이 먹고 싶은 걸 골라요.":["Pick a bite to share.","一緒に食べたいものを選ぼう。","选一种想一起吃的美食。"],"함께 보고 싶은 장면을 골라요.":["Pick a sight to share.","一緒に観たいものを選ぼう。","选择想一起看的场景。"],"둘이 배워 보고 싶은 걸 골라요.":["Pick something to learn together.","二人で習いたいことを選ぼう。","选一件想一起学的事。"],"같이 가고 싶은 곳을 골라요.":["Pick a place to go together.","一緒に行きたい場所を選ぼう。","选一个想一起去的地方。"],"고르면 {0}의 답도 같이 열려요.":["Pick to reveal what {0} chose.","選ぶと{0}の答えも開きます。","选好就能看到{0}的答案。"],"친구가 보내 준 답을 골라요.":["Enter your friend's reply.","友達から届いた答えを選ぼう。","填入朋友发来的答案。"],"내 이름":["Your name","自分の名前","我的名字"],"친구 이름":["Friend's name","友達の名前","朋友的名字"],"선택":["Optional","任意","可选"],"별명도 좋아요":["Nickname is fine","ニックネームでもOK","昵称也可以"],"친구":["your friend","友達","朋友"],"친구 답 직접 쓰기":["Enter friend's answer","友達の答えを入力","填写朋友的答案"],"내 답 직접 쓰기":["Write your own answer","自分の答えを入力","自填答案"],"직접 적기 · 24자":["My own · 24 chars","自由に入力・24文字","自己写 · 24字"],"직접 적은 답 고르기":["Use this answer","この答えにする","选择这个答案"],"약속표로 돌아가기":["Back to the ticket","約束券に戻る","返回约定票"],"내 초대장으로":["Back to my invite","招待状に戻る","返回邀请函"],"내 답 없이 먼저 보기":["Peek before picking","先に答えを見る","先看朋友的选择"],"내 답을 고른 뒤 친구 한 명에게 전해요.":["Make your pick and invite a friend.","一つ選んで友達一人に贈ろう。","选好自己的答案，邀请一位朋友。"],"보이는 글자로 한 줄을 적어 주세요.":["Type a visible answer on one line.","見える文字で一行書いてください。","请输入一行可见文字。"],"둘이 고른 답이 한 장의 약속표가 됐어요.":["Two picks, one ticket.","二人の答えが一枚の約束券に。","两人的答案合成了一张约定票。"],"{0}의 답이 기다려요.":["A pick from {0} is waiting.","{0}の答えが待っています。","{0}的答案在等你。"],"내 답을 접어 두었어요.":["Your pick is tucked away.","答えをそっとしまいました。","你的答案已经折好。"],"약속표 펼치기":["Open ticket","約束券を開く","展开约定票"],"초대장 보기":["View invite","招待状を見る","查看邀请函"],"이 브라우저에 저장되지 않아요. 지금 그림이나 파일을 받아 두세요.":["This browser can't save it. Download a picture or file now.","このブラウザでは保存できません。今のうちに画像かファイルで保存してください。","此浏览器无法保存。请立即下载图片或文件。"],"친구에게 물어보기":["Ask a friend","友達に聞く","问问朋友"],"질문과 링크 복사":["Copy invite link","質問とリンクをコピー","复制问题和链接"],"초대장 그림 저장":["Save invite","招待画像を保存","保存邀请图"],"친구에게 물어볼까요?":["Ask a friend?","友達に聞いてみる？","问问朋友吗？"],"내 답":["My pick","自分の答え","我的答案"],"다시 고르기":["Change","選び直す","重选"],"친구가 볼 초대장 크게 보기":["Enlarge the invite your friend will see","友達に届く画像を拡大","放大朋友看到的邀请函"],"초대장을 그리는 중…":["Drawing your invite…","招待状を作成中…","正在绘制邀请图…"],"링크를 열면 친구가 직접 고를 수 있어요.":["Your friend can pick on the link.","リンクを開くと友達も選べます。","朋友打开链接就能选择。"],"친구에게 그림을 보내고 번호로 답을 받아요.":["Send the picture and ask for a number.","画像を送り、番号で答えてもらおう。","发图片给朋友，请对方回复编号。"],"그림 저장":["Save image","画像保存","保存图片"],"문구 복사":["Copy text","文をコピー","复制文案"],"친구가 보낸 답으로 완성하기":["Enter a friend's reply","友達の返事を入れて完成","填入朋友发来的答案"],"다른 방법으로 전하기":["More ways to send","ほかの渡し方","其他分享方式"],"링크나 HTML 파일을 열면 두 답을 펼칠 수 있어요. 내 답이 포함되니 가까운 사람에게만 전해 주세요.":["Links and HTML files contain your pick. Share only with someone you trust.","リンクとHTMLには答えが入っています。信頼できる人だけに渡してください。","链接和HTML文件包含你的答案，请只发给信任的人。"],"HTML 파일을 열면 두 답을 펼칠 수 있어요. 내 답이 포함되니 가까운 사람에게만 전해 주세요.":["HTML files contain your pick. Share only with someone you trust.","HTMLには答えが入っています。信頼できる人だけに渡してください。","HTML文件包含你的答案，请只发给信任的人。"],"링크 복사":["Copy link","リンクをコピー","复制链接"],"HTML 저장":["Save HTML","HTML保存","保存HTML"],"그림으로 물어보기":["Send picture","画像で聞く","发送图片"],"초대장을 그리지 못했어요. 문구를 복사해 주세요.":["Couldn't draw the invite. Copy the text instead.","画像を作れません。文をコピーしてください。","无法绘图，请复制文案。"],"내가 고른 거 어떻게 알았어?":["How did you know I'd pick that?","私の答え、どうして分かったの？","你怎么知道我会选这个？"],"내가 고른 건 좀 의외지?":["Didn't expect my pick, did you?","この答え、意外だった？","没想到我会选这个吧？"],"네가 뭘 고를지도 찍어 뒀어. 내가 맞혔을까?":["I made a guess about your pick. Was I right?","君の答えも予想したよ。当たるかな？","我还猜了你会选什么。我猜对了吗？"],"나도 하나 골라 뒀어. 너도 고르면 두 답이 같이 보여!":["I picked one. Pick yours to see both!","一つ選んでおいたよ。君も選ぶと二人の答えが見えるよ！","我已经选好了。你选完就能看见两人的答案！"],"네가 뭘 고를지도 찍어 뒀어. 번호로 알려 줘!":["I guessed your pick. Send me a number!","君の答えも予想したよ。番号で教えてね！","我猜你会选哪一个了。回复编号吧！"],"나도 하나 골라 뒀어. 번호나 네가 하고 싶은 걸 알려 줘!":["I picked one. Send a number or your own idea!","一つ選んだよ。番号か、やりたいことを教えて！","我已经选好了。回复编号或你自己的想法吧！"],"저장한 그림을 친구와의 대화에 붙여 주세요.":["Send the saved picture to your friend.","保存した画像を友達に送ってね。","把保存的图片发给朋友吧。"],"우리 둘의 약속표":["A plan for two","二人の約束券","两人的约定票"],"친구가 보는 초대장":["Your friend's view","友達に届く招待状","朋友看到的邀请"],"{0}의 답이에요.":["{0} picked this.","{0}の答えです。","这是{0}的答案。"],"나도 고르기":["Make my pick","私も選ぶ","我也选"],"두 번째 답 다시 고르기":["Change the second pick","二番目の答えを変更","修改第二个答案"],"약속표 그림 저장":["Save ticket","約束券を保存","保存约定票"],"약속표 돌려주기":["Send ticket back","約束券を返す","发回约定票"],"완성 링크 복사":["Copy reply link","返信リンクをコピー","复制回信链接"],"두 사람이 고른 답을 한 장에 담았어요.":["Both picks are on this ticket.","二人の答えを一枚に。","一张票上，两个答案。"],"링크를 친구에게 보내면 둘 다 볼 수 있어요.":["Send the link back so you can both see it.","リンクを送り返すと二人で見られます。","把链接发回给朋友，两人就都能看见。"],"그림을 저장해서 친구에게 보내 주세요.":["Save the picture and send it back.","画像を保存して友達に送ろう。","保存图片并发回给朋友。"],"친구에게도 결과를 알려 주세요.":["Let your friend know the result.","結果を友達にも教えよう。","告诉朋友结果吧。"],"날짜 묻기":["Ask when","日を聞く","约时间"],"약속표 미리보기와 파일 저장":["Preview and save","プレビューと保存","预览和保存文件"],"그림의 QR은 같은 질문을 새로 열어요. 원본 PNG와 HTML에는 두 사람의 이름과 답이 들어 있어요.":["The QR starts the question afresh. Original PNG and HTML files contain both names and picks.","QRは同じ質問を新しく開きます。元のPNGとHTMLには二人の名前と答えが入っています。","二维码打开同一个新问题。原始PNG和HTML文件包含两人的名字和答案。"],"그림 보기":["Preview","画像を見る","查看图片"],"완성한 그림을 친구에게도 전해 주세요.":["Send your friend the finished picture.","完成した画像を友達にも送ろう。","把完成的图片发给朋友。"],"HTML 파일을 브라우저로 열면 바로 볼 수 있어요.":["Open the HTML file in a browser.","HTMLをブラウザで開いてください。","用浏览器打开HTML文件即可查看。"],"전하지 못했어요. 다른 방법으로 시도해 주세요.":["Couldn't send. Try another method.","送れませんでした。別の方法をお試しください。","发送失败，请尝试其他方式。"],"둘의 약속표":["Our ticket","二人の約束券","约定票"],"친구 답 넣기":["Add reply","返事を入れる","填入回复"],"몽실이 편지":["Fluffy’s mail","もこちゃん便","绵绵来信"],"{0} 다시 보기":["Reopen {0}","{0}をもう一度見る","重新打开{0}"],"배달양이 가져온 예시 편지 열어 보기":["Open an example letter from the post sheep","ひつじが届けた見本の手紙を開く","打开绵羊邮递员的示例来信"],"이 브라우저에 남아 있는 약속표가 없어요.":["No ticket on this browser yet.","このブラウザに約束券はありません。","此浏览器里还没有约定票。"],"약속표 완성":["Complete","完成した約束券","已完成"],"받은 초대장":["Invitation","届いた招待状","收到的邀请"],"내 초대장":["My invite","自分の招待状","我的邀请"],"{0}의 약속표":["Ticket for {0}","{0}の約束券","{0}的约定票"],"{0}의 질문":["Question from {0}","{0}からの質問","{0}的问题"],"다음 질문":["Next","次の質問","下一题"],"내 답 하나로 생긴 약속 {0}장":["One pick, {0} plans","一つの答えから生まれた約束 {0}枚","我的同一个答案，{0}份约定"],"이 브라우저에 모인 완성표예요.":["This collection stays on this browser.","この一覧はこのブラウザだけにあります。","这些约定票只保存在本浏览器。"],"친구에게는 둘이 만든 한 장만 보여요.":["Friends only see the ticket you send them.","友達に届くのは二人で作った一枚だけです。","朋友只会看到你发给对方的那一张。"],"돗자리에 같이 누울 친구는?":["Who'd share your picnic blanket?","一緒に芝生で寝転びたい人は？","谁愿意一起躺在野餐垫上？"],"만화책 취향이 딱 맞는 친구는?":["Who loves the same comics?","マンガの好みが合う人は？","谁和你喜欢同样的漫画？"],"강바람 같이 맞고 싶은 친구는?":["Who'd ride by the river with you?","一緒に川風を感じたい人は？","想和谁一起吹河风？"],"필름 한 롤을 다 써도 좋을 친구는?":["Who could fill a roll of film?","フィルム一本撮りたい相手は？","愿为谁拍完一卷胶片？"],"떡볶이 국물에 튀김 찍어 줄 친구는?":["Who shares your love for spice?","トッポッキを分け合うなら誰？","谁会陪你分享炒年糕？"],"밤에 라면 먹자면 나올 친구는?":["Who'd join a midnight ramen run?","夜中のラーメンに来てくれる人は？","谁会深夜出来吃拉面？"],"마지막 딸기를 양보할 친구는?":["Who gets the last strawberry?","最後のいちごをあげたい人は？","会把最后一颗草莓让给谁？"],"단골집에 꼭 데려가고 싶은 친구는?":["Who needs to try your favorite spot?","行きつけに連れていきたい人は？","想带谁去你的私藏小店？"],"별똥별을 보면 전화하고 싶은 친구는?":["Who'd you call after a shooting star?","流れ星を見たら電話したい人は？","看见流星想打给谁？"],"엔딩 크레딧까지 같이 볼 친구는?":["Who stays for the credits?","エンドロールまで一緒に見る人は？","谁会陪你看完片尾字幕？"],"해 뜨기 전에 깨워도 되는 친구는?":["Who'd wake up before sunrise?","夜明け前に起こせる友達は？","天没亮就能叫醒谁？"],"첫 소절부터 같이 부를 친구는?":["Who'd sing from the first line?","最初から一緒に歌う人は？","谁会从第一句就一起唱？"],"물장구만 쳐도 재밌는 친구는?":["Who's fun to splash around with?","水遊びだけでも楽しい相手は？","和谁光是玩水也很开心？"],"삐뚤빼뚤한 컵도 아껴 줄 친구는?":["Who'd treasure a wonky mug?","ゆがんだカップも大事にする人は？","谁会珍藏歪歪扭扭的杯子？"],"첫 연주를 들려주고 싶은 친구는?":["Who gets your first concert?","初演を聴いてほしい人は？","想把第一次演奏送给谁？"],"첫 빵을 나눠 먹고 싶은 친구는?":["Who'd share your first loaf?","初めてのパンを分けたい人は？","想和谁分享第一炉面包？"],"바다 가자면 첫차 탈 친구는?":["Who'd catch the first train to the sea?","始発で海に行ける人は？","谁愿意赶早班车去看海？"],"첫눈 오면 같이 걷고 싶은 친구는?":["Who'd walk with you in the first snow?","初雪の日に一緒に歩きたい人は？","初雪时想和谁散步？"],"빵 냄새만 나도 생각나는 친구는?":["Who comes to mind at a bakery?","パンの香りで思い出す友達は？","闻到面包香会想起谁？"],"아무 역에 내려도 좋을 친구는?":["Who's good company anywhere?","どの駅でも一緒なら楽しい人は？","和谁在哪站下车都开心？"],"이걸 또 누구랑 해 보고 싶어?":["Who else would you try this with?","ほかに誰とやってみたい？","还想和谁一起试试？"],"다른 친구라면 뭘 고를까?":["What would another friend pick?","ほかの友達なら何を選ぶ？","换个朋友会选什么？"],"나도 다른 친구 답 맞혀 보기":["Guess another friend's pick","別の友達の答えを予想","我也来猜猜别的朋友"],"내 답으로 다른 친구 초대하기":["Invite a friend with my pick","自分の答えで次の友達を誘う","用我的答案邀请另一位朋友"],"내가 고른 답은?":["Which pick was yours?","自分が選んだのは？","哪个是你的答案？"],"새 초대장엔 내 답 하나만 담아요.":["Only your pick goes into the new invite.","新しい招待状には自分の答えだけ。","新邀请只带上你的答案。"],"친구에게 건네기":["Invite a friend","友達を誘う","邀请朋友"],"초대 문구와 링크 복사":["Copy note and link","招待文とリンクをコピー","复制邀请语和链接"],"새 초대장 그림 저장":["Save a new invite","新しい招待画像を保存","保存新邀请图"],"친구는 뭘 고를까?":["Guess their pick","友達ならどれ？","猜猜朋友会选什么？"],"친구의 답을 미리 맞혀 보거나 바로 건네세요.":["Make a guess or just send your invite.","友達の答えを予想しても、そのまま送ってもOK。","可以预先猜一猜，也可以直接发送。"],"초대장에 쓸 한마디":["Choose a note","招待状の一言","选择邀请语"],"앞 친구의 이름과 답은 새 표에 담지 않아요.":["The last friend's name and pick stay behind.","前の友達の名前と答えは含まれません。","不会带上上一位朋友的名字和答案。"],"친구가 완성표를 돌려주면 맞혔는지 보여요.":["Find out when they send the ticket back.","約束券が戻ると結果が分かります。","朋友发回约定票时就知道猜对没。"],"번호로 답을 받아 넣으면 맞혔는지 보여요.":["Enter their number to see if you were right.","返事の番号を入れると結果が分かります。","填入朋友回复的编号就能看到结果。"],"이거 보자마자 네 생각 났어.":["This made me think of you.","見た瞬間、君を思い出したよ。","一看到这个就想起你。"],"우리 맨날 보자고만 했잖아.":["Let's finally make that plan.","今度こそ会おうよ。","这次真的约起来吧。"],"왠지 우린 같은 걸 고를 것 같아.":["I bet we'll pick the same one.","同じものを選びそうだね。","我猜你跟我选得一样。"],"내가 맞혔다! 역시 {0}":["I knew it! {0}","当たった！やっぱり{0}","猜中了！果然是{0}"],"내 예상은 ‘{0}’였는데!":["I guessed “{0}”","私の予想は「{0}」！","我猜的是“{0}”！"],"내 취향을 딱 맞혔어!":["You know me so well!","好みを当ててくれた！","你真懂我！"],"친구의 예상은 ‘{0}’":["They guessed “{0}”","友達の予想は「{0}」","朋友猜的是“{0}”"],"예상 적중! ":["Right guess! ","正解！ ","猜中了！ "],"친구의 예상 · ":["Guess · ","友達の予想 · ","朋友的猜测 · "],"친구가 네 답도 찍어 뒀어. 맞혔을까?":["They guessed your pick. Are they right?","君の答えも予想したよ。当たるかな？","朋友猜了你的选择，猜对了吗？"],"먼저 고른 답":["First pick","最初の答え","第一个答案"],"이어 고른 답":["Second pick","次の答え","第二个答案"],"←  새 약속표 만들기   ·   양떼구름 우체국":["←  Make a new ticket   ·   Cloud Post","←  新しい約束券を作る   ·   ひつじ雲郵便局","←  制作新约定票   ·   羊云邮局"],"양떼구름 우체국   ·   2027":["Cloud Post   ·   2027","ひつじ雲郵便局   ·   2027","羊云邮局   ·   2027"],"2027   ·   우리 둘의 약속표":["2027   ·   A plan for two","2027   ·   二人の約束券","2027   ·   两人的约定票"],"2027  ·  우리 둘의 약속표":["2027  ·  A plan for two","2027  ·  二人の約束券","2027  ·  两人的约定票"],"{0}의 초대장":["An invite from {0}","{0}からの招待状","来自{0}的邀请"],"네가 고를 답도 찍어 뒀어. 맞혔을까?":["I guessed your pick. Am I right?","君の答えも予想したよ。当たるかな？","我猜你会选什么了。猜对了吗？"],"나도 하나 골라 뒀어. 너는?":["I've picked mine. You?","私は選んだよ。君は？","我选好了，你呢？"],"번호로 답해 줘. 너만의 답도 좋아!":["Send a number or your own idea!","番号か、君だけの答えを教えて！","回复编号或写下自己的想法吧！"],"서로 좋아하는 간식 한 개씩 싸 오자.":["Let's pack each other's favorite snack.","お互いの好きなおやつを持ち寄ろう。","各带一份对方爱吃的零食吧。"],"돗자리 펴고 만화책 바꿔 읽자.":["Trade comics on a picnic blanket?","シートを敷いてマンガを交換しよう。","铺开野餐垫，交换漫画看吧。"],"자전거에 도시락 싣고 강으로!":["Pack lunch and bike to the river!","お弁当を積んで自転車で川へ！","带上便当，骑车去河边！"],"돗자리에 누워 서로 한 컷씩.":["Let's take portraits on the blanket.","シートに寝転んでお互いを一枚ずつ。","躺在野餐垫上互拍一张。"],"만화방 구석에 나란히 눕자.":["Two cozy spots in the manga café.","マンガ喫茶の隅で並んでごろり。","并排窝在漫画店的角落。"],"강 한 바퀴 돌고 만화방에 눕자.":["A ride, then a lazy manga break.","川を一周したらマンガ喫茶でごろり。","绕河一圈，再窝进漫画店。"],"만화 속 한 장면처럼 찍어 보자.":["Let's recreate a comic panel!","マンガの一コマみたいに撮ろう。","拍张漫画分镜般的照片吧。"],"강바람 맞고 라면까지 먹자.":["River breeze, then a bowl of ramen.","川風を浴びたらラーメンも食べよう。","吹完河风，再来碗拉面。"],"강 따라 달리다 멈춰서 한 컷.":["Stop for a photo on our bike ride.","川沿いを走って、ひと休みして一枚。","沿河骑一程，停下来拍张照。"],"필름 한 롤, 반씩 나눠 찍자.":["One roll of film, half each.","フィルム一本を半分ずつ使おう。","一卷胶片，一人一半。"],"떡볶이 한 접시에 튀김도 같이!":["Tteokbokki and crispy fritters!","トッポッキに天ぷらもつけよう！","炒年糕再配一份炸物！"],"오늘은 떡볶이에 라면 사리 추가!":["Ramen noodles in our tteokbokki!","トッポッキにラーメンを追加！","炒年糕里加一份拉面！"],"떡볶이로 맵게, 딸기로 달게.":["Spicy rice cakes, sweet berries.","辛いトッポッキの後は甘いいちご。","先吃辣年糕，再吃甜草莓。"],"네 단골집 들렀다 시장 한 바퀴.":["Your usual spot, then the market.","君の行きつけから市場を一周。","先去你的老店，再逛市场。"],"한밤에 라면 두 개, 계란도 두 개.":["Midnight ramen, an egg for each.","真夜中にラーメン二つと卵二つ。","午夜两碗面，再加两个蛋。"],"라면 먹고 딸기 케이크 반씩!":["Ramen, then half a cake each!","ラーメンの後はケーキを半分こ！","吃完拉面，平分草莓蛋糕！"],"단골집에서 놀다 야식은 라면!":["Our usual spot, then midnight ramen.","行きつけで遊んで夜食はラーメン！","在老地方坐坐，夜宵吃拉面！"],"제일 큰 딸기는 반으로 나누자.":["Split the biggest strawberry.","一番大きないちごは半分こ。","最大的草莓一人一半。"],"단골집 옆에서 딸기 케이크 찾기.":["Let's hunt for cake near your spot.","行きつけの近くでいちごケーキ探し。","在老地方附近找草莓蛋糕。"],"이번엔 네 단골집, 다음엔 내 단골집.":["Your favorite this time, mine next.","今度は君の行きつけ、次は私の番。","这次去你的老店，下次去我的。"],"별똥별 먼저 본 사람이 알려 주기.":["First to spot a meteor calls it out!","流れ星を先に見たら教えてね。","先看到流星的人记得喊一声。"],"영화 끝나면 밤하늘 올려다보자.":["Look up at the stars after the film.","映画の後は夜空を見上げよう。","看完电影一起仰望夜空。"],"별이 지고 해가 뜰 때까지 같이.":["From the last star to the first ray.","星が沈んで日が昇るまで一緒に。","从星星落下，一起等到日出。"],"공연 끝나고 별 보며 걷자.":["A starlit walk after the concert.","ライブの帰りは星を見ながら歩こう。","散场后看着星星散步。"],"맨 뒷줄 두 자리, 팝콘은 반반!":["Back row for two, popcorn to share!","最後列に二席、ポップコーンは半分！","最后一排两个座，爆米花平分！"],"심야 영화 보고 해 뜨는 바다로.":["Late movie, then sunrise by the sea.","深夜映画の後は朝日の海へ。","看完午夜电影，去海边看日出。"],"좋아하는 밴드의 공연 영화 어때?":["A concert film of our favorite band?","推しのバンドのライブ映画はどう？","看场最爱乐队的演唱会电影？"],"해 뜨는 바다에 보온병 하나 들고.":["Bring a flask to the sunrise.","水筒を一つ持って日の出の海へ。","带一壶热饮去海边看日出。"],"최애 밴드 노래 틀고 바다에서 해맞이!":["Watch the sunrise to our band.","好きな曲を流して海で日の出を！","放着乐队的歌在海边迎日出！"],"서로 제일 좋아하는 곡 따라 부르자.":["Sing along to each other's favorites.","お互いの好きな曲を歌おう。","一起唱彼此最喜欢的歌。"],"나란히 물에 떠서 천장 보기!":["Float side by side and look up.","並んで浮いて天井を見よう！","并排漂在水上看天花板。"],"수영 뒤엔 우리가 빚은 컵에 코코아.":["Hot cocoa in handmade mugs after a swim.","泳いだ後は手作りカップでココア。","游完泳，用亲手做的杯子喝可可。"],"낮엔 물에 둥둥, 저녁엔 기타 둥둥.":["Float by day, play guitar by night.","昼はぷかぷか、夜はギター。","白天漂浮，晚上弹吉他。"],"수영 끝나고 직접 구운 빵 한입.":["Fresh bread after a swim.","泳いだら手作りパンを一口。","游完泳，咬一口自己烤的面包。"],"서로에게 어울리는 컵을 빚어 주자.":["Make each other the perfect mug.","お互いに似合うカップを作ろう。","为彼此做一个合适的杯子。"],"직접 빚은 컵에 차 한 잔, 기타 한 곡.":["Tea in our mugs and a guitar tune.","手作りのカップでお茶とギター一曲。","用手作杯喝茶，再弹一曲吉他。"],"우리가 빚은 컵과 구운 빵으로 아침을.":["Breakfast with our own mugs and bread.","手作りカップと焼きたてパンで朝食。","用亲手做的杯子配自烤面包吃早餐。"],"한 곡씩 배워서 둘만의 공연 열자.":["One song each, a concert for two.","一曲ずつ覚えて二人の演奏会を。","一人学一首，办场两人演奏会。"],"빵이 부푸는 동안 기타 한 곡.":["Play a tune while the dough rises.","生地が膨らむ間にギターを一曲。","趁面团发酵，弹一首吉他曲。"],"첫 빵은 반으로 갈라 나눠 먹자.":["Let's split our first warm loaf.","最初のパンを二人で半分こ。","把第一炉面包分着吃吧。"],"둘 다 바다네! 첫차에서 만나자.":["Both picked the sea! First train?","二人とも海！始発で会おう。","都选了海！早班车上见。"],"눈 내린 숲을 지나 겨울 바다로.":["Through snowy woods to the winter sea.","雪の森を抜けて冬の海へ。","穿过雪林，去看冬天的海。"],"그럼 빵 사서 바다 갈까?":["Grab some bread and head to the sea?","パンを買って海に行こうか？","买好面包，一起去看海吧？"],"바다가 보이는 역에서 내리자.":["Hop off where we spot the sea.","海の見える駅で降りよう。","在能看到海的那一站下车。"],"눈밭에 우리 발자국을 나란히.":["Two sets of footprints in the snow.","雪の上に二人の足跡を並べよう。","雪地上留下两排并肩的脚印。"],"따끈한 빵 하나 들고 눈꽃 산책!":["Warm bread and a snowy walk!","温かいパンを片手に雪の中を散歩！","带块热面包，去雪里散步！"],"눈 쌓인 역에서 숲까지 걸어 보자.":["Walk from a snowy station to the woods.","雪の駅から森まで歩こう。","从落雪的车站走到森林。"],"서로 골라 준 빵을 반씩 나누자.":["Pick bread for each other and share.","選び合ったパンを半分こしよう。","交换彼此挑的面包，一人一半。"],"처음 내린 역에서 동네 빵집 찾기!":["Find a bakery by a brand-new stop!","初めての駅で街のパン屋探し！","在陌生的车站找一家面包店！"],"둘 다 끌리는 역이 나오면 내리자.":["Hop off at a stop we both like.","二人が気になる駅で降りよう。","遇到都心动的站就下车。"],"우리 같은 생각이었네!":["We had the same idea!","同じこと考えてたね！","想到一起去了！"],"주말 두 번이면 되겠다!":["That's two weekends sorted!","週末が二回あればいいね！","两个周末都有安排啦！"],"우리 어느 주말에 만날까?":["Which weekend works?","どの週末に会う？","哪个周末见？"],"둘 다 이게 먹고 싶었구나!":["We both wanted this!","二人ともこれが食べたかったんだ！","原来我们都想吃这个！"],"우리 먹고 싶은 거 하나씩 먹자.":["Let's try one of each.","一つずつ食べよう。","想吃的各来一份。"],"언제 같이 먹으러 갈까?":["When shall we eat?","いつ食べに行く？","什么时候一起吃？"],"같은 장면을 골랐네!":["We want to see the same thing!","同じものを選んだね！","想看的竟然一样！"],"함께 볼 게 두 개나 생겼어!":["Two things to see together!","一緒に観たいものが二つも！","有两样可以一起看啦！"],"언제 같이 볼까?":["When shall we go see it?","いつ一緒に観る？","什么时候一起看？"],"첫 수업은 같이 듣자!":["Let's take our first class together!","最初の授業は一緒に！","第一节课一起上！"],"하나씩 번갈아 배워 보자.":["Let's take turns learning both.","一つずつ交代で習おう。","轮流学一学吧。"],"우리 언제 시작할까?":["When do we start?","いつ始める？","什么时候开始？"],"우리 같은 곳을 골랐어!":["We picked the same place!","同じ場所を選んだね！","选中了同一个地方！"],"갈 곳이 두 군데나 생겼어!":["Two places to explore!","行き先が二つもできた！","有两个地方可以去啦！"],"우리 언제 떠날까?":["When do we go?","いつ出かける？","我们什么时候出发？"],"직접 복사하기":["Copy manually","手動でコピー","手动复制"],"선택된 내용을 복사해 상대에게 보내 주세요.":["Copy the selected text and send it to your friend.","選択された内容をコピーして相手に送ってください。","复制选中内容并发给对方。"],"편지 복사":["Copy letter","手紙をコピー","复制信件"],"전체 선택":["Select all","すべて選択","全选"],"복사했어요.":["Copied. Paste it in your chat.","コピーしました。チャットに貼り付けてね。","已复制，粘贴到聊天中吧。"],"우리 올해 뭐 할까?":["What shall we do this year?","今年は何しよう？","今年做什么？"],"한 사람을 떠올려요":["Think of a friend","一人を思い浮かべて","想起一位朋友"],"하늘을 바꾸면 질문도 달라져요. 답 하나를 고르고 초대 링크나 질문 그림을 건네세요.":["Change the sky to change the question. Make a pick, then send a link or picture to one friend.","空を変えると質問も変わります。一つ選んで友達にリンクか画像を渡してね。","切换天空来换问题。选一个答案，把邀请链接或图片发给一位朋友。"],"두 답을 한 장에 담아요":["Bring two picks together","二人の答えを一枚に","合成一张约定票"],"친구가 링크에서 답을 고르면 완성표가 열려요. 완성표를 다시 보내야 둘 다 볼 수 있어요. 번호로 답을 받았다면 첫 화면에서 ‘친구 답 넣기’를 누르세요.":["A friend picks on the link, then sends the finished ticket back so both of you can see it. Got a number instead? Tap Add reply on the home screen.","リンクで答えを選ぶと約束券が開きます。送り返せば双方が見られます。番号で返事が来たらホームの「返事を入れる」へ。","朋友在链接里选好后会看到约定票。发回成品后两人都能看到。若收到编号，请在首页点“填入回复”。"],"다른 친구의 답도 맞혀 봐요":["Guess another friend's pick","次の友達の答えを予想","猜另一位朋友的选择"],"노란 모자 양을 누르면 내 답만 담은 새 초대장이 생겨요. 친구의 답을 미리 찍어 보세요. 그림의 QR은 아무 답도 없는 같은 질문을 열어요.":["Tap the yellow hat for a new invite with just your pick. Guess what this friend will choose. The photo QR opens the same question with a clean slate.","黄色い帽子を押すと自分の答えだけの招待状に。友達の答えも予想してみよう。写真のQRは同じ質問を白紙で開きます。","点黄帽子绵羊，只带自己的答案重新邀请。猜猜朋友会选什么。图片上的二维码会打开同一道空白问题。"],"편지와 엽서 사용법":["Letters and postcards","手紙とはがきの使い方","信件和明信片指南"],"하늘을 꾸며요":["Design the sky","空を飾る","装扮天空"],"양 떼를 길게 눌렀다 놓아 보세요. 글씨나 손그림으로 편지의 하늘을 꾸밀 수도 있어요.":["Hold the flock and let go. Draw or type a shape for your letter's sky.","ひつじを長押しして離そう。文字や絵で手紙の空を飾れます。","长按羊群后松开。还可以用文字或手绘装扮信纸的天空。"],"편지에 우표를 붙여요":["Choose a stamp","切手を貼る","贴上邮票"],"편지 쓰기에서 우표를 누르세요. 완성한 편지의 우표는 편지함의 우표첩에 모여요.":["Tap the stamp in the letter editor. Finished letters add stamps to your album in the inbox.","手紙作成で切手を選びます。完成した手紙の切手は郵便箱のアルバムに集まります。","写信时轻点邮票。完成后邮票会收集在信箱的集邮册里。"],"배달을 꾸며요":["Make delivery special","届け方を選ぶ","设计投递方式"],"숨은 몽실이 찾기와 개봉 시각을 고를 수 있어요. 받는 기기의 시계로 기다려요. 자동 발송이나 암호화 기능은 없어요.":["Hide Fluffy or set an opening time. Timing uses the recipient's clock. No automatic delivery or encryption.","もこちゃん探しや開封時刻を選べます。受け手の時計で待ちます。自動送信や暗号化はありません。","可设置寻找绵绵和开信时间，以收件设备时钟为准。不会自动发送或加密。"],"목소리를 담아요":["Add your voice","声を添える","附上语音"],"혼자 쓰는 편지에는 10초까지 녹음할 수 있어요. HTML이나 PNG를 파일로 건네 주세요. 사진으로 전송하면 소리가 사라질 수 있어요.":["Record up to 10 seconds on a solo letter. Send the HTML or original PNG as a file. Sending as a photo may remove the recording.","一人の手紙には最大10秒の声を添えられます。HTMLかPNGをファイルで送ってください。写真だと音が消える場合があります。","单人信可以录音10秒。请以文件形式发送HTML或PNG原图。作为照片发送可能丢失声音。"],"여섯 명까지 이어 써요":["Write with up to six people","六人まで一緒に書く","最多六人接力写"],"같은 초대장을 나누고 답장을 돌려받아 ‘따로 쓴 답장 모으기’에서 합치거나 한 명씩 이어 쓰세요.":["Share an invitation and combine the replies with Collect replies, or pass one letter from person to person.","招待状を共有して「返事を集める」で合体するか、一人ずつ書いて回そう。","分享同一张邀请，请大家发回回复，在“收集回复”中合并，也可以逐人接力写。"],"편지함에서 QR 사진이나 엽서 PNG 원본을 열 수 있어요. 영상은 ‘저장·공유’에서 만들어요.":["Open a QR photo or an original PNG in the inbox. Make a video in Save & share.","郵便箱でQR写真や元のPNGを開けます。動画は「保存・共有」で作れます。","可在信箱中打开二维码照片或原始PNG。在“保存与分享”中制作视频。"],"마음을 전해요":["Send a keepsake","気持ちを届ける","传递心意"],"링크와 HTML의 접힌 답은 암호화되지 않아요. 편지함은 이 브라우저에만 남고 자동으로 동기화되지 않아요. 중요한 편지는 파일로 보관해 주세요.":["Hidden picks in links and HTML aren't encrypted. Your inbox stays on this browser and doesn't sync. Save important letters as files.","リンクとHTMLの答えは暗号化されていません。郵便箱はこのブラウザだけに保存され、同期されません。大切な手紙はファイルで保管してください。","链接和HTML中折起的答案未加密。信箱只保存在此浏览器，不会自动同步。重要信件请另存为文件。"],"소중한 너":["you","大切な君","亲爱的你"],"나":["Me","私","我"],"기다리는 편지":["Waiting","開封待ち","等待开启"],"예약한 편지":["Timed","時刻指定","定时信"],"목소리":["Voice","音声","语音"],"완성":["Complete","完成","完成"],"이어쓰기":["In progress","リレー中","接力中"],"{0}명":["{0} writers","{0}人","{0}人"],"받은 편지":["Received","受信","收到"],"쓴 편지":["Written","作成","写过"],"{0}의 편지":["From {0}","{0}から","来自{0}"],"{0}에게":["To {0}","{0}へ","致{0}"],"{0} 개봉":["Opens {0}","{0}に開封","{0}开启"],"{0} 삭제":["Delete {0}","{0}を削除","删除{0}"],"내 편지함":["My inbox","郵便箱","我的信箱"],"전체":["All","すべて","全部"],"아직 받은 편지가 없어요":["No letters received yet","まだ手紙は届いていません","还没有收到信件"],"아직 쓴 편지가 없어요":["You haven't written a letter yet","まだ手紙を書いていません","还没有写过信件"],"아직 편지가 없어요":["No letters yet","まだ手紙はありません","还没有信件"],"첫 편지 쓰기":["Write a first letter","最初の手紙を書く","写第一封信"],"몽실이의 예시 편지 읽기":["Read Fluffy's sample letter","もこちゃんの見本を読む","阅读绵绵的示例信"],"엽서·QR·편지 파일이나 코드로 열기":["Open image, QR, file or code","画像・QR・ファイル・コードを開く","打开图片、二维码、文件或代码"],"이 브라우저에 최근 편지 60통까지 보관해요.":["The last 60 letters stay in this browser.","このブラウザに最近の60通まで保存します。","本浏览器最多保留最近60封信。"],"편지를 지울까요?":["Delete this letter?","手紙を削除しますか？","删除这封信？"],"이 편지함에서 지운 편지는 되돌릴 수 없어요. 이미 보낸 편지나 따로 저장한 파일은 그대로 남아요.":["This removes it from this inbox permanently. Copies you sent or saved remain.","この郵便箱からの削除は取り消せません。送信済みの手紙や保存したファイルは残ります。","从此信箱删除后无法恢复。已发送的信和另存的文件不受影响。"],"취소":["Cancel","キャンセル","取消"],"지우기":["Delete","削除","删除"],"편지함에서 지웠어요.":["Removed from this inbox.","郵便箱から削除しました。","已从信箱删除。"],"이 브라우저에서는 지울 수 없어요.":["This browser couldn't remove it.","このブラウザでは削除できません。","无法在此浏览器中删除。"],"받은 편지 열기":["Open a letter","届いた手紙を開く","打开收到的信"],"엽서·QR 사진 또는 편지 파일 열기":["Open a postcard, QR or letter file","はがき・QR写真・手紙を開く","打开明信片、二维码或信件文件"],"우체국의 PNG·HTML 원본 또는 QR이 보이는 사진":["An original PNG, HTML file or a clear QR photo","元のPNG・HTMLまたはQR写真","邮局生成的PNG或HTML原件，或清晰的二维码照片"],"또는 받은 편지 링크나 ‘양편지-’, ‘YANG27-’ 코드를 붙여 넣어 주세요.":["Or paste the full link or code from your friend.","または届いたリンクやコードを貼り付けてください。","也可粘贴完整链接或代码。"],"편지 코드 또는 링크":["Letter code or link","手紙のコード・リンク","信件代码或链接"],"양편지-…":["YANG27-…","YANG27-…","YANG27-…"],"코드로 열기":["Open code","コードを開く","打开代码"],"편지를 찾고 있어요…":["Looking for a letter…","手紙を探しています…","正在查找信件…"],"편지를 찾지 못했어요. PNG·HTML 원본이나 QR 전체가 선명하게 보이는 사진을 넣어 주세요.":["No letter found. Use the original PNG, HTML or a clear photo of the whole QR.","手紙が見つかりません。元のPNG・HTMLかQR全体が鮮明な写真を選んでください。","未找到信件。请选择原始PNG、HTML或完整清晰的二维码照片。"],"코드가 잘렸거나 형식이 달라요. 처음부터 끝까지 붙여 넣어 주세요.":["That code looks incomplete. Paste it in full.","コードが不完全です。全体を貼り付けてください。","代码不完整或格式有误，请完整粘贴。"],"편지가 온전히 도착하지 않았어요. 링크 전체를 확인해 주세요.":["The letter is incomplete. Check the full link.","手紙が不完全です。リンク全体を確認してください。","信件不完整，请检查链接。"],"누군가":["a friend","誰か","一位朋友"],"새해 편지가 완성됐어요.":["Your New Year letter is ready.","新年の手紙が完成しました。","新年信件已完成。"],"{0}의 편지가 도착했어요.":["A letter from {0} has arrived.","{0}から手紙が届きました。","{0}的信到了。"],"편지 미리보기":["Preview letter","手紙を確認","预览信件"],"편지 열기":["Open letter","手紙を開く","打开信件"],"수정하기":["Edit","編集","修改"],"저장·공유":["Save & share","保存・共有","保存与分享"],"나도 편지 쓰기":["Write my own","私も書く","我也写信"],"답장 쓰기":["Reply","返信する","写回信"],"몽실이 찾기":["Find Fluffy","もこちゃん探し","找绵绵"],"완성한 새해 편지":["My New Year letter","新年の手紙","已写好的新年信"],"새해 편지가 왔어요":["New Year mail","新年の便りです","新年信件来了"],"편지 다시 읽기":["Read again","もう一度読む","重新阅读"],"몽실이가 새해 편지를 배달했어요.":["Fluffy delivered a New Year letter.","もこちゃんが年賀状を届けたよ。","绵绵送来了新年信件。"],"엽서 저장":["Save card","はがき保存","保存明信片"],"보낸 이":["From","差出人","寄件人"],"편지함에 저장하지 못했어요. 엽서를 따로 저장해 주세요.":["Inbox unavailable. Save a copy.","郵便箱に保存できません。別に保存してください。","无法存入信箱，请另存明信片。"],"쓰던 편지가 있어요":["Resume your draft?","下書きがあります","有一封未完成的信"],"이 탭에서 쓰던 편지를 이어서 만들까요? 새로 쓰면 아직 완성하지 않은 내용은 사라져요.":["Continue the letter in this tab? Starting over clears the draft.","このタブの下書きを続けますか？新しく書くと下書きは消えます。","继续在此标签页写信吗？新建会丢弃未完成内容。"],"새로 쓰기":["Start over","新しく書く","重新写"],"이어서 쓰기":["Continue","続ける","继续写"],"몽실이":["Fluffy","もこちゃん","绵绵"],"꿈고래":["Dream whale","夢くじら","梦鲸"],"하트 열기구":["Love balloon","ハート気球","爱心热气球"],"달잠":["Moon nap","月の眠り","月眠"],"꽃마중":["Blossoms","花迎え","迎春花"],"설빔":["New Year","晴れ着","新衣"],"첫 배달은 내가 맡을게요!":["First delivery is mine!","最初の配達は任せてね！","第一封信交给我！"],"우리, 더 큰 꿈을 꾸자.":["Let's dream bigger.","もっと大きな夢を見よう。","一起做更大的梦吧。"],"좋아하는 마음이 둥실.":["Love floats up.","好きな気持ちがふわり。","喜欢的心轻轻飘起。"],"오늘은 푹 쉬어도 돼.":["Take a good rest today.","今日はゆっくり休んでね。","今天好好休息吧。"],"너를 만나러 가는 봄.":["Spring comes to meet you.","春が君に会いに行く。","春天来见你。"],"새해 복 많이 받으세요.":["Happy New Year!","明けましておめでとう。","新年快乐！"],"{0} 우표":["{0} stamp","{0}の切手","{0}邮票"],"우표 고르기":["Pick a stamp","切手を選ぶ","选邮票"],"새해 기념우표":["New Year stamps","新年の記念切手","新年纪念邮票"],"이 우표 붙이기":["Use this stamp","この切手を貼る","贴这张邮票"],"내 우표첩":["Stamp album","切手帳","集邮册"],"편지함에 우표 {0}종을 모았어요. 우표를 누르면 그 그림이 찍힌 편지를 볼 수 있어요.":["You've collected {0} stamps. Tap a stamp to see its letters.","集めた切手は{0}種類。選ぶとその切手の手紙が見られます。","已收集{0}种邮票。点邮票查看相应信件。"],"{0}통":["{0} letters","{0}通","{0}封"],"아직 없어요":["None yet","まだなし","暂无"],"편지함으로":["Back to inbox","郵便箱へ","返回信箱"],"{0} 우표만 보기":["Only {0}","{0}だけ表示","只看{0}"],"{0}명이 함께 쓴 새해 편지예요.":["A New Year letter from {0} people.","{0}人で書いた新年の手紙です。","{0}人一起写的新年信。"],"{0}명이 이어 쓰는 편지예요. 한마디 보태 주세요.":["A letter from {0} people. Add your message.","{0}人のリレー手紙です。一言添えてね。","{0}人接力写信，请加一句吧。"],"양 떼 속에 몽실이가 편지를 들고 숨어 있어요.":["Fluffy is hiding with your letter.","手紙を持ったもこちゃんが隠れています。","绵绵带着信藏在羊群中。"],"{0} 개봉 · 보낸 이 미리보기":["Opens {0} · Sender preview","{0} 開封・差出人プレビュー","{0}开启 · 寄件人预览"],"약속한 시각이 지나 이제 편지를 열 수 있어요.":["Your letter is ready to open.","開封時刻になりました。","时间到了，可以打开信件。"],"편지 안에 목소리가 담겨 있어요.":["There's a voice message inside.","声のメッセージが入っています。","里面有一段语音。"],"약속한 시각까지 조금만 기다려 주세요.":["Please wait until the opening time.","開封時刻まで待ってね。","请等到约定的开信时间。"],"손그림을 따라 모여든 양 떼":["Sheep following a drawing","手描きの形に集まるひつじ","根据手绘图案聚集的羊群"],"하늘에 모여 ‘{0}’ 모양을 만든 양 떼":["Sheep forming “{0}” in the sky","空に集まって「{0}」を作るひつじ","羊群在空中排成“{0}”的形状"],"손그림":["Drawing","手描き","手绘"],"하트":["Heart","ハート","爱心"],"별":["Star","星","星星"],"미소":["Smile","笑顔","微笑"],"고양이":["Cat","猫","猫咪"],"꽃":["Flower","花","花朵"],"내 답으로 다음 친구 취향 맞히기":["Guess your next friend's pick","次の友達の答えを予想","猜猜下一位朋友的选择"]};
 const SHELL = ["<!doctype html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content\">\n<meta name=\"theme-color\" content=\"#002947\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<meta name=\"description\" content=\"우리 올해 어디 갈까? 한 곳씩 고르면 둘만의 약속표가 생겨요. 2027년 새해 편지도 양 떼가 배달해요.\">\n<meta property=\"og:title\" content=\"양떼구름 우체국 · 2027\">\n<meta property=\"og:description\" content=\"친구가 고른 답이 궁금하다면? 둘이 한 가지씩 고르고 약속표를 펼쳐 봐요.\">\n<meta property=\"og:type\" content=\"website\">\n<title>양떼구름 우체국 · 2027</title>\n<link rel=\"icon\" href=\"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMTI4IDEyOCI+CjxyZWN0IHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiByeD0iMzIiIGZpbGw9IiMwODcxZDYiLz4KPGcgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0zMCA3MGExNiAxNiAwIDAgMS00LTMxcTAtMTggMjEtMTdjOS0xOCAzMy0xNyA0MCAxcTIxIDAgMjAgMTlhMTYgMTYgMCAwIDEtNiAyOVoiLz4KPHBhdGggZmlsbD0iIzU1MzEyZCIgZD0iTTQ0IDQ3UTggMzMgMTkgNThxNSAxMCAyMCAyYzAgNDIgNTMgNDIgNTMgMHExNCA3IDE4LTIgOS0yMi0yNC0xMWMtOSA0LTI1LTQtNDIgMFoiLz4KPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTM0IDM2aDYwcS0zIDE1LTE2IDEwLTkgMTEtMTggMS0xNiA3LTI2LTExIi8+CjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjUyIiBjeT0iNjIiIHI9IjMuNiIvPjxjaXJjbGUgY3g9Ijc4IiBjeT0iNjIiIHI9IjMuNiIvPjwvZz4KPHJlY3QgeD0iMjQiIHk9IjcyIiB3aWR0aD0iODAiIGhlaWdodD0iMzkiIHJ4PSI3IiBmaWxsPSIjZmZmMmNkIiBzdHJva2U9IiNkYjg1MjAiIHN0cm9rZS13aWR0aD0iMyIvPgo8cGF0aCBkPSJtMjcgNzcgMzcgMjIgMzctMjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2RiODUyMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CjxwYXRoIGZpbGw9IiNmZjU2NGIiIGQ9Ik02NCA4NWMtMTEtMTEtMjUgNCAwIDE5IDI1LTE1IDExLTMwIDAtMTkiLz4KPC9nPjwvc3ZnPgo=\">\n<style id=\"theme\">","</style>\n</head>\n<body data-mode=\"home\" data-sky=\"4\">\n<main id=\"world\">\n  <div id=\"backdrop\" aria-hidden=\"true\"></div>\n  <canvas id=\"sky\" role=\"img\" aria-label=\"하늘에 모여 숫자 2027을 만든 양 떼\"></canvas>\n  <div class=\"eyebrow\" aria-hidden=\"true\"><i></i>HAPPY NEW YEAR<i></i></div>\n  <button id=\"courier\" data-act=\"sample\" aria-label=\"배달양이 가져온 예시 편지 열어 보기\">\n    <img alt=\"\" draggable=\"false\">\n    <span class=\"bubble\"><span data-i=\"love\"></span>몽실이 편지</span>\n  </button>\n  <header id=\"top\">\n    <a id=\"studioReturn\" class=\"brand\" href=\"https://mcroky.github.io/roky-studio/\"><span><span class=\"office\">양떼구름 우체국</span><small>← Roky Studio</small></span></a>\n    <button id=\"brand\" class=\"brand\" data-act=\"home\" aria-label=\"양떼구름 우체국 홈\">\n      <svg viewBox=\"0 0 65 44\" width=\"54\" height=\"40\" fill=\"none\" aria-hidden=\"true\">\n        <g transform=\"rotate(-10 34 24)\">\n          <path d=\"M18 10 3 5q1 7 10 10L2 14q2 7 12 9l-8 1q3 6 13 6\" fill=\"#ffdf7a\"/>\n          <rect x=\"16\" y=\"7\" width=\"45\" height=\"33\" rx=\"7\" fill=\"#fffdf3\"/>\n          <path d=\"M18 12 37 26q1.6 1 3 0l19-14\" stroke=\"#80c2f7\" stroke-width=\"2.7\"/>\n          <path d=\"M39 22c-7-9-19 2 0 13 19-11 7-22 0-13\" fill=\"#ff6157\"/>\n        </g>\n      </svg>\n      양떼구름 우체국\n    </button>\n    <button class=\"capsule back\" data-act=\"back\"><span data-i=\"back\"></span><span id=\"backText\">이전</span></button>\n    <nav aria-label=\"우체국 메뉴\">\n      <button id=\"box\" class=\"capsule\" data-act=\"box\" aria-label=\"편지함\"><span data-i=\"inbox\"></span><span>편지함</span><b id=\"badge\" hidden></b></button>\n      <button id=\"sound\" class=\"circle\" data-act=\"sound\" aria-label=\"소리 켜기\" title=\"소리 켜기\" aria-pressed=\"false\"><span data-i=\"muted\"></span></button>\n      <button id=\"info\" class=\"circle\" data-act=\"help\" aria-label=\"사용법과 설정\" title=\"사용법과 설정\"><span data-i=\"help\"></span></button>\n    </nav>\n  </header>\n  <section id=\"welcome\" class=\"center-copy\">\n    <h1 aria-live=\"polite\">우리 올해 어디 갈까?</h1>\n    <p>한 곳씩 고르면 둘만의 약속표가 생겨요.</p>\n    <div class=\"start-options\">\n      <button class=\"cta\" data-act=\"pair\"><span data-i=\"ticket\"></span>내 답 고르기<span data-i=\"right\"></span></button>\n      <div class=\"other-mail\">\n        <button data-act=\"compose\"><span data-i=\"write\"></span>편지 쓰기</button>\n        <button class=\"relay-start\" id=\"startRelay\" data-act=\"relay\"><span id=\"relayFaces\" aria-hidden=\"true\"></span>다 같이 쓰기</button>\n      </div>\n    </div>\n  </section>\n  <div class=\"sky-switch\" id=\"homeSwitch\" role=\"group\" aria-label=\"하늘과 질문 고르기\"></div>\n  <button class=\"sky-hint\" id=\"hint\" data-act=\"scatter\" title=\"클릭하거나 양 떼를 꾹 눌렀다 놓아 보세요\"><span data-i=\"swipe\"></span>양 떼를 꾹 눌러 보세요</button>\n  <div id=\"drawPad\" hidden>\n    <canvas id=\"ink\" aria-label=\"손그림 그리기 영역\"></canvas>\n    <span id=\"padHint\"><span data-i=\"pencil\"></span>여기에 쓱쓱 그려 보세요</span>\n  </div>\n  <section id=\"editor\" hidden aria-label=\"편지 만들기\"></section>\n  <section id=\"delivery\" class=\"center-copy\" hidden aria-label=\"도착한 편지\"></section>\n  <div id=\"ownerBar\" hidden></div>\n  <div id=\"flyMail\" aria-hidden=\"true\" hidden></div>\n</main>\n<dialog id=\"modal\" aria-labelledby=\"modalTitle\"></dialog>\n<aside id=\"notice\" role=\"status\" aria-live=\"polite\"></aside>\n<noscript>양떼구름 우체국은 자바스크립트를 켜야 열려요. 브라우저에서 다시 열어 주세요.</noscript>\n<script id=\"font-licenses\" type=\"text/plain\">Copyright 2018 The Jua Project Authors\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\n\nCopyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),\nwith Reserved Font Name Pretendard.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n\n\nmp4-muxer 5.2.2\nMIT License\n\nCopyright (c) 2023 Vanilagy\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n\nqrcode-generator 1.4.4\nMIT License\n\nCopyright (c) 2009 Kazuhiko Arase\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n\njsQR 1.4.0\n                                 Apache License\n                           Version 2.0, January 2004\n                        http://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 through 9 of this document.\n\n      \"Licensor\" shall mean the copyright owner or entity authorized by\n      the copyright owner that is granting the License.\n\n      \"Legal Entity\" shall mean the union of the acting entity and all\n      other entities that control, are controlled by, or are under common\n      control with that entity. For the purposes of this definition,\n      \"control\" means (i) the power, direct or indirect, to cause the\n      direction or management of such entity, whether by contract or\n      otherwise, or (ii) ownership of fifty percent (50%) or more of the\n      outstanding shares, or (iii) beneficial ownership of such entity.\n\n      \"You\" (or \"Your\") shall mean an individual or Legal Entity\n      exercising permissions granted by this License.\n\n      \"Source\" form shall mean the preferred form for making modifications,\n      including but not limited to software source code, documentation\n      source, and configuration files.\n\n      \"Object\" form shall mean any form resulting from mechanical\n      transformation or translation of a Source form, including but\n      not limited to compiled object code, generated documentation,\n      and conversions to other media types.\n\n      \"Work\" shall mean the work of authorship, whether in Source or\n      Object form, made available under the License, as indicated by a\n      copyright notice that is included in or attached to the work\n      (an example is provided in the Appendix below).\n\n      \"Derivative Works\" shall mean any work, whether in Source or Object\n      form, that is based on (or derived from) the Work and for which the\n      editorial revisions, annotations, elaborations, or other modifications\n      represent, as a whole, an original work of authorship. For the purposes\n      of this License, Derivative Works shall not include works that remain\n      separable from, or merely link (or bind by name) to the interfaces of,\n      the Work and Derivative Works thereof.\n\n      \"Contribution\" shall mean any work of authorship, including\n      the original version of the Work and any modifications or additions\n      to that Work or Derivative Works thereof, that is intentionally\n      submitted to Licensor for inclusion in the Work by the copyright owner\n      or by an individual or Legal Entity authorized to submit on behalf of\n      the copyright owner. For the purposes of this definition, \"submitted\"\n      means any form of electronic, verbal, or written communication sent\n      to the Licensor or its representatives, including but not limited to\n      communication on electronic mailing lists, source code control systems,\n      and issue tracking systems that are managed by, or on behalf of, the\n      Licensor for the purpose of discussing and improving the Work, but\n      excluding communication that is conspicuously marked or otherwise\n      designated in writing by the copyright owner as \"Not a Contribution.\"\n\n      \"Contributor\" shall mean Licensor and any individual or Legal Entity\n      on behalf of whom a Contribution has been received by Licensor and\n      subsequently incorporated within the Work.\n\n   2. Grant of Copyright License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      copyright license to reproduce, prepare Derivative Works of,\n      publicly display, publicly perform, sublicense, and distribute the\n      Work and such Derivative Works in Source or Object form.\n\n   3. Grant of Patent License. Subject to the terms and conditions of\n      this License, each Contributor hereby grants to You a perpetual,\n      worldwide, non-exclusive, no-charge, royalty-free, irrevocable\n      (except as stated in this section) patent license to make, have made,\n      use, offer to sell, sell, import, and otherwise transfer the Work,\n      where such license applies only to those patent claims licensable\n      by such Contributor that are necessarily infringed by their\n      Contribution(s) alone or by combination of their Contribution(s)\n      with the Work to which such Contribution(s) was submitted. If You\n      institute patent litigation against any entity (including a\n      cross-claim or counterclaim in a lawsuit) alleging that the Work\n      or a Contribution incorporated within the Work constitutes direct\n      or contributory patent infringement, then any patent licenses\n      granted to You under this License for that Work shall terminate\n      as of the date such litigation is filed.\n\n   4. Redistribution. You may reproduce and distribute copies of the\n      Work or Derivative Works thereof in any medium, with or without\n      modifications, and in Source or Object form, provided that You\n      meet the following conditions:\n\n      (a) You must give any other recipients of the Work or\n          Derivative Works a copy of this License; and\n\n      (b) You must cause any modified files to carry prominent notices\n          stating that You changed the files; and\n\n      (c) You must retain, in the Source form of any Derivative Works\n          that You distribute, all copyright, patent, trademark, and\n          attribution notices from the Source form of the Work,\n          excluding those notices that do not pertain to any part of\n          the Derivative Works; and\n\n      (d) If the Work includes a \"NOTICE\" text file as part of its\n          distribution, then any Derivative Works that You distribute must\n          include a readable copy of the attribution notices contained\n          within such NOTICE file, excluding those notices that do not\n          pertain to any part of the Derivative Works, in at least one\n          of the following places: within a NOTICE text file distributed\n          as part of the Derivative Works; within the Source form or\n          documentation, if provided along with the Derivative Works; or,\n          within a display generated by the Derivative Works, if and\n          wherever such third-party notices normally appear. The contents\n          of the NOTICE file are for informational purposes only and\n          do not modify the License. You may add Your own attribution\n          notices within Derivative Works that You distribute, alongside\n          or as an addendum to the NOTICE text from the Work, provided\n          that such additional attribution notices cannot be construed\n          as modifying the License.\n\n      You may add Your own copyright statement to Your modifications and\n      may provide additional or different license terms and conditions\n      for use, reproduction, or distribution of Your modifications, or\n      for any such Derivative Works as a whole, provided Your use,\n      reproduction, and distribution of the Work otherwise complies with\n      the conditions stated in this License.\n\n   5. Submission of Contributions. Unless You explicitly state otherwise,\n      any Contribution intentionally submitted for inclusion in the Work\n      by You to the Licensor shall be under the terms and conditions of\n      this License, without any additional terms or conditions.\n      Notwithstanding the above, nothing herein shall supersede or modify\n      the terms of any separate license agreement you may have executed\n      with Licensor regarding such Contributions.\n\n   6. Trademarks. This License does not grant permission to use the trade\n      names, trademarks, service marks, or product names of the Licensor,\n      except as required for reasonable and customary use in describing the\n      origin of the Work and reproducing the content of the NOTICE file.\n\n   7. Disclaimer of Warranty. Unless required by applicable law or\n      agreed to in writing, Licensor provides the Work (and each\n      Contributor provides its Contributions) on an \"AS IS\" BASIS,\n      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or\n      implied, including, without limitation, any warranties or conditions\n      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A\n      PARTICULAR PURPOSE. You are solely responsible for determining the\n      appropriateness of using or redistributing the Work and assume any\n      risks associated with Your exercise of permissions under this License.\n\n   8. Limitation of Liability. In no event and under no legal theory,\n      whether in tort (including negligence), contract, or otherwise,\n      unless required by applicable law (such as deliberate and grossly\n      negligent acts) or agreed to in writing, shall any Contributor be\n      liable to You for damages, including any direct, indirect, special,\n      incidental, or consequential damages of any character arising as a\n      result of this License or out of the use or inability to use the\n      Work (including but not limited to damages for loss of goodwill,\n      work stoppage, computer failure or malfunction, or any and all\n      other commercial damages or losses), even if such Contributor\n      has been advised of the possibility of such damages.\n\n   9. Accepting Warranty or Additional Liability. While redistributing\n      the Work or Derivative Works thereof, You may choose to offer,\n      and charge a fee for, acceptance of support, warranty, indemnity,\n      or other liability obligations and/or rights consistent with this\n      License. However, in accepting such obligations, You may act only\n      on Your own behalf and on Your sole responsibility, not on behalf\n      of any other Contributor, and only if You agree to indemnify,\n      defend, and hold each Contributor harmless for any liability\n      incurred by, or claims asserted against, such Contributor by reason\n      of your accepting any such warranty or additional liability.\n\n   END OF TERMS AND CONDITIONS\n\n   APPENDIX: How to apply the Apache License to your work.\n\n      To apply the Apache License to your work, attach the following\n      boilerplate notice, with the fields enclosed by brackets \"{}\"\n      replaced with your own identifying information. (Don't include\n      the brackets!)  The text should be enclosed in the appropriate\n      comment syntax for the file format. We also recommend that a\n      file or class name and description of purpose be included on the\n      same \"printed page\" as the copyright notice for easier\n      identification within third-party archives.\n\n   Copyright {yyyy} {name of copyright owner}\n\n   Licensed under the Apache License, Version 2.0 (the \"License\");\n   you may not use this file except in compliance with the License.\n   You may obtain a copy of the License at\n\n       http://www.apache.org/licenses/LICENSE-2.0\n\n   Unless required by applicable law or agreed to in writing, software\n   distributed under the License is distributed on an \"AS IS\" BASIS,\n   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n   See the License for the specific language governing permissions and\n   limitations under the License.\n\n<\/script>\n"];
 /* UI strings only. Never translate names, notes, custom answers or wire data. */
 const languageNames={ko:'한국어',en:'English',ja:'日本語',zh:'简体中文'};
@@ -16554,7 +16840,7 @@ function unpack(code){
     if(code.length>6144||!/^[a-zA-Z0-9_-]+$/.test(code))return null;
     const wire=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(un64(code)));
     if(!Array.isArray(wire))return null;
-    if(wire[0]===5||wire[0]===6)return voice?null:pairFromWire(wire);
+    if(wire[0]===5||wire[0]===6||wire[0]===7)return voice?null:pairFromWire(wire);
     const extra=wire[0]===4;
     if(extra&&wire.length!==3)return null;
     if(voice&&!extra)return null;
@@ -16603,7 +16889,14 @@ function unpack(code){
 const onWeb = /^https?:$/.test(location.protocol);
 const studioHome='https://mcroky.github.io/roky-studio/';
 const postHome=studioHome+'cloudpost/';
-const shareLink = card => location.origin+location.pathname+'#p='+pack(card);
+const studioPages=onWeb&&!!document.head.querySelector('[name=cloudpost-pages]');
+function shareLink(card){
+  // The award path has an anonymous preview and no query string. All
+  // invitation details stay in the fragment, as on the normal path.
+  const base=studioPages?new URL('./',location.href).href+(card.pair?.award?'award.html':''):
+    location.origin+location.pathname;
+  return base+'#p='+pack(card);
+}
 const deliveryCode = card => '양편지-'+pack(card);
 
 function record(card,kind,editCode=null){
@@ -20261,7 +20554,7 @@ function openHelp(){
   <ol class="guide">
     <li><b>${tr('한 사람을 떠올려요')}</b>${tr('하늘을 바꾸면 질문도 달라져요. 답 하나를 고르고 초대 링크나 질문 그림을 건네세요.')}</li>
     <li><b>${tr('두 답을 한 장에 담아요')}</b>${tr('친구가 링크에서 답을 고르면 완성표가 열려요. 완성표를 다시 보내야 둘 다 볼 수 있어요. 번호로 답을 받았다면 첫 화면에서 ‘친구 답 넣기’를 누르세요.')}</li>
-    <li><b>${tr('다른 친구의 답도 맞혀 봐요')}</b>${tr('노란 모자 양을 누르면 내 답만 담은 새 초대장이 생겨요. 친구의 답을 미리 찍어 보세요. 그림의 QR은 아무 답도 없는 같은 질문을 열어요.')}</li>
+    <li><b>${tr('친구에게 우정상을 건네요')}</b>${tr('완성표에서 금메달을 누르면 내 답에 상장을 붙일 수 있어요. ‘다른 상’으로 바꾸거나 한마디를 적고 친구의 답을 맞혀 보세요.')}</li>
   </ol>
   <details class="guide-more"><summary>${tr('편지와 엽서 사용법')}</summary>
   <ol class="guide">
@@ -20357,7 +20650,7 @@ function readPasted(){
   closeModal();deliver(data,'in');
 }
 function deliver(card,role){
-  if(Number.isInteger(card?.ask))return openQuestion(card.ask);
+  if(Number.isInteger(card?.ask))return openQuestion(card.ask,card.award);
   if(isPair(card))return deliverPair(card,role);
   closeModal();setMode('read');
   state.active=card;state.role=role;state.opened=false;state.saved=true;
@@ -20459,7 +20752,8 @@ function urlCard(){
 function route(){
   leaveReply();
   const fresh=publicQuestion(postHome+location.hash);
-  if(fresh)return openQuestion(fresh.ask);
+  if(fresh)return openQuestion(fresh.ask,fresh.award);
+  if(studioPages&&!location.hash&&location.pathname.endsWith('/award.html'))return openQuestion(4,21);
   const raw=urlCard();
   const card=raw?unpack(raw):null;
   if(card)deliver(card,'in');
@@ -20561,6 +20855,9 @@ async function printPairBase(card,topline){
   wash.addColorStop(0,'#0f234f5c');wash.addColorStop(1,'#0f234f00');
   c.fillStyle=wash;c.fillRect(0,0,1080,700);
   c.textAlign='center';c.textBaseline='middle';
+  if(card.pair.award){
+    await printAwardHeader(c,card);
+  }else{
   c.save();c.shadowColor='#05153690';c.shadowBlur=13;c.shadowOffsetY=6;
   printLine(c,topline,540,83,884,40,'#ffefbc',820,'Pretendard');
   printLine(c,tr(questions[card.sky].q),540,179,982,104,'#fffbea');
@@ -20569,6 +20866,7 @@ async function printPairBase(card,topline){
   c.save();c.shadowBlur=17;c.shadowColor='#56270640';c.shadowOffsetY=11;
   c.drawImage(lambs,239,225,602,275);
   c.restore();
+  }
   if(card.pair.second){
     // The visible QR is deliberately identical for every ticket in this sky.
     // Only the file's original PNG metadata can reopen the completed ticket.
@@ -20585,7 +20883,7 @@ async function printPairBase(card,topline){
   return {sheet,c,ink};
 }
 async function printPairInvite(card){
-  const headline=card.pair.note?greeting(card):card.from?tr('{0}의 초대장',card.from):tr('우리 둘의 약속표');
+  const headline=card.pair.note||card.pair.award?greeting(card):card.from?tr('{0}의 초대장',card.from):tr('우리 둘의 약속표');
   const [{sheet,c,ink},...art]=await Promise.all([printPairBase(card,headline),...[0,1,2,3].map(k=>loadSticker(card.sky,k))]);
   questionText(card.sky).options.forEach((answer,k)=>{
     const x=104+(k%2)*444,y=508+Math.floor(k/2)*184;
@@ -20722,7 +21020,8 @@ async function printPairTicket(card){
    never invents delivery status or assumes two users with the same name match. */
 function sameInvitation(a,b){
   return isPair(a)&&isPair(b)&&a.pair.id===b.pair.id&&a.sky===b.sky&&
-    a.from===b.from&&a.pair.first===b.pair.first&&a.pair.note===b.pair.note&&a.pair.guess===b.pair.guess;
+    a.from===b.from&&a.pair.first===b.pair.first&&a.pair.note===b.pair.note&&a.pair.guess===b.pair.guess&&
+    a.pair.award===b.pair.award&&a.pair.dedication===b.pair.dedication;
 }
 function pairSeatNumber(row){
   if(row?.mine===1||row?.mine===2)return row.mine;
@@ -20848,29 +21147,351 @@ function showTrail(card){
 }
 
 
+/* These numbers are public. Keep their meanings when adding new awards.
+   1..20 are suggested by our own pick, 21..26 fit any question. */
+const friendAwards=Object.freeze({
+  1: ["돗자리 정착상","잠깐만 눕자더니 같이 노을까지 본 너."],
+  2: ["눈빛만으로 웃긴상","조용한 데서 눈만 마주쳐도 웃기는 너."],
+  3: ["나란히 걷기상","내가 느려지면 슬쩍 같이 느려지는 너."],
+  4: ["인생샷 장인상","내 사진 한 장에 무릎까지 꿇어 주는 너."],
+  5: ["한입 구조대상","내가 맵다고 할 때 이미 우유 따고 있는 너."],
+  6: ["야식 출동상","밤 열한 시에 “먹을래?” 하면 “어디야?” 하는 너."],
+  7: ["마지막 딸기상","마지막 딸기를 꼭 내 쪽으로 밀어 주는 너."],
+  8: ["메뉴판 면제상","내가 늦어도 내 몫은 정확히 시켜 놓는 너."],
+  9: ["하늘 제보상","하늘 예쁜 날 “야 밖에 봐” 하고 연락 주는 너."],
+  10: ["엔딩 뒤 두 시간상","영화보다 영화 끝나고 너랑 떠든 게 더 재밌어."],
+  11: ["인간 알람상","알람 다 꺼도 네 전화는 받는 나를 봐."],
+  12: ["첫 소절 떼창상","전주만 나와도 서로 마이크부터 찾는 우리."],
+  13: ["같이 망해도 웃긴상","둘 다 못하는데 너랑 하면 그게 제일 재밌어."],
+  14: ["내 작품 1호 팬상","내가 만든 삐뚤빼뚤한 것도 탐내 주는 너."],
+  15: ["방구석 기립박수상","처음 해 본 거 보여 주면 일단 박수부터 치는 너."],
+  16: ["첫입 예약상","뭘 만들어도 제일 먼저 먹여 보고 싶은 너."],
+  17: ["일단 출발상","“야, 바다 갈래?”에 “첫차 몇 시?”부터 묻는 너."],
+  18: ["첫눈 속보상","첫눈 오면 창문보다 네 톡을 먼저 봐."],
+  19: ["빵 앞에선 한마음상","하나만 사자더니 집에 갈 땐 양손 가득."],
+  20: ["길 잃어도 신나는 상","잘못 내렸는데 “여기도 좋다” 하는 너."],
+  21: ["막차까지 수다상","한 시간만 보자더니 또 같이 막차 탄 우리."],
+  22: ["무조건 내 편상","무슨 일인지도 모르면서 일단 내 편인 너."],
+  23: ["어제 본 사이상","몇 달 만에 봐도 어제 하던 얘기처럼 이어져."],
+  24: ["웃음 버튼상","화나서 전화했는데 끊을 땐 배 아프게 웃어."],
+  25: ["말없이 옆자리상","괜찮냐고 묻는 대신 조용히 옆에 앉아 준 너."],
+  26: ["조만간 졸업상","우리 작년에도 “조만간 보자”만 열 번은 했잖아."]
+});
+const isAward=id=>Number.isInteger(id)&&Object.hasOwn(friendAwards,id);
+const awardSky=id=>id<=20?Math.floor((id-1)/4):4;
+const publicAwardURL=id=>postHome+'award.html#give='+id;
+function awardCopy(id){
+  const [title,reason]=friendAwards[id];
+  return {title:tr(title),reason:tr(reason)};
+}
+function awardSuggestions(card,seat){
+  const index=questions[card.sky].options.indexOf(friendPick(card,seat));
+  const first=index<0?21:card.sky*4+index+1;
+  // Keep the suggested awards separate from the actual invitation. Never
+  // repeat the award just received. Offer a fresh thought before a repeat.
+  const pool=[...new Set([first,21,26,22,23,24,25])].filter(id=>id!==card.pair.award);
+  const given=new Set();
+  if(state.saved){
+    for(const row of mailbox()){
+      const entry=unpack(row.code);
+      if(entry?.pair?.award&&pairSeatNumber(row)===1&&entry.sky===card.sky&&
+         entry.pair.first===friendPick(card,seat))given.add(entry.pair.award);
+    }
+  }
+  return [...pool.filter(id=>!given.has(id)),...pool.filter(id=>given.has(id))];
+}
+function suggestedAward(card,seat){
+  return state.suggestion?.source===card&&state.suggestion.seat===seat?
+    state.suggestion.id:awardSuggestions(card,seat)[0];
+}
+function saveSuggestion(card,seat,id){
+  if(isAward(id))state.suggestion={source:card,seat,id};
+}
+function awardStub(id,offered=false){
+  const {title,reason}=awardCopy(id);
+  return `<strong>${html(title)}</strong><em>${html(reason)}</em><small>${offered?tr('다음 친구에게 이 상 주기'):tr('다른 친구에게 이 상 주기')} ${icon('right',15)}</small>`;
+}
+function awardTab(card){
+  const id=suggestedAward(card,state.pairMine);
+  return `<div class="award-strip">
+    <button type="button" class="friend-tab award-tab" data-act="pair-friend" data-award="${id}">
+    <img src="${MEDIA.award}" draggable="false" alt="">
+    <span aria-live="polite" aria-atomic="true">${awardStub(id)}</span>
+    </button>
+    <button type="button" data-act="pair-swap" aria-label="${tr('다른 친구가 떠오르는 상 보기')}" class="award-swap">
+      ${icon('repeat',19)}<span>${tr('다른 상')}</span>
+    </button>
+  </div>`;
+}
+function swapAward(card){
+  const tab=modal.querySelector('.award-tab');
+  if(!tab)return;
+  const list=awardSuggestions(card,state.pairMine);
+  const id=list[(list.indexOf(Number(tab.dataset.award))+1)%list.length];
+  saveSuggestion(card,state.pairMine,id);
+  tab.dataset.award=id;
+  const text=tab.querySelector('span');
+  text.innerHTML=awardStub(id,tab.classList.contains('offered'));
+  sfx('paper',.32);
+  if(!sky.reduced&&text.animate)text.animate([{opacity:.5,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
+}
+function awardSelect(id){
+  const group=(label,ids)=>`<optgroup label="${html(tr(label))}">${ids.map(k=>
+    `<option value="a${k}">${html(awardCopy(k).title)}</option>`).join('')}</optgroup>`;
+  return group('추천',[id])+group('우리 사이',[21,22,23,24,25,26].filter(k=>k!==id))+
+    questions.map(({q},sky)=>group(q,[1,2,3,4].map(n=>sky*4+n).filter(k=>k!==id))).join('')+`
+    <optgroup label="${tr('상 없이 초대하기')}">
+    ${friendNotes.map((note,i)=>`<option value="${i+1}">${html(tr(note))}</option>`).join('')}
+    </optgroup>`;
+}
+function forwardGreeting(){
+  const option=modal.querySelector('[name=friendNote]').value;
+  const award=option.startsWith('a')?Number(option.slice(1)):0;
+  return {note:award?0:Number(option),award};
+}
+function setupAwardChooser(){
+  const head=modal.querySelector('.pair-head');
+  head.insertAdjacentHTML('beforeend',`<label class="award-write">
+    ${icon('pencil',16)}
+    <input id="awardNote" type="text" autocomplete="off" enterkeyhint="done" maxlength="128"
+     aria-label="${tr('둘만 아는 한마디 · 선택 · 32자')}" placeholder="${tr('둘만 아는 한마디 · 선택')}">
+    <span aria-hidden="true">0/32</span>
+  </label>`);
+  const input=modal.querySelector('#awardNote');
+  const update=()=>{
+    const value=pairFields(input.value,32);
+    if(input.value!==value)input.value=value;
+    input.nextElementSibling.textContent=letters(value).length+'/32';
+    const guide=modal.querySelector('.friend-private');
+    guide.textContent=value.trim()&&!input.disabled?
+      (onWeb?tr('한마디는 링크에 들어가요. 가까운 친구에게만 보내세요.'):tr('한마디는 초대장 그림에도 보여요.')):
+      state.active.pair.second?tr('앞 친구의 이름과 답은 새 표에 담지 않아요.'):tr('내 이름과 답은 그대로, 상장만 새로 골라요.');
+  };
+  input.addEventListener('input',e=>{if(!e.isComposing)update();});
+  input.addEventListener('compositionend',update);
+  input.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.isComposing){
+      e.preventDefault();input.blur();
+      modal.querySelector('[data-act=pair-send]').scrollIntoView({block:'nearest'});
+    }
+  });
+  modal.querySelector('[name=friendNote]').onchange=()=>{drawAwardChoice();update();};
+  drawAwardChoice();
+  update();
+}
+function drawAwardChoice(){
+  const {award}=forwardGreeting(),el=modal.querySelector('.award-reason');
+  const seat=Number(modal.querySelector('[data-act=pair-send]').dataset.seat);
+  saveSuggestion(state.active,seat,award);
+  modal.classList.toggle('with-award',!!award);
+  modal.querySelector('.award-write').hidden=!award;
+  modal.querySelector('#awardNote').disabled=!award;
+  el.hidden=!award;
+  el.textContent=award?awardCopy(award).reason:'';
+  modal.querySelector('.pair-art').src=award?MEDIA.award:MEDIA.friend;
+  const native=onWeb&&typeof navigator.share==='function';
+  const send=award?(native?tr('상장과 약속표 보내기'):onWeb?tr('상장과 초대 링크 복사'):tr('상장 초대장 저장')):
+    native?tr('친구에게 건네기'):onWeb?tr('초대 문구와 링크 복사'):tr('새 초대장 그림 저장');
+  modal.querySelector('[data-act=pair-send]').lastChild.textContent=send;
+}
+
+function awardMessage(card){
+  // Give a real clue in chat, but keep the personal line and the prediction
+  // out of the visible message. The URL contains the full invitation.
+  const {award,dedication,guess}=card.pair;
+  const {q,options}=questionText(card.sky);
+  const lines=[tr('이 상은 딱 너다 🏅'),awardCopy(award).reason];
+  if(!onWeb){
+    if(dedication)lines.push('“'+dedication+'”');
+    lines.push(q,...options.map((s,i)=>['①','②','③','④'][i]+' '+s),
+      guess?tr('네가 뭘 고를지도 찍어 뒀어. 번호로 알려 줘!'):tr('나도 하나 골라 뒀어. 번호나 네가 하고 싶은 걸 알려 줘!'));
+  }else{
+    if(dedication)lines.push(tr('네 상장에 한 줄 더 적었어.'));
+    lines.push(guess?tr('네가 뭘 고를지도 찍어 뒀어. 내가 맞혔을까?'):tr('상장 열고 우리 약속도 하나 골라 줘.'));
+  }
+  return lines.join('\n');
+}
+function awardInscription(card){
+  if(!card.pair.dedication)return '';
+  return `<blockquote class="award-inscription" dir="auto" aria-label="${tr('상장에 담은 한마디')}">${html(card.pair.dedication)}</blockquote>`;
+}
+function openAward(card){
+  const {title,reason}=awardCopy(card.pair.award);
+  const head=modal.querySelector('.pair-head'),question=head.querySelector('h2');
+  modal.classList.add('award-open');
+  head.querySelector('.pair-art').src=MEDIA.award;
+  question.insertAdjacentHTML('beforebegin',`<div class="award-gift">
+    <span class="award-label">2027 · ${tr('너라서 주는 상')}</span>
+    <strong class="friend-quote">${html(title)}</strong>
+    <span class="award-reason">${html(reason)}</span>
+    ${awardInscription(card)}
+  </div>`);
+  // The award is visible before any reply. The original question can be
+  // answered immediately with no intermediate screen or reveal button.
+  question.setAttribute('aria-label',title+' · '+question.textContent);
+}
+function awardResult(card){
+  modal.classList.add('award-done');
+  const head=modal.querySelector('.pair-head');
+  const label=state.pairMine===2?tr('친구에게 받은 상'):state.pairMine===1?tr('내가 건넨 상'):tr('우리의 우정상');
+  const {title,reason}=awardCopy(card.pair.award);
+  head.querySelector('.pair-art').remove();
+  const q=head.querySelector('h2');
+  if(!card.pair.guess)head.querySelector('p').textContent=label;
+  q.insertAdjacentHTML('beforebegin',`<button type="button" class="award-earned" data-act="pair-keepsake">
+    <img src="${MEDIA.award}" alt="" draggable="false">
+    <div><strong>${html(title)}</strong><span>${html(reason)}</span></div>
+    <small>${icon('photo',17)}${tr('상장만 보기')}</small>
+  </button>${awardInscription(card)}`);
+}
+
+
+/* Private invitation/ticket and public keepsake use separate renderers.
+   The public renderer receives an award number only, never a letter. */
+function centeredAwardLines(c,text,x,y,width,maxSize,ink,family='Pretendard',weight=700){
+  c.save();
+  let lines=[],sz=maxSize;
+  for(;sz>12;sz--){
+    c.font=weight+' '+sz+'px '+family+',Pretendard,sans-serif';
+    lines=typeset(c,text,width);
+    if(lines.length<=2&&lines.every(line=>c.measureText(line).width<=width))break;
+  }
+  c.fillStyle=ink;
+  const leading=sz*1.22;
+  lines.forEach((line,i)=>c.fillText(line,x,y+(i-(lines.length-1)/2)*leading,width));
+  c.restore();
+}
+function awardSpark(c,x,y,r,color){
+  c.save();c.translate(x,y);c.fillStyle=color;c.beginPath();c.moveTo(0,-r);
+  for(let i=0;i<4;i++){
+    c.quadraticCurveTo(r*.11,-r*.11,r,0);
+    c.rotate(Math.PI/2);
+  }
+  c.fill();c.restore();
+}
+function awardBand(c,height){
+  const ribbon=c.createLinearGradient(0,0,1080,height);
+  ribbon.addColorStop(0,'#151943ed');ribbon.addColorStop(.52,'#3d3f84df');ribbon.addColorStop(1,'#072f60cc');
+  c.fillStyle=ribbon;c.fillRect(0,0,1080,height);
+}
+async function printAwardHeader(c,card){
+  const {award,dedication}=card.pair,{title,reason}=awardCopy(award);
+  const lamb=artImage('award');
+  await lamb.decode();
+  awardBand(c,403);
+  const dy=dedication?0:43;
+  c.save();c.shadowColor='#21103177';c.shadowBlur=18;c.shadowOffsetY=8;
+  c.drawImage(lamb,60,18+dy,284,249);c.restore();
+  awardSpark(c,52,78+dy,17,'#ffe599');awardSpark(c,316,56+dy,13,'#fff6cf');
+  printLine(c,'2027   ·   '+tr('너라서 주는 상'),690,58+dy,606,34,'#ffdb8c',780,'Pretendard');
+  printLine(c,title,690,137+dy,632,76,'#ffefb9');
+  centeredAwardLines(c,reason,690,218+dy,613,37,'#fffdf3');
+  if(dedication){
+    rounded(c,79,277,922,99,30,'#fff1ca');
+    centeredAwardLines(c,dedication,540,329,868,37,'#66371d','Jua',400);
+  }
+  printPaper(c,398,642,887);
+  printLine(c,tr(questions[card.sky].q),540,453,865,65,ticketInks[card.sky]);
+}
+function outlineMedal(c,x,y,w,h,r,ink,thickness){
+  roundPath(c,x,y,w,h,r);
+  c.strokeStyle=ink;c.lineWidth=thickness;c.stroke();
+}
+async function keepsakeImage(id){
+  if(!isAward(id))throw Error('Unknown award');
+  const scene=awardSky(id),ground=cardBackground({sky:scene},false),lamb=artImage('award');
+  await Promise.all([document.fonts.ready,ground.decode(),lamb.decode()]);
+  const canvas=surface(1080,1350),c=canvas.getContext('2d',{alpha:false});
+  const {title,reason}=awardCopy(id);
+  c.drawImage(ground,0,0,1080,1350);
+  if(scene===railSky)winterRail(c,1080,1350,0,'card');
+  const wash=c.createLinearGradient(0,0,0,1350);
+  wash.addColorStop(0,'#111a4ca6');wash.addColorStop(.48,'#17194705');wash.addColorStop(1,'#14214484');
+  c.fillStyle=wash;c.fillRect(0,0,1080,1350);
+  c.textAlign='center';c.textBaseline='middle';
+  outlineMedal(c,35,35,1010,1280,66,'#fff3bbbd',3);
+  c.save();c.shadowBlur=16;c.shadowColor='#081039ad';c.shadowOffsetY=4;
+  printLine(c,'2027    ·    '+tr('너라서 주는 상'),540,113,800,46,'#fff1b2',830,'Pretendard');
+  c.restore();
+  c.save();c.shadowColor='#17113aab';c.shadowBlur=25;c.shadowOffsetY=10;
+  rounded(c,79,501,922,595,48,'#fffae8');c.restore();
+  const paper=c.createLinearGradient(0,501,0,1096);
+  paper.addColorStop(0,'#ffe8ae');paper.addColorStop(.38,'#fffbed');paper.addColorStop(1,'#fff0cf');
+  rounded(c,79,501,922,595,48,paper);
+  outlineMedal(c,97,519,886,559,36,'#d9a460',3);
+  outlineMedal(c,107,529,866,539,27,'#edc675',2);
+  for(const [x,y,r] of [[202,263,33],[144,344,15],[858,219,22],[908,366,41],[798,335,14],[260,411,16]]){
+    awardSpark(c,x,y,r,'#ffe391');awardSpark(c,x-11,y+44,7,'#fffdf3');
+  }
+  c.save();c.shadowColor='#3616356b';c.shadowBlur=26;c.shadowOffsetY=14;
+  c.drawImage(lamb,249,154,582,510);c.restore();
+  printLine(c,title,540,754,810,102,ticketInks[scene]);
+  awardSpark(c,293,840,12,'#bc7140');awardSpark(c,787,840,12,'#bc7140');
+  c.fillStyle='#deae70';c.fillRect(320,839,185,3);c.fillRect(575,839,185,3);
+  c.save();c.translate(540,840);c.beginPath();c.moveTo(0,15);
+  c.bezierCurveTo(-43,-10,-12,-26,0,-9);c.bezierCurveTo(12,-26,43,-10,0,15);c.fillStyle='#dd5f44';c.fill();c.restore();
+  centeredAwardLines(c,reason,540,954,785,53,'#573624','Jua',400);
+  const qr=qrBitmap(publicAwardURL(id),251);
+  // Five source pixels become exactly two at 432 px. Align the module
+  // corners as well as their size before a messenger downsamples the card.
+  const centerX=197,centerY=1177;
+  rounded(c,centerX-130,centerY-130,260,260,24,'#fff');
+  c.drawImage(qr,5*Math.round((centerX-qr.width/2)/5),5*Math.round((centerY-qr.height/2)/5));
+  rounded(c,356,1138,639,129,32,'#10234bdb');
+  printLine(c,tr('QR로 이 상 선물하기'),674,1179,594,43,'#fff3c9');
+  printLine(c,tr('양떼구름 우체국   ·   2027'),674,1231,555,29,'#fff',740,'Pretendard');
+  return toPNG(canvas);
+}
+async function openKeepsake(card,button){
+  if(!isAward(card?.pair?.award)||button.disabled)return;
+  const id=card.pair.award,copy=awardCopy(id);
+  button.disabled=true;
+  try{
+    const blob=await keepsakeImage(id);
+    if(!button.isConnected||state.active!==card||!modal.open)return;
+    const url=URL.createObjectURL(blob);
+    const file=new File([blob],copy.title+'.png',{type:'image/png'});
+    const data={files:[file]};
+    let share=false;
+    try{share=Boolean(navigator.share&&navigator.canShare?.(data));}catch{}
+    sheet('pair-keepsake',`${modalBar(html(copy.title))}
+      <img class="award-photo" src="${url}" alt="${html(copy.title+' · '+copy.reason)}">
+      <p class="pair-guide">${tr('이 그림에는 이름, 두 사람의 답, 직접 쓴 한마디가 없어요.')}</p>
+      ${miniAction('pair-give-same','gift',tr('이 상 친구에게 주기'),'primary pair-main')}
+      <div class="award-tools"><button class="soft" id="takeAward">${icon('download',17)}${tr('상장만 저장')}</button>
+      ${share?`<button class="soft" id="shareAward">${icon('share',17)}${tr('상장 사진 공유')}</button>`:''}</div>
+      ${miniAction('pair-back','back',tr('약속표로 돌아가기'),'pair-text')}`,'pair-sheet keepsake-sheet');
+    modalFileURL=url;
+    $('#takeAward').onclick=()=>downloadBlob(blob,file.name);
+    if(share)$('#shareAward').onclick=async()=>{
+      try{await navigator.share(data);}
+      catch(err){if(err?.name!=='AbortError'&&state.modal==='pair-keepsake')toast(tr('전하지 못했어요. 다른 방법으로 시도해 주세요.'));}
+    };
+  }catch{if(button.isConnected)toast(tr('상장을 준비하지 못했어요. 다시 눌러 주세요.'));}
+  finally{button.disabled=false;}
+}
+
+
 /* A cue about the answer I chose, never the other person's choice. */
 function publicQuestion(value){
   // This is never a navigation instruction. A photograph can only provide
   // the index of a public question, with no ability to load other URLs.
   if(typeof value!=='string'||!value.startsWith(postHome))return null;
-  const m=/^#ask=([0-4])$/.exec(value.slice(postHome.length));
-  return m?{ask:Number(m[1])}:null;
+  const path=value.slice(postHome.length);
+  const m=/^#ask=([0-4])$/.exec(path);
+  if(m)return {ask:Number(m[1])};
+  const offer=/^(?:award\.html)?#give=([1-9][0-9]?)$/.exec(path);
+  const award=offer&&Number(offer[1]);
+  return isAward(award)?{ask:awardSky(award),award}:null;
 }
-function openQuestion(index){
+function openQuestion(index,award=0){
   closeModal();
   if(location.hash||$('#packet').textContent.trim()){
     try{history.replaceState(null,'',$('#packet').textContent.trim()?'#home':location.pathname+location.search);}
     catch{ /* Some file viewers disable history. */ }
   }
-  showHome(false);setTheme(index);pickPair();
+  showHome(false);setTheme(index);pickPair(null,null,false,award);
 }
-const friendCues=[
-  ['돗자리에 같이 누울 친구는?', '만화책 취향이 딱 맞는 친구는?', '강바람 같이 맞고 싶은 친구는?', '필름 한 롤을 다 써도 좋을 친구는?'],
-  ['떡볶이 국물에 튀김 찍어 줄 친구는?', '밤에 라면 먹자면 나올 친구는?', '마지막 딸기를 양보할 친구는?', '단골집에 꼭 데려가고 싶은 친구는?'],
-  ['별똥별을 보면 전화하고 싶은 친구는?', '엔딩 크레딧까지 같이 볼 친구는?', '해 뜨기 전에 깨워도 되는 친구는?', '첫 소절부터 같이 부를 친구는?'],
-  ['물장구만 쳐도 재밌는 친구는?', '삐뚤빼뚤한 컵도 아껴 줄 친구는?', '첫 연주를 들려주고 싶은 친구는?', '첫 빵을 나눠 먹고 싶은 친구는?'],
-  ['바다 가자면 첫차 탈 친구는?', '첫눈 오면 같이 걷고 싶은 친구는?', '빵 냄새만 나도 생각나는 친구는?', '아무 역에 내려도 좋을 친구는?']
-];
 function friendPick(card,seat){
   return seat===1?card.pair.first:seat===2?card.pair.second:'';
 }
@@ -20881,28 +21502,20 @@ function afterReturn(card){
   const tab=modal.querySelector('.friend-tab');
   if(!tab||tab.classList.contains('offered'))return;
   tab.classList.add('offered');
-  tab.querySelector('small').textContent=tr('내 답으로 다음 친구 취향 맞히기');
+  tab.querySelector('small').innerHTML=tr('다음 친구에게 이 상 주기')+' '+icon('right',15);
   requestAnimationFrame(()=>{
     if(!tab.isConnected)return;
     const delta=tab.getBoundingClientRect().bottom-modal.getBoundingClientRect().bottom+12;
     if(delta>0)modal.scrollBy({top:delta,behavior:sky.reduced?'instant':'smooth'});
   });
 }
-function friendTab(card){
-  const pick=friendPick(card,state.pairMine),index=questions[card.sky].options.indexOf(pick);
-  const cue=index>=0?tr(friendCues[card.sky][index]):pick?tr('이걸 또 누구랑 해 보고 싶어?'):tr('다른 친구라면 뭘 고를까?');
-  return `<button data-act="pair-friend" class="friend-tab">
-    <img src="${MEDIA.friend}" draggable="false" alt="">
-    <span><strong>${html(cue)}</strong><small>${card.pair.guess?tr('나도 다른 친구 답 맞혀 보기'):tr('내 답으로 다른 친구 초대하기')}</small></span>${icon('right',19)}
-  </button>`;
-}
-function inviteFriend(card,seat){
-  if(!card?.pair?.second)return;
+function inviteFriend(card,seat,requested=0){
+  if(!card?.pair||(!card.pair.second&&(state.role!=='out'||seat!==1)))return;
   const pick=friendPick(card,seat);
   if(!pick){
     pairSheet('identify',tr('내가 고른 답은?'),tr('새 초대장엔 내 답 하나만 담아요.'),`
       <div class="friend-seats">${pairSeats(card).map(({answer,option,stamp},i)=>`
-        <button data-act="pair-seat" data-k="${i+1}"><span class="seat-icon" aria-hidden="true">${option<0?stampImage(stamp,false):sticker(card.sky,option)}</span>
+        <button data-act="pair-seat" data-k="${i+1}" data-award="${requested}"><span class="seat-icon" aria-hidden="true">${option<0?stampImage(stamp,false):sticker(card.sky,option)}</span>
           <strong>${html(answer)}</strong>${icon('right',18)}</button>`).join('')}</div>
       ${miniAction('pair-back','back',tr('약속표로 돌아가기'),'pair-text')}`);
     return;
@@ -20921,13 +21534,14 @@ function inviteFriend(card,seat){
     <div class="pair-actions"><button data-act="pair-send" data-seat="${seat}" class="primary pair-main">
       ${icon(native?'share':onWeb?'copy':'download',20)}${send}</button></div>
     ${miniAction('pair-back','back',tr('약속표로 돌아가기'),'pair-text')}`);
-  modal.querySelector('.pair-art').src=MEDIA.friend;
+  const award=isAward(requested)?requested:suggestedAward(card,seat);
   modal.querySelector('.pair-head p').outerHTML=`<label class="friend-line">
-    <select name="friendNote" aria-label="${tr('초대장에 쓸 한마디')}">
-      ${friendNotes.map((note,i)=>`<option value="${i+1}">${html(tr(note))}</option>`).join('')}
+    <select name="friendNote" aria-label="${tr('선물할 상 고르기')}">
+      ${awardSelect(award)}
     </select>${icon('right',16)}
-  </label>`;
-  modal.querySelector('.pair-body').insertAdjacentHTML('beforeend',`<small class="friend-private">${tr('앞 친구의 이름과 답은 새 표에 담지 않아요.')}</small>`);
+  </label><span class="award-reason" aria-live="polite"></span>`;
+  modal.querySelector('.pair-body').insertAdjacentHTML('beforeend','<small class="friend-private"></small>');
+  setupAwardChooser();
   modal.querySelector('.friend-bet').addEventListener('click',event=>{
     const btn=event.target.closest('[data-guess]');
     if(!btn)return;
@@ -20940,6 +21554,7 @@ function inviteFriend(card,seat){
 }
 const friendNotes=['이거 보자마자 네 생각 났어.','우리 맨날 보자고만 했잖아.','왠지 우린 같은 걸 고를 것 같아.'];
 function greeting(card){
+  if(card.pair.award)return awardCopy(card.pair.award).title;
   return tr(friendNotes[card.pair.note-1]||'');
 }
 function guessHit(card){
@@ -20954,6 +21569,7 @@ function guessResult(card){
 function showGreeting(card){
   modal.classList.add('with-greeting');
   if(card.pair.guess)modal.querySelector('.pair-head p').textContent=tr('친구가 네 답도 찍어 뒀어. 맞혔을까?');
+  if(card.pair.award)return openAward(card);
   modal.querySelector('.pair-art').src=MEDIA.friend;
   const note=document.createElement('blockquote');
   note.className='friend-quote';
@@ -20962,11 +21578,15 @@ function showGreeting(card){
 }
 async function giveFresh(source,button){
   const pick=friendPick(source,Number(button.dataset.seat));
-  const note=Number(modal.querySelector('[name=friendNote]').value);
+  const {note,award}=forwardGreeting();
+  const dedication=award?pairFields(modal.querySelector('#awardNote').value,32).trim():'';
   const guess=Number(modal.querySelector('[data-guess][aria-pressed=true]')?.dataset.guess||0);
-  if(!pick||!note||button.disabled)return;
-  const fresh=pairFromWire(pairData(source.sky,newGroup(),'','',pick,'',note,guess));
-  if(!fresh)return;
+  if(!pick||(!note&&!award)||button.disabled)return;
+  // When attaching to the first draft, keep only the name the author just
+  // typed here. A completed ticket always starts an anonymous invitation.
+  const from=source.pair.second?'':source.from;
+  const fresh=pairFromWire(pairData(source.sky,newGroup(),from,'',pick,'',note,guess,award,dedication));
+  if(!fresh)return toast(tr('글자가 보이는 한마디를 써 주세요.'));
   button.disabled=true;
   // Opening the preview or cancelling the share sheet creates no draft or
   // mailbox entry. Use a new packet built from a short allowlist of fields.
@@ -20988,8 +21608,9 @@ async function giveFresh(source,button){
       prefs.set('letters',rows);
     }
   }
+  const edit=state.unsentPair===source?source:null;
   goHome();
-  deliverPair(fresh,'out');
+  deliverPair(fresh,'out',edit);
   if(!shared){
     if(onWeb)await sendPair(fresh,true);
     else await pairPicture(fresh);
@@ -20999,6 +21620,7 @@ async function giveFresh(source,button){
 
 /* The question order and Korean preset values are stable across locales.
    v6 adds a greeting number and, optionally, one guessed preset (1..4).
+   v7 carries a newly chosen award instead of the ordinary greeting.
    No reference to another ticket belongs in the wire format. */
 const questions=[
   {q:'주말에 우리 뭐 할까?',unit:'한 가지씩',stamp:4,shape:'flower',
@@ -21015,26 +21637,31 @@ const questions=[
 const isPair=card=>Boolean(card?.pair);
 const pairFields=(s,n)=>shortLine(s.replace(/[\u2028\u2029\u200b\u200e\u200f\ufeff]/gu,' ').replace(/\s+/gu,' '),n);
 function pairFromWire(data){
-  const [version,sky,id,from,to,first,second,note=0,guess=0]=data;
+  const [version,sky,id,from,to,first,second,kind=0,guess=0,dedication='']=data;
+  const award=version===7?kind:0,note=version===6?kind:0;
+  const validAward=version===7&&data.length===10&&isAward(award)&&
+    Number.isInteger(guess)&&guess>=0&&guess<=4&&typeof dedication==='string'&&
+    dedication===pairFields(dedication,32).trim()&&(!dedication||/[^\p{C}\p{M}\p{Z}]/u.test(dedication));
   const validGreeting=version===6&&Number.isInteger(note)&&note>=1&&note<=3&&
     (data.length===8||data.length===9&&Number.isInteger(guess)&&guess>=1&&guess<=4);
-  if(!(version===5&&data.length===7||validGreeting)||
+  if(!(version===5&&data.length===7||validGreeting||validAward)||
      !Number.isInteger(sky)||!questions[sky]||
      typeof id!=='string'||!/^[A-Za-z0-9_-]{12}$/.test(id))return null;
   if(![from,to,first,second].every((s,i)=>typeof s==='string'&&s===pairFields(s,i<2?10:24).trim()&&
       (!s||/[^\p{C}\p{M}\p{Z}]/u.test(s)))||!first||(!second&&to))return null;
   const {q,shape,stamp}=questions[sky];
-  return {sky,from,to,stamp,art:{kind:'shape',value:shape},pair:{id,first,second,note,guess},
+  return {sky,from,to,stamp,art:{kind:'shape',value:shape},pair:{id,first,second,note,guess,award,dedication},
     message:second?[q,first,second].join('\n'):q};
 }
-function pairData(sky,id,from,to,first,second,note,guess){
+function pairData(sky,id,from,to,first,second,note,guess,award=0,dedication=''){
+  if(award)return [7,sky,id,from,to,first,second,award,guess??0,dedication];
   if(!note)return [5,sky,id,from,to,first,second];
   const data=[6,sky,id,from,to,first,second,note];
   if(guess)data.push(guess);
   return data;
 }
-function packPair({sky,from,to,pair:{id,first,second,note,guess}}){
-  return b64(new TextEncoder().encode(JSON.stringify(pairData(sky,id,from,to,first,second,note,guess))));
+function packPair({sky,from,to,pair:{id,first,second,note,guess,award,dedication}}){
+  return b64(new TextEncoder().encode(JSON.stringify(pairData(sky,id,from,to,first,second,note,guess,award,dedication))));
 }
 function displayPick(sky,raw){
   return questions[sky].options.includes(raw)?tr(raw):raw;
@@ -21060,7 +21687,7 @@ function pairSheet(name,heading,description,body){
   $('.pair-art').src=MEDIA.pair;
   $('#modalTitle').focus({preventScroll:true});
 }
-function pickPair(invitation=null,editing=null,chat=false){
+function pickPair(invitation=null,editing=null,chat=false,seedAward=0){
   const i=state.sky,{q,options}=questions[i];
   const guest=Boolean(invitation);
   const name=guest?state.pairInput?.name??invitation.to:editing?.from||'';
@@ -21068,7 +21695,7 @@ function pickPair(invitation=null,editing=null,chat=false){
   const custom=guest&&state.pairInput?state.pairInput.custom:(options.includes(previous)?'':previous);
   const prompt=[tr('같이 보내고 싶은 주말을 골라요.'),tr('같이 먹고 싶은 걸 골라요.'),tr('함께 보고 싶은 장면을 골라요.'),tr('둘이 배워 보고 싶은 걸 골라요.'),tr('같이 가고 싶은 곳을 골라요.')][i];
   const caption=chat?tr('친구가 보내 준 답을 골라요.'):guest?tr('고르면 {0}의 답도 같이 열려요.',invitation.from||tr('친구')):prompt;
-  pairSheet('choose',tr(q),caption,`
+  pairSheet('choose',tr(q),seedAward?tr('이 상과 함께 보낼 내 답을 골라요.'):caption,`
     <label class="pair-name"><span>${chat?tr('친구 이름'):tr('내 이름')} <small>${tr('선택')}</small></span>
       <input id="pairName" placeholder="${tr('별명도 좋아요')}" value="${html(name)}" maxlength="40" autocomplete="off" enterkeyhint="next">
     </label>
@@ -21082,13 +21709,18 @@ function pickPair(invitation=null,editing=null,chat=false){
     </div>
     ${chat||guest&&editing?miniAction('pair-back','back',editing?tr('약속표로 돌아가기'):tr('내 초대장으로'),'pair-text'):guest?`<button data-act="pair-peek" class="pair-text">${tr('내 답 없이 먼저 보기')}</button>`:
       `<p class="pair-foot">${tr('내 답을 고른 뒤 친구 한 명에게 전해요.')}</p>`}`);
-  if(guest&&!chat&&!editing){
-    if(invitation.pair.note)showGreeting(invitation);
+  if((guest||seedAward)&&!chat&&!editing){
+    if(seedAward){
+      modal.classList.add('with-greeting','award-seed');
+      openAward({pair:{award:seedAward}});
+    }else if(invitation.pair.note||invitation.pair.award)showGreeting(invitation);
     modal.querySelector('.pair-head').insertAdjacentHTML('afterbegin',languageSelect(true));
     modal.querySelector('[data-language]').onchange=e=>{
       state.pairInput={name:$('#pairName').value,custom:$('#pairCustom').value};
       const saved=changeLanguage(e.target.value);
-      pickPair(invitation);
+      if(seedAward)state.pairInput=null;
+      pickPair(invitation,null,false,seedAward);
+      if(seedAward){$('#pairName').value=nick.value;$('#pairCustom').value=typed.value;$('[data-act=pair-own]').disabled=!typed.value.trim();}
       modal.querySelector('[data-language]').focus({preventScroll:true});
       if(!saved)toast(tr('이 브라우저에 언어를 저장하지 못했어요.'));
     };
@@ -21118,18 +21750,20 @@ function pickPair(invitation=null,editing=null,chat=false){
   function choose(value){
     const who=pairFields(nick.value,10).trim();
     const card=pairFromWire(guest?
-      pairData(i,invitation.pair.id,invitation.from,who,invitation.pair.first,value,invitation.pair.note,invitation.pair.guess):
-      pairData(i,editing?.from===who&&editing?.pair.first===value?editing.pair.id:newGroup(),who,'',value,'',editing?.pair.note,editing?.pair.guess));
+      pairData(i,invitation.pair.id,invitation.from,who,invitation.pair.first,value,invitation.pair.note,invitation.pair.guess,invitation.pair.award,invitation.pair.dedication):
+      pairData(i,editing?.from===who&&editing?.pair.first===value?editing.pair.id:newGroup(),who,'',value,'',editing?.pair.note,editing?.pair.guess,editing?.pair.award||seedAward,editing?.pair.dedication));
     if(!card)return toast(tr('보이는 글자로 한 줄을 적어 주세요.'));
     sfx(guest?'flutter':'paper',.52);
-    deliverPair(card,'out',editing,chat);
+    deliverPair(card,'out',editing,chat,!guest);
   }
 }
-function deliverPair(card,role,edited=null,chat=false){
+function deliverPair(card,role,edited=null,chat=false,newDraft=false){
   const saved=rememberPair(card,role,edited,chat);
   ({card,role,chat}=saved);
   closeModal();setMode('read');
   state.active=card;state.role=role;state.opened=true;state.pairChat=chat;state.pairInput=null;
+  state.suggestion=null;
+  state.unsentPair=newDraft?card:null;
   state.pairMine=saved.mine||0;
   setTheme(card.sky);sky.setArt(card.art,true);
   document.body.classList.add('paired');
@@ -21161,11 +21795,16 @@ function pairInvite(card){
       <button data-act="pair-edit">${tr('다시 고르기')}</button></div>
     <button class="pair-preview" data-act="pair-zoom" aria-label="${tr('친구가 볼 초대장 크게 보기')}" disabled>
       <span>${tr('초대장을 그리는 중…')}</span></button>
-    <p class="pair-guide">${onWeb?tr('링크를 열면 친구가 직접 고를 수 있어요.'):tr('친구에게 그림을 보내고 번호로 답을 받아요.')}</p>
+    <p class="pair-guide">${onWeb?tr('링크를 열면 친구가 직접 고를 수 있어요.'):tr('친구에게 그림을 보내고 번호로 답을 받아요.')}${card.pair.dedication?' '+tr('상장과 초대장에는 한마디가 보여요.'):''}</p>
     <div class="pair-actions">
       ${miniAction('pair-send',share?'share':onWeb?'copy':'download',label,'primary pair-main')}
       ${miniAction(onWeb?'pair-picture':'pair-copy',onWeb?'download':'copy',onWeb?tr('그림 저장'):tr('문구 복사'))}
     </div>
+    ${state.unsentPair===card&&!card.pair.dedication&&!card.pair.guess&&!card.pair.note?
+      `<button type="button" data-act="pair-attach" class="award-attach">
+        <img alt="" src="${MEDIA.award}"><span>${card.pair.award?tr('상장 고르고 한마디 적기'):tr('상장도 붙일까?')}</span>
+        <b>${card.pair.award?'':html(awardCopy(suggestedAward(card,1)).title)}</b>${icon('right',16)}
+      </button>`:''}
     ${miniAction('pair-chat','ticket',tr('친구가 보낸 답으로 완성하기'),'pair-text chat-return')}
     <details class="pair-more"><summary>${tr('다른 방법으로 전하기')}</summary>
       <p>${onWeb?tr('링크나 HTML 파일을 열면 두 답을 펼칠 수 있어요. 내 답이 포함되니 가까운 사람에게만 전해 주세요.'):tr('HTML 파일을 열면 두 답을 펼칠 수 있어요. 내 답이 포함되니 가까운 사람에게만 전해 주세요.')}</p>
@@ -21197,9 +21836,11 @@ function pairMessage(card){
   if(card.pair.second){
     const ending=pairEnding(card);
     const answers=onWeb?'':pairSeats(card).map(s=>s.name+'  ·  '+s.answer).join('\n')+'\n';
-    const response=card.pair.guess&&state.pairMine===2?(guessHit(card)?tr('내가 고른 거 어떻게 알았어?'):tr('내가 고른 건 좀 의외지?'))+'\n':'';
+    const response=state.pairMine!==2?'':card.pair.guess?(guessHit(card)?tr('내가 고른 거 어떻게 알았어?'):tr('내가 고른 건 좀 의외지?'))+'\n':
+      card.pair.award?tr('상 잘 받았어 🏅')+'\n':'';
     return response+ending.line+' 🐑\n'+answers+ending.ask;
   }
+  if(card.pair.award)return awardMessage(card);
   const hello=card.pair.note?greeting(card)+'\n':'';
   if(onWeb)return hello+q+' 🐑\n'+(card.pair.guess?tr('네가 뭘 고를지도 찍어 뒀어. 내가 맞혔을까?'):tr('나도 하나 골라 뒀어. 너도 고르면 두 답이 같이 보여!'));
   return hello+q+' 🐑\n'+options.map((s,i)=>['①','②','③','④'][i]+' '+s).join('\n')+
@@ -21211,15 +21852,21 @@ function canSharePicture(blob,card){
     return navigator.share&&navigator.canShare?.(data)?data:null;
   }catch{return null;}
 }
+function finishFirstDraft(card){
+  if(state.unsentPair!==card)return;
+  state.unsentPair=null;
+  modal.querySelector('.award-attach')?.remove();
+}
 async function pairPicture(card,native=false){
   const blob=await imageCard(card);
   if(state.active!==card||!modal.open)return;
   const data=native&&canSharePicture(blob,card);
   if(data){
-    try{await navigator.share(data);return true;}
+    try{await navigator.share(data);finishFirstDraft(card);return true;}
     catch(error){if(error?.name==='AbortError')return;}
   }
   downloadBlob(blob,cardName(card,'png'));
+  finishFirstDraft(card);
   toast(tr('저장한 그림을 친구와의 대화에 붙여 주세요.'),3450);
   return true;
 }
@@ -21232,6 +21879,7 @@ async function sendPair(card,copy=false){
   if(!copy&&typeof navigator.share==='function'){
     try{
       await navigator.share({title:tr(questions[card.sky].q),text,url:shareLink(card)});
+      finishFirstDraft(card);
       afterReturn(card);
       return;
     }
@@ -21239,6 +21887,7 @@ async function sendPair(card,copy=false){
   }
   const what=card.pair.second?(onWeb?'약속표 링크와 문구를':'두 답과 문구를'):(onWeb?'질문과 링크를':'질문과 보기를');
   await copyContent(text+(onWeb?'\n'+shareLink(card):''),what);
+  finishFirstDraft(card);
   afterReturn(card);
 }
 async function zoomPair(card){
@@ -21266,27 +21915,29 @@ function pairResult(card,peek=false){
   const guide=returned?tr('두 사람이 고른 답을 한 장에 담았어요.'):
     onWeb?tr('링크를 친구에게 보내면 둘 다 볼 수 있어요.'):tr('그림을 저장해서 친구에게 보내 주세요.');
   const related=trailLink(card);
+  const privacy=card.pair.dedication&&(returned?tr('약속표를 저장하면 이름과 답, 한마디도 보여요.'):tr('답장에는 두 답과 상장에 적은 말이 담겨요.'));
   pairSheet('result',question,card.pair.guess?guessResult(card):tr('2027  ·  우리 둘의 약속표'),`
     <div class="pair-stub">${seats}
       <div class="pair-ending"><span class="seal-heart" aria-hidden="true">${icon('love',18)}</span>
         <strong>${html(ending.line)}</strong><span>${html(ending.ask)}</span>
       </div>
     </div>
-    ${related&&returned?related:`<p class="pair-guide">${card.pair.guess&&!returned&&!state.pairChat?tr('친구에게도 결과를 알려 주세요.'):guide}</p>`}
+    ${related&&returned?related:`<p class="pair-guide">${privacy||(card.pair.guess&&!returned&&!state.pairChat?tr('친구에게도 결과를 알려 주세요.'):guide)}</p>`}
     <div class="pair-actions">
       ${miniAction(returned?'pair-picture':'pair-send',returned||!onWeb?'download':native?'share':'copy',label,'primary pair-main')}
-      ${returned?miniAction('pair-date','copy',tr('날짜 묻기')):onWeb?miniAction('pair-picture','download',tr('그림 저장')):miniAction('pair-copy','copy',tr('문구 복사'))}
+      ${returned?miniAction('pair-date','copy',tr('날짜 묻기')):onWeb?miniAction('pair-picture','download',card.pair.award?tr('약속표 저장'):tr('그림 저장')):miniAction('pair-copy','copy',tr('문구 복사'))}
     </div>
-    ${friendTab(card)}
+    ${awardTab(card)}
     ${!returned?related:''}
     ${pairAnotherLink(card)}
     <details class="pair-more"><summary>${tr('약속표 미리보기와 파일 저장')}</summary>
-      <p>${tr('그림의 QR은 같은 질문을 새로 열어요. 원본 PNG와 HTML에는 두 사람의 이름과 답이 들어 있어요.')}</p>
+      <p>${tr('그림의 QR은 같은 질문을 새로 열어요. 원본 PNG와 HTML에는 두 사람의 이름과 답이 들어 있어요.')}${card.pair.dedication?' '+tr('상장과 약속표에는 한마디도 함께 보여요.'):''}</p>
       <div>${miniAction('pair-zoom','photo',tr('그림 보기'))}
       ${miniAction('pair-file','download',tr('HTML 저장'))}
       ${native&&!returned?miniAction('pair-copy','link',tr('링크 복사')):''}</div>
     </details>`);
   if(card.pair.guess)modal.classList.add('guess-result');
+  if(card.pair.award)awardResult(card);
   if(!returned&&!onWeb)preparePairSend(card);
 }
 async function preparePairSend(card){
@@ -21305,9 +21956,13 @@ async function handlePair(act,key,button){
     case 'pair':sfx('paper');pickPair();break;
     case 'pair-recent':returnToPair();break;
     case 'pair-next':sfx('paper');askAnother(card);break;
-    case 'pair-friend':sfx('paper');inviteFriend(card,state.pairMine);break;
+    case 'pair-attach':sfx('paper');inviteFriend(card,1,card.pair.award);break;
+    case 'pair-friend':sfx('paper');inviteFriend(card,state.pairMine,Number(button.dataset.award));break;
+    case 'pair-swap':swapAward(card);break;
+    case 'pair-keepsake':await openKeepsake(card,button);break;
+    case 'pair-give-same':inviteFriend(card,state.pairMine,card.pair.award);break;
     case 'pair-trail':sfx('paper');showTrail(card);break;
-    case 'pair-seat':sfx('paper');inviteFriend(card,+key);break;
+    case 'pair-seat':sfx('paper');inviteFriend(card,+key,Number(button.dataset.award));break;
     case 'pair-edit':pickPair(null,card);break;
     case 'pair-answer':pickPair(card);break;
     case 'pair-back':viewPair();break;
@@ -21322,6 +21977,7 @@ async function handlePair(act,key,button){
     case 'pair-zoom':await zoomPair(card);break;
     case 'pair-file':
       if(!await savePortable(card,button))return;
+      finishFirstDraft(card);
       toast(tr('HTML 파일을 브라우저로 열면 바로 볼 수 있어요.'));
       break;
     case 'pair-send':
@@ -21364,6 +22020,8 @@ function setupHelp(){
 }
 function studioUpdates(){
   sheet('studio-updates',`${modalBar(tr('업데이트 내역'))}
+    <div class="studio-copy"><b>v1.1.0 · 2027.01.01</b>
+    <p>${tr('26가지 우정상 중 하나를 골라 한마디와 함께 선물해요. 이름과 답을 뺀 상장 그림의 QR로 또 다른 친구를 초대할 수 있어요.')}</p></div>
     <div class="studio-copy"><b>v1.0.0 · 2027.01.01</b>
     <p>${tr('새해 첫 약속표와 친구의 답 맞히기, 사진 속 QR로 같은 질문을 시작할 수 있어요.')}</p></div>
     <div class="dialog-actions">${miniAction('help','back',tr('돌아가기'))}</div>`);
@@ -21497,6 +22155,7 @@ function setMode(mode){
   updateBadge();
 }
 function showHome(animate=true){
+  state.suggestion=null;state.unsentPair=null;
   setMode('home'); state.active=null; state.role=''; state.opened=false;
   setTheme(state.homeSky); sky.setArt(defaultFlock,animate);
   document.title=tr('양떼구름 우체국')+' · 2027';
