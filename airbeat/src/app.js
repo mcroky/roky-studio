@@ -506,6 +506,7 @@
   }
   function readPose(pose){
     const now=performance.now();
+    if(pose.reframed)stance.reset();
     if(scene==='finish'){command(pose,now);return;}
     const mask=wrist.mask(pose,now-pose.stamp)|(round.dance&&pose.lower&&now-pose.stamp<280?4:0);
     const seen=mask!==0;

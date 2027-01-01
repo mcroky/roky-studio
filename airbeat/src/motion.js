@@ -27,7 +27,7 @@
     constructor(){this.reset();}
     reset(){
       this.body=null;this.lastBody=-Infinity;this.lastAspect=0;
-      this.stretch=[.65,.65];this.measurements=[];
+      this.stretch=[.65,.65];this.measurements=[];this.autoReach=null;this.awaitingRoom=false;
       this.hands=[0,1].map(()=>({lane:-1,x:0,y:0,stamp:-Infinity,visible:false,lastFirm:-Infinity,lastHit:-Infinity,peak:0,previous:0}));
       this.raised=false;
     }
@@ -37,20 +37,27 @@
       if(this.measurements.length>40)this.measurements.shift();
     }
     calibrate(style=1){
-      this.stretch=[0,1].map(side=>{
+      const measured=[0,1].map(side=>{
         const samples=this.measurements.map(m=>m[side]).sort((a,b)=>a-b);
         const width=samples[Math.floor(samples.length/2)]??.86;
-        const reach=bound(bound(width*.78,.57,.92)*[.82,1,1.2][style],.46,1.10);
-        // In a narrow portrait view the edge can cut off one wrist first.
-        // Preserve the two explicit reach presets, and leave room to decelerate.
-        if(style!==1||!this.body?.room)return reach;
-        return Math.max(.46,Math.min(reach,this.body.room[side]*.74));
+        return bound(bound(width*.78,.57,.92)*[.82,1,1.2][style],.46,1.10);
       });
+      this.autoReach=style===1?measured:null;
+      this.stretch=measured.slice();this.fitRoom();
       return this.stretch;
+    }
+    fitRoom(){
+      // Narrow one side only when necessary. Keep the original calibration
+      // so turning the phone back can restore both arms' previous range.
+      this.awaitingRoom=!!this.autoReach&&!this.body?.room;
+      if(!this.autoReach||this.awaitingRoom)return;
+      this.stretch=this.autoReach.map((reach,i)=>Math.max(.46,Math.min(reach,this.body.room[i]*.74)));
     }
     read(lm,aspect,stamp){
       const edges=[];
-      if(this.lastAspect&&Math.abs(aspect/this.lastAspect-1)>.12){
+      const reframed=!!this.lastAspect&&Math.abs(aspect/this.lastAspect-1)>.12;
+      if(reframed){
+        this.awaitingRoom=!!this.autoReach;
         this.body=null;this.lastBody=-Infinity;this.measurements=[];
         for(const hand of this.hands){
           hand.stamp=hand.lastFirm=-Infinity;hand.wound=false;
@@ -71,6 +78,7 @@
           }
           center.room=[(.955-center.x)*aspect/center.span,(center.x-.045)*aspect/center.span];
           this.body=center;this.lastBody=stamp;
+          if(this.awaitingRoom)this.fitRoom();
         }
       }
       const body=stamp-this.lastBody<300?this.body:null;
@@ -131,7 +139,7 @@
         }
       }
       this.raised=!!body&&this.lastBody===stamp&&this.hands.every(h=>h.visible&&h.lastFirm===stamp&&h.stamp===stamp&&h.y<-.08&&h.x>.29);
-      return {body, hands:this.hands, raised:this.raised, edges, stamp, advice};
+      return {body, hands:this.hands, raised:this.raised, edges, stamp, advice, reframed};
     }
   }
 

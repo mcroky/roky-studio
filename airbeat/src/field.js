@@ -20,6 +20,7 @@
     resize(){
       const bounds=this.canvas.getBoundingClientRect();
       if(!bounds.width||!bounds.height)return;
+      if(this.w!==bounds.width||this.h!==bounds.height){this.trails=[[],[]];this.parts=[];this.judges=[];}
       const w=this.w=bounds.width,h=this.h=bounds.height;
       const ratio=A.pace.ratio(w,h,devicePixelRatio);
       this.detail=A.pace.grade;this.lean=this.detail===2;this.shed=A.pace.shedding;
