@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "양떼구름 우체국",
+  "short_name": "양떼구름",
+  "description": "친구와 한 가지씩 골라 만드는 약속표와 양 떼가 배달하는 새해 편지",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#071b3e",
+  "theme_color": "#002947",
+  "icons": [
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
