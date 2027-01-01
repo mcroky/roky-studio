@@ -116,13 +116,12 @@ const waiting=` AND NOT EXISTS(SELECT 1 FROM messages a WHERE a.parent=m.id AND 
 // A draw never reserves a letter. Any reader may join several discussions.
 const availableStory=`${firstLetter} AND m.owner NOT IN (?,?,?)
   AND NOT EXISTS(SELECT 1 FROM messages a WHERE a.parent=m.id AND a.owner=? AND a.held=0)`;
-// Only the participant's latest contribution carries the unread marker.
-// Later replies from the writer and from other participants both count.
+// A participant only gets notifications for the original writer's follow-up.
 const responseDue=`m.parent<>'' AND m.held=0 AND p.held=0 AND m.owner<>p.owner
-  AND MAX(p.latest,p.sent_back)>MAX(m.seq,m.seen)
+  AND p.sent_back>MAX(m.seq,m.seen)
   AND NOT EXISTS(SELECT 1 FROM flags f WHERE f.viewer=m.owner AND f.id=p.id)
   AND NOT EXISTS(SELECT 1 FROM messages own WHERE own.parent=p.id AND own.owner=m.owner AND own.held=0 AND own.seq>m.seq)
-  AND EXISTS(SELECT 1 FROM messages a WHERE a.parent=p.id AND a.held=0 AND a.owner<>m.owner
+  AND EXISTS(SELECT 1 FROM messages a WHERE a.parent=p.id AND a.held=0 AND a.owner=p.owner
     AND a.seq>MAX(m.seq,m.seen) AND NOT EXISTS(SELECT 1 FROM flags f WHERE f.viewer=m.owner AND f.id=a.id))`;
 export class CloudPostOffice {
   constructor(ctx,env={}){
@@ -295,7 +294,7 @@ export class CloudPostOffice {
           AND a.seq>t.seen AND a.owner<>t.owner AND NOT EXISTS(
             SELECT 1 FROM flags f WHERE f.id=a.id AND f.viewer=t.owner))
       UNION ALL
-      SELECT p.id,MAX(p.latest,p.sent_back) AS pos FROM messages m JOIN messages p ON p.id=m.parent
+      SELECT p.id,p.sent_back AS pos FROM messages m JOIN messages p ON p.id=m.parent
         WHERE m.owner=? AND ${responseDue}
     ) ORDER BY pos DESC LIMIT 1`,owner,owner);
     return row?.id||null;
@@ -342,18 +341,23 @@ export class CloudPostOffice {
     if(act==='read'){
       const m=this.thread(id,owner);
       if(!m)return fail('missing',404);
+      const author=m.owner===owner;
+      const last=owner&&!author&&this.one('SELECT MAX(seq) AS seq FROM messages WHERE parent=? AND owner=? AND held=0',id,owner).seq;
+      // New responders receive the prompt. Existing responders also see their
+      // own replies and the writer's later messages, never another person's reply.
       const replies=this.rows(`SELECT m.*,m.owner=? AS writer, CASE WHEN ? THEN r.opened END AS opened
         FROM messages m LEFT JOIN reply_receipts r ON r.id=m.id WHERE m.parent=? AND ${visible}
-        AND m.seq<? ORDER BY m.seq DESC LIMIT ?`,m.owner,m.owner===owner?1:0,id,owner,before,n);
+        AND (? OR m.owner=? OR (? AND m.owner=?)) AND m.seq<? ORDER BY m.seq DESC LIMIT ?`,
+        m.owner,author?1:0,id,owner,author?1:0,owner,last?1:0,m.owner,before,n);
       if(!cursor&&m.owner===owner&&m.seen<m.latest)this.sql.exec('UPDATE messages SET seen=latest WHERE id=?',id);
-      const newest=Math.max(m.latest,m.sent_back);
-      if(!cursor&&owner&&owner!==m.owner&&newest){
-        this.sql.exec('UPDATE messages SET seen=? WHERE owner=? AND parent=? AND seen<? AND seq<?',newest,owner,id,newest,newest);
+      if(!cursor&&last&&m.sent_back){
+        this.sql.exec('UPDATE messages SET seen=? WHERE owner=? AND parent=? AND seen<? AND seq<?',
+          m.sent_back,owner,id,m.sent_back,m.sent_back);
       }
       const other=unreadId===id?this.unread(owner):unreadId;
-      if(owner&&owner!==m.owner&&this.one(
-        'SELECT 1 FROM messages WHERE parent=? AND owner=? AND held=0 LIMIT 1',id,owner)){
+      if(last){
         result.joined=true;
+        result.awaiting=last>=m.sent_back;
       }
       return respond({...result,unreadId:other,news:!!other,canRelay:this.readyToReply(owner),openedAt:Date.now(),
         ...(m.owner===owner?{assist:this.assistance(m)}:{}),letter:this.pack(m,owner),...this.page(replies,owner)});
@@ -380,6 +384,10 @@ export class CloudPostOffice {
     const root=parent&&this.thread(parent,owner);
     if(parent&&!root)return fail('missing',404);
     const bot=owner===aiOwner||owner===noteOwner;
+    if(root&&!bot&&owner!==root.owner&&this.one(
+      'SELECT 1 FROM messages WHERE parent=? AND owner=? AND held=0 AND seq>? LIMIT 1',parent,owner,root.sent_back)){
+      return fail('answered',409);
+    }
     const latest=bot?[]:this.rows('SELECT body,parent,at FROM messages WHERE owner=? ORDER BY seq DESC LIMIT 31',owner);
     if(latest.filter(m=>m.at>now-3600000).length>=30||latest.filter(m=>m.at>now-60000).length>=5)return fail('limit',429);
     if(latest.some(m=>m.parent===parent&&m.body===body&&m.at>now-86400000))return fail('duplicate',409);

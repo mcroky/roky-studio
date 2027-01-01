@@ -1,7 +1,7 @@
 /* Site build only. Keep private URL fragments and drafts out of the cache. */
 const root = new URL('./', self.location.href);
 const namePrefix = 'sky-post-2027:' + root.pathname + ':';
-const cacheName = namePrefix + '730edf4f49a0e1';
+const cacheName = namePrefix + '3288cdb43c57dc';
 const files = ['index.html','inbox.html','post.html','mail.html','dear.html','talk.html','human.html','box.html','manifest.webmanifest','icon-192.png','icon-512.png',"media/5bb44b005dd29764f26e.webp","media/9537791a1e448e3d510a.webp","media/9599f12fd42fc0bce1cd.woff2","media/9baa28deb82918b998b6.webp","media/b15b5c1ed893f6514e18.woff2","media/c0f3397ae1931a6516a6.webp","media/d6a81186a83b2e93356f.webp"];
 const urls = files.map(file=>new URL(file,root).href);
 
