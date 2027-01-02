@@ -49,7 +49,7 @@ const parryScene=(()=>{
       coats.set(img,layer);
       return layer;
     }
-    let t=0,simTime=0,fade=0,hot=0,block=0,hit=0,red=0,post=0;
+    let t=0,simTime=0,fade=0,hot=0,block=0,hit=0,red=0,post=0,lower=0;
     let deflect=null,opening=null,shattered=null;
     let awakened=false,slip=null,collision=null,artBurst=null;
     let circles=[],glass=[];
@@ -120,7 +120,7 @@ const parryScene=(()=>{
         lobby=idle;resize();
       }
       director.reset();motion=director.frame(0);
-      fade=block=hit=red=post=0;hot=s?.phase===2?1:0;t=simTime=s?.time||0;
+      lower=fade=block=hit=red=post=0;hot=s?.phase===2?1:0;t=simTime=s?.time||0;
       if(s?.outcome==='win')post=1.05; // seek directly to the finished frame
       pending=[];clockEnded=!!s?.outcome;
       deflect=opening=slip=collision=artBurst=shattered=null;
@@ -272,10 +272,13 @@ const parryScene=(()=>{
       const sideLength=Math.hypot(dx,dy)/Math.hypot(bx-ax,by-ay);
       anchor(img,handX,handY,sideLength,ax,ay,-side,angle);
     }
+    function exposed(s){
+      return ['open','technique','union'].includes(s?.flow)||awakened&&['shatter','smash','barrage','settle','cast','transform'].includes(s?.flow);
+    }
     function pose(s,shift){
       const {mid,weak,height:u}=f,still=settings.reduced;
       const breathing=still?0:Math.sin(simTime*2.24)*u*.009;
-      const a=s?.attack,active=s?.flow==='swing',open=['open','technique','union'].includes(s?.flow)||awakened&&['shatter','smash','barrage','settle','cast','transform'].includes(s.flow);
+      const a=s?.attack,active=s?.flow==='swing',open=exposed(s);
       const p=active?1-s.left/s.span:0;
       const launch=active?smooth(1-s.left/(a.window+.14)):0;
       const pull=active?smooth(p*2.6)*(1-launch):0;
@@ -317,44 +320,97 @@ const parryScene=(()=>{
         glow(ex,ey,u*.068,hot>.1?awakened?'#38eaff':'#ff3605':watch?.color||'#ff5724',strength,.29);
       }
     }
-    function incoming(s,q,side){
-      const {x,y,u,a,launch,pull,open}=q;
-      if(hunt)return huntFX.incoming(q,side,t,q.active?eclipseFX.hue(a):hunt.color);
+    // Local joints on the ready sprites, in source pixels. The shoulder
+    // belongs to the coat. Only the cuff and fist pass in front of it.
+    const officer={
+      sleeve:[695,302,320,650, 225,108,690,685,
+        new Path2D('M411 462 Q455 390 502 332 L530 246 L598 115 H900 V786 H282 Q222 690 340 538 Z')],
+      cuff:[320,650,410,144, 90,0,510,793,
+        new Path2D('M0 0 H594 V174 L508 216 L475 278 L469 341 Q422 391 425 473 L414 491 Q440 670 357 791 L0 793 Z')],
+      drive:[290,620,758,190, 75,0,915,793,
+        new Path2D('M0 544 Q157 474 307 433 L375 349 Q404 196 512 159 L616 0 H990 V793 H0 Z')]
+    };
+    const sentry={
+      sleeve:[541,316,220,571, 155,110,569,600,
+        new Path2D('M310 430 L403 265 L500 130 H720 V692 H171 Z')],
+      cuff:[220,571,340,126, 50,0,458,724,
+        new Path2D('M0 0 H500 V182 L397 245 L380 269 L344 405 L329 439 Q351 641 212 722 H0 Z')],
+      drive:[166,535,543,174, 0,0,724,710,
+        new Path2D('M0 473 L140 397 L197 293 L326 138 L376 0 H724 V710 H0 Z')]
+    };
+    // Each piece has two joints, its atlas bounds and a silhouette. Cache
+    // only the cropped textures, shared by both arms of the same costume.
+    const pieces=new WeakMap();
+    function joint(img,part,from,to,side,alpha){
+      if(alpha<.01||!ready(img))return;
+      let cache=pieces.get(img);
+      if(!cache){cache=new Map();pieces.set(img,cache);}
+      let layer=cache.get(part);
+      const [ax,ay,bx,by,left,top,width,height,path]=part;
+      if(!layer){
+        layer=document.createElement('canvas');
+        layer.width=width;layer.height=height;
+        const b=layer.getContext('2d');
+        b.translate(-left,-top);b.clip(path);b.drawImage(img,0,0);
+        cache.set(part,layer);
+      }
+      const dx=to.x-from.x,dy=to.y-from.y;
+      const angle=Math.atan2(dy,dx)-Math.atan2(by-ay,side*(ax-bx));
+      const scale=Math.hypot(dx,dy)/Math.hypot(bx-ax,by-ay);
+      c.save();c.globalAlpha*=alpha;
+      c.translate(from.x,from.y);c.rotate(angle);c.scale(-side*scale,scale);
+      c.drawImage(layer,left-ax,top-ay);c.restore();
+    }
+    function guardPose(q,side){
+      const {x,y,u,a,launch,pull,roll}=q;
       const attacking=q.active&&side===a.side;
-      const other=q.active&&!attacking;
       const age=deflect&&deflect.side===side?t-deflect.at:2;
       const pass=slip?.full&&slip.side===-side?(t-slip.at)/.36:2;
       const cross=collision?.side===side?(t-collision.at)/.28:2;
       const recoil=clamp(1-age/.43)**2;
       const jump=attacking?launch:pass<1?1-smooth((pass-.44)*1.8):cross<1?.88*(1-smooth((cross-.27)*1.39)):smooth(1-age/.152)*.86;
-      const wind=attacking?pull:0;
-      const drift=settings.reduced?0:Math.sin(simTime*2.8+side)*.009;
-      const fall=open?1:0;
-      const reach=(lobby?.297:.273)+drift+wind*.066+fall*.105-(other?.044:0)+recoil*.21;
-      // The shoulder, elbow and hand are on one contiguous painted sleeve.
-      // Keep the punched arm's timing target fully inside the little screen.
-      const outer=f.mid+side*Math.min(w*.28,u*.4);
-      const restX=x+side*u*reach;
-      const baseX=attacking?(side<0?Math.max(outer,restX):Math.min(outer,restX)):restX;
-      const baseY=y+u*(.088+drift*1.4+side*.022+fall*.22-wind*.083+(other?.064:0)+recoil*.1);
+      const wind=attacking?pull:0,other=q.active&&!attacking?pull:0;
+      const drift=settings.reduced?0:Math.sin(simTime*2.8+side*.7)*.018;
+      const rig=watch?sentry:officer;
+      const painted=watch?theatre.finish(watchHands[0]):awakened&&hot>.5||lobby&&side>0?eclipseFX.enchant(gloves[0]):gloves[0];
+      const dx=side*(watch?.25:.234),dy=watch?.198:.182;
+      const shoulder={x:x+u*(dx*Math.cos(roll)-dy*Math.sin(roll)),y:y+u*(dx*Math.sin(roll)+dy*Math.cos(roll))};
+      const tilt=.31+side*.033+wind*.43+lower*.32+recoil*.54-other*.09+drift;
+      const bend=.405-side*.012-wind*.19-lower*.84-recoil*.86+other*.05-drift;
+      const upper=roll-side*tilt;
+      const length=u*(.244-.039*wind),span=u*(.338-side*.012+wind*.016);
+      const elbow={x:shoulder.x-length*Math.sin(upper),y:shoulder.y+length*Math.cos(upper)};
+      let fore=roll-side*bend;
+      // Turn the forearm inward on phones to keep the parry cue on screen
+      // without pulling the gauntlet away from the elbow.
+      if(attacking){
+        const limit=Math.min(w*.28,u*.4),goal=elbow.x+span*Math.sin(fore);
+        const reach=clamp(goal,f.mid-limit,f.mid+limit)-elbow.x;
+        fore=Math.asin(clamp(reach/span,-.99,.99));
+      }
+      const hand={x:elbow.x+span*Math.sin(fore),y:elbow.y-span*Math.cos(fore)};
+      const drive=smooth((jump-.102)/.098),front=smooth((jump-.52)/.098);
+      joint(painted,rig.sleeve,shoulder,elbow,side,1-front);
       const endX=f.mid+side*Math.min(w*.15,u*.113);
       const k=jump*jump*.59+jump*.41;
-      const slipAway=pass<1?smooth(pass*1.7):0;
-      const px=lerp(baseX,endX,k)+side*(slipAway*Math.min(w*.6,u*.88)*(1-smooth((pass-.78)/.22)));
-      const py=lerp(baseY,h*.402,k)+slipAway*u*.06;
-      const initial=u*(.585+.026*wind-.056*(other?1:0)-fall*.069);
-      const drive=smooth((jump-.098)/.047);
-      const front=smooth((jump-.52)/.075);
+      const slipAway=pass<1?smooth(pass*1.7)*front:0;
+      const px=lerp(hand.x,endX,k)+side*(slipAway*Math.min(w*.6,u*.88)*(1-smooth((pass-.78)/.22)));
+      const py=lerp(hand.y,h*.402,k)+slipAway*u*.06;
+      return {attacking,wind,jump,drive,front,rig,painted,elbow,tip:{x:px,y:py}};
+    }
+    function incoming(q,side,pose){
+      const {u,a}=q;
+      if(hunt)return huntFX.incoming(q,side,t,q.active?eclipseFX.hue(a):hunt.color);
+      const {attacking,wind,jump,drive,front,rig,painted,elbow,tip}=pose;
+      const {x:px,y:py}=tip;
+      const initial=u*(.585+.026*wind);
       const extent=Math.min(u*.426/(1-.585*jump),w*.86);
       const hue=theatre.active?theatre.tint:attacking&&a.tech?eclipseFX.hue(a):'#ff5022';
       if(attacking)glow(px,py,initial*.45,hue,.62+wind*.29);
-      if(drive<1){
-        const rotation=-side*(.312+wind*.37-recoil*.87-fall*.782+drift);
-        if(watch)anchor(theatre.finish(watchHands[0]),px,py,initial*.96,.47,.175,-side,rotation,1-drive);
-        else anchor(awakened&&hot>.5||lobby&&side>0?eclipseFX.enchant(gloves[0]):gloves[0],px,py,initial,.419,.181,-side,rotation,1-drive);
-      }
+      joint(painted,rig.cuff,elbow,tip,side,1-drive);
       if(drive>0&&front<1){
-        anchor(watch?theatre.finish(watchHands[2]):awakened&&hot>.5?eclipseFX.enchant(driveArm):driveArm,px,py,Math.min(u*(.42+.34*jump),w*.82),watch?.75:.767,.24,-side,side*(.44-jump*.54),drive*(1-front));
+        const arm=watch?theatre.finish(watchHands[2]):awakened&&hot>.5?eclipseFX.enchant(driveArm):driveArm;
+        joint(arm,rig.drive,elbow,tip,side,drive*(1-front));
       }
       if(front>0){
         anchor(watch?theatre.finish(watchHands[1]):awakened&&hot>.5?eclipseFX.enchant(gloves[1]):gloves[1],px,py,extent,watch?.625:.60,watch?.393:.414,-side,side*(.12-jump*.23),front);
@@ -638,6 +694,7 @@ const parryScene=(()=>{
       if(s?.phase===2)hot=awakened?(s.flow==='transform'?smooth((1-s.left/s.span-.272)*10):1):clamp(hot+dt*1.85);
       const defending=s&&s.flow!=='open'&&(s.held||s.guardTimer>0);
       block=lerp(block,defending?1:0,1-Math.exp(-dt*23));
+      lower=lerp(lower,exposed(s)?1:0,1-Math.exp(-dt*18));
     }
     function seek(s,events){
       reset(false,s,true);
@@ -697,11 +754,12 @@ const parryScene=(()=>{
         c.globalAlpha=1-fade;
         if(!settings.reduced)c.translate(0,h*.19*fade*fade);
       }
+      const primary=q.active?q.a.side:-1;
+      const passive=!hunt&&guardPose(q,-primary),lead=!hunt&&guardPose(q,primary);
       torso(q);
       if(awakened&&!q.face)eclipseFX.mask(s,q,t);
-      const primary=q.active?q.a.side:-1;
-      incoming(s,q,-primary);
-      const target=incoming(s,q,primary);
+      incoming(q,-primary,passive);
+      const target=incoming(q,primary,lead);
       if(theatre.active)theatre.gauntlet(q,target,t,s);
       c.restore();
       // Only the upper and lower edges carry any shadow. Do not blend a

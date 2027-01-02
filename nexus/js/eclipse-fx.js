@@ -14,11 +14,13 @@ function createEclipseFX({c,settings,load,ready,glow,circle,line,anchor,ringAcce
     layer.width=img.naturalWidth;layer.height=img.naturalHeight;
     const b=layer.getContext('2d');
     b.drawImage(img,0,0);
-    b.globalCompositeOperation='source-atop';
+    // Keep the same bright metal and deep shadows as the split portrait.
+    b.globalCompositeOperation='overlay';
     const rim=b.createLinearGradient(0,0,layer.width,layer.height*.73);
-    rim.addColorStop(0,'#43ceff5d');rim.addColorStop(.42,'#6e2ff344');
-    rim.addColorStop(.8,'#9f44ff55');rim.addColorStop(1,'#81edff72');
+    rim.addColorStop(0,'#81b5ffdf');rim.addColorStop(.36,'#4823c2a8');
+    rim.addColorStop(.69,'#3b1b917d');rim.addColorStop(1,'#9662ff88');
     b.fillStyle=rim;b.fillRect(0,0,layer.width,layer.height);
+    b.globalCompositeOperation='destination-in';b.drawImage(img,0,0);
     cache.set(img,layer);return layer;
   }
   function preview(q,img){

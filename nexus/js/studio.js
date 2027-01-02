@@ -40,7 +40,7 @@ function studioBrand(wordmark){
         return `<button type="button" data-language="${k}" lang="${k}" aria-pressed="${lang===k}">${label}</button>`;
       }).join('')}</div>
       <a class="rk-home" href="${home}">${back}</a>
-      <div class="rk-about"><b>NEXUS　v1.4.0　·　2027.01.01</b><p>${about}</p></div>
+      <div class="rk-about"><b>NEXUS　v1.4.1　·　2027.01.02</b><p>${about}</p></div>
       <nav><a href="#map">${map}</a>${link(home+'#feedback',feedback)}${link(home+'#nexus-release',updates)}
       ${link('https://litt.ly/roky.studio',ebook)}${link('https://x.com/loki60542','X',true)}
       ${link('https://www.threads.com/@loki60542','Threads',true)}</nav>
