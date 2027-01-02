@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#051020">
-<meta name="version" content="2.3.0">
+<meta name="version" content="2.4.0">
 <meta name="description" content="양손으로 비트를 터뜨려 보세요. 카메라로 즐기는 에어비트, 오리지널 100곡과 전신 댄스, 보스전과 운동 코스가 있는 월드 투어에서 50레벨에 도전하세요. 스마트폰에 맞춰 화면 품질을 자동 조절하고 키보드와 터치도 지원합니다.">
 <meta property="og:title" content="에어비트 · AIRBEAT">
 <meta property="og:description" content="국악·트로트부터 K-Pop과 록까지 100곡. 양손으로 비트를 치고 레벨을 올려 10개의 무대를 모으세요.">
@@ -25,6 +25,7 @@
 <link rel="stylesheet" href="extras.css?v=96fa13ce65ff">
 <link rel="stylesheet" href="career.css?v=bad223d9e77c">
 <link rel="stylesheet" href="tour.css?v=8c84b40ad770">
+<link rel="stylesheet" href="leaderboard.css?v=75408cb4d061">
 
 </head>
 <body data-scene="home">
@@ -100,9 +101,11 @@
           <button data-panel="practice"><i data-icon="timer"></i><span data-i="practice"></span></button>
           <em></em>
           <button data-panel="records"><i data-icon="trophy"></i><span data-i="records"></span></button>
+          <em></em>
+          <button class="boardEntry" data-panel="leaderboard" data-label="leaderboard"><i data-icon="globe"></i><span data-i="rankShort"></span></button>
         </div>
       </div>
-      <button class="version" data-panel="about" data-label="about">v2.3.0</button>
+      <button class="version" data-panel="about" data-label="about">v2.4.0</button>
     </section>
     <section id="setup" class="scene" hidden aria-labelledby="setupHead">
       <div class="sheet booth">
@@ -189,6 +192,7 @@
         <div id="counts"></div>
         <div id="plot"></div>
         <p id="timing"></p>
+        <button id="rankResult" hidden class="flat" data-panel="leaderboard"><i data-icon="trophy"></i><span data-i="rankResult"></span><i data-icon="next"></i></button>
         <div id="eventResult" hidden></div>
         <div id="extraResult" hidden></div>
         <div id="xpResult" hidden></div>
@@ -228,7 +232,7 @@
 <script src="src/disc.js?v=7fee06056762"></script>
 <script src="src/timing.js?v=7cc6d444aebb"></script>
 <script src="src/engine.js?v=4e12eb5e77c2"></script>
-<script src="src/locale.js?v=e20370065c84"></script>
+<script src="src/locale.js?v=a6371c483626"></script>
 <script src="src/tour-text.js?v=662dca9054b7"></script>
 <script src="src/career.js?v=79e1e1556c3c"></script>
 <script src="src/tour.js?v=33b48bf6d02e"></script>
@@ -252,7 +256,8 @@
 <script src="src/profile.js?v=7e2af0b103b1"></script>
 <script src="src/picker.js?v=907b4c1f7249"></script>
 <script src="src/world.js?v=a903ecb8c472"></script>
-<script src="src/league.js?v=8acd5181bd27"></script>
+<script src="src/league.js?v=f3008bad90d5"></script>
+<script src="src/leaderboard.js?v=5eb6d03a20c9"></script>
 <script src="src/scenes.js?v=4632512ea165"></script>
-<script src="src/app.js?v=02c26d651e8d"></script>
+<script src="src/app.js?v=fa01a58c0832"></script>
 </body></html>

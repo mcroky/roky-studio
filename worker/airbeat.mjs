@@ -66,7 +66,15 @@ export async function airbeat(request,env){
   const demo=uri.searchParams.get('sandbox')==='1'; // Isolated short-lived board for release verification.
   if(!env.AIRBEAT_LEAGUE)return problem('notReady',503);
   let data={action:'list'};
-  const board=selection(Date.now());
+  const catalog=uri.searchParams.has('song')||uri.searchParams.has('level');
+  let board;
+  if(catalog){
+    const song=uri.searchParams.get('song'),difficulty=uri.searchParams.get('level');
+    const row=charts.find(x=>x[0]===song);
+    if(!row||!['0','1','2'].includes(difficulty)||scope!=='ALL')return problem('category');
+    const level=Number(difficulty);
+    board={kind:'song',song,level,seconds:row[1],count:row[[3,2,4][level]]};
+  }else board=selection(Date.now());
   if(request.method==='POST'){
     if(!/^application\/json(?:;|$)/i.test(request.headers.get('content-type')||''))return problem('content',415);
     const declared=request.headers.get('content-length');
@@ -87,11 +95,16 @@ export async function airbeat(request,env){
       }
       body=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes.subarray(0,length)));
     }catch{return problem('json');}
-    if(!body||!['start','finish','withdraw','mine'].includes(body.action)||typeof body.key!=='string'||!/^[a-f0-9]{48}$/.test(body.key))return problem('payload');
-    if(body.week!==board.week)return problem('week',409);
-    const id=await alias(body.key,board.week,mode);
+    const actions=catalog?['publish','withdraw','mine']:['start','finish','withdraw','mine'];
+    if(!body||!actions.includes(body.action)||typeof body.key!=='string'||!/^[a-f0-9]{48}$/.test(body.key))return problem('payload');
+    if(!catalog&&body.week!==board.week)return problem('week',409);
+    const id=await alias(body.key,catalog?'track/'+board.song+'/'+board.level:board.week,mode);
     data={action:body.action,id};
-    if(data.action==='start'){
+    if(data.action==='publish'){
+      const result=tally(body.trace,board.count);
+      if(!result||!result.score)return problem('notes');
+      Object.assign(data,result);
+    }else if(data.action==='start'){
       if(!regions.has(body.country))return problem('country');
       data.country=body.country;
     }else if(data.action==='finish'){
@@ -103,7 +116,8 @@ export async function airbeat(request,env){
   }
   // mode and week have bounded cardinality. The visitor ledger is never called here.
   try{
-    const service=env.AIRBEAT_LEAGUE,name='tour-'+(demo?'test':'official')+'-'+board.week+'-'+mode;
+    const service=env.AIRBEAT_LEAGUE,space=demo?'test':'official';
+    const name=catalog?'song-v1-'+space+'-'+board.song+'-'+board.level+'-'+mode:'tour-'+space+'-'+board.week+'-'+mode;
     const stub=service.getByName?service.getByName(name):service.get(service.idFromName(name));
     return await stub.fetch('https://airbeat.internal/score',{method:'POST',
       body:JSON.stringify({...data,board,mode,scope,demo})});
@@ -123,13 +137,13 @@ export class AirbeatLeague{
     this.exec('CREATE TABLE IF NOT EXISTS retention(reset INTEGER NOT NULL)');
   }
   exec(sql,...args){return [...this.sql.exec(sql,...args)];}
-  view(scope,id){
+  view(scope,id,catalog=false){
     const order=' ORDER BY score DESC,combo DESC,attained ASC,id ASC';
     const condition=scope==='ALL'?'':' WHERE country=?';
     const args=condition?[scope]:[];
     const rows=this.exec('SELECT id,country,score,combo FROM entries'+condition+order+' LIMIT 50',...args);
     const count=this.exec('SELECT COUNT(*) AS n FROM entries'+condition,...args)[0].n;
-    const countries=this.exec(`SELECT country,SUM(score) AS points,COUNT(*) AS players FROM
+    const countries=catalog?[]:this.exec(`SELECT country,SUM(score) AS points,COUNT(*) AS players FROM
       (SELECT country,score,ROW_NUMBER() OVER(PARTITION BY country ORDER BY score DESC,combo DESC,attained,id) AS rn
        FROM entries WHERE country<>'XX')
       WHERE rn<=3 GROUP BY country ORDER BY points DESC,country LIMIT 50`);
@@ -148,6 +162,18 @@ export class AirbeatLeague{
   async fetch(request){
     const {board,mode,scope,demo,action,id,country,ticket,score,combo}=await request.json();
     const now=Date.now();
+    if(board.kind==='song'){
+      // These objects are separate from the weekly objects. Only sandbox
+      // leaderboards get an expiration alarm. No client score or raw trace is stored.
+      if(action==='publish'){
+        if(demo&&await this.ctx.storage.getAlarm()===null)await this.ctx.storage.setAlarm(now+2*hour);
+        this.exec(`INSERT INTO entries(id,country,score,combo,attained) VALUES (?,'XX',?,?,?)
+          ON CONFLICT(id) DO UPDATE SET score=excluded.score,combo=excluded.combo,attained=excluded.attained
+          WHERE excluded.score>entries.score OR (excluded.score=entries.score AND excluded.combo>entries.combo)`,
+          id,score,combo,now);
+      }else if(action==='withdraw')this.exec('DELETE FROM entries WHERE id=?',id);
+      return json({board,mode,...this.view('ALL',id,true)});
+    }
     if(now>=board.reset)return problem('week',409);
     if(action==='start'){
       const existing=this.exec('SELECT opened FROM attempts WHERE id=?',id)[0];

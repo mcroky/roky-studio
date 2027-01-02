@@ -34,7 +34,7 @@
   let report=null,shelf='looks',mix=null;
   const transfer=new A.Transfer(showPanel);
   const picker=new A.Picker(options,()=>track,()=>deck.stopPreview(),()=>syncPreview(previewId));
-  const versionDate='2027-01-01';
+  const versionDate='2027-01-03';
   const W=A.world,T=A.tour,controller=new A.moves.Conductor(),bodySensor=new A.moves.DanceSensor();
   let activity=null,round={},handsTimer=null,handsChoice=null,previousTrack=null,swapTarget='';
   function playbackPlan(){
@@ -279,6 +279,7 @@
     const awards=social.earned(pref.records,pref.days),earned=awards.filter(Boolean).length;
     let body='<button class="flat awardRow" data-panel="badges">'+icon('star')+t('badges')+
       '<b>'+earned+' / '+awards.length+'</b>'+icon('next')+'</button>';
+    body+='<button class="flat boardLink" data-panel="leaderboard">'+icon('globe')+t('leaderboard')+icon('next')+'</button>';
     body+=choice('mode',[['cam',t('cam')],['manual',t('manual')]],recordMode);
     body+=choice('rank',levels.map((v,i)=>[i,v]),recordLevel);
     body+='<div class="songList">';
@@ -344,6 +345,7 @@
       case 'sets':return picker.mixes();
       case 'profile':return A.profile.view(scene==='finish'?report:null,shelf);
       case 'records':return recordHTML();
+      case 'leaderboard':return A.leaderboard.view();
       case 'lesson':return '<p>'+t('learnInfo')+'</p><p class="note">'+t('how2')+'</p>'+
         '<button class="btn primary" data-learn="cam">'+icon('camera')+t('camera')+'</button>'+
         '<button class="btn ghost" data-learn="manual">'+icon('pad')+t('manual')+'</button>';
@@ -353,7 +355,7 @@
         '<h3>'+icon('pad')+t('manual')+'</h3><p>'+t('how3')+'</p>'+
         '<div class="keys">'+[['W','topLeft'],['I','topRight'],['S','bottomLeft'],['K','bottomRight']].map(([k,v])=>'<span><kbd>'+k+'</kbd>'+t(v)+'</span>').join('')+
         '</div><p class="note story">'+t('space')+'</p>';
-      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('syncRelease')+'</p><details class="pastRelease"><summary>v2.2.0 · 2027-01-01</summary><p class="note">'+t('beatRelease')+'</p></details><details class="pastRelease"><summary>v2.1.1 · 2027-01-01</summary><p class="note">'+t('slowPhoneRelease')+'</p></details><details class="pastRelease"><summary>v2.1.0 · 2027-01-01</summary><p class="note">'+t('mobileRelease')+'</p></details><details class="pastRelease"><summary>v2.0.0 · 2027-01-01</summary><p class="note">'+t('tourRelease')+'</p></details><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
+      case 'about':return '<div class="eyebrow">AIRBEAT · ROKY STUDIO</div><h3>v'+version+' · '+versionDate+'</h3><p>'+t('rankRelease')+'</p><details class="pastRelease"><summary>v2.3.0 · 2027-01-01</summary><p class="note">'+t('syncRelease')+'</p></details><details class="pastRelease"><summary>v2.2.0 · 2027-01-01</summary><p class="note">'+t('beatRelease')+'</p></details><details class="pastRelease"><summary>v2.1.1 · 2027-01-01</summary><p class="note">'+t('slowPhoneRelease')+'</p></details><details class="pastRelease"><summary>v2.1.0 · 2027-01-01</summary><p class="note">'+t('mobileRelease')+'</p></details><details class="pastRelease"><summary>v2.0.0 · 2027-01-01</summary><p class="note">'+t('tourRelease')+'</p></details><details class="pastRelease"><summary>v1.1.1 · 2027-01-01</summary><p class="note">'+t('patchRelease')+'</p></details><details class="pastRelease"><summary>v1.1.0 · 2027-01-01</summary><p class="note">'+t('release')+'</p></details><details class="pastRelease"><summary>v1.0.0 · 2026-12-31</summary><p class="note">'+t('firstRelease')+'</p></details>'+
         '<p class="note story">'+t('cameraPrivacy')+' '+t('storage')+'</p><p class="note">MediaPipe Pose Landmarker · Pretendard · Barlow Condensed · QR Code Generator</p>';
       default:return '';
     }
@@ -362,6 +364,7 @@
     if(scene==='finish')stopHands();
     if(name!=='songs')swapTarget='';
     if(panelName==='league'&&name!=='league')A.league.leave();
+    if(panelName==='leaderboard'&&name!=='leaderboard')A.leaderboard.leave();
     if(scene==='play')pauseGame();
     if(panelName!=='transfer'||name!=='transfer')transfer.reset();
     if(panelName==='share')discardCard();
@@ -393,6 +396,9 @@
       panel.showModal();
     }
     if(name==='league')A.league.open(launch,showPanel);
+    if(name==='leaderboard')A.leaderboard.open((song,lv,input)=>{
+      home();pref.level=lv;select(song);start(input);
+    });
     if(name==='settings')A.offline.request();
     if(name==='songs')picker.draw();
     if(name==='sets')syncPreview(previewId);
@@ -403,6 +409,7 @@
   }
   function closePanel(){
     if(panelName==='league')A.league.leave();
+    if(panelName==='leaderboard')A.leaderboard.leave();
     swapTarget='';
     if(panelName==='share')discardCard();
     if($('panel').open)$('panel').close();
@@ -885,8 +892,10 @@
     }
     const prize=skip?null:T.progress(pref,track,round.level,mode,s,round);
     T.augment(report,prize,pref);
+    $('rankResult').hidden=!!(skip||special||round.league||!s.score);
     if(!skip&&!special){
       run.replay=A.moves.pack(run.notes.map(n=>n.rank));
+      A.leaderboard.remember(track,round.level,mode,run.replay,s.score);
       const key=track.id+'_'+round.level;
       if(s.score>0&&(pref.ghosts[key]?.score||0)<s.score)pref.ghosts[key]={data:run.replay,score:s.score};
     }
@@ -980,6 +989,12 @@
     const d=el.dataset;
     if(scene!=='play'&&!calibration.active&&el.id!=='calPad')deck.click('tick',.17);
     if(el.id==='resetSync'){sync.reset();$('autoInfo').innerHTML=syncHTML();return;}
+    if(panelName==='leaderboard'&&A.leaderboard.click(el))return;
+    if(d.panel==='leaderboard'){
+      const result=scene==='finish'&&el.id==='rankResult';
+      A.leaderboard.choose(track,result?round.level:panelName==='records'?recordLevel:pref.level,result?mode:recordMode);
+      showPanel('leaderboard');return;
+    }
     if(campaignClick(el))return;
     if('placepick' in d){A.scenes.select(d.placepick,track);return;}
     if('visual' in d){
@@ -1127,7 +1142,11 @@
   if(invite)showPanel('versus');
   else{
     const modeLink=new URLSearchParams(location.search).get('mode');
-    if(W.pages.includes(modeLink))showPanel(modeLink);
+    if(modeLink==='leaderboard'){
+      const q=new URLSearchParams(location.search);
+      A.leaderboard.choose(track,q.has('level')?Number(q.get('level')):pref.level,q.get('input'));
+      showPanel('leaderboard');
+    }else if(W.pages.includes(modeLink))showPanel(modeLink);
   }
   if(A.saveState.notice)toast(t(A.saveState.notice));
 })(window.Air);

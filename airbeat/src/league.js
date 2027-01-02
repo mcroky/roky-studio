@@ -178,5 +178,5 @@
     if(el.id==='publishRank')submit(el);
     if(el.id==='deleteRank')withdraw();
   });
-  A.league={view,open,leave,finished};
+  A.league={view,open,leave,finished,endpoint,token};
 })(window.Air);

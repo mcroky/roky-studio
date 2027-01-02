@@ -1,0 +1,47 @@
+/* Song rankings share the stage palette and fit a narrow portrait dialog. */
+.subnav:has(.boardEntry){width:100%;justify-content:space-evenly;gap:.34em}
+.subnav .boardEntry,.subnav .boardEntry i{color:var(--gold)}
+.subnav:has(.boardEntry) button{gap:.34em;min-width:44px}
+@media(max-width:460px),(max-height:520px){
+  .subnav:has(.boardEntry){gap:.15em}
+  .subnav:has(.boardEntry) button{font-size:clamp(11px,3.23vw,14px);line-height:1.12}
+  .subnav:has(.boardEntry) button i{display:none}
+  .subnav:has(.boardEntry) .boardEntry i{display:inline-grid}
+}
+#rankResult,.boardLink{width:100%;justify-content:flex-start;padding:.64em .88em;margin:.4em 0 .75em;color:#fff6b2;border-color:#ffdf5285;background:linear-gradient(110deg,#4b371b88,#122a3b)}
+#rankResult i:last-child,.boardLink i:last-child{margin-left:auto}
+#chartBoard .choices{gap:.42em;margin:0 0 .55em}
+#chartBoard .choices button{padding:.32em;font-size:.88em;line-height:1.16}
+.boardSong{position:relative;display:flex;align-items:center;gap:.88em;padding:.68em .85em;border:1px solid #45637c;background:#081c2e;border-radius:14px;margin-bottom:.8em}
+.boardSong .cover{width:3.6em;height:3.6em;flex:none;border-radius:10px}
+.boardSong:focus-within{outline:2px solid var(--ice)}
+.boardSong i{transform:rotate(90deg);color:var(--ice)}
+.boardSong select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;color:#142033;background:#fff}
+.boardTrack{display:grid;gap:.2em;flex:1;min-width:0}
+.boardTrack b{font-size:1.15em;line-height:1.13;overflow-wrap:anywhere}
+.boardTrack small,#chartPersonal small,#boardTotal{color:#b6cfe2;font-size:.81em}
+#chartPersonal:not(:empty){display:grid;grid-template-columns:1fr 1fr;background:linear-gradient(110deg,#0d3543,#071627);border:1px solid #326476;border-radius:14px;margin:.85em 0;padding:.85em .12em}
+#chartPersonal span{display:grid;text-align:center;align-content:start;gap:.28em;padding:0 .45em}
+#chartPersonal span+span{border-left:1px solid #386073}
+#chartPersonal b{font-size:clamp(19px,5.7vw,26px);line-height:1.1;color:var(--ice);font-variant-numeric:tabular-nums}
+#chartPersonal span+span b{color:var(--gold)}
+#chartPersonal small{overflow-wrap:anywhere}
+.boardActions,.boardListHead{display:flex;align-items:center;gap:.55em;flex-wrap:wrap}
+.boardActions .btn{flex:1 1 42%;height:auto;min-height:46px;font-size:.93em;padding:.55em .42em;line-height:1.15}
+#boardStatus:empty,#boardNotice:empty{display:none}
+#chartBoard #boardStatus{font-weight:750;color:var(--ice);font-size:.92em;margin:.75em 0}
+#chartBoard #boardNotice{margin:.7em 0;font-size:.86em}
+.boardListHead{border-bottom:1px solid #426078;padding:.32em 0}
+.boardListHead strong{font-weight:950;letter-spacing:.065em}
+.boardListHead .flat{margin-left:auto;font-size:.8em;padding:.42em .63em;min-height:42px}
+#chartRows .rankLine{padding:.88em .36em}
+#chartRows .rankLine>b:first-child{display:grid;place-items:center;min-width:2.15em;min-height:2.1em;border-radius:.65em;font-size:.9em}
+#chartRows .rankLine:nth-child(1)>b:first-child{background:#ffe53f;color:#362409}
+#chartRows .rankLine:nth-child(2)>b:first-child{background:#d2e9ff;color:#1b3348}
+#chartRows .rankLine:nth-child(3)>b:first-child{background:#ffb987;color:#4d2113}
+#chartRows .rankLine em{font-size:.79em;color:var(--ice);font-style:normal}
+#chartRows .rankLine b{letter-spacing:.02em}
+#chartRows .rankLine small{font-size:.82em}
+.boardEmpty{text-align:center;display:grid;justify-items:center;gap:.58em;padding:1.5em .5em;color:var(--muted)}
+.boardEmpty i{font-size:1.7em;color:var(--gold)}
+#boardWithdraw{margin-top:.9em;min-height:42px;height:auto;white-space:normal;color:#ffc5cc;padding:.58em .76em}
