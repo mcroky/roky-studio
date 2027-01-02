@@ -14,12 +14,12 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Record Letter · 레코드레터</title>
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjIzIiBmaWxsPSIjZjU0ZTJmIi8+CjxnIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmFmMyIgc3Ryb2tlLXdpZHRoPSIxLjQ1IiBzdHJva2UtbGluZWNhcD0icm91bmQiPgo8cGF0aCBkPSJNNiAyM2ExOCAxOCAwIDAgMSAxNi0xN00xMCAyM2ExNCAxNCAwIDAgMSAxMi0xM000MiAyNWExOCAxOCAwIDAgMS0xNiAxN00zOCAyNWExNCAxNCAwIDAgMS0xMiAxMyIvPgo8L2c+CjxjaXJjbGUgY3g9IjI0IiBjeT0iMjQiIHI9IjgiIGZpbGw9IiNmZmZhZjMiLz48Y2lyY2xlIGN4PSIyNCIgY3k9IjI0IiByPSIyLjUiIGZpbGw9IiNmNTRlMmYiLz4KPC9zdmc+Cg==">
-  <script data-view>if(location.hash==='#bloom'||/^#rl[12]=/.test(location.hash)||['2','3'].includes(new URLSearchParams(location.search).get('gift')))document.documentElement.dataset.view='letter';</script>
+  <script data-view>if(location.hash==='#bloom'||/^#rl[12]=/.test(location.hash)||['2','3','4'].includes(new URLSearchParams(location.search).get('gift')))document.documentElement.dataset.view='letter';</script>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="canonical" href="https://mcroky.github.io/roky-studio/record-letter/">
   <link rel="preload" href="assets/webfonts/PressSans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="studio.css?rl=160">
+  <link rel="stylesheet" href="studio.css?rl=170">
 </head>
 <body>
 <section id="postbox" aria-label="받은 레코드">
@@ -135,6 +135,7 @@
     <div class="panels" id="panels">
       <section class="panel" id="panel-cover" role="tabpanel" aria-labelledby="tab-cover">
         <div class="group">
+          <div id="firstInvite" hidden><button data-do="tutorial"><i data-icon="mail"></i><span>처음이세요? <b>3단계로 편지 보내기</b></span><i data-icon="chevron"></i></button><button data-do="skipInvite" aria-label="닫기" data-icon="x"></button></div>
           <div class="heart-launch"><button data-do="hearts"><i data-icon="heart"></i><strong>어떤 마음을 전할까요?</strong><i data-icon="chevron"></i></button><button data-do="memories"><i data-icon="library"></i>추억 앨범</button></div>
           <div class="group-head art-head"><h2>커버 사진</h2><div class="cover-actions">
             <button class="textbtn" id="openLooks" data-do="looks"><i class="mini-prints" aria-hidden="true"><canvas id="lookSample" width="96" height="96"></canvas></i>스타일</button>
@@ -195,11 +196,16 @@
           </button>
           <button id="clearTrim" class="textbtn" data-do="untrim" hidden><i data-icon="rotate"></i>원곡으로 되돌리기</button>
         </div>
-        <div class="group">
-          <div class="group-head"><h2>오리지널 음악</h2><span class="muted">6곡</span></div>
+        <div class="group" id="musicShelf">
+          <div class="group-head"><h2>오리지널 음악</h2><button id="jumpVoice" class="textbtn" data-do="jumpVoice"><i data-icon="mic"></i>나만의 소리</button><span class="muted" id="songCount"></span></div>
+          <div id="musicBrowse">
+            <div id="musicMoods" role="group" aria-label="분위기 선택"></div>
+            <label id="musicFind"><i data-icon="search"></i><input type="search" id="musicQuery" maxlength="55" placeholder="곡명이나 장르로 찾기" aria-label="곡명이나 장르로 찾기" autocomplete="off"></label>
+          </div>
           <div class="tracklist" id="tracks"></div>
+          <p id="noMusic" class="note" hidden>다른 곡명이나 장르로 찾아보세요.</p>
         </div>
-        <div class="group voice-tools">
+        <div class="group voice-tools" id="voiceTools">
           <div class="group-head"><h2>나만의 소리</h2></div>
           <div id="customTrack" hidden></div>
           <div class="duo">
@@ -267,7 +273,7 @@
 </dialog>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <noscript>이 앱은 자바스크립트를 켜고 사용해 주세요.</noscript>
-<script src="app.js?rl=160" defer></script>
+<script src="app.js?rl=170" defer></script>
 <template id="fontLicenses">mp4-muxer 5.2.2
 MIT License
 
